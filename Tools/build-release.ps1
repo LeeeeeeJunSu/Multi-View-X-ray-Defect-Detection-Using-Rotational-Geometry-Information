@@ -1,0 +1,6 @@
+param(
+    [ValidateSet('All', 'VolumeGeneration', 'DataGeneration', 'Method1', 'Method2', 'AnalysisVisualization')]
+    [string]$App = 'All',
+    [switch]$Configure
+)
+& (Join-Path $PSScriptRoot 'build.ps1') -Configuration Release -App $App -Configure:$Configure

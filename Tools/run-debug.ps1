@@ -1,0 +1,10 @@
+param(
+    [ValidateSet('VolumeGeneration', 'DataGeneration', 'Method1', 'Method2', 'AnalysisVisualization')]
+    [string]$App = 'Method1',
+    [string]$ConfigPath = '',
+    [switch]$ValidateOnly,
+    [switch]$PrepareOnly,
+    [switch]$ShowHelp,
+    [switch]$SkipBuild
+)
+& (Join-Path $PSScriptRoot 'run.ps1') -Configuration Debug -App $App -ConfigPath $ConfigPath -ValidateOnly:$ValidateOnly -PrepareOnly:$PrepareOnly -ShowHelp:$ShowHelp -SkipBuild:$SkipBuild

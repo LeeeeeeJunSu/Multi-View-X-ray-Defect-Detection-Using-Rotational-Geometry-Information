@@ -1,0 +1,44 @@
+{
+  "execution_mode": "generate",
+  "volumes_manifest": "../../output/volume_generation/latest.json",
+  "output_directory": "../../output/data_generation",
+  "acquisition": {
+    "view_count": 2,
+    "start_angle_deg": 0,
+    "angle_span_deg": 180,
+    "photon_counts": [
+      1000000
+    ],
+    "random_seed": 1729
+  },
+  "geometry": {
+    "sdo_mm": 500,
+    "sdd_mm": 1000
+  },
+  "detector": {
+    "size": [
+      128,
+      128
+    ],
+    "pixel_pitch_mm": [
+      1.5,
+      1.5
+    ],
+    "material": "Galactic",
+    "thickness_mm": 1.0,
+    "blur": {
+      "model": "none"
+    }
+  },
+  "source": {
+    "energy_keV": 80,
+    "focal_spot_mm": 0,
+    "focal_spot_uv_mm": [
+      0,
+      0
+    ],
+    "pencil_beam": false,
+    "spectrum_file": "",
+    "extensions": {}
+  }
+}

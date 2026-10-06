@@ -1,0 +1,16 @@
+{
+  "execution_mode": "analyze",
+  "data_generation_directory": "../../output/data_generation",
+  "method_results": [
+    {
+      "name": "method1",
+      "directory": "../../output/method_1"
+    },
+    {
+      "name": "method2",
+      "directory": "../../output/method_2"
+    }
+  ],
+  "output_directory": "../../output/analysis_visualization",
+  "score_threshold": 0.5
+}

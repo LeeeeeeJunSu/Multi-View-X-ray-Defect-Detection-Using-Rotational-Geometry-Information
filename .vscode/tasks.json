@@ -2,6 +2,55 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Build VolumeGeneration Debug",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/build-debug.ps1",
+                "-App",
+                "VolumeGeneration"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "VolumeGeneration Release",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/run-release.ps1",
+                "-App",
+                "VolumeGeneration"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Validate VolumeGeneration",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/run-debug.ps1",
+                "-App",
+                "VolumeGeneration",
+                "-ValidateOnly"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$msCompile"
+        },
+        {
             "label": "Build DataGeneration Debug",
             "type": "process",
             "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
@@ -10,7 +59,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/build-debug.ps1",
+                "${workspaceFolder}/Tools/build-debug.ps1",
                 "-App",
                 "DataGeneration"
             ],
@@ -28,7 +77,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/run-release.ps1",
+                "${workspaceFolder}/Tools/run-release.ps1",
                 "-App",
                 "DataGeneration"
             ],
@@ -46,7 +95,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/run-debug.ps1",
+                "${workspaceFolder}/Tools/run-debug.ps1",
                 "-App",
                 "DataGeneration",
                 "-ValidateOnly"
@@ -65,11 +114,27 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/setup-tools-env.ps1"
+                "${workspaceFolder}/Tools/setup-tools-env.ps1"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build AnalysisVisualization Debug",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/Tools/build-debug.ps1", "-App", "AnalysisVisualization"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "AnalysisVisualization Release",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/Tools/run-release.ps1", "-App", "AnalysisVisualization"],
+            "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": "$msCompile"
         },
         {
@@ -81,7 +146,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/build-debug.ps1"
+                "${workspaceFolder}/Tools/build-debug.ps1"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -101,7 +166,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/build-release.ps1"
+                "${workspaceFolder}/Tools/build-release.ps1"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -117,7 +182,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/build-debug.ps1",
+                "${workspaceFolder}/Tools/build-debug.ps1",
                 "-App",
                 "Method1"
             ],
@@ -135,7 +200,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/build-debug.ps1",
+                "${workspaceFolder}/Tools/build-debug.ps1",
                 "-App",
                 "Method2"
             ],
@@ -153,7 +218,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/run-debug.ps1",
+                "${workspaceFolder}/Tools/run-debug.ps1",
                 "-App",
                 "Method1"
             ],
@@ -171,7 +236,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/run-release.ps1",
+                "${workspaceFolder}/Tools/run-release.ps1",
                 "-App",
                 "Method1"
             ],
@@ -189,7 +254,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/run-debug.ps1",
+                "${workspaceFolder}/Tools/run-debug.ps1",
                 "-App",
                 "Method2"
             ],
@@ -207,7 +272,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/run-release.ps1",
+                "${workspaceFolder}/Tools/run-release.ps1",
                 "-App",
                 "Method2"
             ],
@@ -215,42 +280,6 @@
                 "cwd": "${workspaceFolder}"
             },
             "problemMatcher": "$msCompile"
-        },
-        {
-            "label": "Test Debug",
-            "type": "process",
-            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
-            "args": [
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                "${workspaceFolder}/tools/build-debug.ps1",
-                "-Test"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "problemMatcher": "$msCompile",
-            "group": "test"
-        },
-        {
-            "label": "Test Release",
-            "type": "process",
-            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
-            "args": [
-                "-NoProfile",
-                "-ExecutionPolicy",
-                "Bypass",
-                "-File",
-                "${workspaceFolder}/tools/build-release.ps1",
-                "-Test"
-            ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
-            "problemMatcher": "$msCompile",
-            "group": "test"
         },
         {
             "label": "C++ format check",
@@ -261,7 +290,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/run-format-check.ps1"
+                "${workspaceFolder}/Tools/run-format-check.ps1"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -277,7 +306,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}/tools/run-cppcheck.ps1",
+                "${workspaceFolder}/Tools/run-cppcheck.ps1",
                 "-Configuration",
                 "Debug"
             ],

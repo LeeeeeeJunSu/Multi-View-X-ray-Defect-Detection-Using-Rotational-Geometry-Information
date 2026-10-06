@@ -1,0 +1,17 @@
+{
+  "execution_mode": "validate",
+  "data_generation_directory": "../../output/data_generation",
+  "projection_image": "normalized_image_path",
+  "model_path": "../../../models/segmentation.nrpd",
+  "output_directory": "../../output/method_2",
+  "neuro_device": 0,
+  "rigel_device": 0,
+  "rigel_gpu": true,
+  "input_channels": 3,
+  "input_min": 0,
+  "input_max": 0.02,
+  "volume_threshold": 0.6,
+  "defect_class_ids": [
+    1
+  ]
+}

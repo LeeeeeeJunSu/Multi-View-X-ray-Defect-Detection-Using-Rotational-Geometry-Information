@@ -2,14 +2,36 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "AnalysisVisualization Debug",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/Build/Debug/analysis_visualization.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/Data/input/analysis_visualization",
+      "preLaunchTask": "Build AnalysisVisualization Debug",
+      "envFile": "${workspaceFolder}/Tools/tools.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "VolumeGeneration Debug",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/Build/Debug/volume_generation.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/Data/input/volume_generation",
+      "preLaunchTask": "Build VolumeGeneration Debug",
+      "envFile": "${workspaceFolder}/Tools/tools.env",
+      "console": "integratedTerminal"
+    },
+    {
       "name": "DataGeneration Debug",
       "type": "cppvsdbg",
       "request": "launch",
       "program": "${workspaceFolder}/Build/Debug/data_generation.exe",
       "args": [],
-      "cwd": "${workspaceFolder}/input/01_data_generation",
+      "cwd": "${workspaceFolder}/Data/input/data_generation",
       "preLaunchTask": "Build DataGeneration Debug",
-      "envFile": "${workspaceFolder}/tools/tools.env",
+      "envFile": "${workspaceFolder}/Tools/tools.env",
       "console": "integratedTerminal"
     },
     {
@@ -18,9 +40,9 @@
       "request": "launch",
       "program": "${workspaceFolder}/Build/Debug/method1.exe",
       "args": [],
-      "cwd": "${workspaceFolder}/input/02_method_1",
+      "cwd": "${workspaceFolder}/Data/input/method_1",
       "preLaunchTask": "Build Method1 Debug",
-      "envFile": "${workspaceFolder}/tools/tools.env",
+      "envFile": "${workspaceFolder}/Tools/tools.env",
       "console": "integratedTerminal"
     },
     {
@@ -29,9 +51,9 @@
       "request": "launch",
       "program": "${workspaceFolder}/Build/Debug/method2.exe",
       "args": [],
-      "cwd": "${workspaceFolder}/input/03_method_2",
+      "cwd": "${workspaceFolder}/Data/input/method_2",
       "preLaunchTask": "Build Method2 Debug",
-      "envFile": "${workspaceFolder}/tools/tools.env",
+      "envFile": "${workspaceFolder}/Tools/tools.env",
       "console": "integratedTerminal"
     }
   ]
