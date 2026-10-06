@@ -1,0 +1,125 @@
+#projectalign {
+  display: none;
+}
+
+#top,
+#titlearea {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+#projectlogo {
+  padding: 0;
+  vertical-align: middle;
+}
+
+#projectlogo img {
+  width: 150px;
+  height: 57px;
+  max-height: 57px;
+  margin: 0;
+}
+
+:root {
+  --rigel-nav-overview-icon-color: #73777d;
+  --rigel-nav-modules-icon-color: #5f7f9f;
+  --rigel-nav-namespaces-icon-color: #64748b;
+  --rigel-nav-classes-icon-color: #4f8c87;
+  --rigel-nav-selected-background: rgba(95, 127, 159, 0.10);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light-mode) {
+    --rigel-nav-overview-icon-color: #aeb4bc;
+    --rigel-nav-modules-icon-color: #89a9c5;
+    --rigel-nav-namespaces-icon-color: #94a3b8;
+    --rigel-nav-classes-icon-color: #78aaa5;
+    --rigel-nav-selected-background: rgba(137, 169, 197, 0.14);
+  }
+}
+
+html.dark-mode {
+  --rigel-nav-overview-icon-color: #aeb4bc;
+  --rigel-nav-modules-icon-color: #89a9c5;
+  --rigel-nav-namespaces-icon-color: #94a3b8;
+  --rigel-nav-classes-icon-color: #78aaa5;
+  --rigel-nav-selected-background: rgba(137, 169, 197, 0.14);
+}
+
+#nav-tree .item.rigel-nav-product > .label > a,
+#nav-tree .item.rigel-nav-overview > .label > a,
+#nav-tree .item.rigel-nav-api-modules > .label > a,
+#nav-tree .item.rigel-nav-namespaces > .label > a,
+#nav-tree .item.rigel-nav-all-classes > .label > a {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+
+#nav-tree .item.rigel-nav-module > .label > a {
+  font-size: 14.5px;
+  font-weight: 500;
+}
+
+#nav-tree .item.rigel-nav-top > .label > a::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: -2px 7px 0 1px;
+  vertical-align: middle;
+  background-color: var(--rigel-nav-icon-color);
+  -webkit-mask-image: var(--rigel-nav-icon);
+  mask-image: var(--rigel-nav-icon);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+#nav-tree .item.rigel-nav-product,
+#nav-tree .item.rigel-nav-overview {
+  --rigel-nav-icon-color: var(--rigel-nav-overview-icon-color);
+}
+
+#nav-tree .item.rigel-nav-product {
+  --rigel-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='2.5' r='1.35'/%3E%3Ccircle cx='3.5' cy='6.3' r='1.35'/%3E%3Ccircle cx='12.5' cy='6.3' r='1.35'/%3E%3Ccircle cx='5.4' cy='12.2' r='1.35'/%3E%3Ccircle cx='10.6' cy='12.2' r='1.35'/%3E%3C/svg%3E");
+}
+
+#nav-tree .item.rigel-nav-overview {
+  --rigel-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2.2h6.7L13 5.5v8.3H3V2.2Zm6.3.6v3.1h3.1M5.2 8h5.6m-5.6 2.7h5.6' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+#nav-tree .item.rigel-nav-api-modules {
+  --rigel-nav-icon-color: var(--rigel-nav-modules-icon-color);
+  --rigel-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2h5v5H2V2Zm7 0h5v5H9V2ZM2 9h5v5H2V9Zm7 0h5v5H9V9Z'/%3E%3C/svg%3E");
+}
+
+#nav-tree .item.rigel-nav-namespaces {
+  --rigel-nav-icon-color: var(--rigel-nav-namespaces-icon-color);
+  --rigel-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6.2 2.2H4.8c-1 0-1.5.6-1.5 1.6v2.1c0 1-.4 1.6-1.3 2.1.9.5 1.3 1.1 1.3 2.1v2.1c0 1 .5 1.6 1.5 1.6h1.4m3.6-11.6h1.4c1 0 1.5.6 1.5 1.6v2.1c0 1 .4 1.6 1.3 2.1-.9.5-1.3 1.1-1.3 2.1v2.1c0 1-.5 1.6-1.5 1.6H9.8' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+#nav-tree .item.rigel-nav-all-classes {
+  --rigel-nav-icon-color: var(--rigel-nav-classes-icon-color);
+  --rigel-nav-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3h9v3H2V3Zm3 5h9v3H5V8Zm-3 5h9v2H2v-2Z'/%3E%3C/svg%3E");
+}
+
+#nav-tree .item.selected {
+  background-color: var(--rigel-nav-selected-background);
+}
+
+#nav-tree .item > .arrow,
+#nav-tree div.item:not(.rigel-nav-top):hover > .arrow {
+  opacity: 0;
+}
+
+#nav-tree .item.rigel-nav-top > .arrow {
+  opacity: 0.32;
+}
+
+#nav-tree div.item.rigel-nav-top:hover > .arrow,
+#nav-tree .item.rigel-nav-top:focus-within > .arrow {
+  opacity: 0.62;
+}

@@ -1,0 +1,250 @@
+#pragma once
+#include "RgGraphicObject.h"
+#include "RigelCore/RgSphere.hpp"
+#include "RigelCore/RgBox.hpp"
+#include <cereal/access.hpp>
+
+
+namespace rg
+{
+	namespace viz
+	{
+		rgPointerDeclaration(GraphicCenterCircle);
+
+		/// @ingroup VizClass
+		/// @brief `GraphicCenterCircle` 클래스는 ImageDisplay 위에 표시되는 그래픽 객체 또는 측정 annotation을 표현하는 클래스입니다.
+		/// @details
+		/// 좌표, 스타일, 선택 상태, 그리기 동작을 보관하여 영상 위의 ROI, 도형, 측정 결과를 일관된 방식으로 렌더링합니다.
+		class RIGELVIZ_API GraphicCenterCircle : public GraphicObject
+		{
+		public:
+			/// @ingroup VizEnum
+			/// @brief `MeasureID` 열거형은 RigelViz 표시 동작에 사용하는 선택 값을 정의합니다.
+			enum MeasureID { CenterX, CenterY, Radius, Perimeter, Area, NumOfMeasureItem };
+
+		public:
+			/// @brief `Self` 타입 별칭입니다.
+			using Self = GraphicCenterCircle;
+			/// @brief `Pointer` 타입 별칭입니다.
+			using Pointer = GraphicCenterCirclePtr;
+
+
+			rgClassNameMacro(GraphicCenterCircle);
+
+
+			/// @brief `New` 작업을 수행합니다.
+			/// @return 요청한 객체 포인터를 반환합니다.
+			static GraphicCenterCirclePtr New();
+
+
+			/// @brief `New` 작업을 수행합니다.
+			/// @param centerPt `centerPt` 인자를 전달합니다.
+			/// @param edgePt `edgePt` 인자를 전달합니다.
+			/// @return 요청한 객체 포인터를 반환합니다.
+			static GraphicCenterCirclePtr New(const RgPoint2f& centerPt, const RgPoint2f& edgePt);
+
+		public:
+
+
+			/// @brief `getGeometry` 값을 반환합니다.
+			/// @return 요청한 객체 참조를 반환합니다.
+			inline const Sphere<float, 2>& getGeometry() const { return m_data; }
+
+
+			/// @brief `perimeter` 작업을 수행합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			float perimeter() const;
+
+
+			/// @brief `radius` 작업을 수행합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			float radius() const;
+
+
+			/// @brief `setRadius` 값을 설정합니다.
+			/// @param val `val` 설정하거나 사용할 값을 전달합니다.
+			void setRadius(float val);
+
+
+			/// @brief `area` 작업을 수행합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			float area() const;
+
+
+			/// @brief `diameter` 작업을 수행합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			float diameter() const;
+
+
+			/// @brief `center` 작업을 수행합니다.
+			/// @return 요청한 객체 참조를 반환합니다.
+			const RgPoint2f& center() const;
+
+			/// @brief `centerX` 작업을 수행합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			float centerX() const;
+
+			/// @brief `centerY` 작업을 수행합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			float centerY() const;
+
+
+			/// @brief `setCenter` 값을 설정합니다.
+			/// @param val `val` 설정하거나 사용할 값을 전달합니다.
+			void setCenter(const RgPoint2f& val);
+
+
+			/// @brief `boundingBox` 작업을 수행합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			RgBox2f boundingBox() const;
+
+		public:
+
+
+			/// @brief `copyBase` 작업을 수행합니다.
+			/// @return 요청한 객체 포인터를 반환합니다.
+			GraphicObjectPtr copyBase() const override;
+
+
+			/// @brief `copy` 작업을 수행합니다.
+			/// @return 요청한 객체 포인터를 반환합니다.
+			GraphicCenterCirclePtr copy() const;
+
+
+			/// @brief `copyOf` 작업을 수행합니다.
+			/// @param rhs `rhs` 인자를 전달합니다.
+			void copyOf(const GraphicCenterCircle* rhs);
+
+
+			/// @brief `equals` 작업을 수행합니다.
+			/// @param rhs `rhs` 인자를 전달합니다.
+			/// @return 조건을 만족하면 `true`, 그렇지 않으면 `false`를 반환합니다.
+			bool equals(const GraphicObject* rhs) const override;
+
+
+			/// @brief `equals` 작업을 수행합니다.
+			/// @param rhs `rhs` 인자를 전달합니다.
+			/// @return 조건을 만족하면 `true`, 그렇지 않으면 `false`를 반환합니다.
+			bool equals(GraphicCenterCircleConstPtr rhs) const;
+
+		public:
+
+
+			/// @brief `move` 그래픽 객체의 기하 상태를 변경합니다.
+			/// @param delta `delta` 인자를 전달합니다.
+			void move(const RgVec2f& delta) override;
+
+
+			/// @brief `transform` 작업을 수행합니다.
+			/// @param mat `mat` 인자를 전달합니다.
+			void transform(const RgMatrix3x3f& mat) override;
+
+
+			/// @brief `pointOnObject` 작업을 수행합니다.
+			/// @param pt `pt` 인자를 전달합니다.
+			/// @param tolerance `tolerance` 인자를 전달합니다.
+			/// @param localToViewportTransform `localToViewportTransform` 인자를 전달합니다.
+			/// @return 조건을 만족하면 `true`, 그렇지 않으면 `false`를 반환합니다.
+			bool pointOnObject(const RgPoint2f& pt, float tolerance, const RgMatrix3x3f& localToViewportTransform = RgMatrix3x3f()) const override;
+
+
+			/// @brief `numberOfHandles` 작업을 수행합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			size_t numberOfHandles() const override;
+
+
+			/// @brief `getHandlePosition` 값을 반환합니다.
+			/// @param id `id` 인자를 전달합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			RgPoint2f getHandlePosition(int id) const override;
+
+
+			/// @brief `setHandlePosition` 값을 설정합니다.
+			/// @param id `id` 인자를 전달합니다.
+			/// @param val `val` 설정하거나 사용할 값을 전달합니다.
+			void setHandlePosition(int id, const RgPoint2f& val) override;
+
+			/// @brief `getManipulatorHandleCursor` 값을 반환합니다.
+			/// @param handleId `handleId` 인자를 전달합니다.
+			/// @param localToDeviceTransform `localToDeviceTransform` 인자를 전달합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			ManipulatorCursorType getManipulatorHandleCursor(
+				int handleId,
+				const RgMatrix3x3f& localToDeviceTransform) const override;
+
+
+			/// @brief `intersect` 작업을 수행합니다.
+			/// @param box `box` 인자를 전달합니다.
+			/// @param localToViewportTransform `localToViewportTransform` 인자를 전달합니다.
+			/// @return 조건을 만족하면 `true`, 그렇지 않으면 `false`를 반환합니다.
+			bool intersect(const RgBox2f& box, const RgMatrix3x3f& localToViewportTransform = RgMatrix3x3f()) const override;
+
+		public:
+
+
+			/// @brief `setMeasureSlotOn` 값을 설정합니다.
+			/// @param measureID `measureID` 인자를 전달합니다.
+			/// @param prefix `prefix` 인자를 전달합니다.
+			/// @return 요청한 객체 포인터를 반환합니다.
+			/// @brief `getPropertyDescriptors` 값을 반환합니다.
+			/// @return 계산되거나 조회된 값을 반환합니다.
+			std::vector<GraphicPropertyDescriptor> getPropertyDescriptors() const override;
+			/// @brief `readProperty` 작업을 수행합니다.
+			/// @param id `id` 인자를 전달합니다.
+			/// @param value `value` 설정하거나 사용할 값을 전달합니다.
+			/// @return 조건을 만족하면 `true`, 그렇지 않으면 `false`를 반환합니다.
+			bool readProperty(int id, GraphicPropertyValue& value) const override;
+			/// @brief `writeProperty` 작업을 수행합니다.
+			/// @param id `id` 인자를 전달합니다.
+			/// @param value `value` 설정하거나 사용할 값을 전달합니다.
+			/// @return 조건을 만족하면 `true`, 그렇지 않으면 `false`를 반환합니다.
+			bool writeProperty(int id, const GraphicPropertyValue& value) override;
+
+
+		protected:
+			friend class cereal::access;
+
+
+			template <typename OutputArchive>
+			void save(OutputArchive& archive, const uint version) const;
+
+
+			template <typename InputArchive>
+			void load(InputArchive& archive, const uint version);
+
+
+			void printSelf(std::wostream& os, Indent indent) const override;
+
+
+		private:
+
+
+			void draw(DrawCommandCollection* cmdColl, viz::DisplayProperty* annProp, const RgMatrix3x3f& localToViewportTransform) override;
+
+			DrawingViewDependence getDrawingViewDependence() const override;
+
+		private:
+
+
+			RgPoint2f internal_measure_position_perimeter() { return m_data.center + RgPoint2f({ m_data.radius, 0 }); }
+
+
+			RgPoint2f internal_measure_position_radius() { return m_data.center + RgPoint2f({ m_data.radius / 2, 0 }); }
+
+		public:
+			/// @brief `GraphicCenterCircle` 객체가 보유한 리소스를 정리합니다.
+			virtual ~GraphicCenterCircle();
+
+		protected:
+			GraphicCenterCircle();
+
+
+			GraphicCenterCircle(const RgPoint2f& centerPt, const RgPoint2f& edgePt);
+
+		private:
+			Sphere<float, 2> m_data;
+		};
+	}
+}
+
+rgRegisterSerializableClass(rg::viz::GraphicCenterCircle, rg::viz::GraphicObject, 0);

@@ -1,0 +1,26 @@
+var structrg_1_1_sphere =
+[
+    [ "DataType", "structrg_1_1_sphere.html#a5917d59049648b6b63f1e12b8fcacad3", null ],
+    [ "PointType", "structrg_1_1_sphere.html#a215ee67931b5cc5a2b4df0df046ce0a4", null ],
+    [ "Self", "structrg_1_1_sphere.html#a3d990a8c991a9e1daa4882f0c9282214", null ],
+    [ "VectorType", "structrg_1_1_sphere.html#af9a4633343ec11be532f759bdf044abf", null ],
+    [ "Sphere", "structrg_1_1_sphere.html#a9b5bb6b470debda2fb281d0ca80936d5", null ],
+    [ "Sphere", "structrg_1_1_sphere.html#a106aa2340ff900dc2298499612628f95", null ],
+    [ "Sphere", "structrg_1_1_sphere.html#ad12646c4042c7b326d49e41b12f8676e", null ],
+    [ "~Sphere", "structrg_1_1_sphere.html#aea0739882eac9e7ec3f41c3746881ee4", null ],
+    [ "contains", "structrg_1_1_sphere.html#a3b6c7da9bf91fc59e795ba8da60f96fb", null ],
+    [ "diameter", "structrg_1_1_sphere.html#acce45adb8a1b77dd2e91b839969f0164", null ],
+    [ "getBounds", "structrg_1_1_sphere.html#a3918791799df5f1a0ef8a78db46e6801", null ],
+    [ "operator+", "structrg_1_1_sphere.html#a507d40fcdd8250eb92e9c9ce7a562cbd", null ],
+    [ "operator+", "structrg_1_1_sphere.html#aad4e775193ce69d4e8f3c1ac2799b6d4", null ],
+    [ "operator+=", "structrg_1_1_sphere.html#afc3b67a89a94a8a41306f9574710e18f", null ],
+    [ "operator+=", "structrg_1_1_sphere.html#a39428de4a1bb1e386eeb9cb512f60816", null ],
+    [ "operator-", "structrg_1_1_sphere.html#aba9b1ed2421e63cdbf22a9b61643f15c", null ],
+    [ "operator-", "structrg_1_1_sphere.html#a10bb53f7998d240e3c7c0303fb1e7018", null ],
+    [ "operator-=", "structrg_1_1_sphere.html#adb058b45289bd334dd88165f3cdbe9b2", null ],
+    [ "operator-=", "structrg_1_1_sphere.html#a3c8bb03c4ceddbf34f1e308791ec6c88", null ],
+    [ "serialize", "structrg_1_1_sphere.html#a7b2fc41f1564406ee8f66cc4e01feb7d", null ],
+    [ "transform", "structrg_1_1_sphere.html#abbe2b59f6bf441bdb2d1b66cd7dc9ae8", null ],
+    [ "center", "structrg_1_1_sphere.html#a549b706516e5c45fe64d6a9c3f25b3e9", null ],
+    [ "radius", "structrg_1_1_sphere.html#afda8efd8bd8aac0358a08e51b737167c", null ]
+];

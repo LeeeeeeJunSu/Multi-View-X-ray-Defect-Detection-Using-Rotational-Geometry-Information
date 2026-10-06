@@ -1,0 +1,28 @@
+var classrg_1_1_training_result =
+[
+    [ "addResultData", "classrg_1_1_training_result.html#ae30f44a1ddf156a5ca8e675c3159fc52", null ],
+    [ "containsKey", "classrg_1_1_training_result.html#ae2f31ef0980ad8220afef8c935791b1f", null ],
+    [ "containsMetric", "classrg_1_1_training_result.html#aae8052eb6ebe67fcc3cb7ca8698fce43", null ],
+    [ "getCurrentEpoch", "classrg_1_1_training_result.html#a20e31a1c9620c81fbffe05875dc98bdf", null ],
+    [ "getCurrentIteration", "classrg_1_1_training_result.html#ab6d8ae819896b484e63e9a1e7fb651f2", null ],
+    [ "getElapsedSeconds", "classrg_1_1_training_result.html#a6e43e0c2c552922a736c2c3423e91f06", null ],
+    [ "getMetric", "classrg_1_1_training_result.html#aac2627a37e04b5d44892ca3b9f2147b8", null ],
+    [ "getMetricName", "classrg_1_1_training_result.html#aa205c59f43e4025dd45a735fc5142d5c", null ],
+    [ "getMetricNames", "classrg_1_1_training_result.html#a0ac8ba9c9241e65f119c9fda384c3ae3", null ],
+    [ "getNumberOfIteration", "classrg_1_1_training_result.html#a5eff6bbb0ce5c28fb57c3e8cebf49ca3", null ],
+    [ "getNumberOfMetrics", "classrg_1_1_training_result.html#a2d0eff768ea48219be247b9cc2e768da", null ],
+    [ "getNumberOfResultData", "classrg_1_1_training_result.html#a3347bb5484b54d3fde5f78cf6fb41bae", null ],
+    [ "getNumberOfResults", "classrg_1_1_training_result.html#a9b80aed8d019b81029ca2fa91c7a9780", null ],
+    [ "getNumOfEpochs", "classrg_1_1_training_result.html#a68547ec8b01a4264aa928c66806bfc67", null ],
+    [ "getResultData", "classrg_1_1_training_result.html#a8e02d4a6cc9f3d01cc427031b59eb65d", null ],
+    [ "getResultDataAsImage", "classrg_1_1_training_result.html#a633b3e7f946e6e076d405c38c207e9c8", null ],
+    [ "getResultKey", "classrg_1_1_training_result.html#ac4833f576ad2caae4c213987bacd0f70", null ],
+    [ "getTrainingMode", "classrg_1_1_training_result.html#a4346a0a9d1c581927c472149cf0dacb4", null ],
+    [ "setCurrentEpoch", "classrg_1_1_training_result.html#a1f5bd28524cb853f0ab5cf5e981dbe4b", null ],
+    [ "setCurrentIteration", "classrg_1_1_training_result.html#ac5bd763648fcd4b9dd5edbae85e876bc", null ],
+    [ "setElapsedSeconds", "classrg_1_1_training_result.html#a14dad3ed17fc4473bea731e69f213203", null ],
+    [ "setMetric", "classrg_1_1_training_result.html#a92e02b7e0dbbd9cb26ea3328933d80fb", null ],
+    [ "setNumberOfIteration", "classrg_1_1_training_result.html#a065123b3c5c878c932413f460e441f11", null ],
+    [ "setNumOfEpochs", "classrg_1_1_training_result.html#a4f4527c7518b4bbb34d2d7f6e2e8904c", null ],
+    [ "setTrainingMode", "classrg_1_1_training_result.html#ade6295daf66a4cc5a2e6fd3e5e5370da", null ]
+];

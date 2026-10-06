@@ -1,0 +1,213 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "rigel.job.image2DProcessing",
+      "displayName": "Image 2D Processing",
+      "description": "Single image input pipeline for ordered 2D image processing.",
+      "toolPaletteIds": [
+        "rvs.palette.image2dIo",
+        "rvs.palette.xrayImageProcessing",
+        "rvs.palette.imageAnalysis",
+        "rvs.palette.automaticXrayInspection"
+      ],
+      "intensityDomain": "Delta",
+      "inputToolTypeId": "rigel.pipeline.image2dSource",
+      "inputSourcePolicy": "Image2DFile",
+      "layoutPreset": "TwoColumn",
+      "allowAdditionalImageSources": false,
+      "graphPolicy": {
+        "mode": "LinearAutoConnect",
+        "inputTerminalId": "image",
+        "outputTerminalId": "image",
+        "dataType": "Image2D"
+      }
+    },
+    {
+      "id": "rigel.job.image2DAnalysis",
+      "displayName": "Image 2D Analysis",
+      "description": "Single image input pipeline for 2D analysis and inspection tuning.",
+      "toolPaletteIds": [
+        "rvs.palette.image2dIo",
+        "rvs.palette.xrayImageProcessing",
+        "rvs.palette.imageAnalysis",
+        "rvs.palette.automaticXrayInspection"
+      ],
+      "intensityDomain": "Delta",
+      "inputToolTypeId": "rigel.pipeline.image2dSource",
+      "inputSourcePolicy": "Image2DFile",
+      "layoutPreset": "ToolAware",
+      "allowAdditionalImageSources": true,
+      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+    },
+    {
+      "id": "rigel.job.imageSequenceAnalysis",
+      "displayName": "Image Sequence Analysis",
+      "description": "Image sequence input pipeline for frame-based analysis workflows.",
+      "toolPaletteIds": [
+        "rvs.palette.image2dIo",
+        "rvs.palette.xrayImageProcessing",
+        "rvs.palette.imageAnalysis",
+        "rvs.palette.automaticXrayInspection"
+      ],
+      "intensityDomain": "Delta",
+      "inputToolTypeId": "rigel.pipeline.image2dSource",
+      "inputSourcePolicy": "Image2DSequence",
+      "layoutPreset": "ToolAware",
+      "allowAdditionalImageSources": false,
+      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+    },
+    {
+      "id": "rigel.job.imageFileListProcessing",
+      "displayName": "Image Dataset Processing",
+      "description": "Image file list source pipeline for file-based 2D processing workflows.",
+      "toolPaletteIds": [
+        "rvs.palette.image2dIo",
+        "rvs.palette.xrayImageProcessing",
+        "rvs.palette.imageAnalysis",
+        "rvs.palette.automaticXrayInspection"
+      ],
+      "intensityDomain": "Delta",
+      "inputToolTypeId": "rigel.pipeline.image2dSource",
+      "inputSourcePolicy": "Image2DFolder",
+      "layoutPreset": "TwoColumn",
+      "allowAdditionalImageSources": false,
+      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+    },
+    {
+      "id": "rigel.job.ctProjectionReconstruction",
+      "displayName": "CT Projection Reconstruction",
+      "description": "CT projection sequence reconstruction pipeline with tool-managed input.",
+      "toolPaletteIds": ["rvs.palette.ctReconstruction"],
+      "intensityDomain": "AbsoluteValue",
+      "inputToolTypeId": "rigel.radex.inputCtProjectionSequence",
+      "inputSourcePolicy": "FactoryDefault",
+      "layoutPreset": "ToolAware",
+      "allowAdditionalImageSources": false,
+      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+    },
+    {
+      "id": "rigel.job.image3DAnalysis",
+      "displayName": "Image 3D Analysis",
+      "description": "Single RAW volume input pipeline for 3D analysis workflows.",
+      "toolPaletteIds": [
+        "rvs.palette.image3dIo",
+        "rvs.palette.imageAnalysis"
+      ],
+      "intensityDomain": "Delta",
+      "inputToolTypeId": "rigel.pipeline.inputImage3D",
+      "inputSourcePolicy": "FactoryDefault",
+      "layoutPreset": "ToolAware",
+      "allowAdditionalImageSources": false,
+      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+    }
+  ],
+  "toolPalettes": [
+    {
+      "id": "rvs.palette.ctReconstruction",
+      "displayName": "CT Reconstruction Tools",
+      "toolTypeIds": [
+        "rigel.radex.inputCtProjectionSequence",
+        "rigel.radex.inputCtGeometry",
+        "rigel.radex.projectionToTransmittance",
+        "rigel.radex.projectionRingReduction",
+        "rigel.radex.projectionToAttenuation",
+        "rigel.radex.fdkReconGroup",
+        "rigel.radex.sirReconGroup",
+        "rigel.radex.ctVolumeWrite"
+      ]
+    },
+    {
+      "id": "rvs.palette.image2dIo",
+      "displayName": "Image 2D I/O",
+      "toolTypeIds": [
+        "rigel.pipeline.image2dSource",
+        "rigel.pipeline.image2dFileSink"
+      ]
+    },
+    {
+      "id": "rvs.palette.image3dIo",
+      "displayName": "Image 3D I/O",
+      "toolTypeIds": [
+        "rigel.pipeline.inputImage3D",
+        "rigel.pipeline.image3dFileSink"
+      ]
+    },
+    {
+      "id": "rvs.palette.xrayImageProcessing",
+      "displayName": "X-ray Image Processing Tools",
+      "toolTypeIds": [
+        "rigel.pipeline.image2dBinning",
+        "rigel.pipeline.image2dAIE",
+        "rigel.pipeline.image2dCLAHE",
+        "rigel.pipeline.image2dContrastStretch",
+        "rigel.pipeline.image2dEqualize",
+        "rigel.pipeline.image2dUnsharpMask"
+      ]
+    },
+    {
+      "id": "rvs.palette.imageAnalysis",
+      "displayName": "Image Analysis Tools",
+      "toolTypeIds": [
+        "rigel.pipeline.image2dSnr",
+        "rigel.pipeline.image2dMtf",
+        "rigel.pipeline.image2dNps",
+        "rigel.pipeline.image2dBlob",
+        "rigel.pipeline.image2dGeometricMatching",
+        "rigel.pipeline.image2dThresholdSegmentation"
+      ]
+    },
+    {
+      "id": "rvs.palette.automaticXrayInspection",
+      "displayName": "Automatic X-ray Inspection Tools",
+      "toolTypeIds": [
+        "rigel.pipeline.image2dFeaturePipeline",
+        "rigel.pipeline.image2dBlob",
+        "rigel.pipeline.image2dGeometricMatching",
+        "rigel.pipeline.image2dEnhancementInference"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "xrayImageProcessing",
+      "displayName": "X-ray Image Processing",
+      "iconFileName": "icon-6668d591d223ea9de25815d179ade7d4fcb02a1eec3d2c2e7dd6c6ee2df1e206.ico",
+      "templateIds": [
+        "rigel.job.image2DProcessing",
+        "rigel.job.image2DAnalysis",
+        "rigel.job.imageSequenceAnalysis",
+        "rigel.job.imageFileListProcessing"
+      ]
+    },
+    {
+      "id": "ctReconstruction",
+      "displayName": "CT Reconstruction",
+      "iconFileName": "icon-429aebe3d621d53f699ba8f8677b25aa6d237d359d51c1fadd090eaad0e5f3b5.ico",
+      "templateIds": ["rigel.job.ctProjectionReconstruction"]
+    },
+    {
+      "id": "imageAnalysis",
+      "displayName": "Image Analysis",
+      "iconFileName": "icon-b8d791b57576b21573d7c19a5cd84c8ff536545fbbc040c5c4ffc693fbddb1e1.ico",
+      "templateIds": [
+        "rigel.job.image2DProcessing",
+        "rigel.job.image2DAnalysis",
+        "rigel.job.imageSequenceAnalysis",
+        "rigel.job.imageFileListProcessing",
+        "rigel.job.image3DAnalysis"
+      ]
+    },
+    {
+      "id": "automaticXrayInspection",
+      "displayName": "Automatic X-ray Inspection",
+      "iconFileName": "icon-5899f5ba3102b3ce815b8da3d9fd7a58175eb1aa4a0188d304bb0f45a2a9d693.ico",
+      "templateIds": [
+        "rigel.job.image2DProcessing",
+        "rigel.job.image2DAnalysis",
+        "rigel.job.imageSequenceAnalysis",
+        "rigel.job.imageFileListProcessing"
+      ]
+    }
+  ]
+}

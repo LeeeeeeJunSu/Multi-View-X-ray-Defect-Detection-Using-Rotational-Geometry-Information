@@ -1,0 +1,4131 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="Predictor.html">
+      
+      
+        <link rel="next" href="Input.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/fav_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>PredictorV2 - NRT Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#predictorv2" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="NRT Guide" class="md-header__button md-logo" aria-label="NRT Guide" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NRT Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              PredictorV2
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5M7 15a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="NRT Guide" class="md-nav__button md-logo" aria-label="NRT Guide" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    NRT Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NRT Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_c%2B%2B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting for Visual Studio with C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_lazy_loading.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting for DLL Lazy Loading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_csharp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting for Visual Studio with C#
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting for Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_env.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting Environment Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictor Overview
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Predictor Overview
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Predictor/Input.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Predictor/Processing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Predictor/Output.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="NDBuffer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NDBuffer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Executor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Executor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Executor.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Executor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_2" id="__nav_4_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Model.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ModelV2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModelV2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Textrule.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TextRule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Shape.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Device.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ExecutorConfig.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ExecutorConfig
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ContourList.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ContourList
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Predictor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Predictor.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PredictorV2
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="PredictorV2.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PredictorV2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#context-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context count
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#predictorv2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PredictorV2()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        execute()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execute_async" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        execute_async()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_batch_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_batch_size()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_class_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_class_name()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_device_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_device_type()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_model_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_model_name()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_model_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_model_type()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_model_version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_model_version()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_num_classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_num_classes()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_status()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set_anomaly_sensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_anomaly_sensitivity()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set_anomaly_sensitivity_max" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_anomaly_sensitivity_max()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_anomaly_sensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_anomaly_Sensitivity()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set_predictor_flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_predictor_flag()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_patch_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_patch_mode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predict_async" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict_async()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save_predictor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        save_predictor()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#destroy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        destroy()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Input.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="InputV2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InputV2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_5" id="__nav_4_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Result
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Result.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Angle.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Angle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Bbox.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Text.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Blob.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blob
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CAM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Class.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Class
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Image.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Image
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Point.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Point
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ProbsList.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ProbsList
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Rect.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Future.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Flowchart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flowchart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Enums.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Functions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Functions_pre.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preprocess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Functions_post.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Postprocess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Appendix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MODELIO enumerator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Optional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Summary">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#context-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context count
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#predictorv2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PredictorV2()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        execute()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#execute_async" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        execute_async()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_batch_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_batch_size()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_class_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_class_name()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_device_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_device_type()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_model_name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_model_name()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_model_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_model_type()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_model_version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_model_version()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_num_classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_num_classes()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_status()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set_anomaly_sensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_anomaly_sensitivity()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set_anomaly_sensitivity_max" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_anomaly_sensitivity_max()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_anomaly_sensitivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_anomaly_Sensitivity()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set_predictor_flag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_predictor_flag()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_patch_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_patch_mode()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predict_async" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        predict_async()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save_predictor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        save_predictor()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#destroy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        destroy()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="predictorv2">PredictorV2</h1>
+<h2 id="summary">Summary</h2>
+<p><a href="PredictorV2.html">PredictorV2</a> class
+The high-level module class that includes the <a href="ModelV2.html">nrt::ModelV2</a> class and the <a href="Executor.html">nrt::Executor</a> class.<br />
+Currently Only models created after Neuro-T 5.0 are allowed with <a href="Enums.html#devtype">DEVICE_CUDA_GPU</a> or <a href="Enums.html#devtype">DEVICE_DIRECT_ML_GPU</a>.  </p>
+<p>An empty object creator has been implemented for convenience. If a model or engine is not included during creation, the class may not function properly.</p>
+<h3 id="context-count">Context count</h3>
+<p>A context is an object that manages the DEVICE_CUDA_GPU resources (engines, buffers, streams) required for model inference.<br />
+Increasing the context count variable can improve performance in areas such as asynchronous operations and multi-threading.
+</br></p>
+<h2 id="public-functions">Public Functions</h2>
+<h3 id="predictorv2_1">PredictorV2()</h3>
+<p>Constructor</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">C++</label><label for="__tabbed_1_2">C#</label><label for="__tabbed_1_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">PredictorV2</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">PredictorV2</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p></br></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">C++</label><label for="__tabbed_2_2">C#</label><label for="__tabbed_2_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">PredictorV2</span><span class="w">   </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">wchar_t</span><span class="w"> </span><span class="o">*</span><span class="w">         </span><span class="n">model_path</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">ModelV2</span><span class="o">::</span><span class="n">ModelIOFlag</span><span class="w">    </span><span class="n">modelio_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ModelV2</span><span class="o">::</span><span class="n">MODELIO_DEFAULT</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="kt">int</span><span class="w">                     </span><span class="n">device_idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">                     </span><span class="n">batch_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="kt">bool</span><span class="w">                    </span><span class="n">fp16_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="kt">bool</span><span class="w">                    </span><span class="n">threshold_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">    </span><span class="n">DevType</span><span class="w">                 </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DEVICE_CPU</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="o">&amp;</span><span class="w">               </span><span class="n">enh_target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NDBuffer</span><span class="p">(),</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="kt">int</span><span class="w">                     </span><span class="n">context_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">PredictorV2</span><span class="w"> </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="kt">string</span><span class="w">      </span><span class="n">model_path</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="kt">int</span><span class="w">         </span><span class="n">modelio_flag</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="kt">int</span><span class="w">         </span><span class="n">device_idx</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">         </span><span class="n">batch_size</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="kt">bool</span><span class="w">        </span><span class="n">fp16_flag</span><span class="p">,</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="kt">bool</span><span class="w">        </span><span class="n">threshold_flag</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="n">DevType</span><span class="w">     </span><span class="n">type</span><span class="p">,</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">enh_target</span><span class="p">,</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="kt">int</span><span class="w">         </span><span class="n">context_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span> <span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">model_path</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">modelio_flag</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">device_idx</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">batch_size</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">fp16_flag</span><span class="p">,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="n">threshold_flag</span><span class="p">,</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>    <span class="nb">type</span><span class="p">,</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="n">enh_target</span><span class="p">,</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="n">context_cnt</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wchar_t*</td>
+<td>model_path</td>
+<td>The path of the model file.</td>
+</tr>
+<tr>
+<td><a href="Enums.html#modelioflag">ModelIOFlag</a></td>
+<td>modelio_flag</td>
+<td>Specifies the value to use for input and output of the model.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>device_idx</td>
+<td>The descriptor for the device on which the <a href="PredictorV2.html">PredictorV2</a> will run.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>batch_size</td>
+<td>The batch size to use for one excution.</td>
+</tr>
+<tr>
+<td>bool</td>
+<td>fp16_flag</td>
+<td>The flag to use fp16 option on the <a href="PredictorV2.html">PredictorV2</a>.</td>
+</tr>
+<tr>
+<td>bool</td>
+<td>threshold_flag</td>
+<td>The flag to use the threshold on the <a href="PredictorV2.html">PredictorV2</a>.</td>
+</tr>
+<tr>
+<td><a href="Enums.html#devtype">DevType</a></td>
+<td>type</td>
+<td>The dev_type to use the select device type on the <a href="PredictorV2.html">PredictorV2</a>.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>enh_target</td>
+<td>the Minimum/Optimal/Maximum size of the input image. Refer to <a href="ExecutorConfig.html#set_enhancement_target_image_size">set_enhancement_target_image_size</a>Only for Enhancement Model.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>context_cnt</td>
+<td>Specifies the number of <a href="PredictorV2.html#context-count">Context</a> objects to be owned by the <a href="PredictorV2.html">PredictorV2</a>.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">C++</label><label for="__tabbed_3_2">C#</label><label for="__tabbed_3_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">PredictorV2</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">device_idx</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">wchar_t</span><span class="w"> </span><span class="o">*</span><span class="w">     </span><span class="n">predictor_path</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w">                </span><span class="n">threshold_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">context_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">PredictorV2</span><span class="w"> </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="kt">int</span><span class="w">         </span><span class="n">device_idx</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kt">string</span><span class="w">      </span><span class="n">predictor_path</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w">        </span><span class="n">threshold_flag</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">         </span><span class="n">context_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span> <span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">device_idx</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">predictor_path</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">threshold_flag</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">context_cnt</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td>device_idx</td>
+<td>The descriptor for the device on which the <a href="PredictorV2.html">PredictorV2</a> will run.</td>
+</tr>
+<tr>
+<td>wchar_t *</td>
+<td>predictor_path</td>
+<td>The path of the saved PredictorV2 file.<br>Only the PredictorV2 using the gpu device can be saved and loaded. The extension of the PredictorV2 file should be '.nrpd'. example. "C:/path/predictor_file.nrpd"</td>
+</tr>
+<tr>
+<td>bool</td>
+<td>threshold_flag</td>
+<td>The flag to use the threshold on the <a href="PredictorV2.html">PredictorV2</a>.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>context_cnt</td>
+<td>Specifies the number of <a href="PredictorV2.html#context-count">Context</a> objects to be owned by the <a href="PredictorV2.html">PredictorV2</a>.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">C++</label><label for="__tabbed_4_2">C#</label><label for="__tabbed_4_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">PredictorV2</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="kt">int</span><span class="w">                             </span><span class="n">device_idx</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w">           </span><span class="n">predictor_engine_ptr</span><span class="p">,</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="o">&amp;</span><span class="w">                  </span><span class="n">len</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="kt">bool</span><span class="w">                            </span><span class="n">threshold_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="kt">int</span><span class="w">                             </span><span class="n">context_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1">// This initializer is not for CSharp.</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># This initializer is not for Python.</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td>device_idx</td>
+<td>The descriptor for the device on which the <a href="PredictorV2.html">PredictorV2</a> will run.</td>
+</tr>
+<tr>
+<td>unsigned char*</td>
+<td>predictor_engine_ptr</td>
+<td>The pointer of Predictor engine, you can get Predictor engine_ptr from <a href="PredictorV2.html#save_predictor">save_predictor()</a> with optimized <a href="PredictorV2.html">PredictorV2</a></td>
+</tr>
+<tr>
+<td>size_t*</td>
+<td>The length of Predictor engine ptr. You can get Predictor engine data len from <a href="PredictorV2.html#save_predictor">save_predictor()</a> with optimized <a href="PredictorV2.html">PredictorV2</a></td>
+<td></td>
+</tr>
+<tr>
+<td>bool</td>
+<td>threshold_flag</td>
+<td>The flag to use the threshold on the <a href="PredictorV2.html">PredictorV2</a>.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>context_cnt</td>
+<td>Specifies the number of <a href="PredictorV2.html#context-count">Context</a> objects to be owned by the <a href="PredictorV2.html">PredictorV2</a>.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:3"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><input id="__tabbed_5_3" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">C++</label><label for="__tabbed_5_2">C#</label><label for="__tabbed_5_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">PredictorV2</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">PredictorV2</span><span class="w"> </span><span class="o">&amp;</span><span class="w">  </span><span class="n">src</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">PredictorV2</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">PredictorV2</span><span class="w">  </span><span class="n">src</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span> <span class="p">(</span> <span class="n">src</span> <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p></br></p>
+<h3 id="execute">execute()</h3>
+<p>Perform prediction through executor.<br />
+The execute function to use when there is only one model input (when the <a href="ModelV2.html#get_num_inputs">get_num_inputs</a> return value of the Model object is 1).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">C++</label><label for="__tabbed_6_2">C#</label><label for="__tabbed_6_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">execute</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">input</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">      </span><span class="n">outputs</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">execute</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">input</span><span class="p">,</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w">    </span><span class="n">outputs</span><span class="w"> </span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">execute</span> <span class="p">(</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="nb">input</span><span class="p">,</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">outputs</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>input</td>
+<td>InputV2 data. The <a href="Enums.html#dtype">DType</a> and <a href="Shape.html">Shape</a> must be the same as the values checked by get_input_shape (0) and get_input_dtype (0) in the <a href="ModelV2.html">ModelV2</a> object.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html#ndbufferlist">NDBufferList</a></td>
+<td>outputs</td>
+<td>Execution result output. If there are multiple output values, the order in NDBufferList is the same as the order found in the model object, and you can check which output values through get_output_shape, get_output_dtype, and <a href="ModelV2.html#get_output_flag">get_output_flag</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:3"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><input id="__tabbed_7_3" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">C++</label><label for="__tabbed_7_2">C#</label><label for="__tabbed_7_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">execute</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBufferList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">inputs</span><span class="p">,</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">outputs</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">execute</span><span class="w"> </span><span class="p">(</span><span class="w">    </span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w">    </span><span class="n">inputs</span><span class="p">,</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w">    </span><span class="n">outputs</span><span class="w"> </span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">execute</span> <span class="p">(</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="n">inputs</span><span class="p">,</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">outputs</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NDBufferList</td>
+<td>inputs</td>
+<td>InputV2 data. The number of NDBuffers in the NDBufferList is the same as the value checked by <a href="ModelV2.html#get_num_inputs">get_num_inputs</a> on the model object.<br>The type and shape of each NDBuffer can be checked with get_input_shape and get_input_dtype.<br>When operating in batch units, the first axis of the shape of the input NDBuffer indicates the batch, and the rest must be the same as the shape that can be checked with get_input_shape. If the size of the original input and the input size of the model are different, the patching or resizing must be performed according to the value of the model's <a href="ModelV2.html#is_patch_mode">is_patch_mode</a> method.<br>Check the <a href="ModelV2.html#is_patch_mode">is_patch_mode</a> method documentation for details.</td>
+</tr>
+<tr>
+<td>NDBufferList</td>
+<td>outputs</td>
+<td>Execution result output. If there are multiple output values, the order in NDBufferList is the same as the order found in the model object, and you can check which output values through get_output_shape, get_output_dtype, and <a href="ModelV2.html#get_output_flag">get_output_flag</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="execute_async">execute_async()</h3>
+<p><strong>Async function.</strong></p>
+<p>Perform prediction through executor.<br />
+The execute function to use when there is only one model input (when the <a href="ModelV2.html#get_num_inputs">get_num_inputs</a> return value of the Model object is 1).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:3"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><input id="__tabbed_8_3" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">C++</label><label for="__tabbed_8_2">C#</label><label for="__tabbed_8_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">execute_async</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">input</span><span class="p">,</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">      </span><span class="n">outputs</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">execute_async</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">input</span><span class="p">,</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w">    </span><span class="n">outputs</span><span class="w"> </span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">execute_async</span> <span class="p">(</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    <span class="nb">input</span><span class="p">,</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    <span class="n">outputs</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>input</td>
+<td>InputV2 data. The <a href="Enums.html#dtype">DType</a> and <a href="Shape.html">Shape</a> must be the same as the values checked by get_input_shape (0) and get_input_dtype (0) in the <a href="ModelV2.html">Model</a> object.<br>If the size of the original input and the input size of the model are different, the patching or resizing must be performed according to the value of the model's <a href="ModelV2.html#is_patch_mode">is_patch_mode</a> method.<br>Check the <a href="ModelV2.html#is_patch_mode">is_patch_mode</a> method documentation for details.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html#ndbufferlist">NDBufferList</a></td>
+<td>outputs</td>
+<td>Execution result output. If there are multiple output values, the order in NDBufferList is the same as the order found in the model object, and you can check which output values through get_output_shape, get_output_dtype, and <a href="ModelV2.html#get_output_flag">get_output_flag</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Future.html#executorfuture">ExecutorFuture</a></td>
+<td>Return a <a href="Future.html#executorfuture">ExecutorFuture</a> which can be used to enable asynchronous execution through additional functionalities such as the <a href="Future.html#wait_for">wait_for</a> feature.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:3"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><input id="__tabbed_9_3" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">C++</label><label for="__tabbed_9_2">C#</label><label for="__tabbed_9_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">execute_async</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBufferList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">inputs</span><span class="p">,</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">outputs</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">execute_async</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w">    </span><span class="n">inputs</span><span class="p">,</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w">    </span><span class="n">outputs</span><span class="w"> </span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">execute_async</span> <span class="p">(</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="n">inputs</span><span class="p">,</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>    <span class="n">outputs</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NDBufferList</td>
+<td>inputs</td>
+<td>InputV2 data. The number of NDBuffers in the NDBufferList is the same as the value checked by <a href="ModelV2.html#get_num_inputs">get_num_inputs</a> on the model object.<br>The type and shape of each NDBuffer can be checked with get_input_shape and get_input_dtype.<br>When operating in batch units, the first axis of the shape of the input NDBuffer indicates the batch, and the rest must be the same as the shape that can be checked with get_input_shape. If the size of the original input and the input size of the model are different, the patching or resizing must be performed according to the value of the model's <a href="ModelV2.html#is_patch_mode">is_patch_mode</a> method.<br>Check the <a href="ModelV2.html#is_patch_mode">is_patch_mode</a> method documentation for details.</td>
+</tr>
+<tr>
+<td>NDBufferList</td>
+<td>outputs</td>
+<td>Execution result output. If there are multiple output values, the order in NDBufferList is the same as the order found in the model object, and you can check which output values through get_output_shape, get_output_dtype, and <a href="ModelV2.html#get_output_flag">get_output_flag</a>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Future.html#executorfuture">ExecutorFuture</a></td>
+<td>Return a <a href="Future.html#executorfuture">ExecutorFuture</a> which can be used to enable asynchronous execution through additional functionalities such as the <a href="Future.html#wait_for">wait_for</a> feature.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:3"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><input id="__tabbed_10_3" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">C++</label><label for="__tabbed_10_2">C#</label><label for="__tabbed_10_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">images</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="o">::</span><span class="n">load_images</span><span class="p">(</span><span class="n">input_image_shape</span><span class="p">,</span><span class="w"> </span><span class="n">image_paths</span><span class="p">,</span><span class="w"> </span><span class="n">resize_method</span><span class="p">);</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBufferList</span><span class="w"> </span><span class="n">outputs</span><span class="p">;</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">output_prob</span><span class="p">;</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">output_pred</span><span class="p">;</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="hll"><span class="n">nrt</span><span class="o">::</span><span class="n">ExecutorFuture</span><span class="w"> </span><span class="n">future</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">execute_async</span><span class="p">(</span><span class="n">images</span><span class="p">,</span><span class="w"> </span><span class="n">outputs</span><span class="p">);</span>
+</span></span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="n">nrt</span><span class="o">::</span><span class="n">FutureStatus</span><span class="w"> </span><span class="n">future_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="n">wait_for</span><span class="p">(</span><span class="mi">30</span><span class="p">);</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">future_status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">READY</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="n">get</span><span class="p">();</span>
+</span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">STATUS_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-11"><a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="w">        </span><span class="n">prob_map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">outputs</span><span class="p">.</span><span class="n">get_at</span><span class="p">(</span><span class="n">prob_idx</span><span class="p">);</span>
+</span><span id="__span-27-12"><a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="w">        </span><span class="n">merged_output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">outputs</span><span class="p">.</span><span class="n">get_at</span><span class="p">(</span><span class="n">pred_idx</span><span class="p">);</span>
+</span><span id="__span-27-13"><a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-27-14"><a id="__codelineno-27-14" name="__codelineno-27-14" href="#__codelineno-27-14"></a><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-27-15"><a id="__codelineno-27-15" name="__codelineno-27-15" href="#__codelineno-27-15"></a><span class="w">    </span><span class="c1">// In this scenario, where the inference time has exceeded the specified limit, </span>
+</span><span id="__span-27-16"><a id="__codelineno-27-16" name="__codelineno-27-16" href="#__codelineno-27-16"></a><span class="w">    </span><span class="c1">// please implement the following alternative logic.</span>
+</span><span id="__span-27-17"><a id="__codelineno-27-17" name="__codelineno-27-17" href="#__codelineno-27-17"></a><span class="p">}</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">nrt</span><span class="p">.</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">images</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">NDBuffer</span><span class="p">.</span><span class="n">load_images</span><span class="p">(</span><span class="n">input_image_shape</span><span class="p">,</span><span class="w"> </span><span class="n">image_paths</span><span class="p">,</span><span class="w"> </span><span class="n">resize_method</span><span class="p">);</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="n">nrt</span><span class="p">.</span><span class="n">NDBufferList</span><span class="w"> </span><span class="n">outputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">NDBufferList</span><span class="p">();</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="n">nrt</span><span class="p">.</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">output_prob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">NDBuffer</span><span class="p">();</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="n">nrt</span><span class="p">.</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">output_pred</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">NDBuffer</span><span class="p">();</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="hll"><span class="n">nrt</span><span class="p">.</span><span class="n">ExecuteFuture</span><span class="w"> </span><span class="n">future</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">execute_async</span><span class="p">(</span><span class="n">resized_image_buff</span><span class="p">,</span><span class="w"> </span><span class="n">outputs</span><span class="p">);</span>
+</span></span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="n">nrt</span><span class="p">.</span><span class="n">FutureStatus</span><span class="w"> </span><span class="n">future_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="n">wait_for</span><span class="p">(</span><span class="mi">30</span><span class="p">);</span>
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">future_status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">FutureStatus</span><span class="p">.</span><span class="n">READY</span><span class="p">)</span>
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="p">{</span>
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="k">get</span><span class="p">();</span>
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">Status</span><span class="p">.</span><span class="n">STATUS_SUCCESS</span><span class="p">)</span>
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a><span class="w">        </span><span class="n">prob_map</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">outputs</span><span class="p">.</span><span class="n">get_at</span><span class="p">(</span><span class="n">prob_idx</span><span class="p">);</span>
+</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a><span class="w">        </span><span class="n">merged_output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">outputs</span><span class="p">.</span><span class="n">get_at</span><span class="p">(</span><span class="n">pred_idx</span><span class="p">);</span>
+</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-28-16"><a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a>
+</span><span id="__span-28-17"><a id="__codelineno-28-17" name="__codelineno-28-17" href="#__codelineno-28-17"></a><span class="p">}</span>
+</span><span id="__span-28-18"><a id="__codelineno-28-18" name="__codelineno-28-18" href="#__codelineno-28-18"></a><span class="k">else</span>
+</span><span id="__span-28-19"><a id="__codelineno-28-19" name="__codelineno-28-19" href="#__codelineno-28-19"></a><span class="p">{</span>
+</span><span id="__span-28-20"><a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a><span class="w">    </span><span class="c1">// In this scenario, where the inference time has exceeded the specified limit, </span>
+</span><span id="__span-28-21"><a id="__codelineno-28-21" name="__codelineno-28-21" href="#__codelineno-28-21"></a><span class="w">    </span><span class="c1">// please implement the following alternative logic.</span>
+</span><span id="__span-28-22"><a id="__codelineno-28-22" name="__codelineno-28-22" href="#__codelineno-28-22"></a><span class="p">}</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">images</span> <span class="o">=</span> <span class="n">nrt</span><span class="o">.</span><span class="n">NDBuffer</span><span class="o">.</span><span class="n">load_images</span><span class="p">(</span><span class="n">input_image_shape</span><span class="p">,</span> <span class="n">image_paths</span><span class="p">,</span> <span class="n">resize_method</span><span class="p">)</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="n">outputs</span> <span class="o">=</span> <span class="n">nrt</span><span class="o">.</span><span class="n">NDBufferList</span><span class="p">()</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="n">prob_output</span> <span class="o">=</span> <span class="n">nrt</span><span class="o">.</span><span class="n">NDBuffer</span><span class="p">()</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="n">merged_output</span> <span class="o">=</span> <span class="n">nrt</span><span class="o">.</span><span class="n">NDBuffer</span><span class="p">()</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="hll"><span class="n">future</span> <span class="o">=</span> <span class="n">PredictorV2</span><span class="o">.</span><span class="n">execute_async</span><span class="p">(</span><span class="n">resized_image_buff</span><span class="p">,</span> <span class="n">outputs</span><span class="p">)</span>
+</span></span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="n">future_status</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="k">if</span> <span class="n">future_status</span> <span class="o">==</span> <span class="n">nrt</span><span class="o">.</span><span class="n">READY</span><span class="p">:</span>
+</span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a>    <span class="n">status</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+</span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a>    <span class="k">if</span> <span class="n">status</span> <span class="o">==</span> <span class="n">nrt</span><span class="o">.</span><span class="n">STATUS_SUCCESS</span><span class="p">:</span>
+</span><span id="__span-29-11"><a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a>        <span class="n">prob_output</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">get_at</span><span class="p">(</span><span class="n">prob_idx</span><span class="p">)</span>
+</span><span id="__span-29-12"><a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a>        <span class="n">merged_output</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">get_at</span><span class="p">(</span><span class="n">pred_idx</span><span class="p">)</span>    
+</span><span id="__span-29-13"><a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-29-14"><a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a>    <span class="c1"># In this scenario, where the inference time has exceeded the specified limit, </span>
+</span><span id="__span-29-15"><a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a>    <span class="c1"># please implement the following alternative logic.</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<p></br></p>
+<h3 id="get_batch_size">get_batch_size()</h3>
+<p>Returns the batch size, which is defined during the initialization sequence of the <a href="PredictorV2.html">PredictorV2</a>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:3"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><input id="__tabbed_11_3" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">C++</label><label for="__tabbed_11_2">C#</label><label for="__tabbed_11_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_batch_size</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span><span class="w"> </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_batch_size</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_batch_size</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td>Value of the batch size.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_class_name">get_class_name()</h3>
+<p>Return the name of the class for each class index.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:3"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><input id="__tabbed_12_3" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">C++</label><label for="__tabbed_12_2">C#</label><label for="__tabbed_12_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_class_name</span><span class="w">   </span><span class="p">(</span><span class="w"> </span><span class="kt">int</span><span class="w">  </span><span class="n">class_index</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kt">string</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_class_name</span><span class="w">   </span><span class="p">(</span><span class="w"> </span><span class="kt">int</span><span class="w">  </span><span class="n">class_index</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_class_name</span> <span class="p">(</span> <span class="n">class_idx</span> <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td>class_index</td>
+<td>The index value in the range [0, num_classes)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>string</td>
+<td>Name of the class corresponding to the requested index, as defined in  <a href="PredictorV2.html">PredictorV2</a>.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_device_type">get_device_type()</h3>
+<p>Returns the device type used in <a href="PredictorV2.html">PredictorV2</a></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:3"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><input id="__tabbed_13_3" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">C++</label><label for="__tabbed_13_2">C#</label><label for="__tabbed_13_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_device_type</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_device_type</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_device_type</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td>Type of <a href="Device.html">Device</a> used in <a href="PredictorV2.html">PredictorV2</a></td>
+</tr>
+</tbody>
+</table>
+<!-- </br>
+
+### get_mask_info()
+
+Returns the Mask information.   
+
+
+=== "C++"
+    <div class="language-c++ highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">NDBuffer</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_mask_info</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "C#"
+    <div class="language-c# highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">NDBuffer</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_mask_info</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "Python"
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_mask_info</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+
+**Returns**
+
+type|description
+----|----
+[NDBuffer](NDBuffer.md)|Mask information included in the PredictorV2. The shape of the [NDBuffer](NDBuffer.md) is **`[mask_height, mask_width, 1]`** -->
+
+<p></br></p>
+<h3 id="get_model_name">get_model_name()</h3>
+<p>Returns the model name specified at the start of training, from which the<a href="PredictorV2.html">PredictorV2</a> was created.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:3"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><input id="__tabbed_14_3" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">C++</label><label for="__tabbed_14_2">C#</label><label for="__tabbed_14_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_model_name</span><span class="w">   </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="kt">string</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_model_name</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_model_name</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>string</td>
+<td>Name of model specified at the start of training.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_model_type">get_model_type()</h3>
+<p>Returns the <a href="Enums.html#modeltype">ModelType</a> of the model used in the <a href="PredictorV2.html">PredictorV2</a></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="15:3"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio" /><input id="__tabbed_15_2" name="__tabbed_15" type="radio" /><input id="__tabbed_15_3" name="__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="__tabbed_15_1">C++</label><label for="__tabbed_15_2">C#</label><label for="__tabbed_15_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="k">const</span><span class="w"> </span><span class="n">ModelType</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_model_type</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="n">ModelType</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_model_type</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_model_type</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#modeltype">ModelType</a></td>
+<td>Type of the model.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_model_version">get_model_version()</h3>
+<p>Return version of the model that was trained. ex) 4.2.0</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="16:3"><input checked="checked" id="__tabbed_16_1" name="__tabbed_16" type="radio" /><input id="__tabbed_16_2" name="__tabbed_16" type="radio" /><input id="__tabbed_16_3" name="__tabbed_16" type="radio" /><div class="tabbed-labels"><label for="__tabbed_16_1">C++</label><label for="__tabbed_16_2">C#</label><label for="__tabbed_16_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_model_version</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="kt">string</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_model_version</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_model_version</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong> </p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>string</td>
+<td>The version of the model that was trained</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_num_classes">get_num_classes()</h3>
+<p>Returns the number of classes defined in the model used by the <a href="PredictorV2.html">PredictorV2</a>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="17:3"><input checked="checked" id="__tabbed_17_1" name="__tabbed_17" type="radio" /><input id="__tabbed_17_2" name="__tabbed_17" type="radio" /><input id="__tabbed_17_3" name="__tabbed_17" type="radio" /><div class="tabbed-labels"><label for="__tabbed_17_1">C++</label><label for="__tabbed_17_2">C#</label><label for="__tabbed_17_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_num_classes</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_num_classes</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_num_classes</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong> </p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td>Returns the number of classes.</td>
+</tr>
+</tbody>
+</table>
+<!-- </br>
+
+### get_prob_threshold()
+
+Returns the Probability Threshold specified in the model file.  
+This value is set in the UI or is the default.  
+If no Probability Threshold is set for the model, an empty NDBuffer is returned.  
+
+=== "C++"
+    <div class="language-c++ highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="n">NDBuffer</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_prob_threshold</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "C#"
+    <div class="language-c# highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="n">NDBuffer</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_prob_threshold</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "Python"
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_prob_threshold</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+
+**Returns** 
+
+type|description
+----|----
+[NDBuffer](NDBuffer.md)|The Probability Threshold specified in the model file.   -->
+
+<!-- </br>
+
+### get_roi_info()
+
+Returns the ROI information specified in the label sequence.
+
+=== "C++"
+    <div class="language-c++ highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">NDBuffer</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_roi_info</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "C#"
+    <div class="language-c# highlight"><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="n">NDBuffer</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_roi_info</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "Python"
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_roi_info</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+
+**Returns**
+
+type|description
+----|----
+[NDBuffer](NDBuffer.md)|The ROI information. **`[original_height, original_width, x, y, roi_height, roi_width]`**. -->
+
+<!-- </br>
+
+### get_scale_factor()
+
+Used when the return value of [is_patch_mode](Model.md#is_patch_mode) is true.  
+In this case, you should scale it according to scale_factor before separating it into patches.
+
+=== "C++"
+    <div class="language-c++ highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_scale_factor</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "C#"
+    <div class="language-c# highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="kt">float</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_scale_factor</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "Python"
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_scale_factor</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+
+**Returns** 
+
+type|description
+----|----
+float|The scale factor specified in the model file. -->
+
+<!-- </br>
+
+### get_size_threshold()
+
+This value is set in the UI or is the default.
+If no size threshold is set for the model, an empty [NDBuffer](NDBuffer.md) is returned.
+This returned NDBuffer is used as input value to [pred_map_threshold_by_size](Functions_post.md#pred_map_threshold_by_size) function.
+
+
+=== "C++"
+    <div class="language-c++ highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="n">NDBuffer</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_size_threshold</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "C#"
+    <div class="language-c# highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="n">NDBuffer</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_size_threshold</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "Python"
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_size_threshold</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+
+**Returns** 
+
+type|description
+----|----
+[NDBuffer](NDBuffer.md)|The Size Threshold specified in the model file. -->
+
+<p></br></p>
+<h3 id="get_status">get_status()</h3>
+<p>Returns <a href="Enums.html#status">Status</a> of the last <a href="PredictorV2.html#execute">execute</a>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="18:3"><input checked="checked" id="__tabbed_18_1" name="__tabbed_18" type="radio" /><input id="__tabbed_18_2" name="__tabbed_18" type="radio" /><input id="__tabbed_18_3" name="__tabbed_18" type="radio" /><div class="tabbed-labels"><label for="__tabbed_18_1">C++</label><label for="__tabbed_18_2">C#</label><label for="__tabbed_18_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_status</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_status</span><span class="w">   </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_status</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<!-- </br>
+
+### get_threshold_mode()
+This value is only used in [Classification](Enums.md#modeltype) model now.  
+You can set thresholded output to UNKNOWN class with [THRES_MODE_UNKNOWN](Enums.md#thresholdmode). You can set thresholded output to second highest probability class with [THRES_MODE_SECOND](Enums.md#thresholdmode). If no Threshold Mode is set for the model, ThresholdMode. [THRES_MODE_UNKNOWN](Enums.md#thresholdmode) is returned.  
+This returned ThresholdMode is used as input value to [prob_map_threshold](Functions_post.md#prob_map_threshold) function.
+
+
+=== "C++"
+    <div class="language-c++ highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="n">ThresholdMode</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_threshold_mode</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "C#"
+    <div class="language-c# highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="n">ThresholdMode</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_threshold_mode</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+=== "Python"
+    <div class="language-python highlight"><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_threshold_mode</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+
+
+**Returns** 
+
+type|description
+----|----
+[ThresholdMode](Enums.md#thresholdmode)|The Threshold Mode specified in the model file.  -->
+
+<p></br></p>
+<h3 id="set_anomaly_sensitivity">set_anomaly_sensitivity()</h3>
+<p>Set Anomaly Sensitivity.</p>
+<p>This method is only available in Anomaly Classification and Anomaly Segmentation Models. 
+To get more imformation of Anomaly Sensitivity, please refer to the Anomaly Sensitivity Section of Neuro-T Menual.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="19:3"><input checked="checked" id="__tabbed_19_1" name="__tabbed_19" type="radio" /><input id="__tabbed_19_2" name="__tabbed_19" type="radio" /><input id="__tabbed_19_3" name="__tabbed_19" type="radio" /><div class="tabbed-labels"><label for="__tabbed_19_1">C++</label><label for="__tabbed_19_2">C#</label><label for="__tabbed_19_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">set_anomaly_sensitivity</span><span class="w"> </span><span class="p">(</span><span class="w">    </span>
+</span><span id="__span-72-2"><a id="__codelineno-72-2" name="__codelineno-72-2" href="#__codelineno-72-2"></a><span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">sensitivity</span><span class="p">,</span><span class="w"> </span>
+</span><span id="__span-72-3"><a id="__codelineno-72-3" name="__codelineno-72-3" href="#__codelineno-72-3"></a><span class="p">)</span><span class="w">           </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">set_anomaly_sensitivity</span><span class="w"> </span><span class="p">(</span><span class="w">    </span>
+</span><span id="__span-73-2"><a id="__codelineno-73-2" name="__codelineno-73-2" href="#__codelineno-73-2"></a><span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">sensitivity</span><span class="p">,</span><span class="w"> </span>
+</span><span id="__span-73-3"><a id="__codelineno-73-3" name="__codelineno-73-3" href="#__codelineno-73-3"></a><span class="p">)</span><span class="w">           </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">set_anomaly_sensitivity</span> <span class="p">(</span>
+</span><span id="__span-74-2"><a id="__codelineno-74-2" name="__codelineno-74-2" href="#__codelineno-74-2"></a>    <span class="n">anomaly_score</span>
+</span><span id="__span-74-3"><a id="__codelineno-74-3" name="__codelineno-74-3" href="#__codelineno-74-3"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>float</td>
+<td>sensitivity</td>
+<td>Anomaly Sensitivity to apply</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="set_anomaly_sensitivity_max">set_anomaly_sensitivity_max()</h3>
+<p>Set Anomaly Sensitivity Maximum.</p>
+<p>This method is only available in Anomaly Classification and Anomaly Segmentation Models. 
+To get more imformation of Anomaly Sensitivity, please refer to the Anomaly Sensitivity Section of Neuro-T Menual.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="20:3"><input checked="checked" id="__tabbed_20_1" name="__tabbed_20" type="radio" /><input id="__tabbed_20_2" name="__tabbed_20" type="radio" /><input id="__tabbed_20_3" name="__tabbed_20" type="radio" /><div class="tabbed-labels"><label for="__tabbed_20_1">C++</label><label for="__tabbed_20_2">C#</label><label for="__tabbed_20_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">set_anomaly_sensitivity_max</span><span class="w"> </span><span class="p">(</span><span class="w">    </span>
+</span><span id="__span-75-2"><a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a><span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">sensitivity_max</span><span class="p">,</span><span class="w"> </span>
+</span><span id="__span-75-3"><a id="__codelineno-75-3" name="__codelineno-75-3" href="#__codelineno-75-3"></a><span class="p">)</span><span class="w">           </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">set_anomaly_sensitivity_max</span><span class="w"> </span><span class="p">(</span><span class="w">    </span>
+</span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a><span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">sensitivity_max</span><span class="p">,</span><span class="w"> </span>
+</span><span id="__span-76-3"><a id="__codelineno-76-3" name="__codelineno-76-3" href="#__codelineno-76-3"></a><span class="p">)</span><span class="w">           </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">set_anomaly_sensitivity_max</span> <span class="p">(</span>
+</span><span id="__span-77-2"><a id="__codelineno-77-2" name="__codelineno-77-2" href="#__codelineno-77-2"></a>    <span class="n">sensitivity_max</span>
+</span><span id="__span-77-3"><a id="__codelineno-77-3" name="__codelineno-77-3" href="#__codelineno-77-3"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>float</td>
+<td>sensitivity_max</td>
+<td>Anomaly Sensitivity Maximum to apply</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_anomaly_sensitivity">get_anomaly_Sensitivity()</h3>
+<p>Get Anomaly Sensitivity and Anomaly Sensitivity Maximum.</p>
+<p>This method is only available in Anomaly Classification and Anomaly Segmentation Models. 
+To get more imformation of Anomaly Sensitivity, please refer to the Anomaly Sensitivity Section of Neuro-T Menual.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="21:3"><input checked="checked" id="__tabbed_21_1" name="__tabbed_21" type="radio" /><input id="__tabbed_21_2" name="__tabbed_21" type="radio" /><input id="__tabbed_21_3" name="__tabbed_21" type="radio" /><div class="tabbed-labels"><label for="__tabbed_21_1">C++</label><label for="__tabbed_21_2">C#</label><label for="__tabbed_21_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="n">vector</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">get_anomaly_score</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span><span class="w">          </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><span class="n">FloatVector</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">get_anomaly_score</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span><span class="w">          </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">get_anomaly_score</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vector&lt;float&gt;</td>
+<td>Return a list with [Anomaly Sensitivity, Anomaly Sensitivity Maximum].</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="set_predictor_flag">set_predictor_flag()</h3>
+<p>Set predictor flag.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="22:3"><input checked="checked" id="__tabbed_22_1" name="__tabbed_22" type="radio" /><input id="__tabbed_22_2" name="__tabbed_22" type="radio" /><input id="__tabbed_22_3" name="__tabbed_22" type="radio" /><div class="tabbed-labels"><label for="__tabbed_22_1">C++</label><label for="__tabbed_22_2">C#</label><label for="__tabbed_22_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-81-1"><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">set_predictor_flag</span><span class="w"> </span><span class="p">(</span><span class="w"> </span>
+</span><span id="__span-81-2"><a id="__codelineno-81-2" name="__codelineno-81-2" href="#__codelineno-81-2"></a><span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w">    </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span>
+</span><span id="__span-81-3"><a id="__codelineno-81-3" name="__codelineno-81-3" href="#__codelineno-81-3"></a><span class="p">)</span><span class="w">           </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-82-1"><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">set_predictor_flag</span><span class="w"> </span><span class="p">(</span><span class="w"> </span>
+</span><span id="__span-82-2"><a id="__codelineno-82-2" name="__codelineno-82-2" href="#__codelineno-82-2"></a><span class="w">    </span><span class="n">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w">    </span><span class="n">flags</span><span class="p">,</span><span class="w"> </span>
+</span><span id="__span-82-3"><a id="__codelineno-82-3" name="__codelineno-82-3" href="#__codelineno-82-3"></a><span class="p">)</span><span class="w">           </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-83-1"><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">set_predictor_flag</span> <span class="p">(</span>    
+</span><span id="__span-83-2"><a id="__codelineno-83-2" name="__codelineno-83-2" href="#__codelineno-83-2"></a>    <span class="n">flags</span><span class="p">,</span> 
+</span><span id="__span-83-3"><a id="__codelineno-83-3" name="__codelineno-83-3" href="#__codelineno-83-3"></a><span class="p">)</span>           
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unsigend int</td>
+<td>flags</td>
+<td>An Predictor flag. See <a href="Enums.html#predictorflag">PredictorFlag</a></td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="is_patch_mode">is_patch_mode()</h3>
+<p>Check if the corresponding input is in patch model.  </p>
+<div class="tabbed-set tabbed-alternate" data-tabs="23:3"><input checked="checked" id="__tabbed_23_1" name="__tabbed_23" type="radio" /><input id="__tabbed_23_2" name="__tabbed_23" type="radio" /><input id="__tabbed_23_3" name="__tabbed_23" type="radio" /><div class="tabbed-labels"><label for="__tabbed_23_1">C++</label><label for="__tabbed_23_2">C#</label><label for="__tabbed_23_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-84-1"><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">is_patch_mode</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="kt">int</span><span class="w">  </span><span class="n">input_index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-85-1"><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">is_patch_mode</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="kt">int</span><span class="w">  </span><span class="n">input_index</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-86-1"><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">is_patch_mode</span> <span class="p">(</span> <span class="n">input_index</span> <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td>input_index</td>
+<td>Index of the input used to check whether inference is in "Patch Mode" or not. Typically, the index for the input image is 0.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong> </p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>bool</td>
+<td>Indicates whether the input data, referred to by input_index, is executed in patch mode.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="predict">predict()</h3>
+<p>Perform prediction through Predictor.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="24:3"><input checked="checked" id="__tabbed_24_1" name="__tabbed_24" type="radio" /><input id="__tabbed_24_2" name="__tabbed_24" type="radio" /><input id="__tabbed_24_3" name="__tabbed_24" type="radio" /><div class="tabbed-labels"><label for="__tabbed_24_1">C++</label><label for="__tabbed_24_2">C#</label><label for="__tabbed_24_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-87-1"><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="n">Result</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">predict</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">InputV2</span><span class="w"> </span><span class="o">&amp;</span><span class="w">  </span><span class="n">input</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-88-1"><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a><span class="n">Result</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">predict</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">InputV2</span><span class="w">  </span><span class="n">input</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-89-1"><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">predict</span> <span class="p">(</span> <span class="nb">input</span> <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="InputV2.html">InputV2</a></td>
+<td>input</td>
+<td><a href="InputV2.html">InputV2</a> data. The <a href="InputV2.html">nrt::InputV2</a> contains original input data.<br>The PredictorV2 returns <a href="Result.html">nrt::Result</a> of the original input data.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong> </p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Result.html">Result</a></td>
+<td>Return a <a href="Result.html">Result</a> containing various result types. For more details, refer to the <a href="../Predictor/Output.html">Output</a>.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="predict_async">predict_async()</h3>
+<p><strong>Async function.</strong></p>
+<p>Perform prediction through PredictorV2.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="25:3"><input checked="checked" id="__tabbed_25_1" name="__tabbed_25" type="radio" /><input id="__tabbed_25_2" name="__tabbed_25" type="radio" /><input id="__tabbed_25_3" name="__tabbed_25" type="radio" /><div class="tabbed-labels"><label for="__tabbed_25_1">C++</label><label for="__tabbed_25_2">C#</label><label for="__tabbed_25_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-90-1"><a id="__codelineno-90-1" name="__codelineno-90-1" href="#__codelineno-90-1"></a><span class="n">PredictorFuture</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">predict_async</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">InputV2</span><span class="w"> </span><span class="o">&amp;</span><span class="w">  </span><span class="n">input</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-91-1"><a id="__codelineno-91-1" name="__codelineno-91-1" href="#__codelineno-91-1"></a><span class="n">PredictorFuture</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">predict_async</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">InputV2</span><span class="w">  </span><span class="n">input</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-92-1"><a id="__codelineno-92-1" name="__codelineno-92-1" href="#__codelineno-92-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">Predictor</span><span class="o">.</span><span class="n">predict_async</span> <span class="p">(</span> <span class="nb">input</span> <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="InputV2.html">InputV2</a></td>
+<td>input</td>
+<td><a href="InputV2.html">InputV2</a> data. The <a href="InputV2.html">nrt::InputV2</a> contains original input data.<br>The PredictorV2 returns <a href="Result.html">nrt::Result</a> of the original input data.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong> </p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Future.html#predictorfuture">PredictorFuture</a></td>
+<td>Return a <a href="Future.html#predictorfuture">PredictorFuture</a> which can be used to enable asynchronous execution through additional functionalities such as the <a href="Future.html#wait_for_1">wait_for</a> feature.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="26:3"><input checked="checked" id="__tabbed_26_1" name="__tabbed_26" type="radio" /><input id="__tabbed_26_2" name="__tabbed_26" type="radio" /><input id="__tabbed_26_3" name="__tabbed_26" type="radio" /><div class="tabbed-labels"><label for="__tabbed_26_1">C++</label><label for="__tabbed_26_2">C#</label><label for="__tabbed_26_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-93-1"><a id="__codelineno-93-1" name="__codelineno-93-1" href="#__codelineno-93-1"></a><span class="n">nrt</span><span class="o">::</span><span class="n">InputV2</span><span class="w"> </span><span class="n">input</span><span class="p">;</span>
+</span><span id="__span-93-2"><a id="__codelineno-93-2" name="__codelineno-93-2" href="#__codelineno-93-2"></a>
+</span><span id="__span-93-3"><a id="__codelineno-93-3" name="__codelineno-93-3" href="#__codelineno-93-3"></a><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2Future</span><span class="w"> </span><span class="n">future</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">predict_async</span><span class="p">(</span><span class="n">input</span><span class="p">);</span>
+</span><span id="__span-93-4"><a id="__codelineno-93-4" name="__codelineno-93-4" href="#__codelineno-93-4"></a><span class="n">nrt</span><span class="o">::</span><span class="n">FutureStatus</span><span class="w"> </span><span class="n">future_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="n">wait_for</span><span class="p">(</span><span class="mi">30</span><span class="p">);</span>
+</span><span id="__span-93-5"><a id="__codelineno-93-5" name="__codelineno-93-5" href="#__codelineno-93-5"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">future_status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">READY</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-93-6"><a id="__codelineno-93-6" name="__codelineno-93-6" href="#__codelineno-93-6"></a><span class="hll"><span class="w">    </span><span class="n">nrt</span><span class="o">::</span><span class="n">Result</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="n">get</span><span class="p">();</span>
+</span></span><span id="__span-93-7"><a id="__codelineno-93-7" name="__codelineno-93-7" href="#__codelineno-93-7"></a><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-93-8"><a id="__codelineno-93-8" name="__codelineno-93-8" href="#__codelineno-93-8"></a><span class="w">    </span><span class="c1">// In this scenario, where the inference time has exceeded the specified limit, </span>
+</span><span id="__span-93-9"><a id="__codelineno-93-9" name="__codelineno-93-9" href="#__codelineno-93-9"></a><span class="w">    </span><span class="c1">// please implement the following alternative logic.</span>
+</span><span id="__span-93-10"><a id="__codelineno-93-10" name="__codelineno-93-10" href="#__codelineno-93-10"></a><span class="p">}</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-94-1"><a id="__codelineno-94-1" name="__codelineno-94-1" href="#__codelineno-94-1"></a><span class="n">nrt</span><span class="p">.</span><span class="n">InputV2</span><span class="w"> </span><span class="n">input</span><span class="p">;</span>
+</span><span id="__span-94-2"><a id="__codelineno-94-2" name="__codelineno-94-2" href="#__codelineno-94-2"></a>
+</span><span id="__span-94-3"><a id="__codelineno-94-3" name="__codelineno-94-3" href="#__codelineno-94-3"></a><span class="n">nrt</span><span class="p">.</span><span class="n">PredictFuture</span><span class="w"> </span><span class="n">future</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">predict_async</span><span class="p">(</span><span class="n">input</span><span class="p">);</span>
+</span><span id="__span-94-4"><a id="__codelineno-94-4" name="__codelineno-94-4" href="#__codelineno-94-4"></a><span class="n">nrt</span><span class="p">.</span><span class="n">FutureStatus</span><span class="w"> </span><span class="n">future_status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="n">wait_for</span><span class="p">(</span><span class="mi">30</span><span class="p">);</span>
+</span><span id="__span-94-5"><a id="__codelineno-94-5" name="__codelineno-94-5" href="#__codelineno-94-5"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">future_status</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">FutureStatus</span><span class="p">.</span><span class="n">READY</span><span class="p">)</span>
+</span><span id="__span-94-6"><a id="__codelineno-94-6" name="__codelineno-94-6" href="#__codelineno-94-6"></a><span class="hll"><span class="p">{</span>
+</span></span><span id="__span-94-7"><a id="__codelineno-94-7" name="__codelineno-94-7" href="#__codelineno-94-7"></a><span class="w">    </span><span class="n">nrt</span><span class="p">.</span><span class="n">Result</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">future</span><span class="p">.</span><span class="k">get</span><span class="p">();</span>
+</span><span id="__span-94-8"><a id="__codelineno-94-8" name="__codelineno-94-8" href="#__codelineno-94-8"></a><span class="p">}</span>
+</span><span id="__span-94-9"><a id="__codelineno-94-9" name="__codelineno-94-9" href="#__codelineno-94-9"></a><span class="k">else</span>
+</span><span id="__span-94-10"><a id="__codelineno-94-10" name="__codelineno-94-10" href="#__codelineno-94-10"></a><span class="p">{</span>
+</span><span id="__span-94-11"><a id="__codelineno-94-11" name="__codelineno-94-11" href="#__codelineno-94-11"></a><span class="w">    </span><span class="c1">// In this scenario, where the inference time has exceeded the specified limit, </span>
+</span><span id="__span-94-12"><a id="__codelineno-94-12" name="__codelineno-94-12" href="#__codelineno-94-12"></a><span class="w">    </span><span class="c1">// please implement the following alternative logic.</span>
+</span><span id="__span-94-13"><a id="__codelineno-94-13" name="__codelineno-94-13" href="#__codelineno-94-13"></a><span class="p">}</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-95-1"><a id="__codelineno-95-1" name="__codelineno-95-1" href="#__codelineno-95-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">InputV2</span> <span class="nb">input</span>
+</span><span id="__span-95-2"><a id="__codelineno-95-2" name="__codelineno-95-2" href="#__codelineno-95-2"></a>
+</span><span id="__span-95-3"><a id="__codelineno-95-3" name="__codelineno-95-3" href="#__codelineno-95-3"></a><span class="n">future</span> <span class="o">=</span> <span class="n">PredictorV2</span><span class="o">.</span><span class="n">predict_async</span><span class="p">(</span><span class="n">resized_image_buff</span><span class="p">,</span> <span class="n">outputs</span><span class="p">)</span>
+</span><span id="__span-95-4"><a id="__codelineno-95-4" name="__codelineno-95-4" href="#__codelineno-95-4"></a><span class="n">future_status</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+</span><span id="__span-95-5"><a id="__codelineno-95-5" name="__codelineno-95-5" href="#__codelineno-95-5"></a><span class="k">if</span> <span class="n">future_status</span> <span class="o">==</span> <span class="n">nrt</span><span class="o">.</span><span class="n">READY</span><span class="p">:</span>
+</span><span id="__span-95-6"><a id="__codelineno-95-6" name="__codelineno-95-6" href="#__codelineno-95-6"></a><span class="hll">    <span class="n">result</span> <span class="o">=</span> <span class="n">future</span><span class="o">.</span><span class="n">get</span><span class="p">()</span>
+</span></span><span id="__span-95-7"><a id="__codelineno-95-7" name="__codelineno-95-7" href="#__codelineno-95-7"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-95-8"><a id="__codelineno-95-8" name="__codelineno-95-8" href="#__codelineno-95-8"></a>    <span class="c1"># In this scenario, where the inference time has exceeded the specified limit, </span>
+</span><span id="__span-95-9"><a id="__codelineno-95-9" name="__codelineno-95-9" href="#__codelineno-95-9"></a>    <span class="c1"># please implement the following alternative logic.</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<p></br></p>
+<h3 id="save_predictor">save_predictor()</h3>
+<p>Save predictor which is optimized for the device.<br />
+Only the predictor using the gpu device can be saved and loaded.<br />
+The predictor file will have optimized model, device and batch_size information.<br />
+Please load the same device that were saved when creating the Predictor.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="27:3"><input checked="checked" id="__tabbed_27_1" name="__tabbed_27" type="radio" /><input id="__tabbed_27_2" name="__tabbed_27" type="radio" /><input id="__tabbed_27_3" name="__tabbed_27" type="radio" /><div class="tabbed-labels"><label for="__tabbed_27_1">C++</label><label for="__tabbed_27_2">C#</label><label for="__tabbed_27_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-96-1"><a id="__codelineno-96-1" name="__codelineno-96-1" href="#__codelineno-96-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">save_predictor</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">wchar_t</span><span class="w"> </span><span class="o">*</span><span class="w">  </span><span class="n">predictor_path</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-97-1"><a id="__codelineno-97-1" name="__codelineno-97-1" href="#__codelineno-97-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">save_predictor</span><span class="w">   </span><span class="p">(</span><span class="w"> </span><span class="kt">string</span><span class="w">  </span><span class="n">predictor_path</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-98-1"><a id="__codelineno-98-1" name="__codelineno-98-1" href="#__codelineno-98-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">save_predictor</span> <span class="p">(</span> <span class="n">predictor_path</span> <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wchar_t*</td>
+<td>predictor_path</td>
+<td>The path of the predictor file.<br>The extension of the predictor file should be '.nrpd'.<br>example. "C:/path/predictor_file.nrpd"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<p>This function designed for C++, C# or python object ran may not properly or dangerous way.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="28:3"><input checked="checked" id="__tabbed_28_1" name="__tabbed_28" type="radio" /><input id="__tabbed_28_2" name="__tabbed_28" type="radio" /><input id="__tabbed_28_3" name="__tabbed_28" type="radio" /><div class="tabbed-labels"><label for="__tabbed_28_1">C++</label><label for="__tabbed_28_2">C#</label><label for="__tabbed_28_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-99-1"><a id="__codelineno-99-1" name="__codelineno-99-1" href="#__codelineno-99-1"></a><span class="n">vector</span><span class="o">&lt;</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">save_predictor</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-100-1"><a id="__codelineno-100-1" name="__codelineno-100-1" href="#__codelineno-100-1"></a><span class="n">ByteVector</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">Predicter</span><span class="p">.</span><span class="n">save_predicter</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-101-1"><a id="__codelineno-101-1" name="__codelineno-101-1" href="#__codelineno-101-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">Predicter</span><span class="o">.</span><span class="n">save_predicter</span> <span class="p">(</span> <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vector&lt;unsigned char&gt;</td>
+<td>Serialized Predictor engine data.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="destroy">destroy()</h3>
+<p>Explicitly destroy the Predictor.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="29:3"><input checked="checked" id="__tabbed_29_1" name="__tabbed_29" type="radio" /><input id="__tabbed_29_2" name="__tabbed_29" type="radio" /><input id="__tabbed_29_3" name="__tabbed_29" type="radio" /><div class="tabbed-labels"><label for="__tabbed_29_1">C++</label><label for="__tabbed_29_2">C#</label><label for="__tabbed_29_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-102-1"><a id="__codelineno-102-1" name="__codelineno-102-1" href="#__codelineno-102-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">PredictorV2</span><span class="o">::</span><span class="n">destroy</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-c# highlight"><pre><span></span><code><span id="__span-103-1"><a id="__codelineno-103-1" name="__codelineno-103-1" href="#__codelineno-103-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">PredictorV2</span><span class="p">.</span><span class="n">destroy</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-104-1"><a id="__codelineno-104-1" name="__codelineno-104-1" href="#__codelineno-104-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">PredictorV2</span><span class="o">.</span><span class="n">destroy</span> <span class="p">(</span>  <span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.indexes"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

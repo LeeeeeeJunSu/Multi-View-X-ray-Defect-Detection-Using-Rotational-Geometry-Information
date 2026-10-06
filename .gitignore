@@ -1,0 +1,8 @@
+Build/
+data/
+results/
+logs/
+models/**/*.nrpd
+models/**/*.net
+*.user
+tools/tools.env

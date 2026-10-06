@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Method1 Debug",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/Build/Debug/method1.exe",
+            "args": [
+                "${input:method1Config}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Build Method1 Debug",
+            "envFile": "${workspaceFolder}/tools/tools.env",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Method2 Debug",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/Build/Debug/method2.exe",
+            "args": [
+                "${input:method2Config}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Build Method2 Debug",
+            "envFile": "${workspaceFolder}/tools/tools.env",
+            "console": "integratedTerminal"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "method1Config",
+            "type": "promptString",
+            "description": "Method1 config path (absolute or relative to the repository)",
+            "default": "02_method_1/config.json"
+        },
+        {
+            "id": "method2Config",
+            "type": "promptString",
+            "description": "Method2 config path (absolute or relative to the repository)",
+            "default": "03_method_2/config.json"
+        }
+    ]
+}

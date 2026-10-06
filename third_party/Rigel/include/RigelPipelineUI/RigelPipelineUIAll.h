@@ -1,0 +1,18 @@
+#pragma once
+
+#include "RgCommand.h"
+#include "RgJobEditorPanel.h"
+#include "RgJobEditorWindow.h"
+#include "RgJobLayoutPresets.h"
+#include "RgParameterGridSplitHost.h"
+#include "RgImageProcessingJobEditorPanel.h"
+#include "RgImageProcessingJobEditorWindow.h"
+#include "RgToolDisplayRenderer.h"
+#include "RgToolEditorPanelCollection.h"
+#include "RgToolPanelTabsControl.h"
+#include "RgToolUiContribution.h"
+#include "RgToolUiService.h"
+#include "RgToolWorkspace.h"
+#include "RgToolWorkspaceLayouts.h"
+#include "RgToolWorkspacePopupHost.h"
+#include "RgToolListPanel.h"

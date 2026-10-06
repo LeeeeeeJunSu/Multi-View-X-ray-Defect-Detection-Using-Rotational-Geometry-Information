@@ -1,0 +1,4017 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="Functions_pre.html">
+      
+      
+        <link rel="next" href="Appendix.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../img/fav_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>Postprocess - NRT Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#functions-postprocess" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="NRT Guide" class="md-header__button md-logo" aria-label="NRT Guide" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            NRT Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Postprocess
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5M7 15a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="NRT Guide" class="md-nav__button md-logo" aria-label="NRT Guide" data-md-component="logo">
+      
+  <img src="../img/logo.png" alt="logo">
+
+    </a>
+    NRT Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NRT Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_c%2B%2B.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting for Visual Studio with C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_lazy_loading.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting for DLL Lazy Loading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_csharp.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting for Visual Studio with C#
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting for Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Settings/windows_env.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setting Environment Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictor Overview
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Predictor Overview
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Predictor/Input.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Predictor/Processing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Processing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Predictor/Output.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="NDBuffer.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NDBuffer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Executor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Executor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Executor.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Executor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2_2" id="__nav_4_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Model.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ModelV2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ModelV2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Textrule.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TextRule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Shape.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shape
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Device.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ExecutorConfig.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ExecutorConfig
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ContourList.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ContourList
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictor
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Predictor
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Predictor.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Predictor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="PredictorV2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PredictorV2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Input.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Input
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="InputV2.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    InputV2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3_5" id="__nav_4_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Result
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Result.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Angle.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Angle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Bbox.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bbox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Text.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Blob.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blob
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CAM.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Class.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Class
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Image.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Image
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Point.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Point
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ProbsList.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ProbsList
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Rect.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Future.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Future
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Flowchart.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flowchart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Enums.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enums
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Functions
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Functions_pre.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Preprocess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Postprocess
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="Functions_post.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Postprocess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#merge_patches_to_orginal_shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_patches_to_orginal_shape()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_map_threshold_by_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_map_threshold_by_size()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_box_threshold_by_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_box_threshold_by_size()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prob_map_threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prob_map_threshold()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_map_threshold_by_pixel_prob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_map_threshold_by_pixel_prob()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_map_threshold_by_blob_prob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_map_threshold_by_blob_prob()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_map_threshold_by_gray" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_map_threshold_by_gray()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get_contour_list_from_pred_map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_contour_list_from_pred_map()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contour_list_threshold_by_blob_prob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        contour_list_threshold_by_blob_prob()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contour_list_threshold_by_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        contour_list_threshold_by_size()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contour_list_threshold_by_gray" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        contour_list_threshold_by_gray()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get_pred_map_from_contour_list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_pred_map_from_contour_list()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convert_to_colormap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        convert_to_colormap()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge_patched_cam_to_original_shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_patched_cam_to_original_shape()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge_patched_res_to_bboxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_patched_res_to_bboxes()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get_last_error_msg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_last_error_msg()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get_version_str" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_version_str()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#match_with_template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match_with_template()
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Appendix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Appendix.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MODELIO enumerator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Optional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#merge_patches_to_orginal_shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_patches_to_orginal_shape()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_map_threshold_by_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_map_threshold_by_size()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_box_threshold_by_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_box_threshold_by_size()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prob_map_threshold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        prob_map_threshold()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_map_threshold_by_pixel_prob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_map_threshold_by_pixel_prob()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_map_threshold_by_blob_prob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_map_threshold_by_blob_prob()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pred_map_threshold_by_gray" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        pred_map_threshold_by_gray()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get_contour_list_from_pred_map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_contour_list_from_pred_map()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contour_list_threshold_by_blob_prob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        contour_list_threshold_by_blob_prob()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contour_list_threshold_by_size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        contour_list_threshold_by_size()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contour_list_threshold_by_gray" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        contour_list_threshold_by_gray()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get_pred_map_from_contour_list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_pred_map_from_contour_list()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convert_to_colormap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        convert_to_colormap()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge_patched_cam_to_original_shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_patched_cam_to_original_shape()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#merge_patched_res_to_bboxes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        merge_patched_res_to_bboxes()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get_last_error_msg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_last_error_msg()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get_version_str" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_version_str()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#match_with_template" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        match_with_template()
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="functions-postprocess">Functions Postprocess</h1>
+<h3 id="merge_patches_to_orginal_shape">merge_patches_to_orginal_shape()</h3>
+<p>Patch the original image to fit the model input value. This is only used if the value of <a href="Model.html#is_patch_mode">is_patch_mode</a> of the model object is true. </p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">C++</label><label for="__tabbed_1_2">C#</label><label for="__tabbed_1_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">merge_patches_to_orginal_shape</span><span class="w">  </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">patches</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">patch_info</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">out_image</span><span class="w"> </span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">merge_patches_to_orginal_shape</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">patches</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">patch_info</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">out_image</span><span class="w"> </span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">merge_patches_to_original_shape</span> <span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">patches</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="n">patch_info</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">out_image</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>patches</td>
+<td><strong><code>[number_of_patch, height, width, channel]</code></strong> or <strong><code>[number_of_patch, height, width]</code></strong></td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>patch_info</td>
+<td>Data structure representing the image and location of a patch. Use out_patch_info as a result of the <a href="Functions_pre.html#extract_patches_to_target_shape">extract_patches_to_target_shape</a> function.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>out_image</td>
+<td>Output of results merged to the original image size.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="pred_map_threshold_by_size">pred_map_threshold_by_size()</h3>
+<p>Filter the resulting area of the segmentation prediction map by the height width threshold.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">C++</label><label for="__tabbed_2_2">C#</label><label for="__tabbed_2_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">pred_map_threshold_by_size</span><span class="w"> </span><span class="p">(</span><span class="w">    </span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">bounding_rects</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">pred_map_threshold_by_size</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">bounding_rects</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">         </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">pred_map_threshold_by_size</span> <span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="n">bounding_rects</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">num_classes</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>pred_map</td>
+<td>It is primarily a prediction map, which is the result of execution of the segmentation model, or data that merges the result of the prediction map of a patch into the original image size as input.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>bounding_rects</td>
+<td>Outputs the bounding rect of the prediction map, excluding the background area.<br><br>The shape of bounding_rects is as follows : [n, 6]<br>The six values in the second dimension are :<br><br>0. Batch index (if four - dimensional batch image shape <strong><code>[n, height, width, channel]</code></strong>) for the input image_buff<br> 1. The index of the class that the detected object belongs to. This information is crucial for classification tasks. <br> 2. Center Y-coordinate of the center of the bounding box. <br>3. Center X-coordinate of the center of the bounding box. <br>4. Height of detection area rectangle. <br>5. Width of detection area rectangle.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>size_thres</td>
+<td>Specifies the size threshold input.<br><strong><code>[3]</code></strong> or <strong><code>[num_classes, 3]</code></strong>, the dtype of size_thres must be <a href="Enums.html#dtype">DTYPE_INT32</a>.<br>Each of the thres values of last axis is height_thres, width_thres and thres_cond.<br>The meaning of each value is as follows.<br><br>height_thres : Height threshold<br>width_thres : Width threshold<br>thres_cond :<br>Case thres_cond == 0,<br>Only Blob areas with height greater than height_thres OR width greater than width_thres are preserved.<br>Case thres_cond == 1,<br>Only BLOB areas with height greater than height_thres AND width greater than width_thres are preserved. If the model has a threshold set, it can also be used as the value returned by the <a href="Model.html#get_size_threshold">get_size_threshold()</a> method of the model object.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>num_classes</td>
+<td>Represents the total number of classes represented in the prediction map.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="pred_box_threshold_by_size">pred_box_threshold_by_size()</h3>
+<p>Filter the resulting area of the detection prediction map by the height width threshold.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:3"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><input id="__tabbed_3_3" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">C++</label><label for="__tabbed_3_2">C#</label><label for="__tabbed_3_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">pred_box_threshold_by_size</span><span class="w">  </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">output_bcyxhw</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w">        </span><span class="n">h_ratio</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w">        </span><span class="n">w_ratio</span><span class="p">,</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">pred_box_threshold_by_size</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">output_bcyxhw</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kt">double</span><span class="w">      </span><span class="n">h_ratio</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="kt">double</span><span class="w">      </span><span class="n">w_ratio</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="kt">int</span><span class="w">         </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">pred_box_threshold_by_size</span> <span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">output_bcyxhw</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="n">h_ratio</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">w_ratio</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="n">num_classes</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>output_bcyxhw</td>
+<td>It is primarily a bounding boxes' map, which is the result of execution of the detection model. The shape of bounding box is as follows : [n, 6]<br><br>The six values in the second dimension are :<br>0. Batch index (if four - dimensional batch image shape <strong><code>[n, height, width, channel]</code></strong>) for the input image_buff<br> 1. The index of the class that the detected object belongs to. This information is crucial for classification tasks. <br> 2. Center Y-coordinate of the center of the bounding box. <br>3. Center X-coordinate of the center of the bounding box. <br>4. Height of detection area rectangle. <br>5. Width of detection area rectangle.</td>
+</tr>
+<tr>
+<td>double</td>
+<td>h_ratio</td>
+<td>It is height ratio which is 'resized_image_height / orginal_image_height'.</td>
+</tr>
+<tr>
+<td>double</td>
+<td>w_ratio</td>
+<td>It is width ratio which is 'resized_image_width / orginal_image_width'.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>size_thres</td>
+<td>Specifies the size threshold input.<br><strong><code>[1, 3]</code></strong> or <strong><code>[num_classes, 3]</code></strong>, the dtype of size_thres must be <a href="Enums.html#dtype">DTYPE_INT32</a>.<br>Each of the thres values of last axis is height_thres, width_thres and thres_cond.<br>The meaning of each value is as follows.<br><br>height_thres : Height threshold<br>width_thres : Width threshold<br>thres_cond : <br>Case thres_cond == 0,<br>Only Blob areas with height greater than height_thres OR width greater than width_thres are preserved.<br>Case thres_cond == 1,<br>Only BLOB areas with height greater than height_thres AND width greater than width_thres are preserved. If the model has a threshold set, it can also be used as the value returned by the <a href="Model.html#get_size_threshold">get_size_threshold()</a> method of the model object.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>num_classes</td>
+<td>Represents the total number of classes represented in the prediction map.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="prob_map_threshold">prob_map_threshold()</h3>
+<p>Apply threshold for classification probability vectors.
+If the highest probability class has a lower probability than Threshold, the result is returned as Unknown.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:3"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><input id="__tabbed_4_3" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">C++</label><label for="__tabbed_4_2">C#</label><label for="__tabbed_4_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">prob_map_threshold</span><span class="w">  </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w">         </span><span class="n">prob_thres</span><span class="p">,</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">result_classes</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="n">ThresholdMode</span><span class="w">       </span><span class="n">thres_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">THRES_MODE_UNKNOWN</span><span class="w"> </span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">prob_map_threshold</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="kt">float</span><span class="w">           </span><span class="n">prob_thres</span><span class="p">,</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">result_classes</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="n">ThresholdMode</span><span class="w">   </span><span class="n">thres_mode</span><span class="w"> </span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="p">)</span><span class="w">       </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">prob_map_threshold</span> <span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="n">prob_thres</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">result_classes</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">thres_mode</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_map</td>
+<td>Probability vector resulting from classification prediction.<br><strong><code>[batch_size, number_of_classes]</code></strong>.</td>
+</tr>
+<tr>
+<td>float</td>
+<td>prob_thres</td>
+<td>Specifies the threshold value, which must be in the range (0, 1).</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>result_classes</td>
+<td>Outputs thresholded classifation results.<br>The result_classes is returned as shape of <strong><code>[batch_size, 1]</code></strong>.</td>
+</tr>
+<tr>
+<td><a href="Enums.html#thresholdmode">ThresholdMode</a></td>
+<td>thres_mode</td>
+<td>Threshold mode. This is only used in classification model now.<br>If the highest probability class has a lower probability than threshold, the result is returned as below. <a href="Enums.html#thresholdmode">THRES_MODE_UNKNOWN</a>(Default value). The thresholded class set to -1 (unknown class). <a href="Enums.html#thresholdmode">THRES_MODE_SECOND</a>. The thresholded class set to the class that has second highest probability.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<p>Apply threshold for classification probability vectors.<br />
+This is a version that can set the probability threshold for each class.<br />
+If the highest probability class has a lower probability than Threshold, the result is returned as Unknown.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:3"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><input id="__tabbed_5_3" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">C++</label><label for="__tabbed_5_2">C#</label><label for="__tabbed_5_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">prob_map_threshold</span><span class="w"> </span><span class="p">(</span><span class="w">    </span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">prob_thres</span><span class="p">,</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">result_classes</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="n">ThresholdMode</span><span class="w">       </span><span class="n">thres_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">THRES_MODE_UNKNOWN</span><span class="w"> </span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">prob_map_threshold</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">prob_thres</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">result_classes</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="n">ThresholdMode</span><span class="w">   </span><span class="n">thres_mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">THRES_MODE_UNKNOWN</span><span class="w"> </span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">prob_map_threshold</span> <span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">prob_thres</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="n">result_classes</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">thres_mode</span> <span class="o">=</span> <span class="n">THRES_MODE_UNKNOWN</span> 
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_map</td>
+<td>Probability vector resulting from classification prediction.<br><strong><code>[batch_size, number_of_classes]</code></strong>.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_thres</td>
+<td>Specifies the threshold value for each class.<br>The shape and dtype should be <strong><code>[number_of_classes]</code></strong> and <a href="Enums.html#dtype">DTYPE_FLOAT32</a>.<br>Each entry must be in the range (0, 1) float value and represents the probability threshold for each class.<br>If the model has a threshold set, it can also be used as the value returned by the <a href="Model.html#get_prob_threshold">get_prob_threshold()</a> method of the model object.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>result_classes</td>
+<td>Outputs thresholded classifation results.<br>The result_classes is returned as shape of <strong><code>[batch_size, 1]</code></strong>.</td>
+</tr>
+<tr>
+<td><a href="Enums.html#thresholdmode">ThresholdMode</a></td>
+<td>thres_mode</td>
+<td>Threshold mode. This is only used in classification model now.<br>If the highest probability class has a lower probability than threshold, the result is returned as below. <a href="Enums.html#thresholdmode">THRES_MODE_UNKNOWN</a> (Default value). The thresholded class set to -1 (unknown class). <a href="Enums.html#thresholdmode">THRES_MODE_SECOND</a>. The thresholded class set to the class that has second highest probability.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="pred_map_threshold_by_pixel_prob">pred_map_threshold_by_pixel_prob()</h3>
+<p>Filter the resulting area of the segmentation prediction map by the probability of pixel. If the pixel probability has a lower probability than Threshold, the pred_map is returned as background(0).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:3"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><input id="__tabbed_6_3" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">C++</label><label for="__tabbed_6_2">C#</label><label for="__tabbed_6_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">pred_map_threshold_by_pixel_prob</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w">         </span><span class="n">prob_thres</span><span class="w"> </span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">pred_map_threshold_by_pixel_prob</span><span class="w"> </span><span class="p">(</span><span class="w">    </span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="kt">float</span><span class="w">       </span><span class="n">prob_thres</span><span class="w"> </span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">pred_map_threshold_by_pixel_prob</span> <span class="p">(</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>    <span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>    <span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">prob_thres</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>pred_map</td>
+<td>It is primarily a prediction map, which is the result of execution of the segmentation model, or data that merges the result of the prediction map of a patch into the original image size as input.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_map</td>
+<td>Probability vector resulting from segmentation prediction.<br><strong><code>[batch_size, img_heigth, img_width, num_classes]</code></strong>.</td>
+</tr>
+<tr>
+<td>float</td>
+<td>prob_thres</td>
+<td>Specifies the threshold value, which must be in the range (0, 1).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<p>Filter the resulting area of the segmentation prediction map by the probability of pixel. This is a version that can set the probability threshold for each class.<br />
+If the pixel probability has a lower probability than Threshold, the pred_map is returned as background(0).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:3"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><input id="__tabbed_7_3" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">C++</label><label for="__tabbed_7_2">C#</label><label for="__tabbed_7_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">pred_map_threshold_by_pixel_prob</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">prob_thres</span><span class="w"> </span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="p">)</span><span class="w">       </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">pred_map_threshold_by_pixel_prob</span><span class="w"> </span><span class="p">(</span><span class="w">    </span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">prob_thres</span><span class="w"> </span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">pred_map_threshold_by_pixel_prob</span> <span class="p">(</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>    <span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    <span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    <span class="n">prob_thres</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>pred_map</td>
+<td>It is primarily a prediction map, which is the result of execution of the segmentation model, or data that merges the result of the prediction map of a patch into the original image size as input.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_map</td>
+<td>Probability vector resulting from segmentation prediction.<br><strong><code>[batch_size, img_heigth, img_width, num_classes]</code></strong>.</td>
+</tr>
+<tr>
+<td>float</td>
+<td>prob_thres</td>
+<td>Specifies the threshold value for each class.<br>The shape and dtype should be [number_of_classes] and <a href="Enums.html#dtype">DTYPE_FLOAT32</a>.<br>Each entry must be in the range (0, 1) float value and represents the probability threshold for each class.<br>If the model has a threshold set, it can also be used as the value returned by the <a href="Model.html#get_prob_threshold">get_prob_threshold()</a> method of the model object.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="pred_map_threshold_by_blob_prob">pred_map_threshold_by_blob_prob()</h3>
+<p>Filter the resulting area of the segmentation prediction map by the mean of blob's probability. If the mean of blob's probability has a lower probability than Threshold, the pred_map is returned as background(0).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:3"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><input id="__tabbed_8_3" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">C++</label><label for="__tabbed_8_2">C#</label><label for="__tabbed_8_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">pred_map_threshold_by_blob_prob</span><span class="w"> </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">      </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">      </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w">     </span><span class="n">prob_thres</span><span class="w"> </span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">pred_map_threshold_by_blob_prob</span><span class="w"> </span><span class="p">(</span><span class="w"> </span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">    </span><span class="kt">float</span><span class="w">   </span><span class="n">prob_thres</span><span class="w"> </span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">pred_map_threshold_by_blob_prob</span> <span class="p">(</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>    <span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>    <span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="n">prob_thres</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>pred_map</td>
+<td>It is primarily a prediction map, which is the result of execution of the segmentation model, or data that merges the result of the prediction map of a patch into the original image size as input.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_map</td>
+<td>Probability vector resulting from segmentation prediction.<br><strong><code>[batch_size, img_heigth, img_width, num_classes]</code></strong>.</td>
+</tr>
+<tr>
+<td>float</td>
+<td>prob_thres</td>
+<td>Specifies the threshold value, which must be in the range (0, 1).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<p>Filter the resulting area of the segmentation prediction map by the mean of blob's probability. This is a version that can set the probability threshold for each class.<br />
+If the mean of blob's probability has a lower probability than Threshold, the pred_map is returned as background(0).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:3"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><input id="__tabbed_9_3" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">C++</label><label for="__tabbed_9_2">C#</label><label for="__tabbed_9_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">pred_map_threshold_by_blob_prob</span><span class="w"> </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">prob_thres</span><span class="w"> </span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">pred_map_threshold_by_blob_prob</span><span class="w"> </span><span class="p">(</span><span class="w"> </span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">prob_thres</span><span class="w"> </span>
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">pred_map_threshold_by_blob_prob</span> <span class="p">(</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>    <span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>    <span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>    <span class="n">prob_thres</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>pred_map</td>
+<td>It is primarily a prediction map, which is the result of execution of the segmentation model, or data that merges the result of the prediction map of a patch into the original image size as input.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_map</td>
+<td>Probability vector resulting from segmentation prediction.<br><strong><code>[batch_size, img_heigth, img_width, num_classes]</code></strong>.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_thres</td>
+<td>Specifies the threshold value for each class.<br>The shape and dtype should be <strong><code>[number_of_classes]</code></strong> and <a href="Enums.html#dtype">DTYPE_FLOAT32</a>.<br>Each entry must be in the range (0, 1) float value and represents the probability threshold for each class.<br>If the model has a threshold set, it can also be used as the value returned by the <a href="Model.html#get_prob_threshold">get_prob_threshold()</a> method of the model object.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="pred_map_threshold_by_gray">pred_map_threshold_by_gray()</h3>
+<p>Filter the resulting area of the segmentation prediction map by the mean of blob's Grayscale Value in the original image. If the mean of blob's Grayscale Value has a lower probability than Threshold, the pred_map is returned as background(0).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:3"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><input id="__tabbed_10_3" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">C++</label><label for="__tabbed_10_2">C#</label><label for="__tabbed_10_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">pred_map_threshold_by_gray</span><span class="w">  </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">img</span><span class="p">,</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">bounding_rects</span><span class="p">,</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">gray_thres</span><span class="p">,</span>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">num_classes</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">pred_map_threshold_by_gray</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">img</span><span class="p">,</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">bounding_rects</span><span class="p">,</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">gray_thres</span><span class="p">,</span>
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">    </span><span class="kt">int</span><span class="w">         </span><span class="n">num_classees</span><span class="w"> </span>
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">pred_map_threshold_by_gray</span> <span class="p">(</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>    <span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>    <span class="n">img</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>    <span class="n">bounding_rects</span><span class="p">,</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>    <span class="n">gray_thres</span>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a>    <span class="n">num_classes</span>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>pred_map</td>
+<td>It is primarily a prediction map, which is the result of execution of the segmentation model, or data that merges the result of the prediction map of a patch into the original image size as input.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>img</td>
+<td>Original Image Data<br><strong><code>[batch_size, img_heigth, img_width]</code></strong>.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>bounding_rects</td>
+<td>Outputs the bounding rect of the prediction map, excluding the background area.<br><br>The shape of bounding_rects is as follows : [n, 6]<br>The six values in the second dimension are :<br><br>0. Batch index (if four - dimensional batch image shape <strong><code>[n, height, width, channel]</code></strong>) for the input image_buff<br> 1. The index of the class that the detected object belongs to. This information is crucial for classification tasks. <br> 2. Center Y-coordinate of the center of the bounding box. <br>3. Center X-coordinate of the center of the bounding box. <br>4. Height of detection area rectangle. <br>5. Width of detection area rectangle.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>gray_thres</td>
+<td>Specifies the size threshold input.<strong><code>[num_classes, 2]</code></strong>, the dtype of size_thres must be <a href="Enums.html#dtype">DTYPE_INT32</a>.<br>Each of the thres values of last axis is max_thres, min_thresh<br>Only Blob areas with average grayscale value greater than min_thres AND less than max_thres are preserved.<br>If the model has a threshold set, it can also be used as the value returned by the <a href="Model.html#get_gray_threshold">get_gray_threshold()</a> method of the model object.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>num_classes</td>
+<td>Represents the total number of classes represented in the prediction map.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_contour_list_from_pred_map">get_contour_list_from_pred_map()</h3>
+<p>Get the Contour List from the segmentation prediction map.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:3"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><input id="__tabbed_11_3" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">C++</label><label for="__tabbed_11_2">C#</label><label for="__tabbed_11_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">get_contour_list_from_pred_map</span><span class="w">  </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="w">    </span><span class="n">ContourList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">       </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">get_contour_list_from_pred_map</span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">    </span><span class="n">ContourList</span><span class="w">     </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="w">    </span><span class="kt">int</span><span class="w">             </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">get_contour_list_from_pred_map</span> <span class="p">(</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>    <span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>    <span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>    <span class="n">num_classes</span>
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>pred_map</td>
+<td>It is primarily a prediction map, which is the result of execution of the segmentation model, or data that merges the result of the prediction map of a patch into the original image size as input.</td>
+</tr>
+<tr>
+<td><a href="ContourList.html">ContourList</a></td>
+<td>contours</td>
+<td>Blobs in the segmentaion prediction map.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>num_classes</td>
+<td>Represents the total number of classes represented in the prediction map.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="contour_list_threshold_by_blob_prob">contour_list_threshold_by_blob_prob()</h3>
+<p>Filter the resulting area of the contour list by the mean of blob's probability. If the mean of blob's probability has a lower probability than Threshold, the blob is removed from the contour list.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:3"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><input id="__tabbed_12_3" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">C++</label><label for="__tabbed_12_2">C#</label><label for="__tabbed_12_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">contour_list_threshold_by_blob_prob</span><span class="w"> </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="n">ContourList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">       </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">prob_thres</span><span class="p">,</span>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">contour_list_threshold_by_blob_prob</span><span class="w"> </span><span class="p">(</span><span class="w"> </span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="n">ContourList</span><span class="w">     </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">prob_thres</span><span class="p">,</span>
+</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">             </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-34-6"><a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">contour_list_threshold_by_blob_prob</span> <span class="p">(</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>    <span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>    <span class="n">prob_map</span><span class="p">,</span>
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>    <span class="n">prob_thres</span><span class="p">,</span>
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>    <span class="n">num_classes</span>
+</span><span id="__span-35-6"><a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ContourList.html">ContourList</a></td>
+<td>contours</td>
+<td>Targeted blobs by probability threshold.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_map</td>
+<td>Probability vector resulting from segmentation prediction.<br><strong><code>[batch_size, img_heigth, img_width, num_classes]</code></strong>.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>prob_thres</td>
+<td>Specifies the threshold value for each class.<br>The shape and dtype should be <strong><code>[number_of_classes]</code></strong> and <a href="Enums.html#dtype">DTYPE_FLOAT32</a>.<br>Each entry must be in the range [0, 1] float value and represents the probability threshold for each class.<br>If the model has a threshold set, it can also be used as the value returned by the <a href="Model.html#get_prob_threshold">get_prob_threshold()</a> method of the model object.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>num_classes</td>
+<td>Represents the total number of classes represented in the prediction map.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="contour_list_threshold_by_size">contour_list_threshold_by_size()</h3>
+<p>Filter the resulting area of the segmentation prediction map by the height width threshold.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:3"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><input id="__tabbed_13_3" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">C++</label><label for="__tabbed_13_2">C#</label><label for="__tabbed_13_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">contour_list_threshold_by_size</span><span class="w">  </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="n">ContourList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">       </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">contour_list_threshold_by_size</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="n">ContourList</span><span class="w">     </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="w">    </span><span class="kt">int</span><span class="w">             </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">contour_list_threshold_by_size</span> <span class="p">(</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>    <span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>    <span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>    <span class="n">num_classes</span>
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ContourList.html">ContourList</a></td>
+<td>contours</td>
+<td>Targeted threshold by size threshold.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>size_thres</td>
+<td>Specifies the size threshold input.<br><strong><code>[3]</code></strong> or <strong><code>[num_classes, 3]</code></strong>, the dtype of size_thres must be <a href="Enums.html#dtype">DTYPE_INT32</a>.<br>Each of the thres values of last axis is height_thres, width_thres and thres_cond.<br>The meaning of each value is as follows.<br><br>height_thres : Height threshold<br>width_thres : Width threshold<br>thres_cond :<br>Case thres_cond == 0,<br>Only Blob areas with height greater than height_thres OR width greater than width_thres are preserved.<br>Case thres_cond == 1,<br>Only BLOB areas with height greater than height_thres AND width greater than width_thres are preserved. If the model has a threshold set, it can also be used as the value returned by the <a href="Model.html#get_size_threshold">get_size_threshold()</a> method of the model object.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>num_classes</td>
+<td>Represents the total number of classes represented in the prediction map.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="contour_list_threshold_by_gray">contour_list_threshold_by_gray()</h3>
+<p>Filter the resulting area of the segmentation prediction map by the mean of Grayscale Value threshold.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:3"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><input id="__tabbed_14_3" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">C++</label><label for="__tabbed_14_2">C#</label><label for="__tabbed_14_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">contour_list_threshold_by_gray</span><span class="w">  </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="n">ContourList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">       </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">org_img</span><span class="p">,</span>
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">gray_thres</span><span class="p">,</span>
+</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">                 </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-39-6"><a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">contour_list_threshold_by_gray</span><span class="w"> </span><span class="p">(</span><span class="w">  </span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="n">ContourList</span><span class="w">     </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">org_img</span><span class="p">,</span>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="w">    </span><span class="kt">int</span><span class="w">             </span><span class="n">num_classes</span><span class="w"> </span>
+</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">contour_list_threshold_by_size</span> <span class="p">(</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a>    <span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a>    <span class="n">size_thres</span><span class="p">,</span>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a>    <span class="n">num_classes</span>
+</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ContourList.html">ContourList</a></td>
+<td>contours</td>
+<td>Targeted blobs by grayscale threshold.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>org_img</td>
+<td>Original Image Data<br><strong><code>[batch_size, img_heigth, img_width]</code></strong>.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>gray_thres</td>
+<td>Specifies the size threshold input.<strong><code>[num_classes, 2]</code></strong>, the dtype of size_thres must be <a href="Enums.html#dtype">DTYPE_INT32</a>.<br>Each of the thres values of last axis is max_thres, min_thresh<br>Only Blob areas with average grayscale value greater than min_thres AND less than max_thres are preserved.<br>If the model has a threshold set, it can also be used as the value returned by the <a href="Model.html#get_gray_threshold">get_gray_threshold()</a> method of the model object.</td>
+</tr>
+<tr>
+<td>int</td>
+<td>num_classes</td>
+<td>Represents the total number of classes represented in the prediction map.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_pred_map_from_contour_list">get_pred_map_from_contour_list()</h3>
+<p>Get the prediction map from the contour list.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="15:3"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio" /><input id="__tabbed_15_2" name="__tabbed_15" type="radio" /><input id="__tabbed_15_3" name="__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="__tabbed_15_1">C++</label><label for="__tabbed_15_2">C#</label><label for="__tabbed_15_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">get_pred_map_from_contour_list</span><span class="w">  </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ContourList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">     </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-42-3"><a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">              </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-42-4"><a id="__codelineno-42-4" name="__codelineno-42-4" href="#__codelineno-42-4"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">get_contour_list_from_pred_map</span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">    </span><span class="n">ContourList</span><span class="w">     </span><span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-43-3"><a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-43-4"><a id="__codelineno-43-4" name="__codelineno-43-4" href="#__codelineno-43-4"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">get_contour_list_from_pred_map</span> <span class="p">(</span>
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a>    <span class="n">contours</span><span class="p">,</span>
+</span><span id="__span-44-3"><a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a>    <span class="n">pred_map</span><span class="p">,</span>
+</span><span id="__span-44-4"><a id="__codelineno-44-4" name="__codelineno-44-4" href="#__codelineno-44-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ContourList.html">ContourList</a></td>
+<td>contours</td>
+<td>Targeted blobs to get prediction map.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>pred_map</td>
+<td>The result prediction map of given contour list.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="convert_to_colormap">convert_to_colormap()</h3>
+<p>The input image is output by applying a color map.<br />
+<code>input_images</code> must be an NDbuffer object that is a single image of a 3D shape or multiple images of a 4D shape.<br />
+In the current version, only 1 or 3 channel images of <a href="Enums.html#dtype">DTYPE_UINT8</a> type can be input.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="16:3"><input checked="checked" id="__tabbed_16_1" name="__tabbed_16" type="radio" /><input id="__tabbed_16_2" name="__tabbed_16" type="radio" /><input id="__tabbed_16_3" name="__tabbed_16" type="radio" /><div class="tabbed-labels"><label for="__tabbed_16_1">C++</label><label for="__tabbed_16_2">C#</label><label for="__tabbed_16_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">convert_to_colormap</span><span class="w"> </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">input_images</span><span class="p">,</span>
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">output_images</span><span class="w"> </span>
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">convert_to_colormap</span><span class="w"> </span><span class="p">(</span><span class="w"> </span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">input_images</span><span class="p">,</span>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">output_images</span><span class="w"> </span>
+</span><span id="__span-46-4"><a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a><span class="p">)</span><span class="w">       </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">convert_to_colormap</span> <span class="p">(</span>
+</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a>    <span class="n">input_images</span><span class="p">,</span>
+</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a>    <span class="n">output_images</span>
+</span><span id="__span-47-4"><a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="merge_patched_cam_to_original_shape">merge_patched_cam_to_original_shape()</h3>
+<p>After executing the <a href="Executor.html#execute">execute</a> method on the patched classification Model, you need to merge the patches back to the original shape to create a more easily manageable merged image.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="17:3"><input checked="checked" id="__tabbed_17_1" name="__tabbed_17" type="radio" /><input id="__tabbed_17_2" name="__tabbed_17" type="radio" /><input id="__tabbed_17_3" name="__tabbed_17" type="radio" /><div class="tabbed-labels"><label for="__tabbed_17_1">C++</label><label for="__tabbed_17_2">C#</label><label for="__tabbed_17_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="n">NRT</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">merge_patched_cam_to_original_shape</span><span class="w"> </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">patches_feature</span><span class="p">,</span>
+</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">output_pred</span><span class="p">,</span>
+</span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">patch_info</span><span class="p">,</span>
+</span><span id="__span-48-5"><a id="__codelineno-48-5" name="__codelineno-48-5" href="#__codelineno-48-5"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">      </span><span class="n">cam_list</span>
+</span><span id="__span-48-6"><a id="__codelineno-48-6" name="__codelineno-48-6" href="#__codelineno-48-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">merged_patched_cam_to_original_shape</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">patches_feature</span><span class="p">,</span>
+</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">output_pred</span><span class="p">,</span>
+</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">        </span><span class="n">patch_info</span><span class="p">,</span>
+</span><span id="__span-49-5"><a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w">    </span><span class="n">cam_list</span>
+</span><span id="__span-49-6"><a id="__codelineno-49-6" name="__codelineno-49-6" href="#__codelineno-49-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">merged_patched_cam_to_original_shape</span> <span class="p">(</span>
+</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>    <span class="n">patches_feature</span><span class="p">,</span>
+</span><span id="__span-50-3"><a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>    <span class="n">output_pred</span><span class="p">,</span>
+</span><span id="__span-50-4"><a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a>    <span class="n">patch_info</span><span class="p">,</span>
+</span><span id="__span-50-5"><a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a>    <span class="n">cam_list</span>
+</span><span id="__span-50-6"><a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>patches_feature</td>
+<td>This NDBuffer containes information to create CAM image. You should use Model::<a href="Enums.html#modelioflag">MODELIO_OUT_CAM</a> with a patched classification model to obtain this variable.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>output_pred</td>
+<td>NDBuffer containing the predictions for each patch.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>patch_info</td>
+<td>Contains information about each patch.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html#ndbufferlist">NDBufferList</a></td>
+<td>cam_list</td>
+<td>After running this function, this variable will hold the CAM list.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="18:1"><input checked="checked" id="__tabbed_18_1" name="__tabbed_18" type="radio" /><div class="tabbed-labels"><label for="__tabbed_18_1">C++</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBufferList</span><span class="w"> </span><span class="n">cam_list</span><span class="p">;</span>
+</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBufferList</span><span class="w"> </span><span class="n">outputs</span><span class="p">;</span>
+</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">thresholded_pred</span><span class="p">;</span>
+</span><span id="__span-51-4"><a id="__codelineno-51-4" name="__codelineno-51-4" href="#__codelineno-51-4"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">image_patch_buff</span><span class="p">;</span>
+</span><span id="__span-51-5"><a id="__codelineno-51-5" name="__codelineno-51-5" href="#__codelineno-51-5"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">patch_info</span><span class="p">;</span>
+</span><span id="__span-51-6"><a id="__codelineno-51-6" name="__codelineno-51-6" href="#__codelineno-51-6"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">bbox_res</span><span class="p">;</span>
+</span><span id="__span-51-7"><a id="__codelineno-51-7" name="__codelineno-51-7" href="#__codelineno-51-7"></a>
+</span><span id="__span-51-8"><a id="__codelineno-51-8" name="__codelineno-51-8" href="#__codelineno-51-8"></a><span class="n">nrt</span><span class="o">::</span><span class="n">extract_patches_to_target_shape</span><span class="p">(</span><span class="n">image_buff</span><span class="p">,</span><span class="w"> </span><span class="n">input_image_shape</span><span class="p">,</span><span class="w"> </span><span class="n">image_patch_buff</span><span class="p">,</span><span class="w"> </span><span class="n">patch_info</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">get_model_type</span><span class="p">(),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-51-9"><a id="__codelineno-51-9" name="__codelineno-51-9" href="#__codelineno-51-9"></a>
+</span><span id="__span-51-10"><a id="__codelineno-51-10" name="__codelineno-51-10" href="#__codelineno-51-10"></a><span class="n">executor</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="n">image_patch_buff</span><span class="p">,</span><span class="w"> </span><span class="n">outputs</span><span class="p">);</span>
+</span><span id="__span-51-11"><a id="__codelineno-51-11" name="__codelineno-51-11" href="#__codelineno-51-11"></a>
+</span><span id="__span-51-12"><a id="__codelineno-51-12" name="__codelineno-51-12" href="#__codelineno-51-12"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">output_prob</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">outputs</span><span class="p">.</span><span class="n">get_at</span><span class="p">(</span><span class="n">prob_idx</span><span class="p">);</span>
+</span><span id="__span-51-13"><a id="__codelineno-51-13" name="__codelineno-51-13" href="#__codelineno-51-13"></a><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="n">prob_thres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">model</span><span class="p">.</span><span class="n">get_prob_threshold</span><span class="p">();</span>
+</span><span id="__span-51-14"><a id="__codelineno-51-14" name="__codelineno-51-14" href="#__codelineno-51-14"></a><span class="n">nrt</span><span class="o">::</span><span class="n">prob_map_threshold</span><span class="p">(</span><span class="n">output_prob</span><span class="p">,</span><span class="w"> </span><span class="n">prob_thres</span><span class="p">,</span><span class="w"> </span><span class="n">thresholded_pred</span><span class="p">);</span>
+</span><span id="__span-51-15"><a id="__codelineno-51-15" name="__codelineno-51-15" href="#__codelineno-51-15"></a>
+</span><span id="__span-51-16"><a id="__codelineno-51-16" name="__codelineno-51-16" href="#__codelineno-51-16"></a><span class="hll"><span class="n">nrt</span><span class="o">::</span><span class="n">merge_patched_cam_to_original_shape</span><span class="p">(</span><span class="n">outputs</span><span class="p">.</span><span class="n">get_at</span><span class="p">(</span><span class="n">cam_idx</span><span class="p">),</span><span class="w"> </span><span class="n">thresholded_pred</span><span class="p">,</span><span class="w"> </span><span class="n">patch_info</span><span class="p">,</span><span class="w"> </span><span class="n">cam_list</span><span class="p">);</span>
+</span></span><span id="__span-51-17"><a id="__codelineno-51-17" name="__codelineno-51-17" href="#__codelineno-51-17"></a>
+</span><span id="__span-51-18"><a id="__codelineno-51-18" name="__codelineno-51-18" href="#__codelineno-51-18"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">cur_imgs</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-51-19"><a id="__codelineno-51-19" name="__codelineno-51-19" href="#__codelineno-51-19"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">cam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cam_list</span><span class="p">.</span><span class="n">get_at</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+</span><span id="__span-51-20"><a id="__codelineno-51-20" name="__codelineno-51-20" href="#__codelineno-51-20"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">cam_shape</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="n">get_shape</span><span class="p">();</span>
+</span><span id="__span-51-21"><a id="__codelineno-51-21" name="__codelineno-51-21" href="#__codelineno-51-21"></a><span class="w">    </span><span class="n">cv</span><span class="o">::</span><span class="n">Mat</span><span class="w"> </span><span class="nf">cam_mat</span><span class="p">(</span><span class="n">cam_shape</span><span class="p">.</span><span class="n">dims</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">cam_shape</span><span class="p">.</span><span class="n">dims</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">CV_8UC3</span><span class="p">,</span><span class="w"> </span><span class="n">cam</span><span class="p">.</span><span class="n">get_data_ptr</span><span class="p">());</span>
+</span><span id="__span-51-22"><a id="__codelineno-51-22" name="__codelineno-51-22" href="#__codelineno-51-22"></a><span class="w">    </span><span class="n">cv</span><span class="o">::</span><span class="n">Rect</span><span class="w"> </span><span class="nf">roi</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">cur_imgs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="n">cur_imgs</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">rows</span><span class="p">);</span>
+</span><span id="__span-51-23"><a id="__codelineno-51-23" name="__codelineno-51-23" href="#__codelineno-51-23"></a><span class="w">    </span><span class="n">cv</span><span class="o">::</span><span class="n">Mat</span><span class="w"> </span><span class="n">added_image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cur_imgs</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.6</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">cam_mat</span><span class="p">(</span><span class="n">roi</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+</span><span id="__span-51-24"><a id="__codelineno-51-24" name="__codelineno-51-24" href="#__codelineno-51-24"></a><span class="w">    </span><span class="n">cv</span><span class="o">::</span><span class="n">imshow</span><span class="p">(</span><span class="s">&quot;cam&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">added_image</span><span class="p">);</span>
+</span><span id="__span-51-25"><a id="__codelineno-51-25" name="__codelineno-51-25" href="#__codelineno-51-25"></a><span class="w">    </span><span class="n">cv</span><span class="o">::</span><span class="n">waitKey</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-51-26"><a id="__codelineno-51-26" name="__codelineno-51-26" href="#__codelineno-51-26"></a><span class="p">}</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<p></br></p>
+<h3 id="merge_patched_res_to_bboxes">merge_patched_res_to_bboxes()</h3>
+<p>After executing the <a href="Executor.html#execute">execute</a> method on the Patched Classification Model, you need to merge the CAM images of the patches back to the original shape to create a more easily manageable merged image.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="19:3"><input checked="checked" id="__tabbed_19_1" name="__tabbed_19" type="radio" /><input id="__tabbed_19_2" name="__tabbed_19" type="radio" /><input id="__tabbed_19_3" name="__tabbed_19" type="radio" /><div class="tabbed-labels"><label for="__tabbed_19_1">C++</label><label for="__tabbed_19_2">C#</label><label for="__tabbed_19_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">merge_patched_res_to_bboxes</span><span class="w"> </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-52-2"><a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">output_pred</span><span class="p">,</span>
+</span><span id="__span-52-3"><a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">    </span><span class="n">patch_info</span><span class="p">,</span>
+</span><span id="__span-52-4"><a id="__codelineno-52-4" name="__codelineno-52-4" href="#__codelineno-52-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">          </span><span class="n">bbox_res</span><span class="p">,</span>
+</span><span id="__span-52-5"><a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-53-1"><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">merge_patched_res_to_bboxes</span><span class="w"> </span><span class="p">(</span>
+</span><span id="__span-53-2"><a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">output_pred</span><span class="p">,</span>
+</span><span id="__span-53-3"><a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">patch_info</span><span class="p">,</span>
+</span><span id="__span-53-4"><a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">    </span><span class="n">bbox_res</span>
+</span><span id="__span-53-5"><a id="__codelineno-53-5" name="__codelineno-53-5" href="#__codelineno-53-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-54-1"><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">merge_patched_res_to_bboxes</span> <span class="p">(</span>
+</span><span id="__span-54-2"><a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>    <span class="n">output_pred</span><span class="p">,</span>
+</span><span id="__span-54-3"><a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a>    <span class="n">patch_info</span><span class="p">,</span>
+</span><span id="__span-54-4"><a id="__codelineno-54-4" name="__codelineno-54-4" href="#__codelineno-54-4"></a>    <span class="n">bbox_res</span>
+</span><span id="__span-54-5"><a id="__codelineno-54-5" name="__codelineno-54-5" href="#__codelineno-54-5"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>output_pred</td>
+<td>NDBuffer containing the predictions for each patch.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>patch_info</td>
+<td>Contains information about each patch.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>bbox_res</td>
+<td>After running this function, this variable will hold the bbox_res <strong><code>[batch_idx, class, top_y, left_x, height, width]</code></strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_last_error_msg">get_last_error_msg()</h3>
+<p>Perform prediction through executor.<br />
+If the recent NRT API call fails and returns an error status, the string for the cause of the error is returned.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="20:3"><input checked="checked" id="__tabbed_20_1" name="__tabbed_20" type="radio" /><input id="__tabbed_20_2" name="__tabbed_20" type="radio" /><input id="__tabbed_20_3" name="__tabbed_20" type="radio" /><div class="tabbed-labels"><label for="__tabbed_20_1">C++</label><label for="__tabbed_20_2">C#</label><label for="__tabbed_20_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-55-1"><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">get_last_error_msg</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">get_last_error_msg</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-57-1"><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">get_last_error_msg</span> <span class="p">(</span>  <span class="p">)</span> 
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>char*</td>
+<td>Latest thrown message during execution on <a href="Executor.html">Executor</a>.</td>
+</tr>
+</tbody>
+</table>
+<p></br></p>
+<h3 id="get_version_str">get_version_str()</h3>
+<p>Returns the current version of NRT in use.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="21:3"><input checked="checked" id="__tabbed_21_1" name="__tabbed_21" type="radio" /><input id="__tabbed_21_2" name="__tabbed_21" type="radio" /><input id="__tabbed_21_3" name="__tabbed_21" type="radio" /><div class="tabbed-labels"><label for="__tabbed_21_1">C++</label><label for="__tabbed_21_2">C#</label><label for="__tabbed_21_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-c++ highlight"><pre><span></span><code><span id="__span-58-1"><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">get_version_str</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span><span class="w">  </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">get_version_str</span><span class="w"> </span><span class="p">(</span><span class="w">  </span><span class="p">)</span><span class="w">  </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">get_version_str</span> <span class="p">(</span>  <span class="p">)</span>    
+</span></code></pre></div>
+<p><strong>Returns</strong></p>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>char*</td>
+<td>The current version of NRT in use.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="match_with_template">match_with_template()</h3>
+<p>Matching the OCR output with the TextRule set in the <a href="Model.html">Model</a>. 
+These results can generate a string with an order index and define correctness based on the predicted characters under set conditions.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="22:3"><input checked="checked" id="__tabbed_22_1" name="__tabbed_22" type="radio" /><input id="__tabbed_22_2" name="__tabbed_22" type="radio" /><input id="__tabbed_22_3" name="__tabbed_22" type="radio" /><div class="tabbed-labels"><label for="__tabbed_22_1">C++</label><label for="__tabbed_22_2">C#</label><label for="__tabbed_22_3">Python</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">match_with_template</span><span class="w"> </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-61-2"><a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w"> </span><span class="o">&amp;</span><span class="w">                      </span><span class="n">matched_results</span><span class="p">,</span>
+</span><span id="__span-61-3"><a id="__codelineno-61-3" name="__codelineno-61-3" href="#__codelineno-61-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">NDBuffer</span><span class="o">&amp;</span><span class="w">                     </span><span class="n">image_sizes</span><span class="p">,</span>
+</span><span id="__span-61-4"><a id="__codelineno-61-4" name="__codelineno-61-4" href="#__codelineno-61-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">NDBuffer</span><span class="w"> </span><span class="o">&amp;</span><span class="w">               </span><span class="n">predicted_bboxes</span><span class="p">,</span>
+</span><span id="__span-61-5"><a id="__codelineno-61-5" name="__codelineno-61-5" href="#__codelineno-61-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">nrt</span><span class="o">::</span><span class="n">Model</span><span class="w"> </span><span class="o">&amp;</span><span class="w">                  </span><span class="n">model</span>
+</span><span id="__span-61-6"><a id="__codelineno-61-6" name="__codelineno-61-6" href="#__codelineno-61-6"></a><span class="p">)</span><span class="w">       </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-csharp highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="k">static</span><span class="w"> </span><span class="n">Status</span><span class="w"> </span><span class="n">nrt</span><span class="p">.</span><span class="n">nrt</span><span class="p">.</span><span class="n">match_with_template</span><span class="w">   </span><span class="p">(</span><span class="w">   </span>
+</span><span id="__span-62-2"><a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a><span class="w">    </span><span class="n">NDBufferList</span><span class="w">                        </span><span class="n">matched_results</span><span class="p">,</span>
+</span><span id="__span-62-3"><a id="__codelineno-62-3" name="__codelineno-62-3" href="#__codelineno-62-3"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">                            </span><span class="n">image_sizes</span><span class="p">,</span>
+</span><span id="__span-62-4"><a id="__codelineno-62-4" name="__codelineno-62-4" href="#__codelineno-62-4"></a><span class="w">    </span><span class="n">NDBuffer</span><span class="w">                            </span><span class="n">predicted_bboxes</span><span class="p">,</span>
+</span><span id="__span-62-5"><a id="__codelineno-62-5" name="__codelineno-62-5" href="#__codelineno-62-5"></a><span class="w">    </span><span class="n">Model</span><span class="w">                               </span><span class="n">model</span>
+</span><span id="__span-62-6"><a id="__codelineno-62-6" name="__codelineno-62-6" href="#__codelineno-62-6"></a><span class="p">)</span><span class="w">   </span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="n">nrt</span><span class="o">.</span><span class="n">match_with_template</span> <span class="p">(</span>
+</span><span id="__span-63-2"><a id="__codelineno-63-2" name="__codelineno-63-2" href="#__codelineno-63-2"></a>    <span class="n">matched_results</span><span class="p">,</span>
+</span><span id="__span-63-3"><a id="__codelineno-63-3" name="__codelineno-63-3" href="#__codelineno-63-3"></a>    <span class="n">image_sizes</span><span class="p">,</span>
+</span><span id="__span-63-4"><a id="__codelineno-63-4" name="__codelineno-63-4" href="#__codelineno-63-4"></a>    <span class="n">predicted_bboxes</span><span class="p">,</span>
+</span><span id="__span-63-5"><a id="__codelineno-63-5" name="__codelineno-63-5" href="#__codelineno-63-5"></a>    <span class="n">model</span>
+</span><span id="__span-63-6"><a id="__codelineno-63-6" name="__codelineno-63-6" href="#__codelineno-63-6"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>name</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="NDBuffer.html#ndbufferlist">NDBufferList</a></td>
+<td>matched_results</td>
+<td>This is a data structure used for storing result data that has been processed by the TextRule. Each element in the NDBufferList is an NDBuffer, which has the shape of (n, 9), where n represents the number of boxes defined in the TextRule. <br><br>The eight values in the second dimension are :<br>0. Batch index (if four - dimensional batch image shape <strong><code>[n, height, width, channel]</code></strong>) for the input image_buff<br> 1. The index of the class that the detected object belongs to. This information is crucial for classification tasks. <br> 2. Center Y-coordinate of the center of the bounding box. <br>3. Center X-coordinate of the center of the bounding box. <br>4. Height of detection area rectangle. <br>5. Width of detection area rectangle.<br> 6. The order index in which the boxes were generated or processed. <br>7. Indicate whether certain conditions have been met for each detected box <br>8. The index refers to a list of selected bboxes from the original bbox list.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>image_sizes</td>
+<td>The sizes of the images must correspond to the batch index used during inference. The dimensions are given in the order of (width, height). If you're using this function in C++, you can represent the sizes using the type <code>vector&lt;pair&lt;int, int&gt;&gt;</code>.</td>
+</tr>
+<tr>
+<td><a href="NDBuffer.html">NDBuffer</a></td>
+<td>predicted_bboxes</td>
+<td>The result of the Executor has a shape of (n, 6). Here, 'n' is the number of samples, and '6' is the number of features for each sample.</td>
+</tr>
+<tr>
+<td><a href="Model.html">Model</a></td>
+<td>model</td>
+<td>The model used in the Executor for inference.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns</strong></p>
+<table>
+<thead>
+<tr>
+<th>type</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Enums.html#status">Status</a></td>
+<td>Indicates whether the function ran correctly.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["content.code.copy", "navigation.indexes"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

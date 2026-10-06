@@ -1,0 +1,28 @@
+var classrg_1_1_gpu_device =
+[
+    [ "Self", "classrg_1_1_gpu_device.html#aade9299d49a22318a3cf030dae1820f1", null ],
+    [ "GpuDevice", "classrg_1_1_gpu_device.html#a41b713703db991e4bb9f3e47bfb8fc44", null ],
+    [ "~GpuDevice", "classrg_1_1_gpu_device.html#a42eb7e1dade1520aaf53005bbf188044", null ],
+    [ "getId", "classrg_1_1_gpu_device.html#a590aa4daf5a2c1065ad6b885be4929df", null ],
+    [ "major", "classrg_1_1_gpu_device.html#a921ee5fec19c4f71671905f7b07d6e0c", null ],
+    [ "maxGridSize", "classrg_1_1_gpu_device.html#a124bb0d9c31ac7cf932bfe3edbfbffa1", null ],
+    [ "maxTexture1D", "classrg_1_1_gpu_device.html#a68586e865f670eeed9364bb54c2722a6", null ],
+    [ "maxTexture2D", "classrg_1_1_gpu_device.html#aed76230a6d292e449edc73e3470872c1", null ],
+    [ "maxTexture3D", "classrg_1_1_gpu_device.html#ac304c193bbc366016dd5e3fdf6371964", null ],
+    [ "maxThreadsDim", "classrg_1_1_gpu_device.html#aa7b7647d828f3678a1fffb3439677273", null ],
+    [ "maxThreadsPerBlock", "classrg_1_1_gpu_device.html#a61a2eaeb8c19d6a8fdec518178f229c5", null ],
+    [ "memPitch", "classrg_1_1_gpu_device.html#ace4bd84527de46411813ddb78a9d9c9d", null ],
+    [ "minor", "classrg_1_1_gpu_device.html#a53bde01e39513fbfd42c5490ffa48ff9", null ],
+    [ "multiProcessorCount", "classrg_1_1_gpu_device.html#aa4380a50f2e9885273471f33439fe07d", null ],
+    [ "operator!=", "classrg_1_1_gpu_device.html#ac31a89383d2c78a66c432fb179e9772e", null ],
+    [ "operator==", "classrg_1_1_gpu_device.html#a4c1b23e05ea044819b57b52720ec8587", null ],
+    [ "regsPerBlock", "classrg_1_1_gpu_device.html#aecd989e9ab75014e52459dbd98560caa", null ],
+    [ "rgClassNameMacro", "classrg_1_1_gpu_device.html#af71886ca9970d0d7c5651ca78ce07640", null ],
+    [ "sharedMemPerBlock", "classrg_1_1_gpu_device.html#a0877cb4b97790c3d8da1256d6418528e", null ],
+    [ "textureAlignment", "classrg_1_1_gpu_device.html#a6f115f52b86ebe5605bfa1000fb528ce", null ],
+    [ "texturePitchAlignment", "classrg_1_1_gpu_device.html#aca26c5fef84c661e75f75336b0caee6d", null ],
+    [ "totalConstMem", "classrg_1_1_gpu_device.html#adc72e0cda000d85a0459288397513ca6", null ],
+    [ "totalGlobalMemInBytes", "classrg_1_1_gpu_device.html#ac5c782c34a3682e7c4ce45738eff8651", null ],
+    [ "totalGlobalMemInMB", "classrg_1_1_gpu_device.html#ab7b2fbff0b4fca21ce7c56cc7a4442b6", null ],
+    [ "warpSize", "classrg_1_1_gpu_device.html#a4fd73fc4226efd6c6e73264035f7ac41", null ]
+];

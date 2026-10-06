@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['g_0',['g',['../structrg_1_1rgb.html#aa7ab54fba785209cc9fc8f6c590ddcdf',1,'rg::rgb::g'],['../structrg_1_1rgba.html#a2e074f8a0733715d50993bcb7fb66a20',1,'rg::rgba::g']]],
+  ['gamma_1',['gamma',['../structrg_1_1_snake_active_contour_1_1_param.html#a46f4681629c74b1f69afb79f2c61483f',1,'rg::SnakeActiveContour::Param']]],
+  ['gantryangle_2',['GantryAngle',['../structrg_1_1rad_1_1_geometry_parameter.html#a5b3ef840fdd74b9725a109784baf7da4',1,'rg::rad::GeometryParameter']]],
+  ['generation_3',['Generation',['../structrg_1_1_pipeline_progress_preview_snapshot.html#a568aedf081977e1647da3a6fe964545f',1,'rg::PipelineProgressPreviewSnapshot::Generation'],['../structrg_1_1pipelineui_1_1_d2_d_thumbnail_request.html#ad0f1ce2897216e989781372c53622963',1,'rg::pipelineui::D2DThumbnailRequest::Generation'],['../structrg_1_1pipelineui_1_1_d2_d_thumbnail_request_batch.html#a02f595344d6594efdcfb48e93a3834ed',1,'rg::pipelineui::D2DThumbnailRequestBatch::Generation']]],
+  ['geometry_4',['geometry',['../structrg_1_1_pipeline_graphic_item.html#a90c2766c66ef49b4fc7f3f564a905ce3',1,'rg::PipelineGraphicItem']]],
+  ['geometrytype_5',['GeometryType',['../classrg_1_1rad_1_1_tomosynthesis_geometry_parameter.html#a616c062413927e177bb93d626443667e',1,'rg::rad::TomosynthesisGeometryParameter']]],
+  ['getposition_6',['getPosition',['../classrg_1_1viz_1_1_annotation_binder.html#a7491d9c160e3f7f1cd1b6f9fd62dab29',1,'rg::viz::AnnotationBinder']]],
+  ['globaldispprop_7',['GlobalDispProp',['../namespacerg_1_1viz.html#ae94467539762b21d9e449f09f68fcafc',1,'rg::viz']]],
+  ['grade_8',['grade',['../structrg_1_1rad_1_1_helical_validation_report.html#a955ec89476f732fd093aff31e9b4821e',1,'rg::rad::HelicalValidationReport']]],
+  ['gradpercentile_9',['gradPercentile',['../structrg_1_1_roi_selector_parameter.html#a8b17e5d02478bf9b572f4705c9de3394',1,'rg::RoiSelectorParameter']]],
+  ['graphic_10',['Graphic',['../classrg_1_1viz_1_1_point_pick_result.html#a4d2d18c1f1b573164b9e054e2a9cabd9',1,'rg::viz::PointPickResult']]],
+  ['graphiccreatedevent_11',['GraphicCreatedEvent',['../classrg_1_1viz_1_1_interactor_style_create_graphic.html#a2f9da46a45e209dc213d934d01011ea4',1,'rg::viz::InteractorStyleCreateGraphic']]],
+  ['graphiccreationcancelledevent_12',['GraphicCreationCancelledEvent',['../classrg_1_1viz_1_1_interactor_style_create_graphic.html#ad131423d8d50e6e37d0ab4eb01199b5d',1,'rg::viz::InteractorStyleCreateGraphic']]],
+  ['graphics_13',['Graphics',['../classrg_1_1viz_1_1_area_pick_result.html#ac392d8c1380d6dc048f1a7d25a480527',1,'rg::viz::AreaPickResult']]],
+  ['graphicselectedevent_14',['GraphicSelectedEvent',['../classrg_1_1viz_1_1_interactor_style_manipulator.html#ad637218e8bd39b51f7c64814a0d368ab',1,'rg::viz::InteractorStyleManipulator']]],
+  ['graphicunselectedevent_15',['GraphicUnselectedEvent',['../classrg_1_1viz_1_1_interactor_style_manipulator.html#a039952afa09ef512a3836812b9af819c',1,'rg::viz::InteractorStyleManipulator']]],
+  ['graphindex_16',['GraphIndex',['../structrg_1_1_pipeline_progress_snapshot.html#ae7b88ef173beec1ba8e32fa106acec4f',1,'rg::PipelineProgressSnapshot']]],
+  ['gridcolor_17',['GridColor',['../classrg_1_1viz_1_1_ruler_property.html#a26ae63b92b4091bf53d9d5d683816ae4',1,'rg::viz::RulerProperty']]],
+  ['gridspacing_18',['GridSpacing',['../structrg_1_1viz_1_1_graphic_manipulator_snap_policy.html#a9d85e8658f55b13c32700387e89b373b',1,'rg::viz::GraphicManipulatorSnapPolicy::GridSpacing'],['../structrg_1_1viz_1_1_create_snap_options.html#a243dc418d379bdc79ef82051cd90ceeb',1,'rg::viz::CreateSnapOptions::GridSpacing'],['../structrg_1_1viz_1_1_manipulator_snap_options.html#a770f1b938b7b209ddb58c8768f4d1a4f',1,'rg::viz::ManipulatorSnapOptions::GridSpacing']]],
+  ['groupiconbrush_19',['GroupIconBrush',['../structrg_1_1pipelineui_1_1_d2_d_parameter_grid_theme.html#ae431cd0ad6ef6ef9bc27f1368a899cad',1,'rg::pipelineui::D2DParameterGridTheme']]]
+];

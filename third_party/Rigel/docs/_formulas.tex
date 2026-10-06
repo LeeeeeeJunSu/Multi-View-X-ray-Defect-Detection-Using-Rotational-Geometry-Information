@@ -1,0 +1,135 @@
+\documentclass{article}
+\usepackage{iftex}
+\usepackage{ifthen}
+\usepackage{epsfig}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\ifPDFTeX
+\usepackage{newunicodechar}
+  \makeatletter
+    \def\doxynewunicodechar#1#2{%
+    \@tempswafalse
+    \edef\nuc@tempa{\detokenize{#1}}%
+    \if\relax\nuc@tempa\relax
+      \nuc@emptyargerr
+    \else
+      \edef\@tempb{\expandafter\@car\nuc@tempa\@nil}%
+      \nuc@check
+      \if@tempswa
+        \@namedef{u8:\nuc@tempa}{#2}%
+      \fi
+    \fi
+  }
+  \makeatother
+  \doxynewunicodechar{⁻}{${}^{-}$}% Superscript minus
+  \doxynewunicodechar{²}{${}^{2}$}% Superscript two
+  \doxynewunicodechar{³}{${}^{3}$}% Superscript three
+
+\fi
+\pagestyle{empty}
+\begin{document}
+$ I $
+\pagebreak
+
+$ I = PSF \otimes O $
+\pagebreak
+
+$ O $
+\pagebreak
+
+\[ O^{(k+1)} = O^{(k)} + \alpha \, (I - PSF \otimes O^{(k)}), \quad O^{(0)} = I \]
+\pagebreak
+
+$ \mathbf{n} = \mathbf{detVecU} \times \mathbf{detVecV} $
+\pagebreak
+
+$ \min_f \|W^{1/2}(Rf-p)\|^2 + \alpha\,\mathrm{TV}(f) $
+\pagebreak
+
+$ W=\mathrm{diag}(e^{-p}) $
+\pagebreak
+
+$ \alpha_{eff}=\alpha\times
+   f_{max}\times\bar d $
+\pagebreak
+
+$ \bar d $
+\pagebreak
+
+$ \kappa_{final}=\alpha f_{max}/(2\beta) $
+\pagebreak
+
+$ \beta_k=\beta\cdot\bar d\cdot k/k_{max} $
+\pagebreak
+
+$ \min\|Xf-g\|^2\ \text{s.t.}\ \|f\|_{TV}\le t_0,\ f\ge 0 $
+\pagebreak
+
+$ t_{FDK} $
+\pagebreak
+
+$ t_0 = t\_frac \times t_{FDK} $
+\pagebreak
+
+$ x \leftarrow [\, x - (M\,B[w(l-p)] + \beta\,\nabla R) / (M\,B[w L] + \beta\,\text{denom}R) \,]_+ $
+\pagebreak
+
+$ w = e^{-p} $
+\pagebreak
+
+$ x \leftarrow [\, x + (M\,B[\dot h] - \beta\,\nabla R) / (M\,B[c L] + \beta\,\text{denom}R) \,]_+ $
+\pagebreak
+
+$ \dot h = (1 - y/\bar y)\,b\,e^{-l},\; c = [(y-r)]_+^2/y $
+\pagebreak
+
+$ R = \tfrac12 \Delta^2 $
+\pagebreak
+
+$ |\Delta| \le \delta $
+\pagebreak
+
+$ \lambda_{eff} = \lambda \times f_{max}(\text{reg}) \times \text{denMean} $
+\pagebreak
+
+$ |\Delta\mu| $
+\pagebreak
+
+$ 1/(0.1\,m_w) \approx 50 $
+\pagebreak
+
+$ M\,B[wL] $
+\pagebreak
+
+$ M\,B[cL] $
+\pagebreak
+
+$ \lambda_{eff} $
+\pagebreak
+
+$ Ax=b $
+\pagebreak
+
+$ B_{[n]} $
+\pagebreak
+
+\[ x_j \leftarrow \Big[\, x_j + \lambda_n \sum_{i\in B_{[n]}} \frac{a_{ij}}{\sum_{i'\in B_{[n]}} a_{i'j}}
+     \cdot \frac{b_i - A^i x}{a_{i+}} \,\Big]_+ \]
+\pagebreak
+
+$ a_{i+} $
+\pagebreak
+
+$ \sum_{i'\in B_{[n]}} a_{i'j} $
+\pagebreak
+
+$ B[1] $
+\pagebreak
+
+$ \lambda_n $
+\pagebreak
+
+$ \lambda_n = \lambda_0 / (1 + \delta\,\text{iter}) $
+\pagebreak
+
+\end{document}

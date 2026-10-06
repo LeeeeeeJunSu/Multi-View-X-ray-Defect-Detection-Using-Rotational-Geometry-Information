@@ -1,0 +1,21 @@
+{
+  "model_path": "../models/method1/anomaly.nrpd",
+  "output_directory": "../results/method1",
+  "neuro_device": 0,
+  "rigel_device": 0,
+  "rigel_gpu": true,
+  "input_channels": 3,
+  "input_min": 0,
+  "input_max": 65535,
+  "volume_threshold": 0.6,
+  "anomaly_score_max": 100,
+  "weight_cam_by_score": true,
+  "detector": { "size": [512, 512], "pixel_pitch_mm": [0.2, 0.2] },
+  "volume": { "size": [128, 128, 128], "spacing_mm": [0.2, 0.2, 0.2], "center_mm": [0, 0, 0] },
+  "geometry": { "sod_mm": 500, "sdd_mm": 1000 },
+  "views": [
+    { "image": "../data/view_0000.tiff", "gantry_angle_deg": [0, 0, 0] },
+    { "image": "../data/view_0001.tiff", "gantry_angle_deg": [0, 0, 45] },
+    { "image": "../data/view_0002.tiff", "gantry_angle_deg": [0, 0, 90] }
+  ]
+}
