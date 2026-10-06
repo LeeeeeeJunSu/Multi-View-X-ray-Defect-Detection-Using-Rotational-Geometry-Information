@@ -1,4 +1,5 @@
 #include "Config.h"
+#include "RuntimePaths.h"
 #include <cmath>
 #include <limits>
 #include <type_traits>
@@ -53,6 +54,7 @@ Config loadConfig(const rg::String& path, Method method, bool checkFiles)
     require(root.isObject(), L"Configuration must be a JSON object.");
     const rg::String parent = rg::FilePath::getEnclosingDirectory(rg::FilePath::getAbsolutePath(path));
     Config config;
+    config.executionMode = root.value(L"execution_mode", L"infer");
     config.modelPath = resolvePath(parent, root.value(L"model_path", L""));
     config.outputDirectory = resolvePath(parent, root.value(L"output_directory", L""));
     config.neuroDevice = root.value(L"neuro_device", 0);
@@ -103,6 +105,8 @@ Config loadConfig(const rg::String& path, Method method, bool checkFiles)
 
 void validateConfig(const Config& config, Method method, bool checkFiles)
 {
+    require(config.executionMode == L"infer" || config.executionMode == L"validate",
+            L"execution_mode must be infer or validate.");
     require(config.width > 0 && config.height > 0, L"Detector dimensions must be positive.");
     require(config.views.size() >= 2, L"Multi-view detection requires at least two views.");
     require(config.neuroDevice >= 0 && config.rigelDevice >= 0, L"Device indices must be nonnegative.");
@@ -136,10 +140,15 @@ void validateConfig(const Config& config, Method method, bool checkFiles)
     }
     const auto modelExtension = rg::makeLower(rg::FilePath::getFileExt(config.modelPath));
     require(modelExtension == L"nrpd" || modelExtension == L".nrpd", L"model_path must name an .nrpd file.");
-    if (checkFiles)
+    if (checkFiles && config.executionMode == L"infer")
     {
         require(rg::File::exists(config.modelPath), L"The user-trained .nrpd predictor file does not exist.");
         require(rg::File(config.modelPath).getSize() > 0, L"The .nrpd predictor file is empty.");
     }
+}
+
+rg::String defaultConfigPath(Method method)
+{
+    return inputPath(projectName(method), L"config.json");
 }
 } // namespace xray

@@ -4,20 +4,24 @@
 
 융합시스템심화종합설계 7조의 프로젝트로, 여러 회전각에서 촬영한 X-ray 영상과 촬영 기하정보를 함께 활용해 결함 검출 성능을 높이는 것을 목표로 한다. 단일 영상에서 구분하기 어려운 저대비·미세 결함과 노이즈를 다중 시점의 기하학적 일관성을 이용해 구분하고, 오탐 감소 효과를 비교한다.
 
-메소드 1·2는 사용자 학습 `.nrpd` 모델을 사용하는 C++ 실행 프로그램으로 구현한다. Rigel 5.0이 영상 처리와 촬영 기하·3D 통합을 담당하고, 뉴로클 NeuroR 5.0이 딥러닝 추론을 담당한다. 데이터 생성, 메소드 3·4, GT 기반 평가·시각화는 별도 단계다.
+볼륨 생성은 `00_volume_generation`에서 추후 구현한다. `01_data_generation`은 입력 RAW를 그대로 촬영하는 RigelSim GGEMS GPU Monte Carlo C++ 실행 프로그램이다. 메소드 1·2는 사용자 학습 `.nrpd` 모델을 사용하는 C++ 실행 프로그램으로 구현한다. Rigel 5.0이 영상 처리와 촬영 기하·3D 통합을 담당하고, 뉴로클 NeuroR 5.0이 딥러닝 추론을 담당한다. 메소드 3·4, GT 기반 평가·시각화는 별도 단계다.
 
 ## 프로젝트 구조
 
 ```text
 .
-├── 01_data_generation/         # 1. 데이터 생성
+├── 00_volume_generation/       # 0. 볼륨·결함·GT 생성 계획 (추후 구현)
+├── 01_data_generation/         # 1. 입력 볼륨의 X-ray 촬영
 ├── 02_method_1/                # 2. 메소드 1: Anomaly Detection
 ├── 03_method_2/                # 3. 메소드 2: Segmentation
 ├── 04_method_3/                # 4. 메소드 3: Multi-view X-ray R-CNN
 ├── 05_method_4/                # 5. 메소드 4: Mask R-CNN 확장
 ├── 06_analysis_visualization/  # 6. 결과 해석 및 시각화
 ├── common/                    # 메소드 1·2 공통 추론·기하 통합 코드
-├── models/                    # 사용자 학습 .nrpd 배치 위치
+├── input/                     # 프로젝트별 Config·RAW·영상·사용자 모델
+│   └── <projectname>/          # config.json, config.example.json 및 입력 자료
+├── output/                    # 프로젝트별 결과·로그·테스트 임시 자료
+│   └── <projectname>/          # 실행 결과 및 logs/
 ├── third_party/               # Rigel 및 NeuroR SDK
 ├── cmake/                     # SDK 참조 및 런타임 복사
 ├── tests/                     # 모델 없이 수행하는 처리 검증
@@ -31,24 +35,39 @@
 
 메소드 번호는 4주차 보고서의 검출 방법 순서에 맞춘다. 각 폴더는 해당 단계의 구현과 자료를 정리하기 위한 기본 구조다.
 
-## 메소드 1·2 실행
+모든 프로젝트의 입력은 `input/<projectname>/`, 출력은 `output/<projectname>/`에 둔다. `projectname`은 `00_volume_generation`부터 `06_analysis_visualization`까지 소스 폴더명과 같다. 소스 폴더에는 구현 코드와 가이드만 둔다. Config 안의 상대 경로는 해당 Config 폴더 기준이다. 예를 들어 `input/01_data_generation/config.json`의 입력은 `material_volume.raw`, 출력은 `../../output/01_data_generation`이다. 런타임 로그는 `output/<projectname>/logs/`에 저장한다. 빌드 산출물은 `Build/Debug`·`Build/Release`에서 관리한다.
 
-1. 사용자 학습 모델을 `models/method1/anomaly.nrpd`, `models/method2/segmentation.nrpd`에 배치한다.
-2. 각 메소드의 `config.example.json`을 `config.json`으로 복사하고 모델 경로·영상 경로·촬영 기하정보를 설정한다.
-3. Windows x64 및 Visual Studio C++ 환경에서 `tools/setup-tools-env.ps1`로 개발 도구를 자동 탐색한다.
-4. `tools/build-debug.ps1` 또는 `tools/build-release.ps1`로 빌드한다. 결과는 `Build/Debug` 또는 `Build/Release`에 생성된다.
-5. `tools/run-debug.ps1 -App Method1` 또는 `tools/run-release.ps1 -App Method2`로 실행한다.
+## VS Code에서 실행
 
-모델 출력 조건, 좌표계, 전처리, 결과 파일 설명은 [구현 및 실행 가이드](docs/implementation.md)를 참고한다. 예제 설정의 수치는 사용자의 촬영 조건으로 바꿔야 한다.
+VS Code의 실행 및 디버그에서 `DataGeneration Debug`, `Method1 Debug`, `Method2 Debug` 중 하나를 선택하고 F5를 누른다. 자동 빌드 후 **Args나 경로 입력 없이** 다음 고정 Config를 읽는다. 실행용 Config와 예제 입력은 이미 배치되어 있다.
 
-도구 탐색, 테스트, 정적 분석, VS Code 설정은 [개발 환경 및 워크플로우](docs/development.md)를 참고한다.
+| 프로젝트 | 고정 Config | 예제 기본 동작 |
+| --- | --- | --- |
+| DataGeneration | `input/01_data_generation/config.json` | 입력 RAW 하나의 2시점 GGEMS GPU 촬영 |
+| Method1 | `input/02_method_1/config.json` | 예제 영상·기하 설정 검증 |
+| Method2 | `input/03_method_2/config.json` | 예제 영상·기하 설정 검증 |
+
+실행 파일도 인자 없이 호출할 수 있다. CMake가 빌드 시 저장소 경로를 기록하므로 작업 디렉터리가 달라도 같은 Config를 읽는다. 경로·RAW 크기/타입/간격·촬영 조건·모델·전처리·실행 모드는 Config에서 변경한다. 상대 데이터 경로는 해당 Config 폴더 기준이다. 저장소를 이동하면 다시 빌드한다.
+
+데이터 생성의 `execution_mode`는 `generate`/`prepare`/`validate`, 메소드 1·2는 `infer`/`validate`다. 사용자 학습 `.nrpd` 모델은 포함되어 있지 않아 메소드 기본값을 `validate`로 설정했다. 실제 검출은 모델을 배치하고 `model_path`, 전처리·촬영 기하를 맞춘 뒤 `execution_mode`를 `infer`로 변경한다.
+
+예제 입력 설명은 [데이터 생성 입력](input/01_data_generation/README.md), [메소드 1 입력](input/02_method_1/README.md), [메소드 2 입력](input/03_method_2/README.md), 모델 출력 조건과 결과 설명은 [구현 및 실행 가이드](docs/implementation.md), 도구 탐색과 테스트는 [개발 환경 및 워크플로우](docs/development.md)를 참고한다.
+
+## 0. 볼륨 생성 (추후 구현)
+
+피사체 형상과 재질, 결함 위치·크기를 Config에서 정의해 정상/결함 RAW와 3D GT를 생성하는 단계로 계획한다. 현재는 실행 코드를 구현하지 않는다. 역할·Config·출력 계약·검증 계획은 [00_volume_generation 구현 계획](00_volume_generation/README.md)에 정리했다.
+
+현재 예제 RAW에는 중앙 반지름 1.5 mm 구형 공동을 미리 넣었다. 이 입력 자체를 01에서 그대로 촬영한다.
 
 ## 1. 데이터 생성
 
+- **구현:** `data_generation.exe`가 `input/01_data_generation/config.json`의 `input_volume_path`에서 RAW 볼륨을 로드한다. `input/01_data_generation/material_volume.raw`에 예제 파일을 배치했다. RAW 크기·타입·간격·재질 매핑과 촬영 조건은 Config에서 입력하며 결과는 `output/01_data_generation/`에 저장한다.
+- **실행:** `tools/run-release.ps1 -App DataGeneration`. 입력 하나의 다중 시점 영상, 원본 RAW 사본 및 촬영 메타데이터를 저장한다. 입력 검증은 `-ValidateOnly`, 시뮬레이션 없이 데이터 준비는 `-PrepareOnly`를 사용한다.
+- **가이드:** [데이터 생성 설정·결과·SDK 계약](01_data_generation/README.md).
 - **도구:** RADVIZ Rigel 5.0의 RigelSim 및 GGEMS 기반 GPU Monte Carlo X-ray 시뮬레이션.
-- **데이터:** 재질별 3D Voxel Volume과 촬영 조건을 입력하고, 회전각을 바꾸며 정상·결함 영상을 생성한다.
-- **실험:** 노이즈 수준과 결함 크기를 변화시키며 단일 시점 모델과 다중 시점 방법을 비교한다.
-- **필요 정보:** 광원 Spectrum·위치·방향·Focal Spot, SOD·SDD·회전 중심·시점별 회전각, 피사체 및 결함의 형상·재질·Voxel 정보, 검출기 사양, 광자 수·Random Seed.
+- **데이터:** 재질별 3D Voxel Volume과 촬영 조건을 입력하고, 입력의 형상과 재질을 유지하며 회전각별 영상을 생성한다.
+- **실험:** 01에서 광자 수·시점 조건을 바꿔 노이즈를 비교하고, 결함 크기별 입력은 향후 00에서 준비한다.
+- **필요 정보:** 광원 Spectrum·위치·방향·Focal Spot, SOD·SDD·회전 중심·시점별 회전각, 입력 볼륨의 재질·Voxel 정보, 검출기 사양, 광자 수·Random Seed.
 - **실행 환경:** OpenCL 지원 GPU·드라이버, GGEMS 연동 RigelSim 모듈 및 물질 데이터. 시점별 영상과 촬영 기하정보를 함께 관리한다.
 
 ## 2. 메소드 1: Anomaly Detection

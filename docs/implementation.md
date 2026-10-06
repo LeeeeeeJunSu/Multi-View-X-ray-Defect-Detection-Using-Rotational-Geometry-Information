@@ -12,17 +12,18 @@
 ## 모델 준비
 
 1. Neuro-T/뉴로클 5.0에서 모델을 학습하고 대상 GPU용 `.nrpd` Predictor를 준비한다.
-2. 메소드 1은 `models/method1/anomaly.nrpd`, 메소드 2는 `models/method2/segmentation.nrpd`에 배치한다. 설정 파일의 `model_path`로 다른 경로를 지정할 수 있다.
+2. 메소드 1은 `input/02_method_1/anomaly.nrpd`, 메소드 2는 `input/03_method_2/segmentation.nrpd`에 배치한다. 각 프로젝트의 Config에서 `model_path`로 입력 폴더 안의 모델을 지정한다.
 3. 두 모델 모두 batch size 1로 저장한다. `.nrpd`는 GPU용 최적화 Predictor이므로 저장 시 사용한 장치와 호환되는 GPU 및 실행 환경을 사용한다.
 4. 메소드 1은 **Anomaly Classification** 모델이며 CAM과 anomaly score 출력이 포함되어야 한다. Predictor 생성·내보내기 시 `MODELIO_IN_IMAGE | MODELIO_OUT_CAM | MODELIO_OUT_ANOMALY_SCORE` 출력을 선택한다.
 5. 메소드 2는 **Segmentation** 모델이며, `defect_class_ids`에 검출할 결함 클래스 번호를 명시한다. 예제의 `[1]`은 예시이며 사용자의 클래스 구성에 맞게 변경한다.
 
 ## 입력 설정
 
-각 메소드의 `config.example.json`을 `config.json`으로 복사한 뒤 모델 경로, 영상 경로, 기하정보를 수정한다. **예제의 크기·거리·각도·임계값은 실행 형식을 보여주는 예시 값이다.**
+각 메소드는 인자 없이 고정 `input/02_method_1/config.json` 또는 `input/03_method_2/config.json`을 읽는다. 파일은 이미 제공하며 모델 경로, 영상 경로, 기하정보와 `execution_mode`를 이 Config에서 수정한다. 같은 입력 폴더의 `config.example.json`은 실제 추론 설정 템플릿이다. 결과와 로그는 각각 `output/02_method_1/`, `output/03_method_2/`에 저장한다. **예제의 크기·거리·각도·임계값은 실행 형식을 보여주는 예시 값이다.**
 
 | 설정 | 의미 |
 | --- | --- |
+| `execution_mode` | `validate`: 영상·기하 검증(모델 불필요), `infer`: 모델 로딩 후 실제 검출. |
 | `model_path`, `output_directory` | 모델과 결과 경로. 상대 경로는 설정 파일이 있는 폴더를 기준으로 해석한다. |
 | `neuro_device`, `rigel_device` | 각 SDK의 GPU 번호. |
 | `rigel_gpu` | Rigel 투영 계산의 GPU 사용 여부. `false`는 CPU 계산이며 `.nrpd` 추론은 GPU를 사용한다. |
@@ -55,22 +56,21 @@
 
 ## 빌드 및 실행
 
-프로젝트 루트에서 실행한다. SDK 라이선스와 GPU 드라이버 등 벤더 실행 조건을 충족해야 한다.
+VS Code에서 `Method1 Debug` 또는 `Method2 Debug`를 선택하고 F5를 누른다. 자동 빌드 후 Args 없이 고정 Config를 읽는다. 제공된 기본 Config는 실제 GGEMS 예제 영상 2장을 검증하는 `execution_mode: "validate"`다. 사용자 학습 `.nrpd` 모델은 포함하지 않는다.
+
+실제 검출은 모델을 배치하고 `model_path`, 영상·전처리·기하 설정을 맞춘 다음 `execution_mode`를 `infer`로 변경한다. 예제 영상의 RigelSim world Y축 배치를 legacy ConebeamGeometry에 그대로 대응한다고 가정해서는 안 된다. 예제 입력 사양과 기하 제한은 [메소드 1 입력](../input/02_method_1/README.md)과 [메소드 2 입력](../input/03_method_2/README.md)에 기록했다.
 
 ```powershell
-.\tools\setup-tools-env.ps1
 .\tools\build-release.ps1 -Test
-Copy-Item .\02_method_1\config.example.json .\02_method_1\config.json
-Copy-Item .\03_method_2\config.example.json .\03_method_2\config.json
-# 모델·영상 경로 및 기하정보를 수정한 뒤 실행
-.\tools\run-release.ps1 -App Method1 -ValidateOnly
 .\tools\run-release.ps1 -App Method1
 .\tools\run-release.ps1 -App Method2
+# 빌드된 파일도 인자 없이 실행
+.\Build\Release\method1.exe
 ```
 
-`-ValidateOnly`는 프로그램의 `--validate` 옵션을 사용해 설정, 모델 파일 존재 여부 및 영상 크기를 확인한다. 실제 Predictor 형식과 모델 종류는 일반 실행에서 로딩해 검증한다. DLL은 빌드 시 SDK의 `bin`에서 실행 파일 폴더로 복사한다. 첨부 Viewer와 동일하게 SDK에 포함된 구형 MSVC runtime DLL 4종을 실행 폴더에서 제외하며, 설치된 MSVC 2015–2022 x64 runtime을 사용한다. `-ShowHelp`로 실행 형식을 확인할 수 있다.
+`validate`는 설정과 영상 크기를 확인하며 Predictor를 로딩하지 않는다. `infer`는 모델 파일 존재·크기와 실제 Predictor 형식·모델 종류를 검사하고 검출을 수행한다. DLL은 빌드 시 SDK의 `bin`에서 실행 파일 폴더로 복사한다. 첨부 Viewer와 동일하게 SDK에 포함된 구형 MSVC runtime DLL 4종을 실행 폴더에서 제외하며 설치된 MSVC 2015–2022 x64 runtime을 사용한다.
 
-실행 파일을 직접 호출할 수도 있다: `Build/Release/method1.exe 02_method_1/config.json`. 실행 스크립트는 저장소 루트를 작업 디렉터리로 사용하며, `-ConfigPath`로 별도의 설정 파일을 지정할 수 있다.
+CMake가 빌드 시 저장소 경로를 기록하므로 작업 디렉터리와 무관하게 같은 Config를 읽는다. 저장소를 이동하면 다시 빌드한다. 진단용 `[config.json] [--validate]`, 스크립트의 `-ConfigPath`·`-ValidateOnly`·`-ShowHelp`도 계속 지원하지만 일반 실행에는 필요 없다.
 
 ## 결과 파일
 

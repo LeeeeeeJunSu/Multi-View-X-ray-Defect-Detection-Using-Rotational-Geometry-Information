@@ -2,6 +2,61 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Build DataGeneration Debug",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/tools/build-debug.ps1",
+                "-App",
+                "DataGeneration"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "DataGeneration Release",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/tools/run-release.ps1",
+                "-App",
+                "DataGeneration"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Validate DataGeneration",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/tools/run-debug.ps1",
+                "-App",
+                "DataGeneration",
+                "-ValidateOnly"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
             "label": "Setup tools environment",
             "type": "process",
             "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
@@ -100,9 +155,7 @@
                 "-File",
                 "${workspaceFolder}/tools/run-debug.ps1",
                 "-App",
-                "Method1",
-                "-ConfigPath",
-                "${input:method1Config}"
+                "Method1"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -120,9 +173,7 @@
                 "-File",
                 "${workspaceFolder}/tools/run-release.ps1",
                 "-App",
-                "Method1",
-                "-ConfigPath",
-                "${input:method1Config}"
+                "Method1"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -140,9 +191,7 @@
                 "-File",
                 "${workspaceFolder}/tools/run-debug.ps1",
                 "-App",
-                "Method2",
-                "-ConfigPath",
-                "${input:method2Config}"
+                "Method2"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -160,9 +209,7 @@
                 "-File",
                 "${workspaceFolder}/tools/run-release.ps1",
                 "-App",
-                "Method2",
-                "-ConfigPath",
-                "${input:method2Config}"
+                "Method2"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -238,20 +285,6 @@
                 "cwd": "${workspaceFolder}"
             },
             "problemMatcher": "$msCompile"
-        }
-    ],
-    "inputs": [
-        {
-            "id": "method1Config",
-            "type": "promptString",
-            "description": "Method1 config path (absolute or relative to the repository)",
-            "default": "02_method_1/config.json"
-        },
-        {
-            "id": "method2Config",
-            "type": "promptString",
-            "description": "Method2 config path (absolute or relative to the repository)",
-            "default": "03_method_2/config.json"
         }
     ]
 }

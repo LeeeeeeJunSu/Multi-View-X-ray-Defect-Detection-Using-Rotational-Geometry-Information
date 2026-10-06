@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('All', 'Method1', 'Method2')]
+    [ValidateSet('All', 'DataGeneration', 'Method1', 'Method2')]
     [string]$App = 'All',
     [switch]$Configure,
     [switch]$Test

@@ -31,6 +31,25 @@ add_rigel_target(Rigel::Base Rigel)
 add_rigel_target(Rigel::ImageProcessing RigelImageProcessing)
 add_rigel_target(Rigel::Rad RigelRad)
 
+# RigelSim uses unversioned import library/DLL names in this vendor package.
+foreach(path IN ITEMS include/RigelSim/XrayImageSimulation.h lib/RigelSim.lib lib/RigelSimd.lib
+                      bin/RigelSim.dll bin/RigelSimd.dll)
+    if(NOT EXISTS "${RIGEL_ROOT}/${path}")
+        message(FATAL_ERROR "Missing RigelSim SDK file: ${RIGEL_ROOT}/${path}")
+    endif()
+endforeach()
+add_library(Rigel::Sim SHARED IMPORTED GLOBAL)
+set_target_properties(Rigel::Sim PROPERTIES
+    IMPORTED_CONFIGURATIONS "Debug;Release"
+    IMPORTED_IMPLIB_DEBUG "${RIGEL_ROOT}/lib/RigelSimd.lib"
+    IMPORTED_LOCATION_DEBUG "${RIGEL_ROOT}/bin/RigelSimd.dll"
+    IMPORTED_IMPLIB_RELEASE "${RIGEL_ROOT}/lib/RigelSim.lib"
+    IMPORTED_LOCATION_RELEASE "${RIGEL_ROOT}/bin/RigelSim.dll"
+    MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
+    MAP_IMPORTED_CONFIG_MINSIZEREL Release
+    INTERFACE_INCLUDE_DIRECTORIES "${RIGEL_ROOT}/include"
+)
+
 # The vendor package uses 'lnclude' (lowercase L), matching SEC-LinacX-Viewer.
 if(EXISTS "${NEUROR_ROOT}/lnclude/nrt.h")
     set(NEUROR_INCLUDE_DIR "${NEUROR_ROOT}/lnclude")

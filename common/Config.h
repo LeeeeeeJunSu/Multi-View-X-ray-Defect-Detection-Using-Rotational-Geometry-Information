@@ -11,6 +11,11 @@ enum class Method
     Segmentation
 };
 
+inline const wchar_t* projectName(Method method)
+{
+    return method == Method::Anomaly ? L"02_method_1" : L"03_method_2";
+}
+
 struct View
 {
     rg::String imagePath;
@@ -21,6 +26,7 @@ struct View
 
 struct Config
 {
+    rg::String executionMode = L"infer";
     rg::String modelPath;
     rg::String outputDirectory;
     int neuroDevice = 0;
@@ -47,4 +53,5 @@ struct Config
 Config loadConfig(const rg::String& path, Method method, bool checkFiles = true);
 void validateConfig(const Config& config, Method method, bool checkFiles = true);
 rg::String resolvePath(const rg::String& parent, const rg::String& path);
+rg::String defaultConfigPath(Method method);
 } // namespace xray

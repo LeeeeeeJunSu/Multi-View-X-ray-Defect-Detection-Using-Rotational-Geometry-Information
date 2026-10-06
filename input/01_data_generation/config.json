@@ -1,0 +1,53 @@
+{
+    "execution_mode": "generate",
+    "input_volume_path": "material_volume.raw",
+    "output_directory": "../../output/01_data_generation",
+    "volume": {
+        "size": [
+            32,
+            32,
+            32
+        ],
+        "spacing_mm": [
+            0.5,
+            0.5,
+            0.5
+        ],
+        "pixel_type": "uint8",
+        "byte_order": "little",
+        "voxel_values": "material_index",
+        "materials": [
+            "Galactic",
+            "Al"
+        ],
+        "material_ranges": []
+    },
+    "acquisition": {
+        "view_count": 2,
+        "start_angle_deg": 0,
+        "angle_span_deg": 180,
+        "photon_counts": [
+            10000000
+        ],
+        "random_seed": 1729
+    },
+    "geometry": {
+        "sod_mm": 500,
+        "sdd_mm": 1000
+    },
+    "detector": {
+        "size": [
+            64,
+            64
+        ],
+        "pixel_pitch_mm": [
+            0.5,
+            0.5
+        ]
+    },
+    "source": {
+        "energy_keV": 80,
+        "focal_spot_mm": 0,
+        "spectrum_file": ""
+    }
+}

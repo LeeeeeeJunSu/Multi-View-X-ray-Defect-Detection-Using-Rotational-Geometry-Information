@@ -1,6 +1,7 @@
 #include "Pipeline.h"
 #include "Fusion.h"
 #include "Inference.h"
+#include "RuntimePaths.h"
 #include <iostream>
 #include <RigelCore/RgDirectory.h>
 #include <RigelCore/RgFilePath.h>
@@ -13,11 +14,11 @@ namespace
 {
 struct Runtime
 {
-    Runtime()
+    explicit Runtime(Method method)
     {
         rg::InitOptions options;
         options.interactiveSession = false;
-        options.logDirectory = rg::FilePath::getAbsolutePath(L"logs/rigel");
+        options.logDirectory = xray::outputPath(projectName(method), L"logs").c_str();
         rgInit(options);
     }
     ~Runtime()
@@ -87,23 +88,39 @@ int run(int argc, wchar_t** argv, Method method)
     if (argc == 2 && rg::String(argv[1]) == L"--help")
     {
         std::wcout << L"Usage: " << (method == Method::Anomaly ? L"method1" : L"method2")
-                   << L" <config.json> [--validate]\n--validate checks inputs without loading a predictor.\n";
+                   << L" [config.json] [--validate]\n"
+                      L"No arguments: use input/<project>/config.json and its execution_mode.\n"
+                      L"--validate checks images/geometry without requiring a trained predictor.\n";
         return 0;
-    }
-    if (argc < 2 || argc > 3 || (argc == 3 && rg::String(argv[2]) != L"--validate"))
-    {
-        std::wcerr << L"Expected <config.json> [--validate]. Use --help for usage.\n";
-        return 2;
     }
     try
     {
-        Runtime runtime;
-        const auto config = loadConfig(argv[1], method);
-        if (argc == 3)
+        Runtime runtime(method);
+        auto configPath = defaultConfigPath(method);
+        int next = 1;
+        if (argc > next && argv[next][0] != L'-')
+            configPath = argv[next++];
+        bool validateOnly = false;
+        if (argc > next)
+        {
+            if (rg::String(argv[next++]) != L"--validate")
+                throw rg::Exception(L"Expected [config.json] [--validate]. Use --help for usage.");
+            validateOnly = true;
+        }
+        if (argc != next)
+            throw rg::Exception(L"Too many arguments. Use --help for usage.");
+        auto config = loadConfig(configPath, method, false);
+        if (validateOnly)
+            config.executionMode = L"validate";
+        validateConfig(config, method);
+        std::wcout << L"Config: " << configPath.c_str() << L"\nMode: " << config.executionMode.c_str() << L"\n";
+        if (config.executionMode == L"validate")
         {
             for (const auto& view : config.views)
                 loadXray(view.imagePath, config);
-            std::wcout << L"Configuration, model path, and detector image dimensions are valid.\n";
+            std::wcout << L"Configuration and detector image dimensions are valid.\n"
+                          L"Predictor loading and inference were not performed. Set execution_mode to infer\n"
+                          L"and provide a trained .nrpd model to run detection.\n";
             return 0;
         }
         rg::Stopwatch loadTimer(true);
@@ -118,8 +135,14 @@ int run(int argc, wchar_t** argv, Method method)
         root.set(L"volume_threshold", config.volumeThreshold);
         root.set(L"normalization", L"backprojection sum / backprojection of ones; uncovered voxels = 0");
         rg::JsonDocument configCopy;
-        if (configCopy.load(argv[1]))
+        if (configCopy.load(configPath))
+        {
+            configCopy.root().set(L"model_path", config.modelPath);
+            configCopy.root().set(L"output_directory", config.outputDirectory);
+            for (int i = 0; i < static_cast<int>(config.views.size()); ++i)
+                configCopy.root().child(L"views").at(i).set(L"image", config.views[i].imagePath);
             configCopy.save(outputPath(config, L"config.json"));
+        }
         double inferenceTotal = 0, integrationTotal = 0;
         for (unsigned int i = 0; i < config.views.size(); ++i)
         {

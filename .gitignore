@@ -1,8 +1,20 @@
 Build/
-data/
-results/
-logs/
-models/**/*.nrpd
-models/**/*.net
+# Keep configs, documentation and supplied small examples; ignore local experiment inputs.
+/input/*/*
+!/input/*/.gitkeep
+!/input/*/README.md
+!/input/*/config.json
+!/input/*/config.example.json
+!/input/01_data_generation/material_volume.raw
+!/input/01_data_generation/material_volume.json
+!/input/02_method_1/view_0000.tiff
+!/input/02_method_1/view_0001.tiff
+!/input/02_method_1/projections.json
+!/input/03_method_2/view_0000.tiff
+!/input/03_method_2/view_0001.tiff
+!/input/03_method_2/projections.json
+# Results, runtime logs and temporary test data belong under each project's output folder.
+/output/*/*
+!/output/*/.gitkeep
 *.user
 tools/tools.env

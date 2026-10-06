@@ -51,21 +51,30 @@ function Assert-NinjaMsvcDependencies {
             '(?m)^msvc_deps_prefix = Note: including file: *\r?$') {
         throw 'Ninja requires English MSVC include output. Reconfigure with -Configure (VSLANG=1033).'
     }
-    $objects = @('CMakeFiles/xray_pipeline.dir/common/Pipeline.cpp.obj')
-    if ($App -in @('All', 'Method1')) { $objects += 'CMakeFiles/method1.dir/02_method_1/Main.cpp.obj' }
-    if ($App -in @('All', 'Method2')) { $objects += 'CMakeFiles/method2.dir/03_method_2/Main.cpp.obj' }
-    foreach ($objectPath in $objects) {
+    $objects = @{}
+    if ($App -in @('All', 'Method1', 'Method2')) {
+        $objects['CMakeFiles/xray_pipeline.dir/common/Pipeline.cpp.obj'] = 'Pipeline.h'
+    }
+    if ($App -in @('All', 'Method1')) { $objects['CMakeFiles/method1.dir/02_method_1/Main.cpp.obj'] = 'Pipeline.h' }
+    if ($App -in @('All', 'Method2')) { $objects['CMakeFiles/method2.dir/03_method_2/Main.cpp.obj'] = 'Pipeline.h' }
+    if ($App -in @('All', 'DataGeneration')) {
+        $objects['CMakeFiles/xray_generation.dir/01_data_generation/Volume.cpp.obj'] = 'DataGeneration.h'
+        $objects['CMakeFiles/data_generation.dir/01_data_generation/Main.cpp.obj'] = 'DataGeneration.h'
+        $objects['CMakeFiles/xray_generation.dir/01_data_generation/Config.cpp.obj'] = 'Settings.h'
+    }
+    foreach ($objectPath in $objects.Keys) {
+        $expectedHeader = $objects[$objectPath]
         $output = @(& $env:NINJA -C $BuildDirectory -t deps $objectPath 2>&1)
         if ($LASTEXITCODE -ne 0 -or ($output -join "`n") -notmatch '#deps\s+[1-9][0-9]*' -or
-            ($output -join "`n") -notmatch 'Pipeline\.h') {
-            throw "Ninja did not track Pipeline.h for $objectPath. Reconfigure with -Configure."
+            ($output -join "`n") -notmatch [regex]::Escape($expectedHeader)) {
+            throw "Ninja did not track $expectedHeader for $objectPath. Reconfigure with -Configure."
         }
     }
 }
 
 function Get-ProjectCppFiles {
     param([string]$ProjectRoot)
-    $roots = @('common', '01_data_generation', '02_method_1', '03_method_2',
+    $roots = @('common', '00_volume_generation', '01_data_generation', '02_method_1', '03_method_2',
         '04_method_3', '05_method_4', '06_analysis_visualization', 'tests')
     foreach ($root in $roots) {
         $sourceRoot = Join-Path $ProjectRoot $root

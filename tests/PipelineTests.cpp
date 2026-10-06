@@ -1,6 +1,7 @@
 #include "Config.h"
 #include "Fusion.h"
 #include "Inference.h"
+#include "RuntimePaths.h"
 #include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -51,9 +52,10 @@ xray::Config fixture()
 void testConfig()
 {
     const auto source = rg::String(XRAY_SOURCE_DIR);
-    const auto anomaly = xray::loadConfig(source + L"/02_method_1/config.example.json", xray::Method::Anomaly, false);
+    const auto anomaly =
+        xray::loadConfig(source + L"/input/02_method_1/config.example.json", xray::Method::Anomaly, false);
     const auto segmentation =
-        xray::loadConfig(source + L"/03_method_2/config.example.json", xray::Method::Segmentation, false);
+        xray::loadConfig(source + L"/input/03_method_2/config.example.json", xray::Method::Segmentation, false);
     check(anomaly.views.size() == 3 && segmentation.defectClasses == std::vector<int>{1},
           "Example JSON configuration parsing failed.");
     auto config = fixture();
@@ -72,6 +74,23 @@ void testConfig()
     config = fixture();
     config.modelPath = L"model.net";
     mustFail([&] { xray::validateConfig(config, xray::Method::Anomaly, false); });
+    config = fixture();
+    config.executionMode = L"unknown";
+    mustFail([&] { xray::validateConfig(config, xray::Method::Anomaly, false); });
+    // Input validation can run with real example images before a predictor has been trained.
+    config = fixture();
+    config.executionMode = L"validate";
+    config.views[0].imagePath = source + L"/input/02_method_1/view_0000.tiff";
+    config.views[1].imagePath = source + L"/input/02_method_1/view_0001.tiff";
+    xray::validateConfig(config, xray::Method::Anomaly);
+    config.executionMode = L"infer";
+    mustFail([&] { xray::validateConfig(config, xray::Method::Anomaly); });
+    check(rg::FilePath::getAbsolutePath(xray::defaultConfigPath(xray::Method::Anomaly)) ==
+              rg::FilePath::getAbsolutePath(source + L"/input/02_method_1/config.json"),
+          "Method1 default config path changed.");
+    check(rg::FilePath::getAbsolutePath(xray::defaultConfigPath(xray::Method::Segmentation)) ==
+              rg::FilePath::getAbsolutePath(source + L"/input/03_method_2/config.json"),
+          "Method2 default config path changed.");
 }
 
 void testCam()
@@ -156,7 +175,7 @@ int main(int argc, char** argv)
     {
         rg::InitOptions options;
         options.interactiveSession = false;
-        options.logDirectory = rg::FilePath::getAbsolutePath(L"logs/rigel-tests");
+        options.logDirectory = xray::outputPath(L"02_method_1", L"tests/logs").c_str();
         rgInit(options);
         initialized = true;
         testConfig();

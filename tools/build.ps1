@@ -2,7 +2,7 @@ param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Release',
     [string]$BuildDirectory = '',
-    [ValidateSet('All', 'Method1', 'Method2')]
+    [ValidateSet('All', 'DataGeneration', 'Method1', 'Method2')]
     [string]$App = 'All',
     [switch]$Configure,
     [switch]$Test
@@ -35,16 +35,17 @@ try {
         }
     }
     $arguments = @('--build', $BuildDirectory, '--parallel')
-    if ($App -ne 'All') { $arguments += @('--target', $App.ToLowerInvariant()) }
+    $target = @{ DataGeneration = 'data_generation'; Method1 = 'method1'; Method2 = 'method2' }[$App]
+    if ($App -ne 'All') { $arguments += @('--target', $target) }
     if ($Test -and $App -ne 'All') {
-        $arguments += 'pipeline_tests'
+        $arguments += @('pipeline_tests', 'data_generation_tests')
     }
     & $env:CMAKE @arguments
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
     Assert-NinjaMsvcDependencies -BuildDirectory $BuildDirectory -App $App
     if ($Test) {
         & $env:CTEST --test-dir $BuildDirectory --output-on-failure
-        if ($LASTEXITCODE -ne 0) { throw 'Pipeline tests failed.' }
+        if ($LASTEXITCODE -ne 0) { throw 'Project tests failed.' }
     }
 } finally {
     Pop-Location
