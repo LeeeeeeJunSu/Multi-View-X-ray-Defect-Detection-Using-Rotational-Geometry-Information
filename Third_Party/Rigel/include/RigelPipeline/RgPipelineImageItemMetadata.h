@@ -41,6 +41,15 @@ namespace rg
 		void setIntensityMetadata(const PipelineImageIntensityMetadata& metadata);
 		void clearIntensityMetadata();
 
+		/** @return FFC linearity exposure coordinate가 있으면 true. */
+		bool hasLinearityExposurePercent() const;
+		/** @return FFC linearity exposure coordinate(%). 값이 없으면 0.0. */
+		double getLinearityExposurePercent() const;
+		/** @param exposurePercent FFC linearity exposure coordinate(%). */
+		void setLinearityExposurePercent(double exposurePercent);
+		/** @brief FFC linearity exposure coordinate를 제거한다. */
+		void clearLinearityExposurePercent();
+
 		/**
 		 * @brief 이 프레임과 함께 표시할 그래픽 목록을 돌려준다.
 		 *
@@ -69,8 +78,10 @@ namespace rg
 		String m_itemName;
 		String m_originPath;
 		PipelineImageIntensityMetadata m_intensityMetadata;
+		bool m_hasLinearityExposurePercent = false;
+		double m_linearityExposurePercent = 0.0;
 		std::vector<PipelineDataObjectPtr> m_graphics;
 	};
 }
 
-rgRegisterSerializableClass(rg::PipelineImage2DItemMetadata, rg::Object, 0);
+rgRegisterSerializableClass(rg::PipelineImage2DItemMetadata, rg::Object, 1);

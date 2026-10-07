@@ -187,6 +187,24 @@ namespace rg
 			bool handleMouseDown(float x, float y) override;
 
 			/**
+			 * @brief 포커스가 있는 닫힌 combo의 선택을 휠 방향으로 한 항목 이동한다.
+			 * @param wheelDelta 양수는 이전 항목, 음수는 다음 항목. 크기와 무관하게 한 번 이동한다.
+			 * @param horizontal 수평 휠이면 처리하지 않는다.
+			 * @return 선택이 바뀌었으면 true, 경계 등으로 바뀌지 않았으면 false.
+			 */
+			bool handleMouseWheel(int wheelDelta, bool horizontal = false) override;
+
+			/**
+			 * @brief combo bounds 안의 휠 입력만 선택 전환에 전달한다.
+			 * @param x control 좌표계 X.
+			 * @param y control 좌표계 Y.
+			 * @param wheelDelta 휠 delta.
+			 * @param horizontal 수평 휠 여부.
+			 * @return 선택이 바뀌었으면 true.
+			 */
+			bool handleMouseWheelAt(float x, float y, int wheelDelta, bool horizontal = false) override;
+
+			/**
 			 * @brief 진행 중인 dropdown 입력 상태를 취소한다.
 			 * @return 상태가 변경되었으면 true.
 			 */

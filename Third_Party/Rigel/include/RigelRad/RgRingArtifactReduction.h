@@ -73,9 +73,10 @@ namespace rg
 		/// 적용 단계는 불량열 보간과 배율 곱을 한 번에 수행한다.
 		///
 		/// @note 분석 입력을 어디에 두느냐가 결과를 가른다. build 는 스택이 있는 메모리 공간에서
-		/// 비연속 행 뷰로 분석해 execute(3D) 와 맞추고, buildWithStagedAnalysis 는 행 sinogram 을
-		/// 연속 GPU 버퍼로 옮겨 RingArtifactReductionFilter 와 맞춘다. 두 함수의 결과는 서로 다를 수
-		/// 있으므로 비교 대상에 맞는 쪽을 골라야 한다.
+		/// 비연속 행 뷰로 분석하므로 결과가 execute(3D) 와 맞는다. 행 sinogram 을 연속 버퍼로
+		/// 스테이징해 분석하는 RingArtifactReductionFilter 와는 결과가 다를 수 있다.
+		/// @note 이 클래스는 참조 구현이자 테스트용이다. Tool/ToolGroup 실행 경로는
+		/// RingArtifactReductionFilter 를 쓴다.
 		class RIGELRAD_API RingArtifactCorrectionMapBuilder
 		{
 		public:
@@ -85,19 +86,11 @@ namespace rg
 			/// 스택 전체를 검출기 행 sinogram 단위로 분석해 맵을 채운다.
 			/// 분석은 스택이 있는 메모리 공간에서 비연속 행 뷰로 수행하며, 결과는
 			/// RingArtifactReduction::execute(3D) 와 비트 단위로 같다(host 기준 검증됨).
-			/// @note 참조 구현이자 테스트용이다. Tool/ToolGroup 실행 경로는
-			/// buildWithStagedAnalysis 를 쓴다.
+			/// @note 참조 구현이자 테스트용이다. 프로덕션 실행 경로의 호출자는 없다.
 			/// @param param method 는 MeanCurveNormalization 이어야 한다.
 			static void build(Image<ushort, 3>* imageStack, const RarParameter& param,
 				RingArtifactCorrectionMapPtr map,
 				RingArtifactReductionScratchBufferPtr scratchBuffer = nullptr, Stream* s = nullptr);
-
-			/// 각 검출기 행 sinogram 을 지정한 GPU 디바이스의 연속 버퍼로 스테이징한 뒤 분석한다.
-			/// RingArtifactReductionFilter 와 같은 입력 레이아웃·같은 GPU 프리미티브를 쓰므로
-			/// 결과가 Filter 경로와 일치한다. 맵은 스택과 같은 메모리 공간에 남는다.
-			/// @param analysisDeviceID 분석을 수행할 GPU 디바이스 ID.
-			static void buildWithStagedAnalysis(Image<ushort, 3>* imageStack, const RarParameter& param,
-				RingArtifactCorrectionMapPtr map, int analysisDeviceID, Stream* s = nullptr);
 
 			/// 프레임 한 장에 맵을 적용한다. 불량열 보간이 원본 픽셀을 읽어야 하므로
 			/// in-place(frame == correctedFrame) 실행은 지원하지 않는다.

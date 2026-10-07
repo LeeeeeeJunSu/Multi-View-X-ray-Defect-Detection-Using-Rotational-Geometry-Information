@@ -7,7 +7,7 @@ namespace rg
 		RIL_BASIC = 1,          ///< 기본 영상처리 · Viz · Pipeline
 		RIL_CT = 2,             ///< CT 기본. 해석적 재구성(FDK)·기하 보정·전처리·토모신테시스·링 아티팩트·단일물질 BHC
 		RIL_IRT = 3,            ///< 반복 재구성(SIR·ADMM-TV·ASD-POCS).	(Rigel 5.0 신설)
-		RIL_PRO = 4,            ///< Pro. X-ray 장비 운용 — NADE·Musica·APD·AxiClear/VertClear·BM3D·화질(QA).
+		RIL_XIQ = 4,            ///< Xray Image Quality - Measurement / Enhancement — NADE·Musica·APD·AxiClear/VertClear·BM3D·화질(QA).
 		RIL_RADTOMO = 5,        ///< RadTomo 앱 이용 권한. RIL 코드가 아니라 앱에서 검사한다
 		RIL_AAR = 6,            ///< Advanced Artifact Reduction — 산란 보정, SMART(SAR/MAR), OutOfPlane AR(비선형 역투영).
 		RIL_MEC = 7,            ///< Mechanical Error Compensation — 기계적 오차 보정(Jitter 등).

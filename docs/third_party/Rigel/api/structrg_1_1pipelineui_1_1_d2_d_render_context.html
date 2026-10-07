@@ -109,6 +109,11 @@ initNavTree('structrg_1_1pipelineui_1_1_d2_d_render_context.html','','structrg_1
 
 <p><code>#include &lt;<a class="el" href="_rg_d2_d_render_context_8h_source.html">RgD2DRenderContext.h</a>&gt;</code></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:aefec73be2aacd4ec3ab35869dbf1cf44" id="r_aefec73be2aacd4ec3ab35869dbf1cf44"><td class="memItemLeft" align="right" valign="top">HRESULT&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefec73be2aacd4ec3ab35869dbf1cf44">getTextFormat</a> (const wchar_t *family, DWRITE_FONT_WEIGHT weight, DWRITE_FONT_STYLE style, DWRITE_FONT_STRETCH stretch, float size, const wchar_t *locale, IDWriteTextFormat **out) const</td></tr>
+<tr class="memdesc:aefec73be2aacd4ec3ab35869dbf1cf44"><td class="mdescLeft">&#160;</td><td class="mdescRight">요청 속성에 맞는 text format을 소유 참조로 반환한다.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a4a46caa47d8d7add66d825ea5fe9f2b7" id="r_a4a46caa47d8d7add66d825ea5fe9f2b7"><td class="memItemLeft" align="right" valign="top"><a id="a4a46caa47d8d7add66d825ea5fe9f2b7" name="a4a46caa47d8d7add66d825ea5fe9f2b7"></a>
@@ -132,11 +137,80 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>DpiScaleX</b> = 1.0f
 <tr class="memitem:ae3ccffdbc4ebbbbb894cf382dc5338f0" id="r_ae3ccffdbc4ebbbbb894cf382dc5338f0"><td class="memItemLeft" align="right" valign="top"><a id="ae3ccffdbc4ebbbbb894cf382dc5338f0" name="ae3ccffdbc4ebbbbb894cf382dc5338f0"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>DpiScaleY</b> = 1.0f</td></tr>
 <tr class="memdesc:ae3ccffdbc4ebbbbb894cf382dc5338f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Y축 DPI scale이다. <br /></td></tr>
+<tr class="memitem:a9a59a41082a1f056077ca9ece8244188" id="r_a9a59a41082a1f056077ca9ece8244188"><td class="memItemLeft" align="right" valign="top"><a id="a9a59a41082a1f056077ca9ece8244188" name="a9a59a41082a1f056077ca9ece8244188"></a>
+D2DTextFormatCache *&#160;</td><td class="memItemRight" valign="bottom"><b>TextFormatCache</b> = nullptr</td></tr>
+<tr class="memdesc:a9a59a41082a1f056077ca9ece8244188"><td class="mdescLeft">&#160;</td><td class="mdescRight">D2DHwndHost가 소유하는 text format cache의 비소유 포인터이다. <br /></td></tr>
+<tr class="memitem:ad440df2cc7b81de9d90ec1290edd15e8" id="r_ad440df2cc7b81de9d90ec1290edd15e8"><td class="memItemLeft" align="right" valign="top"><a id="ad440df2cc7b81de9d90ec1290edd15e8" name="ad440df2cc7b81de9d90ec1290edd15e8"></a>
+float&#160;</td><td class="memItemRight" valign="bottom"><b>UiScale</b> = 1.0f</td></tr>
+<tr class="memdesc:ad440df2cc7b81de9d90ec1290edd15e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">OS DPI와 독립적으로 control metrics에 적용할 사용자 UI scale이다. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>control draw/measure에 전달되는 Direct2D 렌더링 context이다. </p>
 <p>D2DHwndHost가 보유한 Direct2D/DWrite 리소스와 현재 theme, DPI scale을 묶어 control tree에 전달한다. 포인터들은 호출 중에만 유효한 비소유 참조이다. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="aefec73be2aacd4ec3ab35869dbf1cf44" name="aefec73be2aacd4ec3ab35869dbf1cf44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefec73be2aacd4ec3ab35869dbf1cf44">&#9670;&#160;</a></span>getTextFormat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HRESULT rg::pipelineui::D2DRenderContext::getTextFormat </td>
+          <td>(</td>
+          <td class="paramtype">const wchar_t *</td>          <td class="paramname"><span class="paramname"><em>family</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DWRITE_FONT_WEIGHT</td>          <td class="paramname"><span class="paramname"><em>weight</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DWRITE_FONT_STYLE</td>          <td class="paramname"><span class="paramname"><em>style</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">DWRITE_FONT_STRETCH</td>          <td class="paramname"><span class="paramname"><em>stretch</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>size</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const wchar_t *</td>          <td class="paramname"><span class="paramname"><em>locale</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IDWriteTextFormat **</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>요청 속성에 맞는 text format을 소유 참조로 반환한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">family</td><td>font family 이름. </td></tr>
+    <tr><td class="paramname">weight</td><td>font weight. </td></tr>
+    <tr><td class="paramname">style</td><td>font style. </td></tr>
+    <tr><td class="paramname">stretch</td><td>font stretch. </td></tr>
+    <tr><td class="paramname">size</td><td>양수인 font size. </td></tr>
+    <tr><td class="paramname">locale</td><td>locale 이름. </td></tr>
+    <tr><td class="paramname">out</td><td>AddRef된 결과를 받을 포인터. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>요청 포맷이면 S_OK, 기본 포맷 fallback이면 S_FALSE, 결과가 없으면 실패 HRESULT.</dd></dl>
+<p>TextFormatCache를 사용하는 경우 같은 key의 결과는 공유되는 mutable COM 객체다. 기본 text format fallback 역시 공유될 수 있다. Cache 없이 WriteFactory를 사용하는 경로는 새 format을 만들 수 있다. 반환 포인터는 AddRef된 소유 참조이지만, 공유 결과에 영구적인 Set* 변경을 적용하면 안 된다. 임시 변경에는 ScopedTextFormatState를 사용한다. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li><a class="el" href="_rg_d2_d_render_context_8h_source.html">RgD2DRenderContext.h</a></li>
 </ul>
 </div><!-- contents -->

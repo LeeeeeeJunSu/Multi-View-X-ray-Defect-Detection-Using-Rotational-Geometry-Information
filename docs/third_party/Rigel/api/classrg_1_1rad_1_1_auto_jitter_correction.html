@@ -114,9 +114,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9c0d1463f6b8da9a270321824379d19f" id="r_a9c0d1463f6b8da9a270321824379d19f"><td class="memItemLeft" align="right" valign="top"><a id="a9c0d1463f6b8da9a270321824379d19f" name="a9c0d1463f6b8da9a270321824379d19f"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setNumOfIterations</b> (int val)</td></tr>
 <tr class="memdesc:a9c0d1463f6b8da9a270321824379d19f"><td class="mdescLeft">&#160;</td><td class="mdescRight">coarse 재구성↔등록 반복의 <b>총 횟수</b>. <b>기본 4</b>. 매 반복은 직전까지의 X/Y 추정을 반영해 재구성하고 잔차를 재측정한다(좌표하강). 정밀도는 반복에 따라 향상되나 비용이 비례하며, 기본값 초과는 자기누설 누적으로 오히려 악화된다(실측 확정). 줄이면 비용 우선(2 = 구 단일 패스 수준). (구 setReprojectionIterations × setOuterIterations 는 총 곱만 의미가 있음이 전수 실측으로 확정되어 #480 에서 이 하나로 병합.) <br /></td></tr>
-<tr class="memitem:aee0304be6b6ece48a72873afeff927e6" id="r_aee0304be6b6ece48a72873afeff927e6"><td class="memItemLeft" align="right" valign="top"><a id="aee0304be6b6ece48a72873afeff927e6" name="aee0304be6b6ece48a72873afeff927e6"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setLowFreqRefine</b> (bool val)</td></tr>
-<tr class="memdesc:aee0304be6b6ece48a72873afeff927e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">선명도-참조 저주파 X/Y 재탐색 — <b>기본 on</b>. 재투영 정합만으로는 회수하기 어려운 저주파·저차 성분을, 파이프라인 종료 후 최종 geometry 위에서 재구성 선명도를 기준으로 추가 탐색해 정밀화한다. 결과 진폭이 물리적으로 타당한 범위를 벗어나면 재탐색 전체를 기각한다(원상 유지). 비용이 커서 비용 우선 시 off 로 둘 수 있다. <br /></td></tr>
+<tr class="memitem:aee0304be6b6ece48a72873afeff927e6" id="r_aee0304be6b6ece48a72873afeff927e6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee0304be6b6ece48a72873afeff927e6">setLowFreqRefine</a> (bool val)</td></tr>
+<tr class="memdesc:aee0304be6b6ece48a72873afeff927e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">(사용 중단) 저주파 재탐색 on/off — 호환용 no-op 이다.  <br /></td></tr>
+<tr class="memitem:aac8bd93447497324b8adb24f29d72bbb" id="r_aac8bd93447497324b8adb24f29d72bbb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac8bd93447497324b8adb24f29d72bbb">setJitterAmplitudeLimit</a> (float maxMm)</td></tr>
+<tr class="memdesc:aac8bd93447497324b8adb24f29d72bbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">지터 진폭 상한 [mm] — <b>기본 0.6</b>. 장비의 기계적 편심 상한을 사용자가 선언하는 입력이다. 단위는 검출기면 ProjectionOffset 과 같다(setLowFreqSeed 동일).  <br /></td></tr>
 <tr class="memitem:a540e5f1fa1d60a2a82770577cef72117" id="r_a540e5f1fa1d60a2a82770577cef72117"><td class="memItemLeft" align="right" valign="top"><a id="a540e5f1fa1d60a2a82770577cef72117" name="a540e5f1fa1d60a2a82770577cef72117"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setDebugDumpDir</b> (const <a class="el" href="classrg_1_1_string.html">rg::String</a> &amp;val)</td></tr>
 <tr class="memdesc:a540e5f1fa1d60a2a82770577cef72117"><td class="mdescLeft">&#160;</td><td class="mdescRight">[진단] Tier-3 영상 덤프 목적지 — 진단 수집(setDiagnosticLevel != Off)과 함께 설정하면 step별 재구성 중앙 슬라이스(+옵션 투영 쌍)를 raw 로 저장한다. 빈 문자열(기본) 또는 level Off 면 무동작. 파일 경로는 진단 데이터 (<a class="el" href="classrg_1_1rad_1_1_auto_jitter_diagnostics.html" title="AutoJitterCorrection 실행 과정 진단 데이터 컨테이너.">AutoJitterDiagnostics</a>)에 상대 경로로 기록된다. <br /></td></tr>
@@ -137,22 +138,23 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setAcceptanceGate</b>
 <tr class="memdesc:a636b65c9dd1b8e44783e01468e8dcc85"><td class="mdescLeft">&#160;</td><td class="mdescRight">채택 게이트(기본 on). 탐색 종료 후 보정 geometry 로 재구성해 전역 화질을 원본과 비교, <b>의미 있는 개선이 없으면</b> 보정을 기각하고 무보정으로 반환한다 ("최소한 나빠지지 않음" 보장). 동률이나 무시할 만큼 작은 개선도 기각한다 — 지터가 없는 스캔에서 정합의 자기일관성이 만들어 낸 가짜 보정이 아주 작은 화질 개선으로 통과하는 것을 막기 위한 규약이다. <br /></td></tr>
 <tr class="memitem:a355fe0c367b3f4c87f6dcb70ca9747b2" id="r_a355fe0c367b3f4c87f6dcb70ca9747b2"><td class="memItemLeft" align="right" valign="top"><a id="a355fe0c367b3f4c87f6dcb70ca9747b2" name="a355fe0c367b3f4c87f6dcb70ca9747b2"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setAdaptiveSmoothing</b> (bool val)</td></tr>
-<tr class="memdesc:a355fe0c367b3f4c87f6dcb70ca9747b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">뷰단위 성분 기반 적응형 처치(스무딩 + fine 반복) — <b>기본 on</b>. 추정된 per-view X/Y 곡선의 뷰단위 고주파를 두 방식으로 정제하는 우산 플래그다. 공통 판별식은 축별 고주파 HF = std(곡선 − 15-창 이동평균)이 측정 바닥(0.2px × 검출기 pitch × 유효 fine bin)의 2배를 넘는지이며, 발동 조건(축 결합 방식)과 효과는 처치별로 다르다. (1) 적응형 fine 반복[#439]: coarse 정렬 종료 후 판별해 late fine 반복을 2 로 승격한다. <b>양축 모두</b> 2배를 넘어야 발동한다(AND) — 잡음은 축을 가리지 않아 양축 동반 상승이 잡음 지문이고, 단축만 상승하면 그 축의 실재 지터라 fine2 가 유해할 수 있어 제외한다. 대상은 저SNR 한정이 아니라 양축에 잡음이 걸친 데이터 전반이다 — 저SNR(H3)에서는 잡음을 정제해 품질을 회수하고, 신호 지배라도 양축 잡음이 크면 함께 발동한다(이때 fine2 는 품질 중립이고 시간 비용만 든다). (2) 적응형 스무딩[#416]: 초저SNR 한정 처치다. 축별로 독립 판별한다(한 축이라도 넘으면 그 축을 처치). lfx 반영 후 최종 곡선의 발동 축에 창 후보 {61, 121}(뷰가 적으면 축소)의 이동평균을 적용하고, 게이트와 같은 전역 focus 로 채점해 원본 이상(동률 허용)인 최고 focus 후보만 채택한다(화질 손상 방어). 뷰단위 성분이 조용한 데이터는 둘 다 미발동해 비용 0(재구성/추가 반복 없음). 비용 우선 시 off 로 둘 수 있다. <br /></td></tr>
+<tr class="memdesc:a355fe0c367b3f4c87f6dcb70ca9747b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">뷰단위 성분 기반 적응형 처치(스무딩 + fine 반복) — <b>기본 on</b>. 추정된 per-view X/Y 곡선의 뷰단위 고주파를 두 방식으로 정제하는 우산 플래그다. 공통 판별식은 축별 고주파 HF = std(곡선 − 15-창 이동평균)이 측정 바닥(0.2px × 검출기 pitch × 유효 fine bin)의 2배를 넘는지이며, 발동 조건(축 결합 방식)과 효과는 처치별로 다르다. (1) 적응형 fine 반복[#439]: coarse 정렬 종료 후 판별해 late fine 반복을 2 로 승격한다. <b>양축 모두</b> 2배를 넘어야 발동한다(AND) — 잡음은 축을 가리지 않아 양축 동반 상승이 잡음 지문이고, 단축만 상승하면 그 축의 실재 지터라 fine2 가 유해할 수 있어 제외한다. 대상은 저SNR 한정이 아니라 양축에 잡음이 걸친 데이터 전반이다 — 저SNR(H3)에서는 잡음을 정제해 품질을 회수하고, 신호 지배라도 양축 잡음이 크면 함께 발동한다(이때 fine2 는 품질 중립이고 시간 비용만 든다). (2) 적응형 스무딩[#416]: 초저SNR 한정 처치다. 축별로 독립 판별한다(한 축이라도 넘으면 그 축을 처치). 최종 곡선의 발동 축에 창 후보 {61, 121}(뷰가 적으면 축소)의 이동평균을 적용하고, 게이트와 같은 전역 focus 로 채점해 원본 이상(동률 허용)인 최고 focus 후보만 채택한다(화질 손상 방어). 뷰단위 성분이 조용한 데이터는 둘 다 미발동해 비용 0(재구성/추가 반복 없음). 비용 우선 시 off 로 둘 수 있다. <br /></td></tr>
+<tr class="memitem:a29630f90e190e58f770fe2964a4be37c" id="r_a29630f90e190e58f770fe2964a4be37c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29630f90e190e58f770fe2964a4be37c">setLowFreqSeedSearch</a> (bool enabled)</td></tr>
+<tr class="memdesc:a29630f90e190e58f770fe2964a4be37c"><td class="mdescLeft">&#160;</td><td class="mdescRight">저주파 시드 탐색 사용 여부 — <b>기본 off</b>. 켜면 정련 앞에 X/Y 저주파 시드(조화 k=2..8)를 재구성 화질(타일 gradient energy ∧ 전경 엔트로피) 기준 joint 탐색으로 찾아 얹는다. 볼륨 박스 등 추가 입력은 없고 결과는 결정적(고정 시드 난수)이다.  <br /></td></tr>
+<tr class="memitem:a20f7c500df5330cb53eb3b8919ffc567" id="r_a20f7c500df5330cb53eb3b8919ffc567"><td class="memItemLeft" align="right" valign="top"><a id="a20f7c500df5330cb53eb3b8919ffc567" name="a20f7c500df5330cb53eb3b8919ffc567"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>setLowFreqSeedQuality</b> (<a class="el" href="namespacerg_1_1rad.html#a2c4c9ae7ab5e8cca5fd455112f92529b">LowFreqSeedQuality</a> quality)</td></tr>
+<tr class="memdesc:a20f7c500df5330cb53eb3b8919ffc567"><td class="mdescLeft">&#160;</td><td class="mdescRight">시드 탐색 품질 프리셋 — <b>기본 Standard</b>. <a class="el" href="namespacerg_1_1rad.html#a2c4c9ae7ab5e8cca5fd455112f92529b" title="저주파 시드 탐색의 품질 프리셋 — 시간/품질 트레이드(탐색 평가 예산). 12Layer High 실측(시더 시간 / 최종 X NRMSE, 공칭 0....">LowFreqSeedQuality</a> 참조. <br /></td></tr>
+<tr class="memitem:a2933194d57742bf2503eb48534834e61" id="r_a2933194d57742bf2503eb48534834e61"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2933194d57742bf2503eb48534834e61">setLowFreqSeedConsistencyGate</a> (bool enabled)</td></tr>
+<tr class="memdesc:a2933194d57742bf2503eb48534834e61"><td class="mdescLeft">&#160;</td><td class="mdescRight">시드 <b>재투영 일관성 게이트</b> — <b>기본 off(현행 동작)</b>. 켜면 시드 탐색이 끝난 뒤 공칭 기하와 최종 시드 기하로 각각 재구성·재투영해, 실측 투영과의 국소 일치도(특징 패치 안 정규화 상관의 뷰 평균)가 공칭보다 <b>유의하게</b>(뷰별 paired 차이 &gt; 2·표준오차) 높지 않으면 시드를 버린다(결과의 isLowFreqSeedApplied() 가 false).  <br /></td></tr>
+<tr class="memitem:a2109afab7a402b46ef37ea19a63f4e6e" id="r_a2109afab7a402b46ef37ea19a63f4e6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2109afab7a402b46ef37ea19a63f4e6e">setLowFreqSeedBandProtect</a> (bool enabled)</td></tr>
+<tr class="memdesc:a2109afab7a402b46ef37ea19a63f4e6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">정련 중 <b>시드 대역 보호(동결)</b> — <b>기본 on(현행 동작)</b>. on 이면 시드가 활성일 때 정련 증분에서 시드 대역(k=2..K, setLowFreqSeedProtectHarmonic)을 매 라운드 제거해 정련이 시드를 되끌지 못하게 한다. off 면 시드를 초기값으로만 쓰고 정련이 그 대역을 자유롭게 갱신한다.  <br /></td></tr>
 <tr class="memitem:af1467d12a802a94e4c85995bcc49a284" id="r_af1467d12a802a94e4c85995bcc49a284"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1467d12a802a94e4c85995bcc49a284">setFeaturePatchRadius</a> (uint val)</td></tr>
 <tr class="memdesc:af1467d12a802a94e4c85995bcc49a284"><td class="mdescLeft">&#160;</td><td class="mdescRight">특징점 patch 반경 [정합 입력 영상 px]. <b>기본 0 = 매처 기본(8) — 제품 경로 무변경.</b> 받는 값은 검증된 {8, 12, 16} 뿐이고, 그 밖(예: 24)은 기본으로 클램프 + 경고 로그다.  <br /></td></tr>
 <tr class="memitem:ac363bd69e419f7b9647e1df54134823f" id="r_ac363bd69e419f7b9647e1df54134823f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac363bd69e419f7b9647e1df54134823f">setLowFreqSeed</a> (const std::vector&lt; float &gt; &amp;perViewOffsetXmm)</td></tr>
 <tr class="memdesc:ac363bd69e419f7b9647e1df54134823f"><td class="mdescLeft">&#160;</td><td class="mdescRight">저주파 시드 곡선을 **외부에서 직접 주입**한다 — per-view ProjectionOffsetX 잔차 [mm], base geometry 위에 더해지는 델타 규약(추정 결과와 같은 좌표계)이다. 길이가 뷰 수와 다르면 거부하고 경고 로그를 남긴다(무주입으로 진행). 빈 벡터를 주면 주입을 해제한다.  <br /></td></tr>
 <tr class="memitem:a7756b306a5b78f5121c2c1e7fd4c008b" id="r_a7756b306a5b78f5121c2c1e7fd4c008b"><td class="memItemLeft" align="right" valign="top"><a id="a7756b306a5b78f5121c2c1e7fd4c008b" name="a7756b306a5b78f5121c2c1e7fd4c008b"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>setLowFreqSeedProtectHarmonic</b> (int val)</td></tr>
-<tr class="memdesc:a7756b306a5b78f5121c2c1e7fd4c008b"><td class="mdescLeft">&#160;</td><td class="mdescRight">시드 보호 대역 K — 정련 증분에서 조화 k&lt;=K 를 제거해 시드가 쥔 저주파를 되끌지 못하게 한다. <b>기본 8.</b> 보호 대역과 시드의 대역이 <b>일치할 때만</b> 성립한다 (12high 실측: K=8 → 0.246, K=4 → 0.457 로 악화). 내부 시더는 자기 사영 대역을 자동으로 쓰므로 이 값은 **외부 주입 곡선용**이다 — 주입 곡선의 대역을 알 수 없어 내부 시더와 같은 기본값(k=2..8 사영에 대응하는 8)을 쓴다. 1..16 밖은 무시된다. <br /></td></tr>
-<tr class="memitem:af2e6a13005f15a42804cd39a4ae96ce5" id="r_af2e6a13005f15a42804cd39a4ae96ce5"><td class="memItemLeft" align="right" valign="top"><a id="af2e6a13005f15a42804cd39a4ae96ce5" name="af2e6a13005f15a42804cd39a4ae96ce5"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setAReconSeedEnabled</b> (bool val)</td></tr>
-<tr class="memdesc:af2e6a13005f15a42804cd39a4ae96ce5"><td class="mdescLeft">&#160;</td><td class="mdescRight">내부 A-recon 저주파 시더 사용 여부 — <b>기본 off</b>. 켜더라도 아래 볼륨 박스를 지정하지 않으면 시드를 만들지 않는다(자동 검출값은 제안으로 로그만 남긴다). 박스 민감도가 커서 자동화가 미해결이기 때문이다(상세 근거는 내부 헤더). env JITTER_ARECON_SEED 보다 이 setter 가 우선한다. <br /></td></tr>
-<tr class="memitem:a8d79116a3e3de3b32de3e6e9f41e63fb" id="r_a8d79116a3e3de3b32de3e6e9f41e63fb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d79116a3e3de3b32de3e6e9f41e63fb">setAReconSeedVolumeBox</a> (double zCenterMm, double zHalfMm, double xyScale)</td></tr>
-<tr class="memdesc:a8d79116a3e3de3b32de3e6e9f41e63fb"><td class="mdescLeft">&#160;</td><td class="mdescRight">내부 A-recon 시더의 재구성 볼륨 박스. zHalfMm &lt;= 0 또는 xyScale &lt;= 0 이면 미지정으로 되돌린다(= 시드 미적용).  <br /></td></tr>
-<tr class="memitem:ae47ee448b82ac161e393dd69fe145470" id="r_ae47ee448b82ac161e393dd69fe145470"><td class="memItemLeft" align="right" valign="top"><a id="ae47ee448b82ac161e393dd69fe145470" name="ae47ee448b82ac161e393dd69fe145470"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setAReconSeedEstimateY</b> (bool val)</td></tr>
-<tr class="memdesc:ae47ee448b82ac161e393dd69fe145470"><td class="mdescLeft">&#160;</td><td class="mdescRight">내부 A-recon 시더가 Y 도 함께 추정할지 — <b>기본 off</b>(X 전용). 실험용이며 추정된 Y 는 파이프라인에 주입되지 않는다(내부 정합과 진단 CSV 에만 쓰인다). env JITTER_ARECON_Y 보다 이 setter 가 우선한다. <br /></td></tr>
+<tr class="memdesc:a7756b306a5b78f5121c2c1e7fd4c008b"><td class="mdescLeft">&#160;</td><td class="mdescRight">시드 보호 대역 K — 정련 증분에서 조화 <b>k=2..K</b> 를 제거해 시드가 쥔 저주파를 되끌지 못하게 한다(DC 와 1주기 성분은 재투영 정합의 소유라 절단 대상이 아니다). <b>기본 8.</b> 보호 대역과 시드의 대역이 <b>일치할 때만</b> 성립한다 (12high 실측: K=8 → 0.246, K=4 → 0.457 로 악화). 내부 시더는 자기 사영 대역을 자동으로 쓰므로 이 값은 <b>외부 주입 곡선용**이다 — 주입 곡선의 대역을 알 수 없어 내부 시더와 같은 기본값(k=2..8 사영에 대응하는 8)을 쓴다. 1..16 밖은 무시된다. 절단 대역이 k=2..K 라 **K &lt; 2 는 절단 없음</b>(하한 k=2)이다. <br /></td></tr>
 <tr class="inherit_header pub_methods_classrg_1_1_object"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classrg_1_1_object')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classrg_1_1_object.html">rg::Object</a></td></tr>
 <tr class="memitem:aff371a43f9098f29cf89851ab31d253f inherit pub_methods_classrg_1_1_object" id="r_aff371a43f9098f29cf89851ab31d253f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#aff371a43f9098f29cf89851ab31d253f">rgClassNameMacro</a> (<a class="el" href="classrg_1_1_object.html">Object</a>)</td></tr>
 <tr class="memdesc:aff371a43f9098f29cf89851ab31d253f inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">class name macro  <br /></td></tr>
@@ -217,44 +219,6 @@ class rg::rad::AutoJitterCorrection&lt; T &gt;</div><p>CT 동적 geometry jitter
   </dd>
 </dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a8d79116a3e3de3b32de3e6e9f41e63fb" name="a8d79116a3e3de3b32de3e6e9f41e63fb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8d79116a3e3de3b32de3e6e9f41e63fb">&#9670;&#160;</a></span>setAReconSeedVolumeBox()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<div class="memtemplate">
-template&lt;typename T&gt; </div>
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="classrg_1_1rad_1_1_auto_jitter_correction.html">rg::rad::AutoJitterCorrection</a>&lt; T &gt;::setAReconSeedVolumeBox </td>
-          <td>(</td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>zCenterMm</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>zHalfMm</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">double</td>          <td class="paramname"><span class="paramname"><em>xyScale</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>내부 A-recon 시더의 재구성 볼륨 박스. zHalfMm &lt;= 0 또는 xyScale &lt;= 0 이면 미지정으로 되돌린다(= 시드 미적용). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">zCenterMm</td><td>박스 z 중심 [mm] — <b>절대 z</b> 다(FOV z 중심 기준 오프셋이 아니다). </td></tr>
-    <tr><td class="paramname">zHalfMm</td><td>박스 z 반폭 [mm]. </td></tr>
-    <tr><td class="paramname">xyScale</td><td>기준 재구성 FOV 반폭 대비 XY 확장 배수. 12Layer High 검증값: (0.075, 0.4, 7). env JITTER_ARECON_ZC/ZHALF/XYSCALE 보다 이 setter 가 우선한다. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
 <a id="af1467d12a802a94e4c85995bcc49a284" name="af1467d12a802a94e4c85995bcc49a284"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af1467d12a802a94e4c85995bcc49a284">&#9670;&#160;</a></span>setFeaturePatchRadius()</h2>
 
@@ -281,6 +245,56 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="aac8bd93447497324b8adb24f29d72bbb" name="aac8bd93447497324b8adb24f29d72bbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac8bd93447497324b8adb24f29d72bbb">&#9670;&#160;</a></span>setJitterAmplitudeLimit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classrg_1_1rad_1_1_auto_jitter_correction.html">rg::rad::AutoJitterCorrection</a>&lt; T &gt;::setJitterAmplitudeLimit </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>maxMm</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>지터 진폭 상한 [mm] — <b>기본 0.6</b>. 장비의 기계적 편심 상한을 사용자가 선언하는 입력이다. 단위는 검출기면 ProjectionOffset 과 같다(setLowFreqSeed 동일). </p>
+<p><b>왜 추정이 아니라 입력인가</b>: 이 값은 데이터에서 얻을 수 없다. 정합 곡선은 반복마다 1-cycle 성분을 게이지로 제거하므로 "관측된 1-cycle 진폭" 이라는 양이 애초에 존재하지 않고, 배율로 유도되지도 않는다 — 정상 데이터의 저주파 1-cycle 은 배율이 6.8배부터 365배까지 달라져도 0.13~0.40mm 범위에 머문다. 그래서 장비를 아는 사용자가 상한을 선언한다.</p>
+<p><b>상한만 노출한다</b>: 진폭 하한으로는 무지터 데이터를 판별할 수 없다는 것이 실측으로 확정됐다(무지터의 가짜 진폭이 실지터 최소 사례와 같은 크기). 하한을 "범위" 로 함께 노출하면 쓰이지 않는 값에 의미가 있는 것처럼 보인다.</p>
+<p>이 값이 흘러가는 자리는 <b>탐색 공간과 물리 타당성 경계</b> 하나뿐이다:</p><ul>
+<li>저주파 시드 탐색(setLowFreqSeedSearch)의 곡선 진폭 클램프 — 후보 곡선의 max|value| 가 넘으면 재구성 없이 실패 처리(비용 0) (저주파 재탐색의 1-cycle 가드·계수 상한이던 자리는 그 단계와 함께 사라졌다.) 흘러가지 <b>않는</b> 자리: 재투영 정합의 탐색 반경(확대가 품질을 악화시키는 것이 실측), 채택 게이트 임계(무차원 상대 개선이라 mm 와 무관).</li>
+</ul>
+<p><b>미설정 시 시드 탐색은 무제한이다</b>(현행 동작). 실제 지터보다 작게 선언하면 시드 탐색이 참값을 표현하지 못해 결과가 나빠지는데, 그것은 결함이 아니라 정상 동작이다 — 선언이 틀린 것이다.</p>
+<p>허용 범위는 [0.1, 5.0] 이고 그 밖의 값은 무시된다(기존값 유지 + 로그). </p>
+
+</div>
+</div>
+<a id="aee0304be6b6ece48a72873afeff927e6" name="aee0304be6b6ece48a72873afeff927e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee0304be6b6ece48a72873afeff927e6">&#9670;&#160;</a></span>setLowFreqRefine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classrg_1_1rad_1_1_auto_jitter_correction.html">rg::rad::AutoJitterCorrection</a>&lt; T &gt;::setLowFreqRefine </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>val</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>(사용 중단) 저주파 재탐색 on/off — 호환용 no-op 이다. </p>
+<p>이미 배포된 호출자의 소스/바이너리 호환을 위해 시그니처만 남겼다(재빌드 불필요). 호출하면 인스턴스당 한 번 안내가 출력되며, 값은 무시된다. 새 코드는 부르지 않는다. </p>
+
+</div>
+</div>
 <a id="ac363bd69e419f7b9647e1df54134823f" name="ac363bd69e419f7b9647e1df54134823f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac363bd69e419f7b9647e1df54134823f">&#9670;&#160;</a></span>setLowFreqSeed()</h2>
 
@@ -299,7 +313,73 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p>저주파 시드 곡선을 **외부에서 직접 주입**한다 — per-view ProjectionOffsetX 잔차 [mm], base geometry 위에 더해지는 델타 규약(추정 결과와 같은 좌표계)이다. 길이가 뷰 수와 다르면 거부하고 경고 로그를 남긴다(무주입으로 진행). 빈 벡터를 주면 주입을 해제한다. </p>
-<p>주입된 곡선은 내부 시더 산출물과 **완전히 같은 규약**을 탄다(경로를 공유한다): accX 에 더해지고, 정련 증분의 저주파 절단(setLowFreqSeedProtectHarmonic)이 자동 결선되며, 적응 스무딩·고주파 판별은 시드를 뺀 곡선으로 하고, 채택 게이트의 기준은 nominal 그대로다(= 시드도 채점 대상이라 기각되면 시드도 함께 사라진다). 내부 시더(setAReconSeedEnabled)와 동시에 지정되면 **이 외부 곡선이 우선**한다. </p>
+<p>주입된 곡선은 내부 시더 산출물과 <b>완전히 같은 규약**을 탄다(경로를 공유한다): accX 에 더해지고, 정련 증분의 저주파 절단(setLowFreqSeedProtectHarmonic)이 자동 결선되며, 적응 스무딩·고주파 판별은 시드를 뺀 곡선으로 하고, 채택 게이트의 기준은 nominal 그대로다(= 시드도 채점 대상이라 기각되면 시드도 함께 사라진다). 내부 시드 탐색(setLowFreqSeedSearch)과 동시에 지정되면 **이 외부 곡선이 우선**한다. **주입 곡선의 DC·1주기 성분은 보호되지 않는다</b> — 그 대역은 재투영 정합이 관측·갱신하므로 보호 절단이 k=2 이상에만 걸린다(setLowFreqSeedProtectHarmonic 참조). </p>
+
+</div>
+</div>
+<a id="a2109afab7a402b46ef37ea19a63f4e6e" name="a2109afab7a402b46ef37ea19a63f4e6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2109afab7a402b46ef37ea19a63f4e6e">&#9670;&#160;</a></span>setLowFreqSeedBandProtect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classrg_1_1rad_1_1_auto_jitter_correction.html">rg::rad::AutoJitterCorrection</a>&lt; T &gt;::setLowFreqSeedBandProtect </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>정련 중 <b>시드 대역 보호(동결)</b> — <b>기본 on(현행 동작)</b>. on 이면 시드가 활성일 때 정련 증분에서 시드 대역(k=2..K, setLowFreqSeedProtectHarmonic)을 매 라운드 제거해 정련이 시드를 되끌지 못하게 한다. off 면 시드를 초기값으로만 쓰고 정련이 그 대역을 자유롭게 갱신한다. </p>
+<p><b>언제 끄나</b>: 시드가 저주파를 <b>부분적으로만</b> 회수하는 스캔에서 동결은 시드의 잔여 오차를 고정해 기본 보정(시드 없음)보다 나빠질 수 있다. 재투영 일관성 게이트(setLowFreqSeedConsistencyGate) 와 함께 끄면 시드가 틀린 스캔은 게이트가 버리고, 부분 회수 스캔은 정련이 마무리하므로 여러 종류의 스캔을 일괄 처리할 때 안전한 조합이다. 대진폭 스캔의 회수는 유지되지만, 시드가 잡은 저주파가 정확한 스캔에서는 이득 일부가 줄 수 있다. 내부 시드·외부 주입 시드 모두에 적용된다. </p>
+
+</div>
+</div>
+<a id="a2933194d57742bf2503eb48534834e61" name="a2933194d57742bf2503eb48534834e61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2933194d57742bf2503eb48534834e61">&#9670;&#160;</a></span>setLowFreqSeedConsistencyGate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classrg_1_1rad_1_1_auto_jitter_correction.html">rg::rad::AutoJitterCorrection</a>&lt; T &gt;::setLowFreqSeedConsistencyGate </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>시드 <b>재투영 일관성 게이트</b> — <b>기본 off(현행 동작)</b>. 켜면 시드 탐색이 끝난 뒤 공칭 기하와 최종 시드 기하로 각각 재구성·재투영해, 실측 투영과의 국소 일치도(특징 패치 안 정규화 상관의 뷰 평균)가 공칭보다 <b>유의하게</b>(뷰별 paired 차이 &gt; 2·표준오차) 높지 않으면 시드를 버린다(결과의 isLowFreqSeedApplied() 가 false). </p>
+<p><b>언제 켜나</b>: 시드 탐색을 여러 종류의 스캔에 일괄 적용할 때. 화질 채점기는 저주파 신호가 거의 없는 스캔에서 없는 진동을 "선명해진다" 고 채택할 수 있는데, 그런 시드는 재투영 일관성을 올리지 못하므로 여기서 걸러진다. 시드가 실제로 필요한 대진폭 스캔(12Layer High 류)은 통과한다. 비용은 시드당 재구성 2회·재투영 채점 2회(수 초~수십 초). 시드 탐색(setLowFreqSeedSearch)이 꺼져 있으면 무효다. 외부 주입(setLowFreqSeed)에는 걸지 않는다. </p>
+
+</div>
+</div>
+<a id="a29630f90e190e58f770fe2964a4be37c" name="a29630f90e190e58f770fe2964a4be37c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29630f90e190e58f770fe2964a4be37c">&#9670;&#160;</a></span>setLowFreqSeedSearch()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classrg_1_1rad_1_1_auto_jitter_correction.html">rg::rad::AutoJitterCorrection</a>&lt; T &gt;::setLowFreqSeedSearch </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>저주파 시드 탐색 사용 여부 — <b>기본 off</b>. 켜면 정련 앞에 X/Y 저주파 시드(조화 k=2..8)를 재구성 화질(타일 gradient energy ∧ 전경 엔트로피) 기준 joint 탐색으로 찾아 얹는다. 볼륨 박스 등 추가 입력은 없고 결과는 결정적(고정 시드 난수)이다. </p>
+<p><b>언제 켜나</b>: 기본 보정으로 화질이 잡히지 않는 대진폭 지터 스캔(예: 12Layer High — 12high X NRMSE 0.952→0.291, 시더 ≈4분 추가). 공칭이 이미 잘 되는 스캔에서는 소폭 악화할 수 있으므로(이득 폭이 얇을수록 시드 오차 예산이 타이트) 기본으로 켜지 않는다. 시드가 활성이면 정련 증분의 저주파 절단(보호 대역 k=2..8)이 자동 결선되고, 채택 게이트가 전면 기각하면 시드도 함께 사라진다(do-no-harm). 외부 주입(setLowFreqSeed)이 함께 있으면 외부 곡선이 우선한다. 결과의 적용 여부는 <a class="el" href="classrg_1_1rad_1_1_auto_jitter_correction_result.html#aca943765ef598296fb153d8acecb015e" title="[#577] 저주파 시드(setLowFreqSeedSearch 또는 setLowFreqSeed 주입)가 최종 결과에 실제로 적용됐는지. 옵션 off·시드 미산출·게이트 전면 기각(시...">AutoJitterCorrectionResult::isLowFreqSeedApplied()</a>. </p>
 
 </div>
 </div>

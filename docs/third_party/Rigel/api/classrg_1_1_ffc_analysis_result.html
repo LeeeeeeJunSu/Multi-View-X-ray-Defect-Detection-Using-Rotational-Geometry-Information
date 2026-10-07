@@ -157,12 +157,15 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>getNuFailPixelCount</b
 <tr class="memitem:a49a44cdcdc51733266e6929a182e613f" id="r_a49a44cdcdc51733266e6929a182e613f"><td class="memItemLeft" align="right" valign="top"><a id="a49a44cdcdc51733266e6929a182e613f" name="a49a44cdcdc51733266e6929a182e613f"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>isNuPassed</b> () const</td></tr>
 <tr class="memdesc:a49a44cdcdc51733266e6929a182e613f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-Uniformity 최대 오차율이 기준값 미만인지 반환합니다. <br /></td></tr>
-<tr class="memitem:afcac46026fd50b649b5e7e36ba8a895a" id="r_afcac46026fd50b649b5e7e36ba8a895a"><td class="memItemLeft" align="right" valign="top"><a id="afcac46026fd50b649b5e7e36ba8a895a" name="afcac46026fd50b649b5e7e36ba8a895a"></a>
-const std::vector&lt; <a class="el" href="structrg_1_1_point.html">RgPoint2u</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getNuFailPixelCoords</b> () const</td></tr>
-<tr class="memdesc:afcac46026fd50b649b5e7e36ba8a895a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-Uniformity fail 픽셀 좌표 목록을 반환합니다. 최대 1000개까지 저장됩니다. <br /></td></tr>
-<tr class="memitem:a21e1c02744c7176f0cd36efc92a5ac44" id="r_a21e1c02744c7176f0cd36efc92a5ac44"><td class="memItemLeft" align="right" valign="top"><a id="a21e1c02744c7176f0cd36efc92a5ac44" name="a21e1c02744c7176f0cd36efc92a5ac44"></a>
-const std::vector&lt; <a class="el" href="group___core_typedef.html#ga70c192b80b80eedae84d51dc7144256b">float2</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getLinearityData</b> () const</td></tr>
-<tr class="memdesc:a21e1c02744c7176f0cd36efc92a5ac44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linearity 회귀에 사용된 노출값-평균신호 데이터 목록을 반환합니다. <br /></td></tr>
+<tr class="memitem:afcac46026fd50b649b5e7e36ba8a895a" id="r_afcac46026fd50b649b5e7e36ba8a895a"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; <a class="el" href="structrg_1_1_point.html">RgPoint2u</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afcac46026fd50b649b5e7e36ba8a895a">getNuFailPixelCoords</a> () const</td></tr>
+<tr class="memdesc:afcac46026fd50b649b5e7e36ba8a895a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-Uniformity fail 픽셀 좌표 전체 목록을 반환합니다.  <br /></td></tr>
+<tr class="memitem:a19da25bcfb8a91fa4262f2d45947756c" id="r_a19da25bcfb8a91fa4262f2d45947756c"><td class="memItemLeft" align="right" valign="top">const std::vector&lt; float &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19da25bcfb8a91fa4262f2d45947756c">getNuFailPixelDeviations</a> () const</td></tr>
+<tr class="memdesc:a19da25bcfb8a91fa4262f2d45947756c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-Uniformity fail 픽셀의 오차율(%) 목록을 반환합니다.  <br /></td></tr>
+<tr class="memitem:af4058e84292b18e2dc48192b91bca213" id="r_af4058e84292b18e2dc48192b91bca213"><td class="memItemLeft" align="right" valign="top">const RgPointDataSet2fPtr &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4058e84292b18e2dc48192b91bca213">getNuFailPixelSet</a> () const</td></tr>
+<tr class="memdesc:af4058e84292b18e2dc48192b91bca213"><td class="mdescLeft">&#160;</td><td class="mdescRight">Non-Uniformity fail 픽셀의 좌표와 오차율(%)을 함께 담은 point data set 을 반환합니다.  <br /></td></tr>
+<tr class="memitem:a7137e7ea8e6c251521fe9e44beb0860f" id="r_a7137e7ea8e6c251521fe9e44beb0860f"><td class="memItemLeft" align="right" valign="top"><a id="a7137e7ea8e6c251521fe9e44beb0860f" name="a7137e7ea8e6c251521fe9e44beb0860f"></a>
+const std::vector&lt; std::pair&lt; double, double &gt; &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>getLinearityData</b> () const</td></tr>
+<tr class="memdesc:a7137e7ea8e6c251521fe9e44beb0860f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linearity 회귀에 사용된 노출값-평균신호 데이터 목록을 반환합니다. <br /></td></tr>
 <tr class="memitem:a8bbbd53c923a4d49717ec550987f4b7b" id="r_a8bbbd53c923a4d49717ec550987f4b7b"><td class="memItemLeft" align="right" valign="top"><a id="a8bbbd53c923a4d49717ec550987f4b7b" name="a8bbbd53c923a4d49717ec550987f4b7b"></a>
 double&#160;</td><td class="memItemRight" valign="bottom"><b>getLinRSquared</b> () const</td></tr>
 <tr class="memdesc:a8bbbd53c923a4d49717ec550987f4b7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linearity 1차 회귀의 결정계수(R-squared)를 반환합니다. <br /></td></tr>
@@ -219,7 +222,68 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>FFC 분석 결과를 읽기 전용으로 제공하는 결과 클래스입니다. </p>
 <hr  />
 <p>결과 값은 FfcAnalyzer가 내부 구현 객체에 기록하며, 외부에서는 getter를 통해서만 조회합니다. </p>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="afcac46026fd50b649b5e7e36ba8a895a" name="afcac46026fd50b649b5e7e36ba8a895a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afcac46026fd50b649b5e7e36ba8a895a">&#9670;&#160;</a></span>getNuFailPixelCoords()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; <a class="el" href="structrg_1_1_point.html">RgPoint2u</a> &gt; &amp; rg::FfcAnalysisResult::getNuFailPixelCoords </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Non-Uniformity fail 픽셀 좌표 전체 목록을 반환합니다. </p>
+<p>개수는 항상 <a class="el" href="#a5f74e20f157d41c54d7a83976a57a372" title="Non-Uniformity 기준을 초과한 픽셀 개수를 반환합니다.">getNuFailPixelCount()</a> 와 같습니다. </p>
+
+</div>
+</div>
+<a id="a19da25bcfb8a91fa4262f2d45947756c" name="a19da25bcfb8a91fa4262f2d45947756c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19da25bcfb8a91fa4262f2d45947756c">&#9670;&#160;</a></span>getNuFailPixelDeviations()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::vector&lt; float &gt; &amp; rg::FfcAnalysisResult::getNuFailPixelDeviations </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Non-Uniformity fail 픽셀의 오차율(%) 목록을 반환합니다. </p>
+<p><a class="el" href="#afcac46026fd50b649b5e7e36ba8a895a" title="Non-Uniformity fail 픽셀 좌표 전체 목록을 반환합니다.">getNuFailPixelCoords()</a> 와 같은 순서이고 길이도 같습니다. </p>
+
+</div>
+</div>
+<a id="af4058e84292b18e2dc48192b91bca213" name="af4058e84292b18e2dc48192b91bca213"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4058e84292b18e2dc48192b91bca213">&#9670;&#160;</a></span>getNuFailPixelSet()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const RgPointDataSet2fPtr &amp; rg::FfcAnalysisResult::getNuFailPixelSet </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Non-Uniformity fail 픽셀의 좌표와 오차율(%)을 함께 담은 point data set 을 반환합니다. </p>
+<p>좌표는 영상 화소 인덱스이고 값은 오차율(%)입니다. memtype 은 입력 flat 영상의 것을 그대로 두므로, 값을 읽으려면 downloadPoints() / downloadData() 로 내려받습니다. Non-Uniformity 를 계산하지 않았으면(10%/80% flat 영상이 없으면) null 입니다. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
 <li><a class="el" href="_rg_f_f_c_analyzer_8h_source.html">RgFFCAnalyzer.h</a></li>
 </ul>
 </div><!-- contents -->

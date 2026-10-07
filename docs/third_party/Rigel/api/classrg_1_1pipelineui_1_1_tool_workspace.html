@@ -111,6 +111,8 @@ initNavTree('classrg_1_1pipelineui_1_1_tool_workspace.html','','classrg_1_1pipel
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a01e365717d7ceeb30ecdc6475ed66ef0" id="r_a01e365717d7ceeb30ecdc6475ed66ef0"><td class="memItemLeft" align="right" valign="top">JobReportPanelPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01e365717d7ceeb30ecdc6475ed66ef0">getJobReportPanel</a> () const</td></tr>
+<tr class="memdesc:a01e365717d7ceeb30ecdc6475ed66ef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Job 결과 보고서 panel 을 반환한다.  <br /></td></tr>
 <tr class="memitem:ga149cc6d424278fc6508de9040d015b32" id="r_ga149cc6d424278fc6508de9040d015b32"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___pipeline.html#ga149cc6d424278fc6508de9040d015b32">setImage2DProviderBrowserVisible</a> (bool visible)</td></tr>
 <tr class="memdesc:ga149cc6d424278fc6508de9040d015b32"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespacerg.html#aaf2f8181840e4ce9387838bc7c1ef99b" title="The image 2D.">Image2D</a> Provider renderer 내부의 thumbnail browser 표시 여부를 설정한다.  <br /></td></tr>
 <tr class="memitem:ga40498c2248fee3fe03a152fd30e129fc" id="r_ga40498c2248fee3fe03a152fd30e129fc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___pipeline.html#ga40498c2248fee3fe03a152fd30e129fc">closeToolList</a> ()</td></tr>
@@ -119,7 +121,28 @@ Public Member Functions</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Owns a live JobEditor, selected ToolEditor session, display snapshot, and panel collection lifecycle. </p>
 <p><a class="el" href="classrg_1_1pipelineui_1_1_tool_workspace.html" title="Owns a live JobEditor, selected ToolEditor session, display snapshot, and panel collection lifecycle.">ToolWorkspace</a> does not decide the application layout. Clients use <a class="el" href="classrg_1_1pipelineui_1_1_tool_workspace_view_parts.html" title="ToolWorkspace가 소유한 핵심 UI part를 외부 composition에 넘기는 public facade다.">ToolWorkspaceViewParts</a> to place JobEditor, ToolDisplay, and the emitted ToolEditorPanelCollection in their own D2D composition. </p>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a01e365717d7ceeb30ecdc6475ed66ef0" name="a01e365717d7ceeb30ecdc6475ed66ef0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01e365717d7ceeb30ecdc6475ed66ef0">&#9670;&#160;</a></span>getJobReportPanel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">JobReportPanelPtr rg::pipelineui::ToolWorkspace::getJobReportPanel </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Job 결과 보고서 panel 을 반환한다. </p>
+<p>처음 호출할 때 생성한다. <a class="el" href="classrg_1_1pipelineui_1_1_tool_workspace.html" title="Owns a live JobEditor, selected ToolEditor session, display snapshot, and panel collection lifecycle.">ToolWorkspace</a> 는 배치를 정하지 않으므로, 호스트가 이 panel 을 자기 구성에 놓는다. Job 실행이 끝나면 workspace 가 결과를 넣어 준다. </p><dl class="section return"><dt>Returns</dt><dd>보고서 panel. </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
 <li><a class="el" href="_rg_tool_workspace_8h_source.html">RgToolWorkspace.h</a></li>
 </ul>
 </div><!-- contents -->

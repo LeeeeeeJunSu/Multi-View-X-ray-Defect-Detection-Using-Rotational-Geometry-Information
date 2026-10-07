@@ -2,6 +2,7 @@
 #include "RigelPipeline/RgPipelineToolGroup.h"
 #include "RigelPipeline/RgPipelineToolRegistry.h"
 #include "RigelUI/RgD2DLayout.h"
+#include "RigelUI/RgD2DStringResolver.h"
 
 #include <functional>
 #include <vector>
@@ -16,6 +17,7 @@ namespace rg
 	namespace pipelineui
 	{
 		rgPointerDeclaration(ToolListPanel);
+		constexpr wchar_t ToolListDefaultTitle[] = L"Tool List";
 
 		struct RIGELPIPELINEUI_API ToolListFilter
 		{
@@ -118,6 +120,8 @@ namespace rg
 			 * @return 설정된 PipelineToolRegistry.
 			 */
 			PipelineToolRegistryPtr getToolRegistry() const;
+			void setStringResolver(D2DStringResolver resolver);
+			const D2DStringResolver& getStringResolver() const;
 
 			void setCategoryRoots(const std::vector<String>& categoryRoots);
 			void setFilter(const ToolListFilter& filter);

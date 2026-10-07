@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog Version="1" Locale="en-US" Domain="RigelPipelineUI">
+  <String Key="ToolList.Title" Value="Tool List" Comment="Tool list window" />
+  <String Key="ToolList.Search" Value="Search" Comment="Tool list" />
+  <String Key="ToolList.SearchPlaceholder" Value="Type to filter tools" Comment="Tool list" />
+  <String Key="ToolList.Add" Value="Add" Comment="Tool list" />
+  <String Key="JobEditor.Title" Value="Job Editor" Comment="Job editor pane" />
+  <String Key="JobEditor.AddTool" Value="Add Tool" Comment="Job editor action" />
+  <String Key="JobEditor.Run" Value="Run Job" Comment="Job editor action" />
+  <String Key="JobEditor.Job" Value="Job" Comment="Job editor label" />
+  <String Key="JobEditor.Group" Value="Group" Comment="Job editor label" />
+  <String Key="JobEditor.DeleteConnection" Value="Delete Connection" Comment="Job editor menu" />
+  <String Key="JobEditor.DeleteTool" Value="Delete Tool" Comment="Job editor menu" />
+  <String Key="JobEditor.SelectToolDescription" Value="Select a tool or terminal." Comment="Job editor empty description" />
+  <String Key="ToolEditor.Settings" Value="Tool Setting" Comment="Tool editor pane" />
+  <String Key="Category.Image Processing" Value="Image Processing" Comment="Built-in category" />
+  <String Key="Category.Analysis" Value="Analysis" Comment="Built-in category" />
+  <String Key="Category.Reconstruction" Value="Reconstruction" Comment="Built-in category" />
+  <String Key="ToolEditor.ShowAdvanced" Value="Show Advanced" Comment="Common tool editor" />
+  <String Key="ToolEditor.Setting" Value="Setting" Comment="Common tool editor tab" />
+  <String Key="ToolEditor.InputRegions" Value="Input Regions" Comment="Common tool editor tab" />
+  <String Key="ToolEditor.Result" Value="Result" Comment="Common tool editor tab" />
+  <String Key="Common.False" Value="False" Comment="Common boolean value" />
+  <String Key="Common.True" Value="True" Comment="Common boolean value" />
+  <String Key="ToolResult.DisplayOptions" Value="Display Options" Comment="Common result panel" />
+  <String Key="ToolResult.Opacity" Value="Opacity" Comment="Common result panel" />
+  <String Key="ToolResult.OpacityRange" Value="(0~255)" Comment="Common result panel" />
+  <String Key="ToolResult.ShowOverlay" Value="Show Overlay" Comment="Common result panel" />
+  <String Key="ToolResult.ShowGraphics" Value="Show Graphics" Comment="Common result panel" />
+  <String Key="ToolResult.AlwaysCenterSelection" Value="Always Center Selection" Comment="Common result panel" />
+  <String Key="ToolResult.Column.ID" Value="ID" Comment="Common result panel column" />
+  <String Key="ToolRegion.Display" Value="Display" Comment="Common region panel" />
+  <String Key="ToolRegion.Tools" Value="Tools" Comment="Common region panel" />
+  <String Key="ToolRegion.Regions" Value="Regions" Comment="Common region panel" />
+  <String Key="ToolRegion.ReadOnly" Value="Input regions are read-only." Comment="Common region panel" />
+  <String Key="ToolRegion.ShowInput" Value="Show Input Region" Comment="Common region panel" />
+  <String Key="ToolRegion.Column.Type" Value="Type" Comment="Common region panel column" />
+  <String Key="ToolRegion.Column.ID" Value="ID" Comment="Common region panel column" />
+  <String Key="ToolRegion.Column.X" Value="X" Comment="Common region panel column" />
+  <String Key="ToolRegion.Column.Y" Value="Y" Comment="Common region panel column" />
+  <String Key="ToolRegion.Column.Width" Value="Width" Comment="Common region panel column" />
+  <String Key="ToolRegion.Column.Height" Value="Height" Comment="Common region panel column" />
+  <String Key="ToolRegion.Column.Radius" Value="Radius" Comment="Common region panel column" />
+  <String Key="ToolRegion.Column.Angle" Value="Angle" Comment="Common region panel column" />
+  <String Key="ToolRegion.Type.Box" Value="Box" Comment="Common region type" />
+  <String Key="ToolRegion.Type.Circle" Value="Circle" Comment="Common region type" />
+  <String Key="ToolRegion.Type.RotatedBox" Value="Rotated Box" Comment="Common region type" />
+  <String Key="ToolRegion.Type.Ellipse" Value="Ellipse" Comment="Common region type" />
+  <String Key="Progress.Title" Value="Progress" Comment="Progress popup" />
+  <String Key="Progress.Running" Value="Running..." Comment="Progress popup" />
+  <String Key="Progress.Total" Value="Total" Comment="Progress level" />
+  <String Key="Progress.Current" Value="Current" Comment="Progress level" />
+  <String Key="Progress.Epochs" Value="Epochs" Comment="Progress level" />
+  <String Key="Progress.Iterations" Value="Iterations" Comment="Progress level" />
+  <String Key="Progress.TrainingIterations" Value="Training Iterations" Comment="Progress level" />
+  <String Key="Progress.ValidationIterations" Value="Validation Iterations" Comment="Progress level" />
+  <String Key="Progress.Abort" Value="Abort" Comment="Progress popup" />
+  <String Key="Progress.Aborting" Value="Aborting..." Comment="Progress popup" />
+  <String Key="Progress.Close" Value="Close" Comment="Progress popup" />
+  <String Key="Progress.Failure.Description" Value="Description" Comment="Progress failure field" />
+  <String Key="Progress.Failure.Source" Value="Source" Comment="Progress failure field" />
+  <String Key="Progress.Failure.Filename" Value="Filename" Comment="Progress failure field" />
+  <String Key="Progress.Failure.LineNo" Value="Line No." Comment="Progress failure field" />
+  <String Key="Progress.Failure.Detail" Value="Detail" Comment="Progress failure field" />
+  <String Key="Progress.Preview.Enabled" Value="Training Preview" Comment="Progress preview" />
+  <String Key="Progress.Preview.Every" Value="Every" Comment="Progress preview" />
+  <String Key="Progress.Preview.Callbacks" Value="callbacks" Comment="Progress preview" />
+  <String Key="Tool.rigel.pipeline.image2dGaussianBlur.Name" Value="Gaussian Blur" Comment="Built-in tool" />
+  <String Key="Tool.rigel.pipeline.image2dGaussianBlur.Description" Value="Applies Gaussian blur to a 2D image." Comment="Built-in tool" />
+  <String Key="Parameter.rigel.pipeline.image2dGaussianBlur.sigma.Name" Value="Sigma" Comment="Built-in parameter" />
+  <String Key="Parameter.rigel.pipeline.image2dGaussianBlur.sigma.Description" Value="Gaussian standard deviation" Comment="Built-in parameter" />
+  <String Key="Parameter.rigel.pipeline.image2dGaussianBlur.kernelSize.Name" Value="Kernel Size" Comment="Built-in parameter" />
+  <String Key="Parameter.rigel.pipeline.image2dGaussianBlur.kernelSize.Description" Value="Gaussian kernel size" Comment="Built-in parameter" />
+  <String Key="Tool.rigel.pipeline.image3dGaussianBlur.Name" Value="Gaussian Blur 3D" Comment="Built-in tool" />
+  <String Key="Tool.rigel.pipeline.image3dGaussianBlur.Description" Value="Applies Gaussian blur to a 3D image." Comment="Built-in tool" />
+  <String Key="Parameter.rigel.pipeline.image3dGaussianBlur.sigma.Name" Value="Sigma" Comment="Built-in parameter" />
+  <String Key="Parameter.rigel.pipeline.image3dGaussianBlur.sigma.Description" Value="Gaussian standard deviation" Comment="Built-in parameter" />
+  <String Key="Parameter.rigel.pipeline.image3dGaussianBlur.kernelSize.Name" Value="Kernel Size" Comment="Built-in parameter" />
+  <String Key="Parameter.rigel.pipeline.image3dGaussianBlur.kernelSize.Description" Value="Gaussian kernel size" Comment="Built-in parameter" />
+  <String Key="ToolEditor.ModelHistory.Title" Value="Model History" Comment="Custom Tool panel title" />
+  <String Key="ToolEditor.TrainingReport.Title" Value="Training Report" Comment="Custom Tool panel title" />
+  <String Key="ToolEditor.BPC.ResultTitle" Value="BPC Result" Comment="BPC panel title" />
+  <String Key="ToolEditor.BPC.ShowOverlay" Value="Show Overlay" Comment="BPC display option" />
+  <String Key="ToolEditor.BPC.ShowGraphics" Value="Show Graphics" Comment="BPC display option" />
+  <String Key="ToolEditor.BPC.NoResult" Value="No result" Comment="BPC empty result" />
+  <String Key="ToolEditor.BPC.NoResponse" Value="No Response" Comment="BPC metric" />
+  <String Key="ToolEditor.BPC.OutOfRange" Value="Out of range" Comment="BPC metric" />
+  <String Key="ToolEditor.BPC.Noise" Value="Noise" Comment="BPC metric" />
+  <String Key="ToolEditor.BPC.Lag" Value="Lag" Comment="BPC metric" />
+  <String Key="ToolEditor.BPC.BadNeighbor" Value="BadNeighbor" Comment="BPC metric" />
+  <String Key="ToolEditor.BPC.RelevantCluster" Value="Relevant Cluster" Comment="BPC metric" />
+  <String Key="ToolEditor.BPC.IrrelevantCluster" Value="Irrelevant Cluster" Comment="BPC metric" />
+  <String Key="ToolEditor.BPC.BadLineSegment" Value="Bad Line Segment" Comment="BPC metric" />
+  <String Key="ToolEditor.BPC.Dot" Value="Dot" Comment="BPC result tab" />
+  <String Key="ToolEditor.BPC.Line" Value="Line" Comment="BPC result tab" />
+  <String Key="ToolEditor.BPC.Cluster" Value="Cluster" Comment="BPC result tab" />
+  <String Key="ToolEditor.BPC.Column.Axis" Value="Axis" Comment="BPC table column" />
+  <String Key="ToolEditor.BPC.Column.Length" Value="Length" Comment="BPC table column" />
+  <String Key="ToolEditor.BPC.Column.Pixels" Value="Pixels" Comment="BPC table column" />
+  <String Key="ToolEditor.BPC.Column.CenterX" Value="Center X" Comment="BPC table column" />
+  <String Key="ToolEditor.BPC.Column.CenterY" Value="Center Y" Comment="BPC table column" />
+  <String Key="ToolEditor.BPC.DotCount" Value="%d dots" Comment="BPC result count" />
+  <String Key="ToolEditor.BPC.LineCount" Value="%d lines" Comment="BPC result count" />
+  <String Key="ToolEditor.BPC.ClusterCount" Value="%d clusters" Comment="BPC result count" />
+  <String Key="ToolEditor.BPC.Summary" Value="%d dots, %d lines, %d clusters" Comment="BPC result summary" />
+  <String Key="ToolEditor.DSNR.ResultTitle" Value="DSNR Result" Comment="DSNR panel title" />
+  <String Key="ToolEditor.DSNR.MeanGV" Value="Mean GV" Comment="DSNR metric" />
+  <String Key="ToolEditor.DSNR.MeanOV" Value="Mean OV" Comment="DSNR metric" />
+  <String Key="ToolEditor.DSNR.DifferenceStddev" Value="Diff Stddev" Comment="DSNR metric" />
+  <String Key="ToolEditor.DSNR.RunHint" Value="Run the DSNR tool to populate analysis values." Comment="DSNR empty result" />
+  <String Key="ToolEditor.FFC.ResultTitle" Value="FFC Result" Comment="FFC panel title" />
+  <String Key="ToolEditor.FFC.NonUniformity" Value="Non-Uniformity" Comment="FFC section" />
+  <String Key="ToolEditor.FFC.Linearity" Value="Linearity" Comment="FFC section" />
+  <String Key="ToolEditor.FFC.MaxDeviation" Value="Max Deviation (%)" Comment="FFC metric" />
+  <String Key="ToolEditor.FFC.FailPixelCount" Value="Fail Pixel Count" Comment="FFC metric" />
+  <String Key="ToolEditor.FFC.FailRatio" Value="Fail Ratio (%)" Comment="FFC metric" />
+  <String Key="ToolEditor.FFC.ExposurePercent" Value="Exposure (%)" Comment="FFC chart axis" />
+  <String Key="ToolEditor.FFC.MeanSignal" Value="Mean Signal" Comment="FFC chart legend" />
+  <String Key="ToolEditor.SNR.ResultTitle" Value="SNR Result" Comment="SNR panel title" />
+  <String Key="ToolEditor.CNR.ResultTitle" Value="CNR/gCNR Result" Comment="CNR panel title" />
+  <String Key="ToolEditor.CNR.ForegroundBackgroundMean" Value="Fore/Background Mean" Comment="CNR metric" />
+  <String Key="ToolEditor.CNR.BackgroundStddev" Value="Background Stddev" Comment="CNR metric" />
+  <String Key="ToolEditor.CNR.ForegroundBackgroundCount" Value="Fore/Background Count" Comment="CNR metric" />
+  <String Key="ToolEditor.NPS.SummaryTitle" Value="NPS Summary" Comment="NPS panel title" />
+  <String Key="ToolEditor.DQE.ResultTitle" Value="DQE Result" Comment="DQE panel title" />
+  <String Key="ToolEditor.DQE.QValue" Value="Q Value" Comment="DQE metric" />
+  <String Key="ToolEditor.DQE.CurvePoints" Value="Curve Points" Comment="DQE metric" />
+  <String Key="ToolEditor.Quality.ShowSubRoi" Value="Show Sub ROI" Comment="Quality display option" />
+  <String Key="ToolEditor.MTF.ResultTitle" Value="MTF Result" Comment="MTF panel title" />
+  <String Key="ToolEditor.MTF.Summary" Value="MTF Summary" Comment="MTF summary" />
+  <String Key="ToolEditor.MTF.NyquistFrequency" Value="NyqFreq" Comment="MTF metric" />
+  <String Key="ToolEditor.MTF.InlierRatio" Value="InlierRatio" Comment="MTF metric" />
+  <String Key="ToolEditor.MTF.DetectedAngle" Value="DetectedAngle" Comment="MTF metric" />
+  <String Key="ToolEditor.MTF.RunHint" Value="Run the MTF tool to populate analysis values." Comment="MTF empty result" />
+  <String Key="ToolEditor.Registration.ResultTitle" Value="Registration Result" Comment="Registration panel title" />
+  <String Key="ToolEditor.SRb.ResultTitle" Value="SRb Result" Comment="SRb panel title" />
+  <String Key="ToolEditor.SRb.Summary" Value="SRb Summary" Comment="SRb summary" />
+  <String Key="ToolEditor.SRb.DetectedAngle" Value="Detected Angle" Comment="SRb metric" />
+  <String Key="ToolEditor.SRb.RunHint" Value="Run the SRb tool to populate analysis values." Comment="SRb empty result" />
+  <String Key="ToolEditor.SRb.WirePairMeasurement" Value="SRbWirePairMeasurement" Comment="SRb result table" />
+  <String Key="ToolEditor.SRb.NoResult" Value="No result" Comment="SRb status" />
+  <String Key="ToolEditor.SRb.Success" Value="Success" Comment="SRb status" />
+  <String Key="ToolEditor.SRb.SuccessPartial" Value="Success (Partial Phantom)" Comment="SRb status" />
+  <String Key="ToolEditor.SRb.InvalidInput" Value="Invalid Input" Comment="SRb status" />
+  <String Key="ToolEditor.SRb.InvalidPhantomSpec" Value="Invalid Phantom Spec" Comment="SRb status" />
+  <String Key="ToolEditor.SRb.AngleDetectionFailed" Value="Angle Detection Failed" Comment="SRb status" />
+  <String Key="ToolEditor.SRb.WirePairDetectionFailed" Value="Wire Pair Detection Failed" Comment="SRb status" />
+  <String Key="ToolEditor.SRb.NotImplemented" Value="Not Implemented" Comment="SRb status" />
+  <String Key="ToolEditor.SRb.Unknown" Value="Unknown" Comment="SRb status" />
+  <String Key="ToolEditor.SRb.Column.Pair" Value="Pair" Comment="SRb table column" />
+  <String Key="ToolEditor.SRb.Column.Diameter" Value="Diameter" Comment="SRb table column" />
+  <String Key="ToolEditor.SRb.Column.Dip" Value="Dip" Comment="SRb table column" />
+  <String Key="ToolEditor.Column.Metric" Value="Metric" Comment="Common result column" />
+  <String Key="ToolEditor.Column.Value" Value="Value" Comment="Common result column" />
+  <String Key="ToolEditor.Metric.Mean" Value="Mean" Comment="Common result metric" />
+  <String Key="ToolEditor.Metric.StdDev" Value="Std Dev" Comment="Common result metric" />
+  <String Key="ToolEditor.Metric.Stddev" Value="Stddev" Comment="Common result metric" />
+  <String Key="ToolEditor.Metric.PixelCount" Value="Pixel Count" Comment="Common result metric" />
+  <String Key="ToolEditor.Metric.Exposure" Value="Exposure" Comment="Common result metric" />
+  <String Key="ToolEditor.Metric.Result" Value="Result" Comment="Common result metric" />
+  <String Key="ToolEditor.Metric.Status" Value="Status" Comment="Common result metric" />
+  <String Key="ToolEditor.Metric.Valid" Value="Valid" Comment="Common result metric" />
+  <String Key="ToolEditor.Metric.Pass" Value="Pass" Comment="Common result value" />
+  <String Key="ToolEditor.Metric.Fail" Value="Fail" Comment="Common result value" />
+  <String Key="ToolEditor.Chart.PixelValue" Value="Pixel Value" Comment="Common chart axis" />
+  <String Key="ToolEditor.Chart.Probability" Value="Probability" Comment="Common chart axis" />
+  <String Key="ToolEditor.Chart.FrequencyLpPerMm" Value="Frequency (lp/mm)" Comment="Common chart axis" />
+  <String Key="ToolEditor.Chart.NormalizedHistogram" Value="Normalized Histogram" Comment="Common chart title" />
+  <String Key="ToolEditor.Chart.Foreground" Value="Foreground" Comment="Common chart legend" />
+  <String Key="ToolEditor.Chart.Background" Value="Background" Comment="Common chart legend" />
+  <String Key="ToolEditor.Chart.Fit" Value="Fit" Comment="Common chart legend" />
+  <String Key="ToolEditor.Chart.Profile" Value="Profile" Comment="Common chart title" />
+  <String Key="ToolEditor.Chart.PositionMm" Value="Position (mm)" Comment="Common chart axis" />
+  <String Key="ToolEditor.Chart.Sample" Value="Sample" Comment="Common chart axis" />
+  <String Key="JobEditor.Bypass" Value="Bypass" Comment="Job editor action" />
+  <String Key="JobEditor.RunToTool" Value="Run to this tool" Comment="Job editor action" />
+  <String Key="Common.Delete" Value="Delete" Comment="Common action" />
+  <String Key="ToolEditor.TrainingReport.OpenFolder" Value="Open Folder" Comment="Training report dialog" />
+  <String Key="ToolEditor.TrainingReport.FolderPathEmpty" Value="Folder path is empty." Comment="Training report error" />
+  <String Key="ToolEditor.TrainingReport.CreateFolderFailed" Value="Failed to create folder:&#10;" Comment="Training report error prefix" />
+  <String Key="ToolEditor.TrainingReport.OpenFolderFailed" Value="Failed to open folder:&#10;" Comment="Training report error prefix" />
+  <String Key="ToolEditor.TrainingReport.Epoch" Value="Epoch" Comment="Training report chart axis" />
+  <String Key="ToolEditor.TrainingReport.NoEpochMetrics" Value="No epoch metrics." Comment="Training report empty state" />
+  <String Key="ToolEditor.TrainingReport.Checkpoint" Value="Checkpoint" Comment="Training report action" />
+  <String Key="ToolEditor.TrainingReport.Model" Value="Model" Comment="Training report action" />
+  <String Key="ImageProcessingJob.InputMode" Value="Input Mode" Comment="Legacy ImageProcessingJob input mode label" />
+  <String Key="ImageProcessingJob.InputMode.KeepFormat" Value="Keep Format" Comment="Legacy ImageProcessingJob input mode" />
+  <String Key="ImageProcessingJob.InputMode.ForceFloat" Value="Force Float" Comment="Legacy ImageProcessingJob input mode" />
+  <String Key="ImageProcessingJob.InputMode.NormalizeFloat" Value="Normalize Float" Comment="Legacy ImageProcessingJob input mode" />
+  <String Key="ImageProcessingJob.Input" Value="Input" Comment="Legacy ImageProcessingJob input row" />
+  <String Key="ImageProcessingJob.WindowTitle" Value="Image Processing Widget" Comment="Legacy ImageProcessingJob window title" />
+  <String Key="JobEditor.WindowTitle" Value="Pipeline Job Editor" Comment="Standalone Job editor window title" />
+  <String Key="JobReport.Title" Value="Report" Comment="Job report title" />
+  <String Key="JobReport.Title.NoResult" Value="Report (no run result)" Comment="Job report empty title" />
+  <String Key="JobReport.Column.Content" Value="Content" Comment="Job report column" />
+  <String Key="JobReport.Column.Kind" Value="Kind" Comment="Job report column" />
+  <String Key="JobReport.Column.Include" Value="Include" Comment="Job report column" />
+  <String Key="JobReport.Column.ImageWidth" Value="Image Width" Comment="Job report column" />
+  <String Key="JobReport.Include.Included" Value="Included" Comment="Job report inclusion state" />
+  <String Key="JobReport.Include.Excluded" Value="Excluded" Comment="Job report inclusion state" />
+  <String Key="JobReport.Placement.Inline" Value="Place images inline" Comment="Job report image placement" />
+  <String Key="JobReport.Placement.GroupedAtEnd" Value="Group images at document end" Comment="Job report image placement" />
+  <String Key="JobReport.Format.Markdown" Value="Markdown (report.md + images)" Comment="Job report format" />
+  <String Key="JobReport.Format.Html" Value="HTML (single report.html file)" Comment="Job report format" />
+  <String Key="JobReport.Format" Value="Format" Comment="Job report option label" />
+  <String Key="JobReport.ImageWidthPixels" Value="Image Width (px)" Comment="Job report option label" />
+  <String Key="JobReport.MoveUp" Value="Move Up" Comment="Job report action" />
+  <String Key="JobReport.MoveDown" Value="Move Down" Comment="Job report action" />
+  <String Key="JobReport.SaveTemplate" Value="Save Template" Comment="Job report action" />
+  <String Key="JobReport.LoadTemplate" Value="Load Template" Comment="Job report action" />
+  <String Key="JobReport.Export" Value="Export Report" Comment="Job report action" />
+  <String Key="JobReport.Kind.Settings" Value="Settings" Comment="Job report node kind" />
+  <String Key="JobReport.Kind.Measurements" Value="Measurements" Comment="Job report node kind" />
+  <String Key="JobReport.Kind.Images" Value="Images" Comment="Job report node kind" />
+  <String Key="JobReport.Kind.Section" Value="Section" Comment="Job report node kind" />
+  <String Key="JobReport.Kind.Value" Value="Value" Comment="Job report node kind" />
+  <String Key="JobReport.Kind.Table" Value="Table" Comment="Job report node kind" />
+  <String Key="JobReport.Kind.Matrix" Value="Matrix" Comment="Job report node kind" />
+  <String Key="JobReport.Kind.Image" Value="Image" Comment="Job report node kind" />
+  <String Key="JobReport.Kind.Chart" Value="Chart" Comment="Job report node kind" />
+  <String Key="Display.Image.Fit" Value="Fit image" Comment="Image display action" />
+  <String Key="Display.Image.Center" Value="Center image" Comment="Image display action" />
+  <String Key="Display.Image.ResetRange" Value="Reset intensity range" Comment="Image display action" />
+  <String Key="Display.Image.AdjustPixelMap" Value="Adjust pixel map" Comment="Image display action" />
+  <String Key="Display.Image.Pointer" Value="Pointer" Comment="Image display tool" />
+  <String Key="Display.Image.Box" Value="Box" Comment="Image display tool" />
+  <String Key="Display.Image.Line" Value="Line" Comment="Image display tool" />
+  <String Key="Display.Image.Profile" Value="Profile" Comment="Image display tool" />
+  <String Key="Display.Image3D.Slice.Empty" Value="Slice - / -" Comment="Empty volume slice position" />
+  <String Key="Display.Image3D.Slice.Format" Value="Slice %d / %d" Comment="Current volume slice position" />
+  <String Key="Display.Chart.Fit" Value="Fit chart" Comment="Chart display action" />
+  <String Key="Display.Unsupported.NoRenderer" Value="No display renderer is available for the selected item." Comment="Unsupported display state" />
+  <String Key="Display.Unsupported.NoItem" Value="No display item&#10;Connect input or run the Tool." Comment="Empty display state" />
+  <String Key="Display.Unsupported.ItemPrefix" Value="Unsupported display item&#10;" Comment="Unsupported display prefix" />
+  <String Key="ToolGroupEditor.Save" Value="Save" Comment="Tool group editor action" />
+  <String Key="ToolGroupEditor.Cancel" Value="Cancel" Comment="Tool group editor action" />
+  <String Key="ToolEditor.Timeout.Prefix" Value="Tool change timeout after " Comment="Tool change timeout prefix" />
+  <String Key="ToolEditor.Timeout.Suffix" Value=" ms. Tool change canceled." Comment="Tool change timeout suffix" />
+  <String Key="ToolEditor.Threshold.Histogram" Value="Histogram" Comment="Threshold editor label" />
+  <String Key="ToolEditor.Threshold.Threshold" Value="Threshold" Comment="Threshold editor label" />
+  <String Key="ToolEditor.Threshold.BrightBackground" Value="Bright Background" Comment="Threshold editor option" />
+  <String Key="ToolEditor.Threshold.Segmentation" Value="Segmentation" Comment="Threshold details title" />
+  <String Key="ToolEditor.Matching.Settings" Value="Settings" Comment="Matching settings section" />
+  <String Key="ToolEditor.Matching.Pattern" Value="Pattern" Comment="Matching pattern section" />
+  <String Key="ToolEditor.Matching.ShowResultRoi" Value="Show Result ROI" Comment="Matching result option" />
+  <String Key="ToolEditor.Matching.DetectedPrimitive" Value="Detected Primitive" Comment="Matching graphic mode" />
+  <String Key="ToolEditor.Matching.AllPrimitive" Value="All Primitive" Comment="Matching graphic mode" />
+  <String Key="ToolEditor.Matching.ShowEdge" Value="Show Edge" Comment="Matching result option" />
+  <String Key="ToolEditor.Matching.Angle" Value="Angle" Comment="Matching result column" />
+  <String Key="ToolEditor.Matching.Score" Value="Score" Comment="Matching result column" />
+  <String Key="ToolEditor.Registration.Metric" Value="Metric" Comment="Registration result column" />
+  <String Key="ToolEditor.Registration.Value" Value="Value" Comment="Registration result column" />
+  <String Key="ToolEditor.Registration.Parameter" Value="Parameter" Comment="Registration result column" />
+  <String Key="ToolEditor.Registration.PoseMatrix" Value="Pose Matrix" Comment="Registration result label" />
+  <String Key="ToolEditor.Registration.LevelResults" Value="Level Results" Comment="Registration result label" />
+  <String Key="ToolEditor.Jitter.GaugeRemoved" Value="Gauge removed" Comment="Jitter chart variant" />
+  <String Key="ToolEditor.Jitter.Raw" Value="Raw" Comment="Jitter chart variant" />
+  <String Key="ToolEditor.Jitter.Trajectory" Value="Trajectory" Comment="Jitter chart tab" />
+  <String Key="ToolEditor.Jitter.Features" Value="Features" Comment="Jitter chart tab" />
+  <String Key="ToolEditor.Jitter.Convergence" Value="Convergence" Comment="Jitter chart tab" />
+  <String Key="ToolEditor.Geometry.InputsChangedDuringRun" Value="Inputs changed during run" Comment="Geometry analysis status" />
+  <String Key="ToolEditor.Geometry.OverallScore" Value="Overall Score" Comment="Geometry dashboard label" />
+  <String Key="ToolEditor.Geometry.Enabled" Value="Enabled" Comment="Geometry dashboard label" />
+  <String Key="ToolEditor.Geometry.AnalysisDashboard" Value="Analysis Dashboard" Comment="Geometry dashboard title" />
+  <String Key="Common.Add" Value="Add" Comment="Common action" />
+  <String Key="Common.Remove" Value="Remove" Comment="Common action" />
+  <String Key="Common.Clear" Value="Clear" Comment="Common action" />
+  <String Key="ToolEditor.Geometry.ImageSize" Value="Image size" Comment="Geometry input label" />
+  <String Key="ToolEditor.Geometry.SpacingMm" Value="Spacing mm" Comment="Geometry input label" />
+  <String Key="ToolEditor.Geometry.On" Value="On" Comment="Geometry list column" />
+  <String Key="ToolEditor.Geometry.Geometry" Value="Geometry" Comment="Geometry list column" />
+  <String Key="ToolEditor.Geometry.Views" Value="Views" Comment="Geometry list column" />
+  <String Key="ToolEditor.Geometry.ProjectionMismatch" Value="Projection Mismatch" Comment="Geometry chart title" />
+  <String Key="ToolEditor.Geometry.Parameter" Value="Geometry Parameter" Comment="Geometry chart title" />
+  <String Key="ToolEditor.Geometry.Projection" Value="Projection" Comment="Geometry projection list column" />
+  <String Key="ToolEditor.Geometry.FitVectorField" Value="Fit vector field" Comment="Geometry action" />
+  <String Key="ToolEditor.Geometry.FileFilter" Value="Geometry Files (*.txt)|*.txt" Comment="Geometry open file filter" />
+  <String Key="ToolEditor.Geometry.FailedToAddPrefix" Value="Failed to add " Comment="Geometry error prefix" />
+  <String Key="ToolEditor.Geometry.FilesFailedSuffix" Value=" files failed)" Comment="Geometry error count suffix" />
+  <String Key="ToolEditor.Geometry.Idle" Value="Idle" Comment="Geometry analysis status" />
+  <String Key="ToolEditor.Geometry.Mismatch" Value="Mismatch" Comment="Geometry chart label" />
+  <String Key="ToolEditor.Geometry.ProjectionIndex" Value="Projection Index" Comment="Geometry chart axis" />
+  <String Key="ToolEditor.Geometry.RawPrefix" Value="Raw " Comment="Geometry tooltip prefix" />
+  <String Key="ToolEditor.Geometry.MeanDeltaPrefix" Value="Mean |Δ| " Comment="Geometry summary prefix" />
+  <String Key="ToolEditor.Geometry.DeltaSeparator" Value=", delta " Comment="Geometry tooltip separator" />
+  <String Key="ToolEditor.Geometry.RmsSeparator" Value=", RMS " Comment="Geometry summary separator" />
+  <String Key="ToolEditor.Geometry.MaxDeltaSeparator" Value=", Max |Δ| " Comment="Geometry summary separator" />
+  <String Key="ToolEditor.Geometry.AtSeparator" Value=" @ " Comment="Geometry summary separator" />
+  <String Key="ToolEditor.Geometry.ProjectionPrefix" Value="Projection " Comment="Geometry projection prefix" />
+  <String Key="ToolEditor.Geometry.AnalysisTitle" Value="Geometry Analysis" Comment="Geometry error dialog title" />
+  <String Key="ToolEditor.Geometry.Reproducibility" Value="Geometry Reproducibility" Comment="Geometry workspace title" />
+  <String Key="ToolPalette.Tools" Value="Tools" Comment="Combined Tool palette label" />
+  <String Key="ToolPalette.All" Value="All" Comment="All Tool palette label" />
+  <String Key="ToolLicense.Unavailable.Title" Value="Unavailable" Comment="Unavailable Tool panel title" />
+  <String Key="ToolLicense.Unavailable.DefaultReason" Value="This tool is not available under the current license." Comment="Unavailable Tool default reason" />
+  <String Key="ToolLicense.Unavailable.GroupStopsJob" Value="This group contains a step that requires a license feature and cannot be skipped, so the job stops here. Steps inside the group that can be skipped are not the reason." Comment="Unavailable Tool group explanation" />
+  <String Key="ToolLicense.Unavailable.Bypassed" Value="This step is skipped automatically and the rest of the job still runs to completion. Its input is passed through unchanged, so downstream results differ from a fully licensed run." Comment="Unavailable bypassable Tool explanation" />
+  <String Key="ToolLicense.Unavailable.StopsJob" Value="This step cannot be skipped, so the job stops here until the required license feature is available." Comment="Unavailable blocking Tool explanation" />
+  <String Key="ToolLicense.Unavailable.SettingsDisabled" Value="Settings cannot be edited while the tool is unavailable." Comment="Unavailable Tool settings explanation" />
+  <String Key="ToolEditor.Display.InputPrefix" Value="Input: " Comment="Input display prefix" />
+  <String Key="ToolEditor.Display.OutputPrefix" Value="Output: " Comment="Output display prefix" />
+  <String Key="ToolEditor.Blob.Count" Value="Count" Comment="Blob histogram axis" />
+  <String Key="ToolEditor.Blob.FeatureMatrix" Value="Feature Matrix" Comment="Blob feature matrix title" />
+  <String Key="ToolEditor.Blob.Histogram" Value="Histogram" Comment="Blob histogram series" />
+  <String Key="ToolEditor.Blob.Object" Value="Object" Comment="Blob object column" />
+  <String Key="ToolEditor.Blob.Selected" Value="Selected" Comment="Blob selected marker" />
+  <String Key="ToolEditor.Matching.Scale" Value="Scale" Comment="Matching result column" />
+  <String Key="ToolEditor.Matching.Action.SelectPatternArea" Value="Select Pattern Area" Comment="Matching action" />
+  <String Key="ToolEditor.Matching.Action.ConfirmPatternArea" Value="Confirm Pattern Area" Comment="Matching action" />
+  <String Key="ToolEditor.Matching.Action.TrainPattern" Value="Train Pattern" Comment="Matching action" />
+  <String Key="ToolEditor.Matching.Action.SavePatternSetup" Value="Save Pattern Setup" Comment="Matching action" />
+  <String Key="ToolEditor.Matching.Action.LoadPatternSetup" Value="Load Pattern Setup" Comment="Matching action" />
+  <String Key="ToolEditor.Matching.Action.Pointer" Value="Pointer (Camera + Manipulator)" Comment="Matching mask action" />
+  <String Key="ToolEditor.Matching.Action.ExcludeMask" Value="Exclude Mask Brush" Comment="Matching mask action" />
+  <String Key="ToolEditor.Matching.Action.RestoreMask" Value="Restore Mask Eraser" Comment="Matching mask action" />
+  <String Key="ToolEditor.Matching.Action.ResetMask" Value="Reset Mask" Comment="Matching mask action" />
+  <String Key="ToolEditor.Matching.Action.FitImage" Value="Fit Image" Comment="Matching view action" />
+  <String Key="ToolEditor.Matching.Action.ShowTrainEdge" Value="Show Train Edge" Comment="Geometric Matching action" />
+  <String Key="ToolEditor.Matching.Action.ShowTrainPrimitives" Value="Show Train Primitives" Comment="Geometric Matching action" />
+  <String Key="ToolEditor.Matching.Status.SelectPatternAreaStep1" Value="1. Select Pattern Area." Comment="Matching workflow status" />
+  <String Key="ToolEditor.Matching.Status.AdjustRoiStep2" Value="2. Adjust the ROI, then Confirm Pattern Area." Comment="Matching workflow status" />
+  <String Key="ToolEditor.Matching.Status.EditMaskStep3" Value="3. Edit the mask if needed, then Train Pattern." Comment="Matching workflow status" />
+  <String Key="ToolEditor.Matching.Status.MissingInput" Value="Input image is missing or unsupported." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ApplyFailed" Value="Apply Pattern failed." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ApplyBeforeMaskEdit" Value="Apply Pattern before editing mask." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.MaskAlreadyReset" Value="Mask is already reset." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ToolMissing" Value="Tool is missing." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.MaskSyncFailed" Value="Mask sync failed." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.TrainFailed" Value="Train failed." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.SaveFolderEmpty" Value="Save folder is empty." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ApplyBeforeSave" Value="Apply Pattern before saving." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.TrainBeforeSave" Value="Train Pattern before saving mask changes." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.PatternMaskMissing" Value="Pattern mask is missing." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.CreateSaveFolderFailed" Value="Failed to create save folder." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.SaveInputFailed" Value="Failed to save input image." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.SavePatternFailed" Value="Failed to save pattern image." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.SaveMaskFailed" Value="Failed to save pattern mask." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.SaveParametersFailed" Value="Failed to save tool parameters." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.SaveFailed" Value="Save failed." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.SaveSucceeded" Value="Pattern setup saved." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.LoadFolderEmpty" Value="Load folder is empty." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ToolDataMissing" Value="Tool data files are missing." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.LoadParametersFailed" Value="Failed to load tool parameters." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.LoadPatternFailed" Value="Failed to load pattern image." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.LoadMaskFailed" Value="Failed to load pattern mask." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ApplyLoadedPatternFailed" Value="Failed to apply loaded pattern." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ApplyLoadedMaskFailed" Value="Failed to apply loaded mask." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.TrainAfterLoadFailed" Value="Train failed after load." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.LoadFailed" Value="Load failed." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.MaskEdited" Value="Mask edited. Train to apply." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.PatternChanged" Value="Pattern changed. Train required." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.PatternApplied" Value="Pattern applied." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.PointerMode" Value="Pointer mode: pan, zoom, and adjust graphics." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.SelectRoiFirst" Value="Select Pattern Area first." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ExcludeMode" Value="Exclude mask brush mode." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.RestoreMode" Value="Restore mask eraser mode." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ImageFitted" Value="Image fitted to display." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.ParametersChanged" Value="Pattern parameters changed. Train required." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.TrainCompleted" Value="Train completed." Comment="Matching status" />
+  <String Key="ToolEditor.Matching.Status.TrainGraphicPrefix" Value="Train completed. Graphic: " Comment="Matching status prefix" />
+  <String Key="ToolEditor.Matching.Status.PrimitiveCountSuffix" Value=" primitive(s)." Comment="Matching status suffix" />
+  <String Key="ToolEditor.Matching.Status.TrainEdgePrefix" Value="Train completed. Edge: " Comment="Matching status prefix" />
+  <String Key="ToolEditor.Matching.Status.PixelCountSuffix" Value=" px." Comment="Matching status suffix" />
+  <String Key="ToolEditor.Matching.Status.TrainLevelsPrefix" Value="Train completed. Levels: " Comment="Matching status prefix" />
+  <String Key="ToolEditor.Matching.Status.NoResult" Value="No result." Comment="Matching result status" />
+  <String Key="ToolEditor.Matching.Status.MatchesPrefix" Value="Matches: " Comment="Matching result prefix" />
+  <String Key="ToolEditor.Matching.Status.TimeSeparator" Value=" / Time: " Comment="Matching result separator" />
+  <String Key="ToolEditor.ModelHistory.Column.Field" Value="Field" Comment="Model history column" />
+  <String Key="ToolEditor.ModelHistory.Column.Value" Value="Value" Comment="Model history column" />
+  <String Key="ToolEditor.ModelHistory.Column.Metric" Value="Metric" Comment="Model history column" />
+  <String Key="ToolEditor.ModelHistory.Column.TrainingMean" Value="Training Mean" Comment="Model history column" />
+  <String Key="ToolEditor.ModelHistory.Column.ValidationMean" Value="Validation Mean" Comment="Model history column" />
+  <String Key="ToolEditor.ModelHistory.Field.ModelPath" Value="Model Path" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.HistoryFile" Value="History File" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.ModelName" Value="Model Name" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.LearningType" Value="Learning Type" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.NetworkType" Value="Network Type" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.CreatedAt" Value="Created At" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.StartingEpochs" Value="Starting Epochs" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.TrainedEpochs" Value="Trained Epochs" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.EpochsThisRun" Value="Epochs This Run" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.TrainingItems" Value="Training Items" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.ValidationItems" Value="Validation Items" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.TrainingRatio" Value="Training Ratio" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.RequestedEpochs" Value="Requested Epochs" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Field.BatchSize" Value="Batch Size" Comment="Model history field" />
+  <String Key="ToolEditor.ModelHistory.Status.EmptyModelPath" Value="Model path is empty." Comment="Model history status" />
+  <String Key="ToolEditor.ModelHistory.Status.HistoryMissing" Value="No training history." Comment="Model history status" />
+  <String Key="ToolEditor.ModelHistory.Status.ModelEntryMissing" Value="No history entry for this model." Comment="Model history status" />
+  <String Key="ToolEditor.ModelHistory.Status.ReadFailed" Value="Failed to read training history." Comment="Model history status" />
+  <String Key="ToolEditor.ModelHistory.Status.ParseFailed" Value="Failed to parse training history." Comment="Model history status" />
+  <String Key="ToolEditor.SRb.Peaks" Value="Peaks" Comment="SRb chart series" />
+  <String Key="ToolEditor.SRb.Dips" Value="Dips" Comment="SRb chart series" />
+  <String Key="ToolEditor.Matching.RunStatus.Succeeded" Value="Succeeded" Comment="Matching run status" />
+  <String Key="ToolEditor.Matching.RunStatus.Failed" Value="Failed" Comment="Matching run status" />
+  <String Key="ToolEditor.Matching.RunStatus.Canceled" Value="Canceled" Comment="Matching run status" />
+  <String Key="ToolEditor.Matching.RunStatus.Unknown" Value="Unknown" Comment="Matching run status" />
+  <String Key="ToolEditor.Matching.Status.SaveFailedPrefix" Value="Save failed: " Comment="Matching exception prefix" />
+  <String Key="ToolEditor.Matching.Status.LoadFailedPrefix" Value="Load failed: " Comment="Matching exception prefix" />
+  <String Key="ToolEditor.BPC.FullLineCount" Value="%f full lines" Comment="BPC full line count" />
+  <String Key="ToolWorkspace.Progress.Running" Value="Running..." Comment="Workspace progress status" />
+  <String Key="ToolWorkspace.Progress.RunFailed" Value="Run failed." Comment="Workspace run status" />
+  <String Key="ToolWorkspace.Progress.JobTitle" Value="Pipeline Job" Comment="Workspace progress title" />
+  <String Key="ToolWorkspace.Progress.Tool" Value="tool" Comment="Workspace target fallback" />
+  <String Key="ToolWorkspace.Progress.Preparing" Value="Preparing %s." Comment="Workspace preparation format" />
+  <String Key="ToolWorkspace.Progress.PreparingCached" Value="Preparing %s: %s cached." Comment="Workspace cached preparation format" />
+  <String Key="ToolWorkspace.Progress.PreparingDetail" Value="Preparing %s: %s" Comment="Workspace preparation detail format" />
+  <String Key="ToolWorkspace.Progress.ToolRunFailed" Value="Tool run failed." Comment="Workspace target run failure" />
+  <String Key="ToolWorkspace.Progress.JobRunFailed" Value="PipelineJob run failed." Comment="Workspace Job run failure" />
+  <String Key="ToolWorkspace.Progress.LicenseNoticePrefix" Value="Completed. Some steps were skipped because of the current license:&#10;" Comment="Workspace license notice prefix" />
+  <String Key="ToolWorkspace.Progress.Canceled" Value="Canceled." Comment="Workspace canceled status" />
+  <String Key="ToolEditor.RunStatus.NotRun" Value="Not Run" Comment="Tool editor run status" />
+  <String Key="ToolEditor.RunStatus.Skipped" Value="Skipped" Comment="Tool editor run status" />
+  <String Key="ToolEditor.RunStatus.Cached" Value="Cached" Comment="Tool editor run status" />
+  <String Key="ToolEditor.RunStatus.Blocked" Value="Blocked" Comment="Tool editor run status" />
+  <String Key="ToolEditor.RunStatus.Succeeded" Value="Succeeded" Comment="Tool editor run status" />
+  <String Key="ToolEditor.RunStatus.Failed" Value="Failed" Comment="Tool editor run status" />
+  <String Key="ToolEditor.RunStatus.Canceled" Value="Canceled" Comment="Tool editor run status" />
+  <String Key="ToolEditor.RunStatus.Unknown" Value="Unknown" Comment="Tool editor run status" />
+  <String Key="ToolEditor.RunStatus.NoTool" Value="No Tool" Comment="Tool editor empty run status" />
+  <String Key="ToolList.Detail.EmptySelection" Value="Use double click, Enter, or Add to insert the selected tool." Comment="Tool list empty selection guide" />
+  <String Key="ToolList.Detail.NoDescription" Value="No description." Comment="Tool list empty description" />
+  <String Key="ToolList.Detail.SelectTool" Value="Select a tool" Comment="Tool list empty selection title" />
+  <String Key="ToolList.ToolGroupPreset" Value="ToolGroup Preset" Comment="Unnamed ToolGroup preset" />
+  <String Key="Category.Uncategorized" Value="Uncategorized" Comment="Tool list category" />
+  <String Key="Category.Favorites" Value="Favorites" Comment="Tool list category" />
+  <String Key="Category.Tool Groups" Value="Tool Groups" Comment="Tool list category" />
+  <String Key="ToolEditor.Registration.Row.Elapsed" Value="Elapsed" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.Iterations" Value="Iterations" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.FunctionEvals" Value="Function Evals" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.BestCost" Value="Best Cost" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.StopCondition" Value="Stop Condition" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.MaximumIteration" Value="Maximum Iteration" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.CostDeltaTolerance" Value="Cost Delta Tolerance" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.PositionDeltaTolerance" Value="Position Delta Tolerance" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.LevelCount" Value="Level Count" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.PoseMatrix" Value="Pose Matrix" Comment="Registration result row" />
+  <String Key="ToolEditor.Registration.Row.Level" Value="Level" Comment="Registration level row" />
+  <String Key="ToolEditor.Registration.Row.Execution" Value="Execution" Comment="Registration level row" />
+  <String Key="ToolEditor.Registration.Row.Shrink" Value="Shrink" Comment="Registration level row" />
+  <String Key="ToolEditor.Registration.Row.InitialCost" Value="Initial Cost" Comment="Registration level row" />
+  <String Key="ToolEditor.Registration.Row.ParameterType" Value="Parameter Type" Comment="Registration level row" />
+  <String Key="ToolEditor.Registration.Row.MoreLevels" Value="More Levels" Comment="Registration level row" />
+  <String Key="ToolEditor.Registration.Phase.Initial" Value="Initial" Comment="Registration result phase" />
+  <String Key="ToolEditor.Registration.Phase.Best" Value="Best" Comment="Registration result phase" />
+  <String Key="ToolEditor.Registration.Phase.Last" Value="Last" Comment="Registration result phase" />
+  <String Key="ToolEditor.Registration.MoreLevels.Format" Value="Showing first level result of %d." Comment="Registration additional level summary" />
+  <String Key="ToolEditor.SettingState.NoTool" Value="No Tool" Comment="Tool setting state" />
+  <String Key="ToolEditor.SettingState.UpToDate" Value="Up To Date" Comment="Tool setting state" />
+  <String Key="ToolEditor.SettingState.UpdateRequired" Value="Update Required" Comment="Tool setting state" />
+  <String Key="ToolEditor.SettingState.Updating" Value="Updating" Comment="Tool setting state" />
+  <String Key="ToolEditor.SettingState.Unknown" Value="Unknown" Comment="Tool setting state" />
+</Catalog>

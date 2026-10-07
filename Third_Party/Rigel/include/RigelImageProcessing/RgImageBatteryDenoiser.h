@@ -82,6 +82,15 @@ namespace rg
 
 		/// 필터를 적용할 수 있는 구조를 찾았는지 여부. false 이면 필터는 항등 통과한다.
 		bool Filterable = false;
+
+		/// 전극 스트라이프의 기울기(픽셀/행). y 가 1 증가할 때 스트라이프가 x 방향으로 이동하는 양이다.
+		/// 필터는 세로 탐색 창을 이 기울기만큼 시어(shear)해 기울어진 전극을 따라간다. 0 이면 수직이다.
+		float TiltX = 0.0f;
+
+		/// 패치 Y 반경. 세로 방향 패치 높이는 2·PatchRadiusY+1 이다.
+		/// 기본 2. 1 로 줄이면 커널 비용이 약 5/3 줄지만 평탄 영역의 잡음 저감이 다소 약해진다.
+		/// 속도가 더 필요한 곳에서만 명시적으로 낮춘다.
+		int PatchRadiusY = 2;
 	};
 
 	template <typename T>
@@ -130,6 +139,9 @@ namespace rg
 
 		///-------------------------------------------------------------------------------------------------
 		/// @brief 입력 영상에서 VertClear 필터 파라미터를 자동으로 추정한다.
+		/// @details 배터리 밴드를 64행 부분밴드로 나눠 각각의 열평균 프로파일을 전극 끝 쪽부터 위상 정렬하며
+		///          누적한 프로파일에서 전극 주기와 피크-밸리 대비를 잰다. 전극 스트라이프가 수 도 기울어
+		///          있어도 대비가 씻기지 않는다.
 		/// @param attenuationImage 입력 극성. true 면 감쇠 영상(배터리=밝음)이다.
 		static ImageBatteryVertClearParameter estimateVertclearParameter(
 			Image<T, 2>* src,

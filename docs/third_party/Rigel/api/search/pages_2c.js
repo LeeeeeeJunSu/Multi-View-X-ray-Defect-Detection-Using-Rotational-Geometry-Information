@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['와_20stl_20이_20배포_20헤더_20전반으로_20번진다_0',['끌어오면 &amp;lt;windows.h&amp;gt; 와 STL 이 배포 헤더 전반으로 번진다.',['../_rg_tool_feature_macro_8h.html#autotoc_md22',1,'']]]
+  ['부호_20규약_20design_20md_20참조_0',['공통 부호 규약 (design.md 참조)',['../_rg_image_level_set_segmentation_8h.html#autotoc_md8',1,'']]]
 ];

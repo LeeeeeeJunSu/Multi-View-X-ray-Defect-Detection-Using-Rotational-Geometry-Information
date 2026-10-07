@@ -114,7 +114,7 @@ Classes</h2></td></tr>
 <tr class="memitem:FeatureMatch" id="r_FeatureMatch"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrg_1_1rad_1_1_auto_jitter_diagnostics_1_1_feature_match.html">FeatureMatch</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">per-feature 매치(InternalFeaturePatchRegistration::Match 1:1). 위치/변위는 그 단계 정합 입력(고역통과 후) 이미지의 픽셀 인덱스 공간이다(spacing/direction 미적용).  <a href="structrg_1_1rad_1_1_auto_jitter_diagnostics_1_1_feature_match.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StageDecision" id="r_StageDecision"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrg_1_1rad_1_1_auto_jitter_diagnostics_1_1_stage_decision.html">StageDecision</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">게이트/lfx/스무딩 단계의 채택 결정 기록 — 실행된 단계만 기록된다.  <a href="structrg_1_1rad_1_1_auto_jitter_diagnostics_1_1_stage_decision.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">게이트/스무딩 단계의 채택 결정 기록 — 실행된 단계만 기록된다.  <a href="structrg_1_1rad_1_1_auto_jitter_diagnostics_1_1_stage_decision.html#details">More...</a><br /></td></tr>
 <tr class="memitem:StepTrace" id="r_StepTrace"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrg_1_1rad_1_1_auto_jitter_diagnostics_1_1_step_trace.html">StepTrace</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">재구성→재투영→등록이 한 바퀴 돈 단위(step)의 기록.  <a href="structrg_1_1rad_1_1_auto_jitter_diagnostics_1_1_step_trace.html#details">More...</a><br /></td></tr>
 <tr class="memitem:ViewRecord" id="r_ViewRecord"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrg_1_1rad_1_1_auto_jitter_diagnostics_1_1_view_record.html">ViewRecord</a></td></tr>
@@ -123,7 +123,7 @@ Classes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:ad1e109e964486a736df5f08426a43d61" id="r_ad1e109e964486a736df5f08426a43d61"><td class="memItemLeft" align="right" valign="top"><a id="ad1e109e964486a736df5f08426a43d61" name="ad1e109e964486a736df5f08426a43d61"></a>enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1e109e964486a736df5f08426a43d61">Stage</a> : int </td></tr>
-<tr class="memdesc:ad1e109e964486a736df5f08426a43d61"><td class="mdescLeft">&#160;</td><td class="mdescRight">step/결정이 속한 알고리즘 국면. <b>새 값은 반드시 맨 뒤에 추가한다</b> — cereal 이 int 로 직렬화하므로 중간에 끼워 넣으면 기존 진단 파일의 stage 가 통째로 밀린다. <br /></td></tr>
+<tr class="memdesc:ad1e109e964486a736df5f08426a43d61"><td class="mdescLeft">&#160;</td><td class="mdescRight">step/결정이 속한 알고리즘 국면. <b>새 값은 반드시 맨 뒤에 추가한다</b> — cereal 이 int 로 직렬화하므로 중간에 끼워 넣으면 기존 진단 파일의 stage 가 통째로 밀린다. 같은 이유로 제거된 단계(#818: LowFreqRefine=3, GaugeRebase=6)의 값도 지우지 않고 예약해 둔다. <br /></td></tr>
 <tr class="inherit_header pub_types_classrg_1_1_object"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_types_classrg_1_1_object')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Types inherited from <a class="el" href="classrg_1_1_object.html">rg::Object</a></td></tr>
 <tr class="memitem:a054d334a5f10068a6c3e481e47a21a42 inherit pub_types_classrg_1_1_object" id="r_a054d334a5f10068a6c3e481e47a21a42"><td class="memItemLeft" align="right" valign="top">
 using&#160;</td><td class="memItemRight" valign="bottom"><b>Self</b> = <a class="el" href="classrg_1_1_object.html">Object</a></td></tr>
@@ -188,21 +188,23 @@ Additional Inherited Members</h2></td></tr>
 <hr  />
 <pre class="fragment">       보정 산출물(AutoJitterCorrectionResult)과 분리된 진단 전용 채널이다 —
        AutoJitterCorrection::setDiagnosticLevel 로 수집을 켜고 getDiagnostics 로 받는다.
-       step 은 전 구간(coarse 반복 → fine 반복 → lfx → smoothing) 단일 증가 인덱스이며
+       step 은 전 구간(coarse 반복 → fine 반복 → smoothing) 단일 증가 인덱스이며
        국면은 Stage 태그로 구분한다. rgSerialize/rgDeserialize 로 XML/JSON 직렬화된다.
 
        focus 해석 주의:
         - coarse/fine step 의 focus 는 그 step 이 사용한 재구성(mayo/fine 격자)의 값이고,
-          Gate/LowFreqRefine/Smoothing 결정(StageDecision)의 focus 는 게이트 격자 값이다 —
+          Gate/Smoothing 결정(StageDecision)의 focus 는 게이트 격자 값이다 —
           격자·FDK 파라미터가 달라 절대값을 서로 비교할 수 없다(추세 확인 용도).
         - coarse step N 의 재구성은 step N-1 종료 시점 곡선의 기하로 만들어진다 — focus 는
           accX/accY(step N 종료 곡선)와 반 박자 어긋난다.
-        - 실험 시드(JITTER_LFX_PRE)가 켜진 실행은 첫 coarse step 이전에 곡선이 이미
-          변형되므로 step 0 곡선에 그 영향이 섞인다. 
-</pre><ul>
-<li>A-recon 시드(JITTER_ARECON_SEED)도 같다. 다만 그쪽은 시드 곡선 자체가 Stage::AReconSeed step 으로 따로 남으므로 "시드 vs 정련 기여" 를 사후에 빼서 분리할 수 있다(coarse step 0 곡선 = 시드 + 첫 정련 증분). </li>
-</ul>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
+        - A-recon 시드(JITTER_ARECON_SEED)가 켜진 실행은 시드 곡선 자체가
+          Stage::AReconSeed step 으로 따로 남으므로 "시드 vs 정련 기여" 를 사후에
+          빼서 분리할 수 있다(coarse step 0 곡선 = 시드 + 첫 정련 증분).
+
+       제거된 단계(#818): 저주파 재탐색(lfx)과 게이지 재기준 2패스는 제거됐다. Stage 값
+       3(LowFreqRefine)·6(GaugeRebase)은 **진단 파일 호환을 위해 예약**되어 있으며, 새
+       실행은 이 값을 만들지 않는다(옛 진단 파일은 그대로 읽힌다). 
+</pre> </div><hr/>The documentation for this class was generated from the following file:<ul>
 <li><a class="el" href="_rg_auto_jitter_diagnostics_8h_source.html">RgAutoJitterDiagnostics.h</a></li>
 </ul>
 </div><!-- contents -->

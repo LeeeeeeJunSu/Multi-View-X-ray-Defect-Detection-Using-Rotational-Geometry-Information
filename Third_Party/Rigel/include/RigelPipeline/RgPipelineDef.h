@@ -37,6 +37,12 @@ namespace rg
 		ImageFolder
 	};
 
+	enum class Image2DSourceUsage
+	{
+		IndependentImages = 0,
+		Sequence = 1
+	};
+
 	enum class Image2DSourceFileType
 	{
 		Raw,

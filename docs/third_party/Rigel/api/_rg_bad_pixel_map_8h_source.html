@@ -112,163 +112,181 @@ initNavTree('_rg_bad_pixel_map_8h_source.html','','');
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacerg.html">rg</a></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>{</div>
-<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">   16</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    {</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a960b44c579bc2f6818d2daaf9e4c16f0">   18</a></span>        Normal   = 0x00,    </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a13897b1c377e4120923bfbbf4c1002c7">   19</a></span>        BadPixel = 0x01,    </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a612b51e78ecb5950f7165453e3fe6f9c">   20</a></span>        <a class="code hl_enumvalue" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a612b51e78ecb5950f7165453e3fe6f9c">BadHLine</a> = 0x02,    </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a1df88e852c70e050f54df7217dea41d5">   21</a></span>        <a class="code hl_enumvalue" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a1df88e852c70e050f54df7217dea41d5">BadVLine</a> = 0x04     </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    };</div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">   24</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a960b44c579bc2f6818d2daaf9e4c16f0">   26</a></span>        Normal      = 0x00, </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a13897b1c377e4120923bfbbf4c1002c7">   27</a></span>        BadPixel    = 0x01, </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a612b51e78ecb5950f7165453e3fe6f9c">   28</a></span>        <a class="code hl_enumvalue" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a612b51e78ecb5950f7165453e3fe6f9c">BadHLine</a>    = 0x02, </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a1df88e852c70e050f54df7217dea41d5">   29</a></span>        <a class="code hl_enumvalue" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a1df88e852c70e050f54df7217dea41d5">BadVLine</a>    = 0x04, </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14afb65648488a6035921618db14419bbfa">   30</a></span>        NonUniform  = 0x08  </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    };</div>
 </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    rgPointerDeclaration(BadPixelMap);</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
-<div class="foldopen" id="foldopen00032" data-start="{" data-end="};">
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html">   32</a></span>    <span class="keyword">class </span>RIGELIMAGEPROCESSING_API BadPixelMap : <span class="keyword">public</span> <a class="code hl_function" href="classrg_1_1_object.html#ac3ce20d7fb2354f4ea70ae857c64394b">Object</a></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    {</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keyword">using </span>Self = BadPixelMap;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keyword">using </span>Pointer = BadPixelMapPtr;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keyword">using </span>MapPixelType = ushort;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keyword">using </span>MapImage = <a class="code hl_class" href="classrg_1_1_image.html">Image&lt;MapPixelType, 2&gt;</a>;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keyword">using </span>MapImagePtr = <a class="code hl_typedef" href="classrg_1_1_image.html#a2f4e38227096a7421405ec7dc68c094e">Image&lt;MapPixelType, 2&gt;::Pointer</a>;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a770e6260157b94f741170c13a7046bc9">   44</a></span>        <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a770e6260157b94f741170c13a7046bc9">rgClassNameMacro</a>(BadPixelMap);</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a8cfa7ce402ed5c3e09870f1b6c234478">   49</a></span>        <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a8cfa7ce402ed5c3e09870f1b6c234478">rgNewMacro</a>(BadPixelMap);</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#afbd37d3a9858a86efecccf63ca8b72ae">   59</a></span>        <span class="keyword">static</span> BadPixelMapPtr <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#afbd37d3a9858a86efecccf63ca8b72ae">New</a>(uint width, uint height);</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span></div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a457c2b9dc6d95b3a8f8ce33a4f78c6f4">   68</a></span>        <span class="keyword">static</span> BadPixelMapPtr <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a457c2b9dc6d95b3a8f8ce33a4f78c6f4">New</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structrg_1_1_size.html">Size&lt;uint,2&gt;</a>&amp; sz);</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>            </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a6c61f15aea82a065796d4831d7116a97">   73</a></span>        <span class="keyword">virtual</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a6c61f15aea82a065796d4831d7116a97">~BadPixelMap</a>();</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a655f838e7de812b598f45ed347605814">   82</a></span>        <span class="keywordtype">int</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a655f838e7de812b598f45ed347605814">getVersion</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#ae497ab58a5a0c145257eae925dd70252">   89</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#ae497ab58a5a0c145257eae925dd70252">create</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___core_typedef.html#ga1b1f30f47d4b367abec6dd785b341bf3">RgSize2u</a>&amp; size);</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="}">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="group___i_p_function.html#gaa66092ac054bfd80fbbc2e53338d8bfe">   38</a></span>    <span class="keyword">constexpr</span> <a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> <a class="code hl_function" href="group___i_p_function.html#gaa66092ac054bfd80fbbc2e53338d8bfe">operator|</a>(<a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> lhs, <a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> rhs)</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(lhs) | <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(rhs));</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    }</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="foldopen" id="foldopen00048" data-start="{" data-end="}">
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="group___i_p_function.html#gae6be6ae231600644feab4a5bfcca63c9">   48</a></span>    <span class="keyword">constexpr</span> <a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> <a class="code hl_function" href="group___i_p_function.html#gae6be6ae231600644feab4a5bfcca63c9">operator&amp;</a>(<a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> lhs, <a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> rhs)</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordflow">return</span> <span class="keyword">static_cast&lt;</span><a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a><span class="keyword">&gt;</span>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(lhs) &amp; <span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(rhs));</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
+</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    rgPointerDeclaration(BadPixelMap);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="};">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html">   61</a></span>    <span class="keyword">class </span>RIGELIMAGEPROCESSING_API BadPixelMap : <span class="keyword">public</span> <a class="code hl_function" href="classrg_1_1_object.html#ac3ce20d7fb2354f4ea70ae857c64394b">Object</a></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keyword">using </span>Self = BadPixelMap;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keyword">using </span>Pointer = BadPixelMapPtr;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keyword">using </span>MapPixelType = ushort;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        <span class="keyword">using </span>MapImage = <a class="code hl_class" href="classrg_1_1_image.html">Image&lt;MapPixelType, 2&gt;</a>;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keyword">using </span>MapImagePtr = <a class="code hl_typedef" href="classrg_1_1_image.html#a2f4e38227096a7421405ec7dc68c094e">Image&lt;MapPixelType, 2&gt;::Pointer</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a770e6260157b94f741170c13a7046bc9">   73</a></span>        <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a770e6260157b94f741170c13a7046bc9">rgClassNameMacro</a>(BadPixelMap);</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a8cfa7ce402ed5c3e09870f1b6c234478">   78</a></span>        <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a8cfa7ce402ed5c3e09870f1b6c234478">rgNewMacro</a>(BadPixelMap);</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#afbd37d3a9858a86efecccf63ca8b72ae">   88</a></span>        <span class="keyword">static</span> BadPixelMapPtr <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#afbd37d3a9858a86efecccf63ca8b72ae">New</a>(uint width, uint height);</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span></div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a41075052005692a9034e34a07a6fbd11">   97</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a41075052005692a9034e34a07a6fbd11">create</a>(uint width, uint height);</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#aa1d07162898f86279e6c9481d5851ed1">  101</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#aa1d07162898f86279e6c9481d5851ed1">cleanUp</a>();</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a00e5f16bdad787adbc500eefdf3b72c7">  108</a></span>        <a class="code hl_typedef" href="group___core_typedef.html#ga1b1f30f47d4b367abec6dd785b341bf3">RgSize2u</a> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a00e5f16bdad787adbc500eefdf3b72c7">getSize</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a49dda8fa9ee90f6b6114f7d0d4c571c1">  115</a></span>        uint <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a49dda8fa9ee90f6b6114f7d0d4c571c1">getWidth</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span></div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#ac67fadb23fcf2cb02b27b8595dba6512">  122</a></span>        uint <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#ac67fadb23fcf2cb02b27b8595dba6512">getHeight</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a8e41cf073643b107a98543afd5c29c23">  129</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a8e41cf073643b107a98543afd5c29c23">allocated</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a457c2b9dc6d95b3a8f8ce33a4f78c6f4">   97</a></span>        <span class="keyword">static</span> BadPixelMapPtr <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a457c2b9dc6d95b3a8f8ce33a4f78c6f4">New</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structrg_1_1_size.html">Size&lt;uint,2&gt;</a>&amp; sz);</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>            </div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a6c61f15aea82a065796d4831d7116a97">  102</a></span>        <span class="keyword">virtual</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a6c61f15aea82a065796d4831d7116a97">~BadPixelMap</a>();</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span></div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a655f838e7de812b598f45ed347605814">  113</a></span>        <span class="keywordtype">int</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a655f838e7de812b598f45ed347605814">getVersion</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#ae497ab58a5a0c145257eae925dd70252">  120</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#ae497ab58a5a0c145257eae925dd70252">create</a>(<span class="keyword">const</span> <a class="code hl_typedef" href="group___core_typedef.html#ga1b1f30f47d4b367abec6dd785b341bf3">RgSize2u</a>&amp; size);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span> </div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a41075052005692a9034e34a07a6fbd11">  128</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a41075052005692a9034e34a07a6fbd11">create</a>(uint width, uint height);</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span></div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#aa1d07162898f86279e6c9481d5851ed1">  132</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#aa1d07162898f86279e6c9481d5851ed1">cleanUp</a>();</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span></div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a3ca1bae3ad4ac4375d8537974d415115">  139</a></span>        MapImagePtr <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a3ca1bae3ad4ac4375d8537974d415115">createImage</a>(<a class="code hl_enumeration" href="group___core_enum.html#ga4ae55396acbea0da0529e65223ee8098">RgMemType</a> memType, <span class="keywordtype">int</span> devID) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span></div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span> </div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a04956973c8a90787d7489716d8333ec6">  149</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a04956973c8a90787d7489716d8333ec6">setPixel</a>(uint x, uint y);</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a0dea050f86f8755ac20e8cbdd6bb56a4">  157</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a0dea050f86f8755ac20e8cbdd6bb56a4">clearPixel</a>(uint x, uint y);</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a9d2c822cbdf4757746d970c1111079d5">  164</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a9d2c822cbdf4757746d970c1111079d5">setHorzLine</a>(uint y);</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a7174493758c37e0d373e9b951768aa20">  173</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a7174493758c37e0d373e9b951768aa20">setHorzLine</a>(uint y, uint sx, uint ey);</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a00e5f16bdad787adbc500eefdf3b72c7">  139</a></span>        <a class="code hl_typedef" href="group___core_typedef.html#ga1b1f30f47d4b367abec6dd785b341bf3">RgSize2u</a> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a00e5f16bdad787adbc500eefdf3b72c7">getSize</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span> </div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a49dda8fa9ee90f6b6114f7d0d4c571c1">  146</a></span>        uint <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a49dda8fa9ee90f6b6114f7d0d4c571c1">getWidth</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#ac67fadb23fcf2cb02b27b8595dba6512">  153</a></span>        uint <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#ac67fadb23fcf2cb02b27b8595dba6512">getHeight</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a8e41cf073643b107a98543afd5c29c23">  160</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a8e41cf073643b107a98543afd5c29c23">allocated</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span> </div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a3ca1bae3ad4ac4375d8537974d415115">  170</a></span>        MapImagePtr <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a3ca1bae3ad4ac4375d8537974d415115">createImage</a>(<a class="code hl_enumeration" href="group___core_enum.html#ga4ae55396acbea0da0529e65223ee8098">RgMemType</a> memType, <span class="keywordtype">int</span> devID) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
 <div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span> </div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a1a5e9c5eb06c942984dea1e29bdf5ee8">  180</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a1a5e9c5eb06c942984dea1e29bdf5ee8">clearHorzLine</a>(uint y);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a04956973c8a90787d7489716d8333ec6">  180</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a04956973c8a90787d7489716d8333ec6">setPixel</a>(uint x, uint y);</div>
 <div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span></div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span> </div>
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a248713d8e336a960ee7ef458b58f6493">  187</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a248713d8e336a960ee7ef458b58f6493">setVertLine</a>(uint x);</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span></div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span> </div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a8f5d9e01ffffee7396d858afc7cbaddd">  196</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a8f5d9e01ffffee7396d858afc7cbaddd">setVertLine</a>(uint x , uint sy, uint ey);</div>
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span></div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a0e77ee489e5576f600185d3e16292532">  203</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a0e77ee489e5576f600185d3e16292532">clearVertLine</a>(uint x);</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span></div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a11c13e7b5cb99c493821a6689fc8671e">  210</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a11c13e7b5cb99c493821a6689fc8671e">setMaximumClusterRadius</a>(uchar val);</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span></div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a580e771a733e9b95123c3fb637ca6242">  217</a></span>        uchar <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a580e771a733e9b95123c3fb637ca6242">getMaximumClusterRadius</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span></div>
-<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span> </div>
-<div class="line"><a id="l00229" name="l00229"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#ae2b3322da646876f6027e35634ac367b">  229</a></span>        <a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#ae2b3322da646876f6027e35634ac367b">getDefectType</a>(uint x, uint y) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span></div>
-<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> </div>
-<div class="line"><a id="l00239" name="l00239"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a88ecdfabc80014f2139c6a699fd55279">  239</a></span>        <span class="keywordtype">int</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a88ecdfabc80014f2139c6a699fd55279">getDefectivePixelClusterRadius</a>(uint x, uint y) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span></div>
-<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span> </div>
-<div class="line"><a id="l00249" name="l00249"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a2d89f8b4fb164dc77f70f07ecd4ddae3">  249</a></span>        <a class="code hl_typedef" href="group___core_typedef.html#ga018ac50e976c562b65fa42f117abda16">int2</a> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a2d89f8b4fb164dc77f70f07ecd4ddae3">getDefectiveLineSamplingOffset</a>(uint x, uint y) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span> </div>
-<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span></div>
-<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span> </div>
-<div class="line"><a id="l00258" name="l00258"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a6ea472a89b5d1dccbb9a4b0b7bd5a412">  258</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a6ea472a89b5d1dccbb9a4b0b7bd5a412">upload</a>(<span class="keyword">const</span> std::vector&lt;MapPixelType&gt;&amp; data);</div>
-<div class="line"><a id="l00259" name="l00259"></a><span class="lineno">  259</span></div>
-<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span> </div>
-<div class="line"><a id="l00265" name="l00265"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a86eb5eddf13e418c6099ce294f7010d9">  265</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a86eb5eddf13e418c6099ce294f7010d9">upload</a>(<span class="keyword">const</span> MapPixelType* data);</div>
-<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span></div>
-<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span> </div>
-<div class="line"><a id="l00272" name="l00272"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#aef4c1fbd13562fd81475ca0f71692fb0">  272</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#aef4c1fbd13562fd81475ca0f71692fb0">download</a>(std::vector&lt;MapPixelType&gt;&amp; data);</div>
-<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span></div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span> </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a0dea050f86f8755ac20e8cbdd6bb56a4">  188</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a0dea050f86f8755ac20e8cbdd6bb56a4">clearPixel</a>(uint x, uint y);</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#aa4c5c433537e87995e12a7224bd01d02">  202</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#aa4c5c433537e87995e12a7224bd01d02">markClassification</a>(uint x, uint y, <a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> classification);</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span></div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a9d2c822cbdf4757746d970c1111079d5">  209</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a9d2c822cbdf4757746d970c1111079d5">setHorzLine</a>(uint y);</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span></div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span> </div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a7174493758c37e0d373e9b951768aa20">  218</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a7174493758c37e0d373e9b951768aa20">setHorzLine</a>(uint y, uint sx, uint ey);</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a1a5e9c5eb06c942984dea1e29bdf5ee8">  225</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a1a5e9c5eb06c942984dea1e29bdf5ee8">clearHorzLine</a>(uint y);</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span></div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a248713d8e336a960ee7ef458b58f6493">  232</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a248713d8e336a960ee7ef458b58f6493">setVertLine</a>(uint x);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a8f5d9e01ffffee7396d858afc7cbaddd">  241</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a8f5d9e01ffffee7396d858afc7cbaddd">setVertLine</a>(uint x , uint sy, uint ey);</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span></div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span> </div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a0e77ee489e5576f600185d3e16292532">  248</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a0e77ee489e5576f600185d3e16292532">clearVertLine</a>(uint x);</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span> </div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a11c13e7b5cb99c493821a6689fc8671e">  255</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a11c13e7b5cb99c493821a6689fc8671e">setMaximumClusterRadius</a>(uchar val);</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span></div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span> </div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a580e771a733e9b95123c3fb637ca6242">  262</a></span>        uchar <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a580e771a733e9b95123c3fb637ca6242">getMaximumClusterRadius</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span> </div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span></div>
 <div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span> </div>
-<div class="line"><a id="l00279" name="l00279"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a8057d8b8d0e805c836685eff495b67cd">  279</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a8057d8b8d0e805c836685eff495b67cd">download</a>(MapPixelType* data);</div>
-<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span> </div>
-<div class="line"><a id="l00281" name="l00281"></a><span class="lineno">  281</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span></div>
-<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span> </div>
-<div class="line"><a id="l00290" name="l00290"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a64127f567a5ed428a30c7a2266b109da">  290</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a64127f567a5ed428a30c7a2266b109da">equals</a>(Pointer other) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span></div>
-<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span> </div>
-<div class="line"><a id="l00297" name="l00297"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a7881e85393bf1e54e73058259a306aad">  297</a></span>        BadPixelMapPtr <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a7881e85393bf1e54e73058259a306aad">copy</a>() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span></div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span> </div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a0f79365f6db4ebc4e985435935082ff6">  304</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a0f79365f6db4ebc4e985435935082ff6">copyOf</a>(Pointer other);</div>
-<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span> </div>
-<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    <span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00308" name="l00308"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#ab2f44cbb59a08132f4c843e5225bba0e">  308</a></span>        <span class="keyword">friend</span> <span class="keyword">class </span>cereal::access;</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#ae2b3322da646876f6027e35634ac367b">  279</a></span>        <a class="code hl_enumeration" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#ae2b3322da646876f6027e35634ac367b">getDefectType</a>(uint x, uint y) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span></div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span> </div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a88ecdfabc80014f2139c6a699fd55279">  289</a></span>        <span class="keywordtype">int</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a88ecdfabc80014f2139c6a699fd55279">getDefectivePixelClusterRadius</a>(uint x, uint y) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span></div>
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno">  298</span> </div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a2d89f8b4fb164dc77f70f07ecd4ddae3">  299</a></span>        <a class="code hl_typedef" href="group___core_typedef.html#ga018ac50e976c562b65fa42f117abda16">int2</a> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a2d89f8b4fb164dc77f70f07ecd4ddae3">getDefectiveLineSamplingOffset</a>(uint x, uint y) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span> </div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span></div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span> </div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a6ea472a89b5d1dccbb9a4b0b7bd5a412">  308</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a6ea472a89b5d1dccbb9a4b0b7bd5a412">upload</a>(<span class="keyword">const</span> std::vector&lt;MapPixelType&gt;&amp; data);</div>
 <div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span></div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span> </div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> OutputArchive&gt;</div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#afcdec2684edffe1f17d7d176dcc7ff70">  318</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#afcdec2684edffe1f17d7d176dcc7ff70">save</a>(OutputArchive&amp; archive, <span class="keyword">const</span> uint version) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span></div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span> </div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> InputArchive&gt;</div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#acc2bebb799c99253c10d7ce168437e5b">  328</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#acc2bebb799c99253c10d7ce168437e5b">load</a>(InputArchive&amp; archive, <span class="keyword">const</span> uint version);</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span> </div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span> </div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a86eb5eddf13e418c6099ce294f7010d9">  315</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a86eb5eddf13e418c6099ce294f7010d9">upload</a>(<span class="keyword">const</span> MapPixelType* data);</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span></div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span> </div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#aef4c1fbd13562fd81475ca0f71692fb0">  322</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#aef4c1fbd13562fd81475ca0f71692fb0">download</a>(std::vector&lt;MapPixelType&gt;&amp; data);</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span></div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span> </div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a8057d8b8d0e805c836685eff495b67cd">  329</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a8057d8b8d0e805c836685eff495b67cd">download</a>(MapPixelType* data);</div>
 <div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span> </div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>        BadPixelMap();</div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span> </div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>    <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>        <span class="keyword">struct </span>impl;</div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>        std::unique_ptr&lt;impl&gt; m_impl;</div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    };</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span></div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span> </div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a64127f567a5ed428a30c7a2266b109da">  340</a></span>        <span class="keywordtype">bool</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a64127f567a5ed428a30c7a2266b109da">equals</a>(Pointer other) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span></div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a7881e85393bf1e54e73058259a306aad">  347</a></span>        BadPixelMapPtr <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a7881e85393bf1e54e73058259a306aad">copy</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span></div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span> </div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#a0f79365f6db4ebc4e985435935082ff6">  354</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#a0f79365f6db4ebc4e985435935082ff6">copyOf</a>(Pointer other);</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span> </div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#ab2f44cbb59a08132f4c843e5225bba0e">  358</a></span>        <span class="keyword">friend</span> <span class="keyword">class </span>cereal::access;</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span></div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span> </div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> OutputArchive&gt;</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#afcdec2684edffe1f17d7d176dcc7ff70">  368</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#afcdec2684edffe1f17d7d176dcc7ff70">save</a>(OutputArchive&amp; archive, <span class="keyword">const</span> uint version) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span></div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span> </div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> InputArchive&gt;</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno"><a class="line" href="classrg_1_1_bad_pixel_map.html#acc2bebb799c99253c10d7ce168437e5b">  378</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classrg_1_1_bad_pixel_map.html#acc2bebb799c99253c10d7ce168437e5b">load</a>(InputArchive&amp; archive, <span class="keyword">const</span> uint version);</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span> </div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span> </div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>        BadPixelMap();</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span> </div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        <span class="keyword">struct </span>impl;</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        std::unique_ptr&lt;impl&gt; m_impl;</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    };</div>
 </div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>}</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>}</div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a00e5f16bdad787adbc500eefdf3b72c7"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a00e5f16bdad787adbc500eefdf3b72c7">rg::BadPixelMap::getSize</a></div><div class="ttdeci">RgSize2u getSize() const</div><div class="ttdoc">Gets the size.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a04956973c8a90787d7489716d8333ec6"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a04956973c8a90787d7489716d8333ec6">rg::BadPixelMap::setPixel</a></div><div class="ttdeci">void setPixel(uint x, uint y)</div><div class="ttdoc">Sets a pixel.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a0dea050f86f8755ac20e8cbdd6bb56a4"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a0dea050f86f8755ac20e8cbdd6bb56a4">rg::BadPixelMap::clearPixel</a></div><div class="ttdeci">void clearPixel(uint x, uint y)</div><div class="ttdoc">Clears the pixel.</div></div>
@@ -284,7 +302,7 @@ initNavTree('_rg_bad_pixel_map_8h_source.html','','');
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a49dda8fa9ee90f6b6114f7d0d4c571c1"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a49dda8fa9ee90f6b6114f7d0d4c571c1">rg::BadPixelMap::getWidth</a></div><div class="ttdeci">uint getWidth() const</div><div class="ttdoc">Gets the width.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a580e771a733e9b95123c3fb637ca6242"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a580e771a733e9b95123c3fb637ca6242">rg::BadPixelMap::getMaximumClusterRadius</a></div><div class="ttdeci">uchar getMaximumClusterRadius() const</div><div class="ttdoc">Gets maximum cluster radius.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a64127f567a5ed428a30c7a2266b109da"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a64127f567a5ed428a30c7a2266b109da">rg::BadPixelMap::equals</a></div><div class="ttdeci">bool equals(Pointer other) const</div><div class="ttdoc">equality</div></div>
-<div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a655f838e7de812b598f45ed347605814"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a655f838e7de812b598f45ed347605814">rg::BadPixelMap::getVersion</a></div><div class="ttdeci">int getVersion() const</div><div class="ttdoc">Gets the version.</div></div>
+<div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a655f838e7de812b598f45ed347605814"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a655f838e7de812b598f45ed347605814">rg::BadPixelMap::getVersion</a></div><div class="ttdeci">int getVersion() const</div><div class="ttdoc">이 map 이 읽혀 온 파일의 포맷 버전. 새로 만든 map 은 현재 포맷 버전이다. save 는 이 값과 무관하게 항상 현재 포맷 버전을 기록하므로,...</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a6c61f15aea82a065796d4831d7116a97"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a6c61f15aea82a065796d4831d7116a97">rg::BadPixelMap::~BadPixelMap</a></div><div class="ttdeci">virtual ~BadPixelMap()</div><div class="ttdoc">Destructor.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a6ea472a89b5d1dccbb9a4b0b7bd5a412"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a6ea472a89b5d1dccbb9a4b0b7bd5a412">rg::BadPixelMap::upload</a></div><div class="ttdeci">void upload(const std::vector&lt; MapPixelType &gt; &amp;data)</div><div class="ttdoc">Uploads the given data.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a7174493758c37e0d373e9b951768aa20"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a7174493758c37e0d373e9b951768aa20">rg::BadPixelMap::setHorzLine</a></div><div class="ttdeci">void setHorzLine(uint y, uint sx, uint ey)</div><div class="ttdoc">Sets horizontal line.</div></div>
@@ -298,6 +316,7 @@ initNavTree('_rg_bad_pixel_map_8h_source.html','','');
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a8f5d9e01ffffee7396d858afc7cbaddd"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a8f5d9e01ffffee7396d858afc7cbaddd">rg::BadPixelMap::setVertLine</a></div><div class="ttdeci">void setVertLine(uint x, uint sy, uint ey)</div><div class="ttdoc">Sets vertical line.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_a9d2c822cbdf4757746d970c1111079d5"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#a9d2c822cbdf4757746d970c1111079d5">rg::BadPixelMap::setHorzLine</a></div><div class="ttdeci">void setHorzLine(uint y)</div><div class="ttdoc">Sets horizontal line.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_aa1d07162898f86279e6c9481d5851ed1"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#aa1d07162898f86279e6c9481d5851ed1">rg::BadPixelMap::cleanUp</a></div><div class="ttdeci">void cleanUp()</div><div class="ttdoc">Clean up.</div></div>
+<div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_aa4c5c433537e87995e12a7224bd01d02"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#aa4c5c433537e87995e12a7224bd01d02">rg::BadPixelMap::markClassification</a></div><div class="ttdeci">void markClassification(uint x, uint y, PixelDefectType classification)</div><div class="ttdoc">Marks a classification bit on an already defective pixel.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_ac67fadb23fcf2cb02b27b8595dba6512"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#ac67fadb23fcf2cb02b27b8595dba6512">rg::BadPixelMap::getHeight</a></div><div class="ttdeci">uint getHeight() const</div><div class="ttdoc">Gets the height.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_acc2bebb799c99253c10d7ce168437e5b"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#acc2bebb799c99253c10d7ce168437e5b">rg::BadPixelMap::load</a></div><div class="ttdeci">void load(InputArchive &amp;archive, const uint version)</div><div class="ttdoc">Loads.</div></div>
 <div class="ttc" id="aclassrg_1_1_bad_pixel_map_html_ae2b3322da646876f6027e35634ac367b"><div class="ttname"><a href="classrg_1_1_bad_pixel_map.html#ae2b3322da646876f6027e35634ac367b">rg::BadPixelMap::getDefectType</a></div><div class="ttdeci">PixelDefectType getDefectType(uint x, uint y) const</div><div class="ttdoc">Gets defect type.</div></div>
@@ -311,10 +330,12 @@ initNavTree('_rg_bad_pixel_map_8h_source.html','','');
 <div class="ttc" id="agroup___core_enum_html_ga4ae55396acbea0da0529e65223ee8098"><div class="ttname"><a href="group___core_enum.html#ga4ae55396acbea0da0529e65223ee8098">RgMemType</a></div><div class="ttdeci">RgMemType</div><div class="ttdoc">Values that represent Memory types.</div><div class="ttdef"><b>Definition</b> RgBasicDefs.h:61</div></div>
 <div class="ttc" id="agroup___core_typedef_html_ga018ac50e976c562b65fa42f117abda16"><div class="ttname"><a href="group___core_typedef.html#ga018ac50e976c562b65fa42f117abda16">rg::int2</a></div><div class="ttdeci">RgXY&lt; int &gt; int2</div><div class="ttdoc">Defines an alias representing the second int.</div><div class="ttdef"><b>Definition</b> RgVectorTypes.hpp:1389</div></div>
 <div class="ttc" id="agroup___core_typedef_html_ga1b1f30f47d4b367abec6dd785b341bf3"><div class="ttname"><a href="group___core_typedef.html#ga1b1f30f47d4b367abec6dd785b341bf3">RgSize2u</a></div><div class="ttdeci">rg::Size&lt; uint, 2 &gt; RgSize2u</div><div class="ttdoc">Defines an alias representing the size 2u.</div><div class="ttdef"><b>Definition</b> RgSize.hpp:815</div></div>
-<div class="ttc" id="agroup___i_p_enum_html_gadcdd22dc51f1be1f0b82baacfe679e14"><div class="ttname"><a href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">rg::PixelDefectType</a></div><div class="ttdeci">PixelDefectType</div><div class="ttdoc">PixelDefectType.</div><div class="ttdef"><b>Definition</b> RgBadPixelMap.h:17</div></div>
-<div class="ttc" id="agroup___i_p_enum_html_ggadcdd22dc51f1be1f0b82baacfe679e14a1df88e852c70e050f54df7217dea41d5"><div class="ttname"><a href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a1df88e852c70e050f54df7217dea41d5">rg::PixelDefectType::BadVLine</a></div><div class="ttdeci">@ BadVLine</div><div class="ttdoc">Vertical bad line.</div><div class="ttdef"><b>Definition</b> RgBadPixelMap.h:21</div></div>
-<div class="ttc" id="agroup___i_p_enum_html_ggadcdd22dc51f1be1f0b82baacfe679e14a612b51e78ecb5950f7165453e3fe6f9c"><div class="ttname"><a href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a612b51e78ecb5950f7165453e3fe6f9c">rg::PixelDefectType::BadHLine</a></div><div class="ttdeci">@ BadHLine</div><div class="ttdoc">Horizontal bad line.</div><div class="ttdef"><b>Definition</b> RgBadPixelMap.h:20</div></div>
-<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:167</div></div>
+<div class="ttc" id="agroup___i_p_enum_html_gadcdd22dc51f1be1f0b82baacfe679e14"><div class="ttname"><a href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">rg::PixelDefectType</a></div><div class="ttdeci">PixelDefectType</div><div class="ttdoc">PixelDefectType.</div><div class="ttdef"><b>Definition</b> RgBadPixelMap.h:25</div></div>
+<div class="ttc" id="agroup___i_p_enum_html_ggadcdd22dc51f1be1f0b82baacfe679e14a1df88e852c70e050f54df7217dea41d5"><div class="ttname"><a href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a1df88e852c70e050f54df7217dea41d5">rg::PixelDefectType::BadVLine</a></div><div class="ttdeci">@ BadVLine</div><div class="ttdoc">Vertical bad line.</div><div class="ttdef"><b>Definition</b> RgBadPixelMap.h:29</div></div>
+<div class="ttc" id="agroup___i_p_enum_html_ggadcdd22dc51f1be1f0b82baacfe679e14a612b51e78ecb5950f7165453e3fe6f9c"><div class="ttname"><a href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14a612b51e78ecb5950f7165453e3fe6f9c">rg::PixelDefectType::BadHLine</a></div><div class="ttdeci">@ BadHLine</div><div class="ttdoc">Horizontal bad line.</div><div class="ttdef"><b>Definition</b> RgBadPixelMap.h:28</div></div>
+<div class="ttc" id="agroup___i_p_function_html_gaa66092ac054bfd80fbbc2e53338d8bfe"><div class="ttname"><a href="group___i_p_function.html#gaa66092ac054bfd80fbbc2e53338d8bfe">rg::operator|</a></div><div class="ttdeci">constexpr PixelDefectType operator|(PixelDefectType lhs, PixelDefectType rhs)</div><div class="ttdoc">두 PixelDefectType 의 비트를 합친다.</div><div class="ttdef"><b>Definition</b> RgBadPixelMap.h:38</div></div>
+<div class="ttc" id="agroup___i_p_function_html_gae6be6ae231600644feab4a5bfcca63c9"><div class="ttname"><a href="group___i_p_function.html#gae6be6ae231600644feab4a5bfcca63c9">rg::operator&amp;</a></div><div class="ttdeci">constexpr PixelDefectType operator&amp;(PixelDefectType lhs, PixelDefectType rhs)</div><div class="ttdoc">두 PixelDefectType 의 공통 비트를 남긴다.</div><div class="ttdef"><b>Definition</b> RgBadPixelMap.h:48</div></div>
+<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:196</div></div>
 <div class="ttc" id="astructrg_1_1_size_html"><div class="ttname"><a href="structrg_1_1_size.html">rg::Size</a></div><div class="ttdoc">A class representing the N dimensional size.</div><div class="ttdef"><b>Definition</b> RgSize.hpp:19</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

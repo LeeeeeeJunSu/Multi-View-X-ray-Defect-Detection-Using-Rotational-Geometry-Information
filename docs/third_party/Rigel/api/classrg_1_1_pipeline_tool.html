@@ -114,6 +114,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a53eacd9208a27a0156b359f325a5bb65" id="r_a53eacd9208a27a0156b359f325a5bb65"><td class="memItemLeft" align="right" valign="top"><a id="a53eacd9208a27a0156b359f325a5bb65" name="a53eacd9208a27a0156b359f325a5bb65"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>~PipelineTool</b> () override</td></tr>
 <tr class="memdesc:a53eacd9208a27a0156b359f325a5bb65"><td class="mdescLeft">&#160;</td><td class="mdescRight">파이프라인 Tool을 소멸한다. <br /></td></tr>
+<tr class="memitem:a261d053a847e5732f3ffb6f2c56b1677" id="r_a261d053a847e5732f3ffb6f2c56b1677"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrg_1_1_object.html#a1a088761dcba3f94fb273dc6251624c0">ModifiedTimeType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a261d053a847e5732f3ffb6f2c56b1677">getConfigurationRevision</a> () const</td></tr>
+<tr class="memdesc:a261d053a847e5732f3ffb6f2c56b1677"><td class="mdescLeft">&#160;</td><td class="mdescRight">구성 변경 revision을 반환한다. 실행 데이터와 결과 갱신은 제외한다.  <br /></td></tr>
+<tr class="memitem:a5656a571e5e7bca3010032476bd2b34f" id="r_a5656a571e5e7bca3010032476bd2b34f"><td class="memItemLeft" align="right" valign="top"><a id="a5656a571e5e7bca3010032476bd2b34f" name="a5656a571e5e7bca3010032476bd2b34f"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>modified</b> () override</td></tr>
+<tr class="memdesc:a5656a571e5e7bca3010032476bd2b34f"><td class="mdescLeft">&#160;</td><td class="mdescRight">기존 수정 시각과 구성 변경 revision을 함께 갱신한다. <br /></td></tr>
 <tr class="memitem:aed76b13f80ca9542467721d86c762d31" id="r_aed76b13f80ca9542467721d86c762d31"><td class="memItemLeft" align="right" valign="top">virtual PipelineRunResultPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed76b13f80ca9542467721d86c762d31">run</a> (<a class="el" href="classrg_1_1_win32_event.html">Win32Event</a> &amp;stopEvent)=0</td></tr>
 <tr class="memdesc:aed76b13f80ca9542467721d86c762d31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool을 실행하고 결과를 생성한다.  <br /></td></tr>
 <tr class="memitem:a7bbb8839ece744b70a981c517daa4afe" id="r_a7bbb8839ece744b70a981c517daa4afe"><td class="memItemLeft" align="right" valign="top">virtual PipelineToolPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7bbb8839ece744b70a981c517daa4afe">copy</a> () const =0</td></tr>
@@ -194,6 +199,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:abdded8df0415ef261239d5ca9669858d"><td class="mdescLeft">&#160;</td><td class="mdescRight">마지막 실행 결과를 반환한다.  <br /></td></tr>
 <tr class="memitem:a9b6bf98216c598c0e8ac506f78a6fc10" id="r_a9b6bf98216c598c0e8ac506f78a6fc10"><td class="memItemLeft" align="right" valign="top">PipelineRunResultPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b6bf98216c598c0e8ac506f78a6fc10">createInputDisplayResult</a> () const</td></tr>
 <tr class="memdesc:a9b6bf98216c598c0e8ac506f78a6fc10"><td class="mdescLeft">&#160;</td><td class="mdescRight">현재 입력 데이터만 표시하기 위한 실행 결과를 생성한다.  <br /></td></tr>
+<tr class="memitem:a98ac88d7b1203509b63e367297c5e036" id="r_a98ac88d7b1203509b63e367297c5e036"><td class="memItemLeft" align="right" valign="top">virtual ReportSectionPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98ac88d7b1203509b63e367297c5e036">buildReportSection</a> (const PipelineRunResultPtr &amp;toolResult) const</td></tr>
+<tr class="memdesc:a98ac88d7b1203509b63e367297c5e036"><td class="mdescLeft">&#160;</td><td class="mdescRight">실행 결과 하나에 대한 보고서 섹션을 만든다.  <br /></td></tr>
 <tr class="memitem:ae6f27f23951158010541fc5008769249" id="r_ae6f27f23951158010541fc5008769249"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6f27f23951158010541fc5008769249">hasRequiredInputData</a> () const</td></tr>
 <tr class="memdesc:ae6f27f23951158010541fc5008769249"><td class="mdescLeft">&#160;</td><td class="mdescRight">필수 입력 터미널 데이터가 모두 준비되었는지 확인한다.  <br /></td></tr>
 <tr class="memitem:ac5baaba80406b372ce027fb6442cd96b" id="r_ac5baaba80406b372ce027fb6442cd96b"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5baaba80406b372ce027fb6442cd96b">hasInputSnapshotChanged</a> () const</td></tr>
@@ -226,6 +233,10 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>updateInputSn
 <tr class="memdesc:aab75faf78e109957a5067432c95a6d30"><td class="mdescLeft">&#160;</td><td class="mdescRight">이번 실행에 한해 in-place 실행 허가 여부를 설정한다.  <br /></td></tr>
 <tr class="memitem:a170245240afc2de21365ac8aeb3998ea" id="r_a170245240afc2de21365ac8aeb3998ea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a170245240afc2de21365ac8aeb3998ea">invalidateRunCacheSnapshot</a> ()</td></tr>
 <tr class="memdesc:a170245240afc2de21365ac8aeb3998ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">마지막 실행 결과와 입력/파라미터 snapshot 캐시를 무효화한다.  <br /></td></tr>
+<tr class="memitem:a2527081d8dfa49ef7e07623d62efdd77" id="r_a2527081d8dfa49ef7e07623d62efdd77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2527081d8dfa49ef7e07623d62efdd77">setComputationDevices</a> (ComputationDevicesPtr devices)</td></tr>
+<tr class="memdesc:a2527081d8dfa49ef7e07623d62efdd77"><td class="mdescLeft">&#160;</td><td class="mdescRight">이 Tool 이 계산에 사용할 디바이스 집합을 설정한다.  <br /></td></tr>
+<tr class="memitem:a691ea3612dd16812b8d9816c40e01317" id="r_a691ea3612dd16812b8d9816c40e01317"><td class="memItemLeft" align="right" valign="top">ComputationDevicesPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a691ea3612dd16812b8d9816c40e01317">exchangeComputationDevicesForCurrentRun</a> (ComputationDevicesPtr next)</td></tr>
+<tr class="memdesc:a691ea3612dd16812b8d9816c40e01317"><td class="mdescLeft">&#160;</td><td class="mdescRight">이번 실행에 한해 디바이스 집합을 교체하고 이전 값을 돌려준다.  <br /></td></tr>
 <tr class="memitem:adb56f71fafaf3cd5ef912f8a1b32f8b0" id="r_adb56f71fafaf3cd5ef912f8a1b32f8b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb56f71fafaf3cd5ef912f8a1b32f8b0">getSharedDisplayEnabled</a> () const</td></tr>
 <tr class="memdesc:adb56f71fafaf3cd5ef912f8a1b32f8b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool 결과를 공유 표시 영역에 표시할지 여부를 반환한다.  <br /></td></tr>
 <tr class="memitem:a35d5925245e6797217d7ac89949f4f35" id="r_a35d5925245e6797217d7ac89949f4f35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35d5925245e6797217d7ac89949f4f35">setSharedDisplayEnabled</a> (bool enabled)</td></tr>
@@ -253,9 +264,6 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~Object</b> ()</td
 <tr class="memdesc:a705b78f5e44f91e314fa13b84d463381 inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a name.  <br /></td></tr>
 <tr class="memitem:ad9808f4b50744b3d2db1feec7cd61ddd inherit pub_methods_classrg_1_1_object" id="r_ad9808f4b50744b3d2db1feec7cd61ddd"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classrg_1_1_object.html#a1a088761dcba3f94fb273dc6251624c0">ModifiedTimeType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#ad9808f4b50744b3d2db1feec7cd61ddd">getModifiedTime</a> () const</td></tr>
 <tr class="memdesc:ad9808f4b50744b3d2db1feec7cd61ddd inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets modified time.  <br /></td></tr>
-<tr class="memitem:a643dd26e5420ba752becdb4fa5659097 inherit pub_methods_classrg_1_1_object" id="r_a643dd26e5420ba752becdb4fa5659097"><td class="memItemLeft" align="right" valign="top">
-virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>modified</b> ()</td></tr>
-<tr class="memdesc:a643dd26e5420ba752becdb4fa5659097 inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates that an object has been modified. <br /></td></tr>
 <tr class="memitem:a538f64eb43ebd333603e575187af1c48 inherit pub_methods_classrg_1_1_object" id="r_a538f64eb43ebd333603e575187af1c48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#a538f64eb43ebd333603e575187af1c48">print</a> (std::wostream &amp;os, Indent indent=Indent()) const</td></tr>
 <tr class="memdesc:a538f64eb43ebd333603e575187af1c48 inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints information about an object. A class derived from <a class="el" href="classrg_1_1_object.html" title="As a base class for objects of Rigel Imaging Library, the following functions are given to all inheri...">Object</a> can print information about an object by overriding the printSelf virtual function.  <br /></td></tr>
 <tr class="memitem:a4fbe42073b2e35ed8cc6781fc70b3c24 inherit pub_methods_classrg_1_1_object" id="r_a4fbe42073b2e35ed8cc6781fc70b3c24"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#a4fbe42073b2e35ed8cc6781fc70b3c24">Object</a> (const <a class="el" href="classrg_1_1_object.html">Object</a> &amp;rhs)=delete</td></tr>
@@ -273,6 +281,12 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:aab7b4017a4ff9b35126e64a891505360"><td class="mdescLeft">&#160;</td><td class="mdescRight">입력 버퍼를 재사용할 수 있는 입력/출력 터미널 쌍을 선언한다.  <br /></td></tr>
 <tr class="memitem:ab9e5cb757f9dc838f595a48fe8a56c43" id="r_ab9e5cb757f9dc838f595a48fe8a56c43"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9e5cb757f9dc838f595a48fe8a56c43">isInPlaceGrantedForCurrentRun</a> () const</td></tr>
 <tr class="memdesc:ab9e5cb757f9dc838f595a48fe8a56c43"><td class="mdescLeft">&#160;</td><td class="mdescRight">이번 실행에서 in-place 실행이 허가되었는지 확인한다.  <br /></td></tr>
+<tr class="memitem:aecff73485ed05ef2765bd89c937be556" id="r_aecff73485ed05ef2765bd89c937be556"><td class="memItemLeft" align="right" valign="top">ComputationDevicesPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aecff73485ed05ef2765bd89c937be556">getComputationDevices</a> () const</td></tr>
+<tr class="memdesc:aecff73485ed05ef2765bd89c937be556"><td class="mdescLeft">&#160;</td><td class="mdescRight">현재 설정된 계산 디바이스 집합을 그대로 반환한다.  <br /></td></tr>
+<tr class="memitem:af6e813194a0f4d20af60382394b47718" id="r_af6e813194a0f4d20af60382394b47718"><td class="memItemLeft" align="right" valign="top">ComputationDevicesPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6e813194a0f4d20af60382394b47718">resolveComputationDevices</a> () const</td></tr>
+<tr class="memdesc:af6e813194a0f4d20af60382394b47718"><td class="mdescLeft">&#160;</td><td class="mdescRight">실행에 사용할 계산 디바이스 집합을 결정한다.  <br /></td></tr>
+<tr class="memitem:a40cb2da838a79ba162a7e84c10a44c51" id="r_a40cb2da838a79ba162a7e84c10a44c51"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40cb2da838a79ba162a7e84c10a44c51">onParametersRestoring</a> (const ParameterGroup &amp;loaded)</td></tr>
+<tr class="memdesc:a40cb2da838a79ba162a7e84c10a44c51"><td class="mdescLeft">&#160;</td><td class="mdescRight">저장된 파라미터를 이 Tool 의 현재 스키마로 복사하기 직전에 부른다.  <br /></td></tr>
 <tr class="memitem:a378b2fd4813c58b6d5172c2fe8b2bd4d" id="r_a378b2fd4813c58b6d5172c2fe8b2bd4d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structrg_1_1_pipeline_shape_descriptor.html">PipelineShapeDescriptor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a378b2fd4813c58b6d5172c2fe8b2bd4d">inputShape</a> (const <a class="el" href="classrg_1_1_string.html">String</a> &amp;terminalId) const</td></tr>
 <tr class="memdesc:a378b2fd4813c58b6d5172c2fe8b2bd4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">입력 터미널의 진행률 shape를 해석한다.  <br /></td></tr>
 <tr class="memitem:a40abb7dcb408fdd35f260618fc428ab1" id="r_a40abb7dcb408fdd35f260618fc428ab1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structrg_1_1_pipeline_shape_descriptor.html">PipelineShapeDescriptor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40abb7dcb408fdd35f260618fc428ab1">outputShape</a> (const <a class="el" href="classrg_1_1_string.html">String</a> &amp;terminalId) const</td></tr>
@@ -310,6 +324,42 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 <div class="textblock"><p>파이프라인에서 실행 가능한 모든 Tool의 추상 기반 클래스. </p>
 <p>PipelineTool은 Tool의 식별자, category, 입력/출력 터미널, 파라미터, ROI, bypass, 실행 캐시와 표시 설정을 한 곳에서 관리한다. 파생 Tool은 생성자에서 metadata, 터미널, 파라미터를 구성하고 <a class="el" href="#aed76b13f80ca9542467721d86c762d31" title="Tool을 실행하고 결과를 생성한다.">run()</a>과 <a class="el" href="#a7bbb8839ece744b70a981c517daa4afe" title="Tool의 편집 가능한 상태와 구성을 복사한 새 Tool을 만든다.">copy()</a>를 구현한다. PipelineJob은 이 공통 API를 사용해 Tool 연결, 입력 전달, 실행 순서 결정, 진행률 보고, 결과 캐시 무효화를 수행한다. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a98ac88d7b1203509b63e367297c5e036" name="a98ac88d7b1203509b63e367297c5e036"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98ac88d7b1203509b63e367297c5e036">&#9670;&#160;</a></span>buildReportSection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual ReportSectionPtr rg::PipelineTool::buildReportSection </td>
+          <td>(</td>
+          <td class="paramtype">const PipelineRunResultPtr &amp;</td>          <td class="paramname"><span class="paramname"><em>toolResult</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>실행 결과 하나에 대한 보고서 섹션을 만든다. </p>
+<p>기본 구현은 Tool 이름/유형과 상태를 헤더로 두고, 파라미터와 ROI 를 Settings 역할 하위 섹션에, <a class="el" href="classrg_1_1_report_content_provider.html" title="결과 DataObject 가 스스로 보고서 내용을 만들어 주는 인터페이스이다.">ReportContentProvider</a> 를 구현한 출력 데이터의 내용을 Measurements 역할 하위 섹션에, 표시 항목을 Images 역할 하위 섹션에 담는다. 상태만 담긴 결과에서도 헤더는 만들어진다. 섹션은 Job/ToolGroup 실행 경로에서 결과에 부착되며, Tool::run() 직접 호출에는 부착되지 않는다. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">toolResult</td><td>보고서로 만들 실행 결과. nullptr 이면 헤더만 만든다. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>보고서 섹션. </dd></dl>
+
+<p>Reimplemented in <a class="el" href="classrg_1_1_pipeline_tool_group.html#a1bbc1a46f6afa0af484b8985c665af16">rg::PipelineToolGroup</a>.</p>
+
+</div>
+</div>
 <a id="a7bbb8839ece744b70a981c517daa4afe" name="a7bbb8839ece744b70a981c517daa4afe"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7bbb8839ece744b70a981c517daa4afe">&#9670;&#160;</a></span>copy()</h2>
 
@@ -336,7 +386,7 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 <p>Tool의 편집 가능한 상태와 구성을 복사한 새 Tool을 만든다. </p>
 <dl class="section return"><dt>Returns</dt><dd>복사된 Tool. </dd></dl>
 
-<p>Implemented in <a class="el" href="classrg_1_1_ct_volume_write_tool.html#af5c1e572d94d388051e50e9208e86689">rg::CtVolumeWriteTool</a>, <a class="el" href="classrg_1_1_denoising_tool.html#ad098a6bf2315b91b73cff71879ccc789">rg::DenoisingTool</a>, <a class="el" href="classrg_1_1_fdk_recon_tool_group.html#ae7828b23f29c7ecc779c7065c1562148">rg::FdkReconToolGroup</a>, <a class="el" href="classrg_1_1_image2_d_f_f_t_filter_tool.html#ace577e1a17a55a3d7911a9c75854e701">rg::Image2DFFTFilterTool</a>, <a class="el" href="classrg_1_1_image2_d_file_sink_tool.html#a66ef856818eddd058b9bfdf348507620">rg::Image2DFileSinkTool</a>, <a class="el" href="classrg_1_1_image2_d_grab_cut_tool.html#ab7af6f3ac14c252d6c26ceb973f42e99">rg::Image2DGrabCutTool</a>, <a class="el" href="classrg_1_1_image2_d_level_set_segmentation_tool.html#a5d9912a2d249c17fff2c6f3c08ff70d7">rg::Image2DLevelSetSegmentationTool</a>, <a class="el" href="classrg_1_1_image2_d_snake_tool.html#ac2f113cce97a16531471ba0a4358a5c5">rg::Image2DSnakeTool</a>, <a class="el" href="classrg_1_1_image3_d_file_sink_tool.html#a942b616d5a35e2006364041d46bf5b48">rg::Image3DFileSinkTool</a>, <a class="el" href="classrg_1_1_image3_d_file_source_tool.html#a20fdef523f17d44473a3b1ca010bfca8">rg::Image3DFileSourceTool</a>, <a class="el" href="classrg_1_1_input_ct_geometry_tool.html#a1e759bf3d54acc81fad3ac6794102cde">rg::InputCtGeometryTool</a>, <a class="el" href="classrg_1_1_input_image3_d_tool.html#ac8d7355486513f1e21c0c55b0aca468d">rg::InputImage3DTool</a>, <a class="el" href="classrg_1_1_internal_f_d_k_tool.html#a5a332bea3bc2681feb165f44b10bea1b">rg::InternalFDKTool</a>, <a class="el" href="classrg_1_1_jitter_analysis_tool.html#ac1768a98edfff474109aa9b6c5c25218">rg::JitterAnalysisTool</a>, <a class="el" href="classrg_1_1_out_of_plane_artifact_reduction_tool.html#a5400bd9d2ca911270d08a65e6e20617a">rg::OutOfPlaneArtifactReductionTool</a>, <a class="el" href="classrg_1_1_pipeline_for_each_tool_group.html#a9651acb40d86d26b46ee85e1d244e4e0">rg::PipelineForEachToolGroup</a>, <a class="el" href="classrg_1_1_pipeline_tool_group.html#abd470cbf15fe8c06c3fd451718ab9715">rg::PipelineToolGroup</a>, <a class="el" href="classrg_1_1_projection_linearization_tool.html#abcaca5734a647e770ff0693a276558c2">rg::ProjectionLinearizationTool</a>, <a class="el" href="classrg_1_1_projection_ring_reduction_tool.html#af3696f28cf5201ca320ef929ea7688a6">rg::ProjectionRingReductionTool</a>, <a class="el" href="classrg_1_1_projection_to_attenuation_tool.html#a8d9d6a5aa23f284dcfdded520aad0d7f">rg::ProjectionToAttenuationTool</a>, <a class="el" href="classrg_1_1_projection_to_transmittance_tool.html#a0058d8bb7864c7bdb389a5bc8f80f426">rg::ProjectionToTransmittanceTool</a>, <a class="el" href="classrg_1_1_raw_to_attenuation_tool_group.html#ac12f6aa7e6851c2c74d2bb51039eda36">rg::RawToAttenuationToolGroup</a>, <a class="el" href="classrg_1_1_scatter_correction_tool.html#a4d4c2681d30233f7f68221c5eab819c8">rg::ScatterCorrectionTool</a>, <a class="el" href="classrg_1_1_sir_recon_tool.html#aef8b75952de8d211b9acf47913a4081d">rg::SirReconTool</a>, <a class="el" href="classrg_1_1_sir_recon_tool_group.html#a88d91261ea9371df728bfdd0902e8706">rg::SirReconToolGroup</a>, and <a class="el" href="classrg_1_1_s_m_a_r_t_tool.html#a7c89103677dcfb7bf18f702e19197824">rg::SMARTTool</a>.</p>
+<p>Implemented in <a class="el" href="classrg_1_1_bpc_tool.html#ab8e7683451cd8db5c6b60a6230de2190">rg::BpcTool</a>, <a class="el" href="classrg_1_1_ct_volume_list_write_tool.html#a05d67e03f00d2107376630ed61f7c275">rg::CtVolumeListWriteTool</a>, <a class="el" href="classrg_1_1_ct_volume_write_tool.html#af5c1e572d94d388051e50e9208e86689">rg::CtVolumeWriteTool</a>, <a class="el" href="classrg_1_1_denoising_tool.html#ad098a6bf2315b91b73cff71879ccc789">rg::DenoisingTool</a>, <a class="el" href="classrg_1_1_fdk_recon_tool_group.html#ae7828b23f29c7ecc779c7065c1562148">rg::FdkReconToolGroup</a>, <a class="el" href="classrg_1_1_ffc_tool.html#a7ac776f91efa50e5721138092dd7d19d">rg::FfcTool</a>, <a class="el" href="classrg_1_1_image2_d_d_snrn_tool.html#a3d85c08784e4c7ad51bef62e7aa266fb">rg::Image2DDSnrnTool</a>, <a class="el" href="classrg_1_1_image2_d_f_f_t_filter_tool.html#ace577e1a17a55a3d7911a9c75854e701">rg::Image2DFFTFilterTool</a>, <a class="el" href="classrg_1_1_image2_d_file_sink_tool.html#a66ef856818eddd058b9bfdf348507620">rg::Image2DFileSinkTool</a>, <a class="el" href="classrg_1_1_image2_d_grab_cut_tool.html#ab7af6f3ac14c252d6c26ceb973f42e99">rg::Image2DGrabCutTool</a>, <a class="el" href="classrg_1_1_image2_d_level_set_segmentation_tool.html#a5d9912a2d249c17fff2c6f3c08ff70d7">rg::Image2DLevelSetSegmentationTool</a>, <a class="el" href="classrg_1_1_image2_d_snake_tool.html#ac2f113cce97a16531471ba0a4358a5c5">rg::Image2DSnakeTool</a>, <a class="el" href="classrg_1_1_image3_d_file_sink_tool.html#a942b616d5a35e2006364041d46bf5b48">rg::Image3DFileSinkTool</a>, <a class="el" href="classrg_1_1_image3_d_file_source_tool.html#a20fdef523f17d44473a3b1ca010bfca8">rg::Image3DFileSourceTool</a>, <a class="el" href="classrg_1_1_input_ct_geometry_tool.html#a1e759bf3d54acc81fad3ac6794102cde">rg::InputCtGeometryTool</a>, <a class="el" href="classrg_1_1_input_image3_d_tool.html#ac8d7355486513f1e21c0c55b0aca468d">rg::InputImage3DTool</a>, <a class="el" href="classrg_1_1_internal_f_d_k_tool.html#a5a332bea3bc2681feb165f44b10bea1b">rg::InternalFDKTool</a>, <a class="el" href="classrg_1_1_jitter_analysis_tool.html#ac1768a98edfff474109aa9b6c5c25218">rg::JitterAnalysisTool</a>, <a class="el" href="classrg_1_1_lag_tool.html#a170e048b4a929493fac583f60cfafd50">rg::LagTool</a>, <a class="el" href="classrg_1_1_out_of_plane_artifact_reduction_tool.html#a5400bd9d2ca911270d08a65e6e20617a">rg::OutOfPlaneArtifactReductionTool</a>, <a class="el" href="classrg_1_1_photon_starvation_correction_tool.html#a79717eb0e5653c88d8457505af3b5972">rg::PhotonStarvationCorrectionTool</a>, <a class="el" href="classrg_1_1_pipeline_for_each_tool_group.html#a9651acb40d86d26b46ee85e1d244e4e0">rg::PipelineForEachToolGroup</a>, <a class="el" href="classrg_1_1_pipeline_tool_group.html#abd470cbf15fe8c06c3fd451718ab9715">rg::PipelineToolGroup</a>, <a class="el" href="classrg_1_1_projection_bad_pixel_correction_tool.html#a4b35e339dcbd0426adc91b5cd420cc67">rg::ProjectionBadPixelCorrectionTool</a>, <a class="el" href="classrg_1_1_projection_linearization_tool.html#abcaca5734a647e770ff0693a276558c2">rg::ProjectionLinearizationTool</a>, <a class="el" href="classrg_1_1_projection_ring_reduction_tool.html#af3696f28cf5201ca320ef929ea7688a6">rg::ProjectionRingReductionTool</a>, <a class="el" href="classrg_1_1_projection_to_attenuation_tool.html#a8d9d6a5aa23f284dcfdded520aad0d7f">rg::ProjectionToAttenuationTool</a>, <a class="el" href="classrg_1_1_raw_to_attenuation_tool_group.html#ac12f6aa7e6851c2c74d2bb51039eda36">rg::RawToAttenuationToolGroup</a>, <a class="el" href="classrg_1_1_raw_to_transmittance_tool.html#abb76672ecf35bd91ff8a79a0cfc7453c">rg::RawToTransmittanceTool</a>, <a class="el" href="classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a66d0591105a3e03f781b959155c9a911">rg::rvs::StudioQaMonitorTool</a>, <a class="el" href="classrg_1_1_scatter_correction_tool.html#a4d4c2681d30233f7f68221c5eab819c8">rg::ScatterCorrectionTool</a>, <a class="el" href="classrg_1_1_sir_recon_tool.html#aef8b75952de8d211b9acf47913a4081d">rg::SirReconTool</a>, <a class="el" href="classrg_1_1_sir_recon_tool_group.html#a88d91261ea9371df728bfdd0902e8706">rg::SirReconToolGroup</a>, and <a class="el" href="classrg_1_1_s_m_a_r_t_tool.html#a7c89103677dcfb7bf18f702e19197824">rg::SMARTTool</a>.</p>
 
 </div>
 </div>
@@ -371,7 +421,7 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
   </dd>
 </dl>
 
-<p>Reimplemented in <a class="el" href="classrg_1_1_fdk_recon_tool_group.html#a2ea7e26691753ee3c4f3429126aad7bd">rg::FdkReconToolGroup</a>, <a class="el" href="classrg_1_1_image2_d_grab_cut_tool.html#a500e5f0616f6a52307b4c307921138bc">rg::Image2DGrabCutTool</a>, <a class="el" href="classrg_1_1_image2_d_level_set_segmentation_tool.html#aed80cf11f099580870092fc7c40818da">rg::Image2DLevelSetSegmentationTool</a>, <a class="el" href="classrg_1_1_image2_d_snake_tool.html#a8e3c6f15a2204d95e9e128620af79230">rg::Image2DSnakeTool</a>, <a class="el" href="classrg_1_1_input_image3_d_tool.html#ad73843018151a2d2c145c8e28d366c75">rg::InputImage3DTool</a>, <a class="el" href="classrg_1_1_pipeline_for_each_tool_group.html#a66a95efdd60105a555a471bfed916754">rg::PipelineForEachToolGroup</a>, <a class="el" href="classrg_1_1_pipeline_tool_group.html#a1e20f170797f005de7f7893a68bee807">rg::PipelineToolGroup</a>, <a class="el" href="classrg_1_1_raw_to_attenuation_tool_group.html#a952ad916cf78c9f523e0cf8afe9cd960">rg::RawToAttenuationToolGroup</a>, and <a class="el" href="classrg_1_1_sir_recon_tool_group.html#a98e337f78528fcd405f4dedaa4788ce6">rg::SirReconToolGroup</a>.</p>
+<p>Reimplemented in <a class="el" href="classrg_1_1_fdk_recon_tool_group.html#a2ea7e26691753ee3c4f3429126aad7bd">rg::FdkReconToolGroup</a>, <a class="el" href="classrg_1_1_image2_d_grab_cut_tool.html#a500e5f0616f6a52307b4c307921138bc">rg::Image2DGrabCutTool</a>, <a class="el" href="classrg_1_1_image2_d_level_set_segmentation_tool.html#aed80cf11f099580870092fc7c40818da">rg::Image2DLevelSetSegmentationTool</a>, <a class="el" href="classrg_1_1_image2_d_snake_tool.html#a8e3c6f15a2204d95e9e128620af79230">rg::Image2DSnakeTool</a>, <a class="el" href="classrg_1_1_input_image3_d_tool.html#ad73843018151a2d2c145c8e28d366c75">rg::InputImage3DTool</a>, <a class="el" href="classrg_1_1_pipeline_for_each_tool_group.html#a66a95efdd60105a555a471bfed916754">rg::PipelineForEachToolGroup</a>, <a class="el" href="classrg_1_1_pipeline_tool_group.html#a1e20f170797f005de7f7893a68bee807">rg::PipelineToolGroup</a>, <a class="el" href="classrg_1_1_raw_to_attenuation_tool_group.html#a952ad916cf78c9f523e0cf8afe9cd960">rg::RawToAttenuationToolGroup</a>, <a class="el" href="classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#ad8c11035e179d78d92f4e77bcf32bbcd">rg::rvs::StudioQaMonitorTool</a>, and <a class="el" href="classrg_1_1_sir_recon_tool_group.html#a98e337f78528fcd405f4dedaa4788ce6">rg::SirReconToolGroup</a>.</p>
 
 </div>
 </div>
@@ -525,6 +575,33 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="a691ea3612dd16812b8d9816c40e01317" name="a691ea3612dd16812b8d9816c40e01317"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a691ea3612dd16812b8d9816c40e01317">&#9670;&#160;</a></span>exchangeComputationDevicesForCurrentRun()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ComputationDevicesPtr rg::PipelineTool::exchangeComputationDevicesForCurrentRun </td>
+          <td>(</td>
+          <td class="paramtype">ComputationDevicesPtr</td>          <td class="paramname"><span class="paramname"><em>next</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>이번 실행에 한해 디바이스 집합을 교체하고 이전 값을 돌려준다. </p>
+<p>실행 엔진(PipelineJob/PipelineToolGroup) 전용 API 다. 이전 값 반환과 새 값 설치가 한 뮤텍스 안에서 원자적으로 일어나므로, RAII 가드가 실행이 끝나면(예외 경로 포함) 원래 값을 그대로 되돌릴 수 있다. </p><dl class="section note"><dt>Note</dt><dd>public 인 이유는 <a class="el" href="classrg_1_1_pipeline_tool_group.html" title="여러 PipelineTool을 하나의 Tool처럼 묶어 실행하는 복합 Tool.">PipelineToolGroup</a> 이 자식을 PipelineToolPtr(베이스 타입)로 잡기 때문이다. protected 로 두면 같은 클래스의 **다른 인스턴스**인 자식에 접근할 수 없다. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">next</td><td>이번 실행에 설치할 디바이스 집합. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>교체 이전에 설치되어 있던 디바이스 집합. </dd></dl>
+
+</div>
+</div>
 <a id="aa030cad43466e1e6675528f2162309dc" name="aa030cad43466e1e6675528f2162309dc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa030cad43466e1e6675528f2162309dc">&#9670;&#160;</a></span>getAllowedInputRegionGeometryTypes()</h2>
 
@@ -562,6 +639,54 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 <p>Tool category를 반환한다. </p>
 <dl class="section return"><dt>Returns</dt><dd>Tool category. </dd></dl>
+
+</div>
+</div>
+<a id="aecff73485ed05ef2765bd89c937be556" name="aecff73485ed05ef2765bd89c937be556"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecff73485ed05ef2765bd89c937be556">&#9670;&#160;</a></span>getComputationDevices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ComputationDevicesPtr rg::PipelineTool::getComputationDevices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>현재 설정된 계산 디바이스 집합을 그대로 반환한다. </p>
+<p>"지정이 있었는가"를 구분해야 하는 자리에서 쓴다. 폴백이 필요하면 <a class="el" href="#af6e813194a0f4d20af60382394b47718" title="실행에 사용할 계산 디바이스 집합을 결정한다.">resolveComputationDevices()</a> 를 쓴다. </p><dl class="section return"><dt>Returns</dt><dd>설정된 디바이스 집합. 지정이 없으면 nullptr 이다. </dd></dl>
+
+</div>
+</div>
+<a id="a261d053a847e5732f3ffb6f2c56b1677" name="a261d053a847e5732f3ffb6f2c56b1677"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a261d053a847e5732f3ffb6f2c56b1677">&#9670;&#160;</a></span>getConfigurationRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classrg_1_1_object.html#a1a088761dcba3f94fb273dc6251624c0">ModifiedTimeType</a> rg::PipelineTool::getConfigurationRevision </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>구성 변경 revision을 반환한다. 실행 데이터와 결과 갱신은 제외한다. </p>
+<p>저장되지 않는 값이며, 파라미터 직접 편집과 별도 메타데이터의 값 비교를 대체하지 않는다. </p>
 
 </div>
 </div>
@@ -1437,6 +1562,42 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="a40cb2da838a79ba162a7e84c10a44c51" name="a40cb2da838a79ba162a7e84c10a44c51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40cb2da838a79ba162a7e84c10a44c51">&#9670;&#160;</a></span>onParametersRestoring()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">virtual void rg::PipelineTool::onParametersRestoring </td>
+          <td>(</td>
+          <td class="paramtype">const ParameterGroup &amp;</td>          <td class="paramname"><span class="paramname"><em>loaded</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>저장된 파라미터를 이 Tool 의 현재 스키마로 복사하기 직전에 부른다. </p>
+<p>copyValueOf 는 현재 스키마에 없는 키를 조용히 버리므로, 옛 키를 이관해야 하는 파생 Tool 이 값을 읽어 둘 수 있는 유일한 자리다. state 경로(loadState)와 archive 경로(load) 양쪽에서 불린다. </p><dl class="section note"><dt>Note</dt><dd>이 안에서 <a class="el" href="classrg_1_1_pipeline_tool.html" title="파이프라인에서 실행 가능한 모든 Tool의 추상 기반 클래스.">PipelineTool</a> 의 잠금을 잡는 공개 API(parameters()/setXxx 등)를 부르지 마라 — 호출자가 이미 잠금을 쥐고 있을 수 있다. 파생 멤버에 값을 담기만 한다. 기본 구현은 아무것도 하지 않는다. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">loaded</td><td>저장돼 있던 파라미터 트리(현재 스키마와 다를 수 있다). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented in <a class="el" href="classrg_1_1_raw_to_transmittance_tool.html#acee67610e2f1b9887dfde60cb7fd0d4e">rg::RawToTransmittanceTool</a>.</p>
+
+</div>
+</div>
 <a id="a40abb7dcb408fdd35f260618fc428ab1" name="a40abb7dcb408fdd35f260618fc428ab1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a40abb7dcb408fdd35f260618fc428ab1">&#9670;&#160;</a></span>outputShape()</h2>
 
@@ -1468,6 +1629,35 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>추정 shape. 없으면 Known=false이다. </dd></dl>
+
+</div>
+</div>
+<a id="af6e813194a0f4d20af60382394b47718" name="af6e813194a0f4d20af60382394b47718"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6e813194a0f4d20af60382394b47718">&#9670;&#160;</a></span>resolveComputationDevices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ComputationDevicesPtr rg::PipelineTool::resolveComputationDevices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>실행에 사용할 계산 디바이스 집합을 결정한다. </p>
+<p>주입값이 있으면 그것을, 없으면 ComputationDevices::New()(시스템의 모든 디바이스)를 돌려준다. 따라서 주입하지 않는 호출부의 동작은 기존과 같다. </p><dl class="section note"><dt>Note</dt><dd>반환값은 <b>읽기 전용으로 다룬다.</b> 주입값이면 다른 Tool 과 공유되는 객체다. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>실행에 사용할 디바이스 집합. </dd></dl>
 
 </div>
 </div>
@@ -1503,7 +1693,7 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Tool 실행 결과. </dd></dl>
 
-<p>Implemented in <a class="el" href="classrg_1_1_ct_volume_write_tool.html#ac79ce9d51ec8db2057f25d0b973ad2a0">rg::CtVolumeWriteTool</a>, <a class="el" href="classrg_1_1_denoising_tool.html#aad9f6b8024e325dae854d07ec27df3d2">rg::DenoisingTool</a>, <a class="el" href="classrg_1_1_fdk_recon_tool_group.html#a50a9440b7009c778434e6dd8326108a5">rg::FdkReconToolGroup</a>, <a class="el" href="classrg_1_1_image2_d_f_f_t_filter_tool.html#a5e599a87b9b80f712e3bc73cd24a2ec4">rg::Image2DFFTFilterTool</a>, <a class="el" href="classrg_1_1_image2_d_file_sink_tool.html#a04678f82904e8ad588f1fc7657dbf188">rg::Image2DFileSinkTool</a>, <a class="el" href="classrg_1_1_image2_d_grab_cut_tool.html#afa8349b107432d98c1e17fb988174b55">rg::Image2DGrabCutTool</a>, <a class="el" href="classrg_1_1_image2_d_level_set_segmentation_tool.html#a19030205888cbfaba097f996a8d52552">rg::Image2DLevelSetSegmentationTool</a>, <a class="el" href="classrg_1_1_image2_d_snake_tool.html#ab2eda725fbd1cf71c195f48142c6b846">rg::Image2DSnakeTool</a>, <a class="el" href="classrg_1_1_image3_d_file_sink_tool.html#ac01ae822ee97fe51703a710515e9a196">rg::Image3DFileSinkTool</a>, <a class="el" href="classrg_1_1_image3_d_file_source_tool.html#a7c6f43d76d0b828925c04c472f09c0fd">rg::Image3DFileSourceTool</a>, <a class="el" href="classrg_1_1_input_ct_geometry_tool.html#a01337e7a344eaec8faf72405f1ea7f0f">rg::InputCtGeometryTool</a>, <a class="el" href="classrg_1_1_input_image3_d_tool.html#a119d23162cdd9cc8735109d684926c57">rg::InputImage3DTool</a>, <a class="el" href="classrg_1_1_internal_f_d_k_tool.html#a1ee45a70b2aeed7c832970819e1ca77d">rg::InternalFDKTool</a>, <a class="el" href="classrg_1_1_jitter_analysis_tool.html#a0b84b49805ab1b087b1e4dec121d8fd7">rg::JitterAnalysisTool</a>, <a class="el" href="classrg_1_1_out_of_plane_artifact_reduction_tool.html#a70e78a408260f485d63603465775fe16">rg::OutOfPlaneArtifactReductionTool</a>, <a class="el" href="classrg_1_1_pipeline_for_each_tool_group.html#a30290b937fa8cebf4152e811dab80146">rg::PipelineForEachToolGroup</a>, <a class="el" href="classrg_1_1_pipeline_tool_group.html#a9d726b0137b579b0bb83b4dd0ed76682">rg::PipelineToolGroup</a>, <a class="el" href="classrg_1_1_projection_linearization_tool.html#a0a43abdfb1217a073c75d3770f28a695">rg::ProjectionLinearizationTool</a>, <a class="el" href="classrg_1_1_projection_ring_reduction_tool.html#a12078812062e5ee17b5cd271a40b524d">rg::ProjectionRingReductionTool</a>, <a class="el" href="classrg_1_1_projection_to_attenuation_tool.html#abf63f7c865d49ceeae19b8b7140f549a">rg::ProjectionToAttenuationTool</a>, <a class="el" href="classrg_1_1_projection_to_transmittance_tool.html#aa599ae9cdc46563a96652608271774ff">rg::ProjectionToTransmittanceTool</a>, <a class="el" href="classrg_1_1_raw_to_attenuation_tool_group.html#a1623f8aa253c2b0a3570f919706a2148">rg::RawToAttenuationToolGroup</a>, <a class="el" href="classrg_1_1_scatter_correction_tool.html#a8c22c3ddaf98d6c55940aef9f3412277">rg::ScatterCorrectionTool</a>, <a class="el" href="classrg_1_1_sir_recon_tool.html#ab5c177e8450f4387e2090420bc4ec842">rg::SirReconTool</a>, <a class="el" href="classrg_1_1_sir_recon_tool_group.html#a3579cad913c5dccf821a0e384483de12">rg::SirReconToolGroup</a>, and <a class="el" href="classrg_1_1_s_m_a_r_t_tool.html#ac29e124e5c9dd664e7fe0feab163dfa9">rg::SMARTTool</a>.</p>
+<p>Implemented in <a class="el" href="classrg_1_1_bpc_tool.html#a143acf0491f0a3319e68d1ef0845f3dc">rg::BpcTool</a>, <a class="el" href="classrg_1_1_ct_volume_list_write_tool.html#a4c1e77ba31266decd9b69caf38bd5009">rg::CtVolumeListWriteTool</a>, <a class="el" href="classrg_1_1_ct_volume_write_tool.html#ac79ce9d51ec8db2057f25d0b973ad2a0">rg::CtVolumeWriteTool</a>, <a class="el" href="classrg_1_1_denoising_tool.html#aad9f6b8024e325dae854d07ec27df3d2">rg::DenoisingTool</a>, <a class="el" href="classrg_1_1_fdk_recon_tool_group.html#a50a9440b7009c778434e6dd8326108a5">rg::FdkReconToolGroup</a>, <a class="el" href="classrg_1_1_ffc_tool.html#a31fd34e14c79545eccb8db68907bb53d">rg::FfcTool</a>, <a class="el" href="classrg_1_1_image2_d_d_snrn_tool.html#abf1f9bb70171752adc4b7e904f787da2">rg::Image2DDSnrnTool</a>, <a class="el" href="classrg_1_1_image2_d_f_f_t_filter_tool.html#a5e599a87b9b80f712e3bc73cd24a2ec4">rg::Image2DFFTFilterTool</a>, <a class="el" href="classrg_1_1_image2_d_file_sink_tool.html#a04678f82904e8ad588f1fc7657dbf188">rg::Image2DFileSinkTool</a>, <a class="el" href="classrg_1_1_image2_d_grab_cut_tool.html#afa8349b107432d98c1e17fb988174b55">rg::Image2DGrabCutTool</a>, <a class="el" href="classrg_1_1_image2_d_level_set_segmentation_tool.html#a19030205888cbfaba097f996a8d52552">rg::Image2DLevelSetSegmentationTool</a>, <a class="el" href="classrg_1_1_image2_d_snake_tool.html#ab2eda725fbd1cf71c195f48142c6b846">rg::Image2DSnakeTool</a>, <a class="el" href="classrg_1_1_image3_d_file_sink_tool.html#ac01ae822ee97fe51703a710515e9a196">rg::Image3DFileSinkTool</a>, <a class="el" href="classrg_1_1_image3_d_file_source_tool.html#a7c6f43d76d0b828925c04c472f09c0fd">rg::Image3DFileSourceTool</a>, <a class="el" href="classrg_1_1_input_ct_geometry_tool.html#a01337e7a344eaec8faf72405f1ea7f0f">rg::InputCtGeometryTool</a>, <a class="el" href="classrg_1_1_input_image3_d_tool.html#a119d23162cdd9cc8735109d684926c57">rg::InputImage3DTool</a>, <a class="el" href="classrg_1_1_internal_f_d_k_tool.html#a1ee45a70b2aeed7c832970819e1ca77d">rg::InternalFDKTool</a>, <a class="el" href="classrg_1_1_jitter_analysis_tool.html#a0b84b49805ab1b087b1e4dec121d8fd7">rg::JitterAnalysisTool</a>, <a class="el" href="classrg_1_1_lag_tool.html#a2fb0c6cc86d96f8568190eeaca549a30">rg::LagTool</a>, <a class="el" href="classrg_1_1_out_of_plane_artifact_reduction_tool.html#a70e78a408260f485d63603465775fe16">rg::OutOfPlaneArtifactReductionTool</a>, <a class="el" href="classrg_1_1_photon_starvation_correction_tool.html#a929982b5ed518c4bab96f1049744749b">rg::PhotonStarvationCorrectionTool</a>, <a class="el" href="classrg_1_1_pipeline_for_each_tool_group.html#a30290b937fa8cebf4152e811dab80146">rg::PipelineForEachToolGroup</a>, <a class="el" href="classrg_1_1_pipeline_tool_group.html#a9d726b0137b579b0bb83b4dd0ed76682">rg::PipelineToolGroup</a>, <a class="el" href="classrg_1_1_projection_bad_pixel_correction_tool.html#a06797374ee5bb7e42726ff21df660819">rg::ProjectionBadPixelCorrectionTool</a>, <a class="el" href="classrg_1_1_projection_linearization_tool.html#a0a43abdfb1217a073c75d3770f28a695">rg::ProjectionLinearizationTool</a>, <a class="el" href="classrg_1_1_projection_ring_reduction_tool.html#a12078812062e5ee17b5cd271a40b524d">rg::ProjectionRingReductionTool</a>, <a class="el" href="classrg_1_1_projection_to_attenuation_tool.html#abf63f7c865d49ceeae19b8b7140f549a">rg::ProjectionToAttenuationTool</a>, <a class="el" href="classrg_1_1_raw_to_attenuation_tool_group.html#a1623f8aa253c2b0a3570f919706a2148">rg::RawToAttenuationToolGroup</a>, <a class="el" href="classrg_1_1_raw_to_transmittance_tool.html#a278f850675f1c0e05549841d7648abc0">rg::RawToTransmittanceTool</a>, <a class="el" href="classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#affb365504d051b82f94f0bd28b37ec30">rg::rvs::StudioQaMonitorTool</a>, <a class="el" href="classrg_1_1_scatter_correction_tool.html#a8c22c3ddaf98d6c55940aef9f3412277">rg::ScatterCorrectionTool</a>, <a class="el" href="classrg_1_1_sir_recon_tool.html#ab5c177e8450f4387e2090420bc4ec842">rg::SirReconTool</a>, <a class="el" href="classrg_1_1_sir_recon_tool_group.html#a3579cad913c5dccf821a0e384483de12">rg::SirReconToolGroup</a>, and <a class="el" href="classrg_1_1_s_m_a_r_t_tool.html#ac29e124e5c9dd664e7fe0feab163dfa9">rg::SMARTTool</a>.</p>
 
 </div>
 </div>
@@ -1696,6 +1886,32 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>설정에 성공하면 true이다. </dd></dl>
+
+</div>
+</div>
+<a id="a2527081d8dfa49ef7e07623d62efdd77" name="a2527081d8dfa49ef7e07623d62efdd77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2527081d8dfa49ef7e07623d62efdd77">&#9670;&#160;</a></span>setComputationDevices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::PipelineTool::setComputationDevices </td>
+          <td>(</td>
+          <td class="paramtype">ComputationDevicesPtr</td>          <td class="paramname"><span class="paramname"><em>devices</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>이 Tool 이 계산에 사용할 디바이스 집합을 설정한다. </p>
+<p>setProgressCallback 과 같은 성격의 **실행 환경 값**이다. <a class="el" href="#a7bbb8839ece744b70a981c517daa4afe" title="Tool의 편집 가능한 상태와 구성을 복사한 새 Tool을 만든다.">copy()</a>/copyFrom() 으로 옮기지 않고, <a class="el" href="#a66149246827ab15d342ddfc63ec74893" title="다른 Tool과 편집 가능한 상태가 같은지 비교한다.">equals()</a> 비교와 <a class="el" href="#a41ea4dfe04c39ba1c079acd641c70d9f" title="Tool 상태를 문자열 필드 목록으로 저장한다.">saveState()</a>/loadState() 직렬화에도 참여하지 않으며, <a class="el" href="#a261d053a847e5732f3ffb6f2c56b1677" title="구성 변경 revision을 반환한다. 실행 데이터와 결과 갱신은 제외한다.">getConfigurationRevision()</a> 을 올리지 않는다 — 디바이스 선택이 바뀌어도 실행 캐시는 여전히 유효하다. </p><dl class="section note"><dt>Note</dt><dd>주입된 객체는 <b>읽기 전용으로 다룬다.</b> shared_ptr 이므로 Job 복사본·Recipe·여러 Tool 이 같은 객체를 별칭한다. 변형이 필요하면 <a class="el" href="#a7bbb8839ece744b70a981c517daa4afe" title="Tool의 편집 가능한 상태와 구성을 복사한 새 Tool을 만든다.">copy()</a> 한 사본을 고친다. </dd></dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">devices</td><td>사용할 디바이스 집합. nullptr 은 "지정 없음"이며 폴백이 적용된다. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

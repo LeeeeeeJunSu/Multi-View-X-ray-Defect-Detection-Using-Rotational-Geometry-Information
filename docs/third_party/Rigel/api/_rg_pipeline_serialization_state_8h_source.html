@@ -164,7 +164,7 @@ initNavTree('_rg_pipeline_serialization_state_8h_source.html','','');
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    {</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        PipelineParameterDiagnosticSeverity Severity = PipelineParameterDiagnosticSeverity::Info;</div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> Message;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> Section;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7ad2c24d59e0baff4d0155fbdf62590867">Section</a>;</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> Key;</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> Path;</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span> </div>
@@ -174,7 +174,7 @@ initNavTree('_rg_pipeline_serialization_state_8h_source.html','','');
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        PipelineParameterDiagnostic(PipelineParameterDiagnosticSeverity severity, <span class="keyword">const</span> String&amp; message,</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>            <span class="keyword">const</span> String&amp; section = <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a>(), <span class="keyword">const</span> String&amp; key = <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a>(), <span class="keyword">const</span> String&amp; path = <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a>())</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            : Severity(severity), Message(message), Section(section), Key(key), Path(path)</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            : Severity(severity), Message(message), <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7ad2c24d59e0baff4d0155fbdf62590867">Section</a>(section), Key(key), Path(path)</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        {</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        }</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    };</div>
@@ -681,42 +681,40 @@ initNavTree('_rg_pipeline_serialization_state_8h_source.html','','');
 <div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span></div>
 <div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>    <span class="keyword">struct </span>RIGELPIPELINE_API PipelineRecipeJobSchemaState</div>
 <div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>    {</div>
-<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> JobKindId;</div>
-<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> SchemaFolder;</div>
-<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span> </div>
-<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Archive&gt;</div>
-<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="group___core_function.html#ga0170e8c85aa300f5f7b33ae0b6cf1cd3">serialize</a>(Archive&amp; archive)</div>
-<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>        {</div>
-<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>            archive(</div>
-<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>                rgMakeNvp2(<span class="stringliteral">&quot;jobKindId&quot;</span>, JobKindId),</div>
-<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>                rgMakeNvp2(<span class="stringliteral">&quot;schemaFolder&quot;</span>, SchemaFolder));</div>
-<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>        }</div>
-<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>    };</div>
-<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span></div>
-<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>    <span class="keyword">struct </span>RIGELPIPELINE_API PipelineRecipeSchemaState</div>
-<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>    {</div>
-<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>        uint32_t Version;</div>
-<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> Name;</div>
-<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>        std::vector&lt;PipelineRecipeJobSchemaState&gt; Jobs;</div>
-<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span> </div>
-<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>        PipelineRecipeSchemaState()</div>
-<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>            : Version(1)</div>
-<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>        {</div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>        }</div>
-<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span> </div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Archive&gt;</div>
-<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="group___core_function.html#ga0170e8c85aa300f5f7b33ae0b6cf1cd3">serialize</a>(Archive&amp; archive)</div>
-<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>        {</div>
-<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>            archive(</div>
-<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>                rgMakeNvp2(<span class="stringliteral">&quot;version&quot;</span>, Version),</div>
-<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>                rgMakeNvp2(<span class="stringliteral">&quot;name&quot;</span>, Name),</div>
-<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>                rgMakeNvp2(<span class="stringliteral">&quot;jobs&quot;</span>, Jobs));</div>
-<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>        }</div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>    };</div>
-<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>}</div>
+<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> SchemaFolder;</div>
+<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span> </div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Archive&gt;</div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="group___core_function.html#ga0170e8c85aa300f5f7b33ae0b6cf1cd3">serialize</a>(Archive&amp; archive)</div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>        {</div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>            archive(rgMakeNvp2(<span class="stringliteral">&quot;schemaFolder&quot;</span>, SchemaFolder));</div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>        }</div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>    };</div>
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span></div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>    <span class="keyword">struct </span>RIGELPIPELINE_API PipelineRecipeSchemaState</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>    {</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>        uint32_t Version;</div>
+<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>        <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> Name;</div>
+<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>        std::vector&lt;PipelineRecipeJobSchemaState&gt; Jobs;</div>
+<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span> </div>
+<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>        PipelineRecipeSchemaState()</div>
+<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>            : Version(2)</div>
+<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>        {</div>
+<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>        }</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span> </div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Archive&gt;</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>        <span class="keywordtype">void</span> <a class="code hl_function" href="group___core_function.html#ga0170e8c85aa300f5f7b33ae0b6cf1cd3">serialize</a>(Archive&amp; archive)</div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>        {</div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>            archive(</div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>                rgMakeNvp2(<span class="stringliteral">&quot;version&quot;</span>, Version),</div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>                rgMakeNvp2(<span class="stringliteral">&quot;name&quot;</span>, Name),</div>
+<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>                rgMakeNvp2(<span class="stringliteral">&quot;jobs&quot;</span>, Jobs));</div>
+<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>        }</div>
+<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>    };</div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>}</div>
 <div class="ttc" id="agroup___core_function_html_ga0170e8c85aa300f5f7b33ae0b6cf1cd3"><div class="ttname"><a href="group___core_function.html#ga0170e8c85aa300f5f7b33ae0b6cf1cd3">rg::serialize</a></div><div class="ttdeci">void serialize(Archive &amp;archive, complex&lt; T &gt; &amp;val)</div><div class="ttdoc">Serialize this object to the given stream.</div><div class="ttdef"><b>Definition</b> RgComplex.hpp:446</div></div>
+<div class="ttc" id="agroup___pipeline_html_ggadbe3f832140d2316b47070d81976b1a7ad2c24d59e0baff4d0155fbdf62590867"><div class="ttname"><a href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7ad2c24d59e0baff4d0155fbdf62590867">rg::ReportNodeKind::Section</a></div><div class="ttdeci">@ Section</div><div class="ttdoc">하위 노드를 담는 컨테이너이다.</div><div class="ttdef"><b>Definition</b> RgReportNode.h:26</div></div>
 <div class="ttc" id="agroup___viz_enum_html_ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98"><div class="ttname"><a href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">rg::viz::GraphicPropertyValueType::String</a></div><div class="ttdeci">@ String</div><div class="ttdoc">String 옵션을 의미합니다.</div><div class="ttdef"><b>Definition</b> RgGraphicObject.h:67</div></div>
-<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:167</div></div>
+<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:196</div></div>
 <div class="ttc" id="astructrg_1_1_pipeline_bypass_deploy_state_html"><div class="ttname"><a href="structrg_1_1_pipeline_bypass_deploy_state.html">rg::PipelineBypassDeployState</a></div><div class="ttdoc">Deploy(RuntimeTuning) 모드에서 bypass 편집을 허용하는지에 대한 Tool 상태다.</div><div class="ttdef"><b>Definition</b> RgPipelineSerializationState.h:133</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

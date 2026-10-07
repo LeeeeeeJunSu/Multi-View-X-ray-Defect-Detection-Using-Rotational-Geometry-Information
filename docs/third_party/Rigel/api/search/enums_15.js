@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ytickposition_0',['YTickPosition',['../group___viz_enum.html#ga50c7251785f801fc16e1d894c531550a',1,'rg::viz']]]
+  ['xtickposition_0',['XTickPosition',['../group___viz_enum.html#ga6be5f7478551a360b08f632d8371194e',1,'rg::viz']]]
 ];

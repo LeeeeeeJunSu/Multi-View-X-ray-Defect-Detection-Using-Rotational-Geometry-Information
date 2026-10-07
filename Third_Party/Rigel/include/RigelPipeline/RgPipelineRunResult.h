@@ -1,5 +1,6 @@
 #pragma once
 #include "RgPipelineDataObject.h"
+#include "RgReportNode.h"
 #include "RgToolDisplayItem.h"
 #include <exception>
 #include <map>
@@ -175,6 +176,12 @@ namespace rg
 		bool hasOutput(const String& name) const;
 
 		/**
+		 * @brief 저장된 출력 데이터 이름 목록을 반환한다.
+		 * @return 출력 데이터 이름 목록.
+		 */
+		std::vector<String> getOutputNames() const;
+
+		/**
 		 * @brief 출력 데이터 개수를 반환한다.
 		 * @return 저장된 출력 개수.
 		 */
@@ -299,6 +306,28 @@ namespace rg
 		 */
 		const ToolDisplayItem* getDisplayItemAtPath(const ToolDisplayItemPath& path) const;
 
+		/**
+		 * @brief 이 결과 자신의 보고서 섹션을 설정한다.
+		 * @details 섹션은 생성 후 불변으로 취급하며, 캐시 재사용 결과는 같은 섹션을 공유할 수 있다.
+		 * 보고서 내용은 직렬화하지 않는다.
+		 * @param section 보고서 섹션. nullptr이면 섹션을 제거한다.
+		 */
+		void setReportSection(ReportSectionPtr section);
+
+		/**
+		 * @brief 이 결과 자신의 보고서 섹션을 반환한다.
+		 * @return 보고서 섹션. 없으면 nullptr이다.
+		 */
+		ReportSectionPtr getReportSection() const;
+
+		/**
+		 * @brief 자신의 섹션과 하위 결과 섹션을 재귀로 조립한 보고서 트리를 만든다.
+		 * @details null 하위 결과와 섹션이 없는 하위 결과는 건너뛴다. 조립 결과는 새 섹션이고
+		 * 원본 섹션은 수정하지 않는다.
+		 * @return 조립된 보고서 섹션. 자신과 하위 모두 섹션이 없으면 nullptr이다.
+		 */
+		ReportSectionPtr collectReport() const;
+
 	protected:
 		PipelineRunResult();
 
@@ -315,5 +344,6 @@ namespace rg
 		std::map<String, PipelineDataObjectPtr> m_outputs;
 		std::vector<PipelineRunResultPtr> m_toolResults;
 		std::vector<ToolDisplayItem> m_displayItems;
+		ReportSectionPtr m_reportSection;
 	};
 }

@@ -5,6 +5,7 @@ var classrg_1_1_pipeline_tool_group =
     [ "addInputBoundaryTerminal", "classrg_1_1_pipeline_tool_group.html#a2c3ff3762befac2e48b9c64473c737cb", null ],
     [ "addOutputBoundaryTerminal", "classrg_1_1_pipeline_tool_group.html#afff0ded8f62dcf2f02b36e414710c8a4", null ],
     [ "addTool", "classrg_1_1_pipeline_tool_group.html#a9983a6efd54a760b3c1aa1bcde92c5ef", null ],
+    [ "buildReportSection", "classrg_1_1_pipeline_tool_group.html#a1bbc1a46f6afa0af484b8985c665af16", null ],
     [ "canConnect", "classrg_1_1_pipeline_tool_group.html#ad186a6714e366437ea1d9ecfe2c507cb", null ],
     [ "clearTools", "classrg_1_1_pipeline_tool_group.html#a6b9fb533ba8b329d542cfae228d035cb", null ],
     [ "connect", "classrg_1_1_pipeline_tool_group.html#aff47ce778546f18dd7ea6810d30aa831", null ],
@@ -39,6 +40,7 @@ var classrg_1_1_pipeline_tool_group =
     [ "removeInputBoundaryTerminal", "classrg_1_1_pipeline_tool_group.html#a8d095f0a9f53d1afaaa32addc53f607a", null ],
     [ "removeOutputBoundaryTerminal", "classrg_1_1_pipeline_tool_group.html#a5453237400fb855c067af0995fe64d7e", null ],
     [ "removeTool", "classrg_1_1_pipeline_tool_group.html#abe3ed8ecb956228a6bdbbdff22d3984c", null ],
+    [ "renameTool", "classrg_1_1_pipeline_tool_group.html#a6b6e03512cd6b32e85a884c819786d3e", null ],
     [ "replaceTool", "classrg_1_1_pipeline_tool_group.html#ad76f77c753b2a44a4352fec0b16c03fe", null ],
     [ "run", "classrg_1_1_pipeline_tool_group.html#a9d726b0137b579b0bb83b4dd0ed76682", null ],
     [ "saveDerivedGroupSchemaState", "classrg_1_1_pipeline_tool_group.html#a7a22b150ff8402a2a651601b0c28cc83", null ],
@@ -46,5 +48,6 @@ var classrg_1_1_pipeline_tool_group =
     [ "saveExternalAssets", "classrg_1_1_pipeline_tool_group.html#a95897585b60fa65eb5686a5acf8470c3", null ],
     [ "saveState", "classrg_1_1_pipeline_tool_group.html#a222e2bb20964fdc632372f99fe345431", null ],
     [ "setInPlaceExecutionEnabled", "classrg_1_1_pipeline_tool_group.html#ae63c40dbb06af51932837c76458d21b3", null ],
-    [ "updateInputSnapshot", "classrg_1_1_pipeline_tool_group.html#aa90b3086ab9d94c9871b6b15b7d321cb", null ]
+    [ "updateInputSnapshot", "classrg_1_1_pipeline_tool_group.html#aa90b3086ab9d94c9871b6b15b7d321cb", null ],
+    [ "validateToolName", "classrg_1_1_pipeline_tool_group.html#a0c5c8b323fa8b79c332b0a5defdbfab3", null ]
 ];

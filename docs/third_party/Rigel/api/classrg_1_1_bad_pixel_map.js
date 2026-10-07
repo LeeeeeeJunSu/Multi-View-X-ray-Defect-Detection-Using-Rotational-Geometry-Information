@@ -23,6 +23,7 @@ var classrg_1_1_bad_pixel_map =
     [ "getVersion", "classrg_1_1_bad_pixel_map.html#a655f838e7de812b598f45ed347605814", null ],
     [ "getWidth", "classrg_1_1_bad_pixel_map.html#a49dda8fa9ee90f6b6114f7d0d4c571c1", null ],
     [ "load", "classrg_1_1_bad_pixel_map.html#acc2bebb799c99253c10d7ce168437e5b", null ],
+    [ "markClassification", "classrg_1_1_bad_pixel_map.html#aa4c5c433537e87995e12a7224bd01d02", null ],
     [ "rgClassNameMacro", "classrg_1_1_bad_pixel_map.html#a770e6260157b94f741170c13a7046bc9", null ],
     [ "rgNewMacro", "classrg_1_1_bad_pixel_map.html#a8cfa7ce402ed5c3e09870f1b6c234478", null ],
     [ "save", "classrg_1_1_bad_pixel_map.html#afcdec2684edffe1f17d7d176dcc7ff70", null ],

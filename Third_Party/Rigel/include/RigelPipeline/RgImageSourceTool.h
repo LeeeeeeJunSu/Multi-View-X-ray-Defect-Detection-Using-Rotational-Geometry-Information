@@ -28,11 +28,16 @@ namespace rg
 		PipelineRunResultPtr run(Win32Event& stopEvent) override;
 		PipelineToolPtr copy() const override;
 		void copyFrom(const PipelineTool* rhs) override;
+		bool loadState(const PipelineSerializedToolCommonState& state,
+			const PipelineSerializationContext* context = nullptr) override;
+
 		bool estimateOutputShape() override;
 		void onParameterEdited(const std::vector<size_t>& indexPath) override;
 
 		void setInputMode(Image2DSourceInputMode mode);
 		Image2DSourceInputMode getInputMode() const;
+		void setUsage(Image2DSourceUsage usage);
+		Image2DSourceUsage getUsage() const;
 		void setInputModeReadOnly(bool readOnly);
 		bool isInputModeReadOnly() const;
 
@@ -43,9 +48,9 @@ namespace rg
 
 		void setPath(const String& path);
 		const String& getPath() const;
-		/** @brief Path 파라미터의 runtime presentation 편집 가능 여부를 설정한다. @param readOnly 읽기 전용이면 true. @note 이 값은 cereal에 저장되지 않으며 JobTemplate 생성 또는 package reconcile에서 다시 적용해야 한다. @ingroup Pipeline */
+		/** @brief Path 파라미터의 편집 가능 여부를 설정한다. @param readOnly 읽기 전용이면 true. @note 입력 Source 계약으로 직렬화된다. @ingroup Pipeline */
 		void setPathReadOnly(bool readOnly);
-		/** @brief 현재 runtime presentation에서 Path가 읽기 전용인지 반환한다. @return 읽기 전용이면 true. @note 직렬화 계약에는 포함되지 않는다. @ingroup Pipeline */
+		/** @brief Path가 읽기 전용인지 반환한다. @return 읽기 전용이면 true. @ingroup Pipeline */
 		bool isPathReadOnly() const;
 
 		void setFileType(Image2DSourceFileType fileType);
@@ -61,8 +66,11 @@ namespace rg
 		RgVec2f getSpacing() const;
 
 		void setRuntimeProvider(PipelineImage2DProviderPtr provider);
+		/** @brief 저장 목록은 유지하고 provider의 파일 경로를 런타임 목록으로 복원한다. */
+		void restoreRuntimeProvider(PipelineImage2DProviderPtr provider);
 		PipelineImage2DProviderPtr getRuntimeProvider() const;
 		void clearRuntimeProvider();
+		void setImageFileList(const std::vector<String>& fileNames);
 		void setRuntimeImageFiles(const std::vector<String>& fileNames);
 		const std::vector<String>& getRuntimeImageFiles() const;
 		void clearRuntimeImageFiles();
@@ -77,10 +85,6 @@ namespace rg
 		{
 			UNREFERENCED_PARAMETER(version);
 			rgSerializeBaseObject(archive, "pipelineTool", rg::PipelineTool);
-			const bool inputModeReadOnly = isInputModeReadOnly();
-			const bool loadingModeReadOnly = isLoadingModeReadOnly();
-			archive(rgMakeNvp2("inputModeReadOnly", inputModeReadOnly));
-			archive(rgMakeNvp2("loadingModeReadOnly", loadingModeReadOnly));
 		}
 
 		template <typename Archive>
@@ -88,12 +92,8 @@ namespace rg
 		{
 			UNREFERENCED_PARAMETER(version);
 			rgSerializeBaseObject(archive, "pipelineTool", rg::PipelineTool);
-			bool inputModeReadOnly = false;
-			bool loadingModeReadOnly = false;
-			archive(rgMakeNvp2("inputModeReadOnly", inputModeReadOnly));
-			archive(rgMakeNvp2("loadingModeReadOnly", loadingModeReadOnly));
-			setInputModeReadOnly(inputModeReadOnly);
-			setLoadingModeReadOnly(loadingModeReadOnly);
+			restoreImageFileList();
+			setParameterDeployVisible(L"imageFileList", false);
 			updateInputParameterPresentation();
 		}
 
@@ -111,10 +111,12 @@ namespace rg
 		Image2DSourceTool();
 
 	private:
+		void restoreImageFileList();
 		void updateInputParameterPresentation();
 
 		PipelineImage2DProviderPtr m_runtimeProvider;
 		std::vector<String> m_runtimeImageFiles;
+		String m_appliedImageFileList;
 		size_t m_runtimeActiveItemIndex = 0;
 	};
 

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['와_20stl_20이_20배포_20헤더_20전반으로_20번진다_0',['끌어오면 &amp;lt;windows.h&amp;gt; 와 STL 이 배포 헤더 전반으로 번진다.',['../_rg_tool_feature_macro_8h.html#autotoc_md22',1,'']]]
+  ['시리즈_203d_20볼륨_20간편_20입출력_20함수_0',['@name DICOM 시리즈 (3D 볼륨) 간편 입출력 함수',['../group___core_function.html#autotoc_md20',1,'']]]
 ];

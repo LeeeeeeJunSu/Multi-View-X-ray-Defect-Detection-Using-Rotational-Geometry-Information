@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['시리즈_203d_20볼륨_20간편_20입출력_20함수_0',['@name DICOM 시리즈 (3D 볼륨) 간편 입출력 함수',['../group___core_function.html#autotoc_md20',1,'']]]
+  ['성능_20구조_0',['GPU 경로의 판정 주기·오류 보고 (성능 구조)',['../_rg_image_level_set_segmentation_8h.html#autotoc_md10',1,'']]],
+  ['성능_20주의_1',['성능 주의',['../_rg_image_grab_cut_8h.html#autotoc_md2',1,'메모리/성능 주의'],['../_rg_image_graph_cut_8h.html#autotoc_md7',1,'메모리/성능 주의']]]
 ];

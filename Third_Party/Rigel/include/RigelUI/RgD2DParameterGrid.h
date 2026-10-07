@@ -22,8 +22,9 @@
 
 namespace rg
 {
-	namespace pipelineui
+		namespace pipelineui
 	{
+		class D2DTextInputTargetAdapter;
 		rgPointerDeclaration(D2DParameterGrid);
 		namespace detail
 		{
@@ -146,6 +147,7 @@ namespace rg
 		{
 		public:
 			using ParameterVisibilityResolver = std::function<int(const ParameterBase&, const std::vector<size_t>&)>;
+			using ParameterPresentationResolver = std::function<void(D2DParameterGridRow&)>;
 			using Self = D2DParameterGrid;
 			using Pointer = D2DParameterGridPtr;
 
@@ -191,6 +193,8 @@ namespace rg
 			bool getAdvancedParameterIndicatorsVisible() const;
 			void setParameterVisibilityResolver(ParameterVisibilityResolver resolver);
 			void clearParameterVisibilityResolver();
+			void setParameterPresentationResolver(ParameterPresentationResolver resolver);
+			void clearParameterPresentationResolver();
 
 			/**
 			 * @brief 표시 row 개수를 반환한다.
@@ -501,6 +505,7 @@ namespace rg
 			D2DParameterGrid();
 
 		private:
+			friend class D2DTextInputTargetAdapter;
 			friend class detail::D2DParameterGridViewAccess;
 			struct Impl;
 
@@ -536,6 +541,12 @@ namespace rg
 			bool commitTextRow(size_t rowIndex, const String& valueText);
 			bool commitComboRow(size_t rowIndex);
 			bool commitVectorRow(size_t rowIndex);
+			void commitNumericEditorSignal(const D2DNumericEdit* editor, bool valueCommitted);
+			void touchNumericWheelHistory(size_t rowIndex, size_t editorIndex, uint64_t nowMs);
+			void finishNumericHistoryTransaction();
+			bool isNumericHistoryCurrentStateValid() const;
+			bool handleNumericHistoryKey(bool redo);
+			bool handleUncommittedNumericEdit(D2DNumericEditPtr editor, size_t rowIndex, size_t editorIndex, bool cancel);
 			void refreshEditorFromParameter(size_t rowIndex, bool includeFocused);
 			void refreshEditorsFromParameters();
 			void refreshRowValueText(size_t rowIndex);
@@ -546,11 +557,13 @@ namespace rg
 			size_t findInputRow(const std::vector<size_t>& indexPath, const ParameterBase* parameterIdentity, uint64_t modelRevision) const;
 			size_t rowIndexOfEditor(D2DControlPtr editor) const;
 			size_t rowIndexOfEditor(const D2DControl* editor) const;
+			size_t editorIndexAtRow(size_t rowIndex, const D2DControl* editor) const;
 			void commitEditorSignal(const D2DControl* editor);
 			D2DControlPtr focusedEditor() const;
 			D2DComboBoxPtr focusedComboBox() const;
 			D2DTextBoxPtr focusedTextBox() const;
 			void closeExpandedCombosExcept(D2DComboBoxPtr combo);
+			void updateResolvedMetrics(float uiScale) const;
 
 		private:
 			ParameterGroup m_group;
@@ -561,13 +574,14 @@ namespace rg
 			bool m_ignoreEditorSignals;
 			D2DTextBoxPtr m_dragTextBox;
 			size_t m_dragSelectionAnchor;
-			float m_rowHeight;
-			float m_groupRowHeight;
-			float m_labelColumnWidth;
+			mutable float m_rowHeight;
+			mutable float m_groupRowHeight;
+			mutable float m_labelColumnWidth;
 			mutable float m_descriptionHeight;
-			float m_indentWidth;
-			float m_iconSize;
-			float m_editorGap;
+			mutable float m_indentWidth;
+			mutable float m_iconSize;
+			mutable float m_editorGap;
+			mutable float m_uiScale;
 		};
 	}
 }

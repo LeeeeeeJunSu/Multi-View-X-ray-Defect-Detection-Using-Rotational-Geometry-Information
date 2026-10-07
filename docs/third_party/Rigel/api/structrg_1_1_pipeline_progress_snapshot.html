@@ -123,6 +123,9 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>ToolIndex</b> = sta
 <tr class="memitem:ac71d025d3dfd9493ccafbeda284d4c8a" id="r_ac71d025d3dfd9493ccafbeda284d4c8a"><td class="memItemLeft" align="right" valign="top"><a id="ac71d025d3dfd9493ccafbeda284d4c8a" name="ac71d025d3dfd9493ccafbeda284d4c8a"></a>
 size_t&#160;</td><td class="memItemRight" valign="bottom"><b>ToolCount</b> = 0</td></tr>
 <tr class="memdesc:ac71d025d3dfd9493ccafbeda284d4c8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">실행 plan에 포함된 Tool 총개수. <br /></td></tr>
+<tr class="memitem:a06cd3f3f18d967b10cd1f0e19e269570" id="r_a06cd3f3f18d967b10cd1f0e19e269570"><td class="memItemLeft" align="right" valign="top"><a id="a06cd3f3f18d967b10cd1f0e19e269570" name="a06cd3f3f18d967b10cd1f0e19e269570"></a>
+size_t&#160;</td><td class="memItemRight" valign="bottom"><b>CompletedToolCount</b> = 0</td></tr>
+<tr class="memdesc:a06cd3f3f18d967b10cd1f0e19e269570"><td class="mdescLeft">&#160;</td><td class="mdescRight">성공적으로 완료된 실행 plan Tool 개수. <br /></td></tr>
 <tr class="memitem:a288dbbd1426d37e47cca95a961e1669a" id="r_a288dbbd1426d37e47cca95a961e1669a"><td class="memItemLeft" align="right" valign="top"><a id="a288dbbd1426d37e47cca95a961e1669a" name="a288dbbd1426d37e47cca95a961e1669a"></a>
 float&#160;</td><td class="memItemRight" valign="bottom"><b>OverallProgress</b> = 0.0f</td></tr>
 <tr class="memdesc:a288dbbd1426d37e47cca95a961e1669a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Job 전체 진행률(0~1). <br /></td></tr>
@@ -150,6 +153,9 @@ PipelineProgressPreviewRuntimeControlPtr&#160;</td><td class="memItemRight" vali
 <tr class="memitem:a70f7405533c3f2c1e216d85aadd6011a" id="r_a70f7405533c3f2c1e216d85aadd6011a"><td class="memItemLeft" align="right" valign="top"><a id="a70f7405533c3f2c1e216d85aadd6011a" name="a70f7405533c3f2c1e216d85aadd6011a"></a>
 <a class="el" href="classrg_1_1_string.html">String</a>&#160;</td><td class="memItemRight" valign="bottom"><b>ToolPath</b></td></tr>
 <tr class="memdesc:a70f7405533c3f2c1e216d85aadd6011a"><td class="mdescLeft">&#160;</td><td class="mdescRight">UI display path including ToolGroup child context. <br /></td></tr>
+<tr class="memitem:afbe73a6f9c97b3ca18c01c970d4bb45f" id="r_afbe73a6f9c97b3ca18c01c970d4bb45f"><td class="memItemLeft" align="right" valign="top"><a id="afbe73a6f9c97b3ca18c01c970d4bb45f" name="afbe73a6f9c97b3ca18c01c970d4bb45f"></a>
+std::vector&lt; <a class="el" href="structrg_1_1_pipeline_progress_level.html">PipelineProgressLevel</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>ProgressLevels</b></td></tr>
+<tr class="memdesc:afbe73a6f9c97b3ca18c01c970d4bb45f"><td class="mdescLeft">&#160;</td><td class="mdescRight">현재 Tool이 제공한 구조화된 하위 진행 단계. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p><a class="el" href="classrg_1_1_pipeline_job.html" title="PipelineTool들을 순서와 연결 그래프로 묶어 실행하는 파이프라인 작업 단위.">PipelineJob</a> 진행률 한 시점의 전체 상태를 담는 snapshot. </p>

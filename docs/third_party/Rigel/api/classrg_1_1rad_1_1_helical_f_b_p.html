@@ -180,7 +180,7 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>setHelicalFbpParamete
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
 class rg::rad::HelicalFBP&lt; T &gt;</div><p>Helical CT 재구성의 공개 오케스트레이터입니다. </p>
-<p>CBCT 의 <a class="el" href="classrg_1_1rad_1_1_f_d_k.html" title="Feldkamp-Davis-Kress(FDK) 알고리즘을 구현한 재구성 클래스입니다.">FDK</a> 클래스와 동일한 2계층 구조로, 이 클래스는 공개 설정과 SMART 보정 체인을 조립하고 실제 대용량 분할 실행은 <a class="el" href="classrg_1_1rad_1_1_internal_helical_f_b_p.html" title="Helical CT 대용량 볼륨 스트리밍 FBP 재구성. 투영 스택과 출력 볼륨이 GPU 에 담기지 않는 규모를 z-슬랩 행진으로 분할 처리한다 (slab-outer 스트리밍,...">InternalHelicalFBP</a>(슬랩 행진 + 슬라이딩 링 스트리밍)에 위임합니다. 투영 스택과 출력 볼륨이 GPU 에 담기지 않는 규모를 처리하며, GPU 예산에 따라 링 모드(전송 ~1배)와 row 밴드 모드가 자동 선택됩니다.</p>
+<p>CBCT 의 <a class="el" href="classrg_1_1rad_1_1_f_d_k.html" title="Feldkamp-Davis-Kress(FDK) 알고리즘을 구현한 재구성 클래스입니다.">FDK</a> 클래스와 동일한 2계층 구조로, 이 클래스는 공개 설정과 SMART 보정 체인을 조립하고 실제 대용량 분할 실행은 InternalHelicalFBP(슬랩 행진 + 슬라이딩 링 스트리밍)에 위임합니다. 투영 스택과 출력 볼륨이 GPU 에 담기지 않는 규모를 처리하며, GPU 예산에 따라 링 모드(전송 ~1배)와 row 밴드 모드가 자동 선택됩니다.</p>
 <p>주요 기능:</p><ul>
 <li>램프 필터 유형/차단 주파수, w3d weight 옵션(모드/지수)</li>
 <li>FOV 반경/창 회전수 제한/GPU 예산 설정 (0 = 자동)</li>

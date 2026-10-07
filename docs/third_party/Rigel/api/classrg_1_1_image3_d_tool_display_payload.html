@@ -120,6 +120,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a4da518134037514124f4f27613257182"><td class="mdescLeft">&#160;</td><td class="mdescRight">표시할 볼륨 데이터 객체를 반환한다.  <br /></td></tr>
 <tr class="memitem:a3f33b8a9db76031dd070e82c453e868d" id="r_a3f33b8a9db76031dd070e82c453e868d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f33b8a9db76031dd070e82c453e868d">setVolume</a> (PipelineDataObjectPtr volume)</td></tr>
 <tr class="memdesc:a3f33b8a9db76031dd070e82c453e868d"><td class="mdescLeft">&#160;</td><td class="mdescRight">표시할 볼륨 데이터 객체를 설정한다.  <br /></td></tr>
+<tr class="memitem:aeb189b6f1e9abb779dec547fe6ebc44e" id="r_aeb189b6f1e9abb779dec547fe6ebc44e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb189b6f1e9abb779dec547fe6ebc44e">setPixelMapVisible</a> (bool visible)</td></tr>
+<tr class="memdesc:aeb189b6f1e9abb779dec547fe6ebc44e"><td class="mdescLeft">&#160;</td><td class="mdescRight">볼륨 단면과 함께 PixelMap을 표시할지 설정한다.  <br /></td></tr>
+<tr class="memitem:a9c0aea5a53f6d11d6b1673fbb92f3616" id="r_a9c0aea5a53f6d11d6b1673fbb92f3616"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c0aea5a53f6d11d6b1673fbb92f3616">isPixelMapVisible</a> () const</td></tr>
+<tr class="memdesc:a9c0aea5a53f6d11d6b1673fbb92f3616"><td class="mdescLeft">&#160;</td><td class="mdescRight">볼륨 단면과 함께 PixelMap을 표시하는지 반환한다.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classrg_1_1_tool_display_payload"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classrg_1_1_tool_display_payload')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classrg_1_1_tool_display_payload.html">rg::ToolDisplayPayload</a></td></tr>
 <tr class="memitem:ade8b3d0691e94ac3b853992941b5878e inherit pub_methods_classrg_1_1_tool_display_payload" id="r_ade8b3d0691e94ac3b853992941b5878e"><td class="memItemLeft" align="right" valign="top">
 &#160;</td><td class="memItemRight" valign="bottom"><b>~ToolDisplayPayload</b> () override</td></tr>
@@ -228,6 +232,51 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 <p>표시할 볼륨 데이터 객체를 반환한다. </p>
 <dl class="section return"><dt>Returns</dt><dd>볼륨 데이터 객체. </dd></dl>
+
+</div>
+</div>
+<a id="a9c0aea5a53f6d11d6b1673fbb92f3616" name="a9c0aea5a53f6d11d6b1673fbb92f3616"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c0aea5a53f6d11d6b1673fbb92f3616">&#9670;&#160;</a></span>isPixelMapVisible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rg::Image3DToolDisplayPayload::isPixelMapVisible </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>볼륨 단면과 함께 PixelMap을 표시하는지 반환한다. </p>
+<dl class="section return"><dt>Returns</dt><dd>PixelMap 표시 여부. </dd></dl>
+
+</div>
+</div>
+<a id="aeb189b6f1e9abb779dec547fe6ebc44e" name="aeb189b6f1e9abb779dec547fe6ebc44e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb189b6f1e9abb779dec547fe6ebc44e">&#9670;&#160;</a></span>setPixelMapVisible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::Image3DToolDisplayPayload::setPixelMapVisible </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>visible</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>볼륨 단면과 함께 PixelMap을 표시할지 설정한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">visible</td><td>PixelMap 표시 여부. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

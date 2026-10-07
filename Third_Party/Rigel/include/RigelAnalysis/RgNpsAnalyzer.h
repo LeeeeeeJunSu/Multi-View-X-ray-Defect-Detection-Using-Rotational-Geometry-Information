@@ -57,6 +57,8 @@ namespace rg {
 		float fitting_rmse = 0.0f;
 		double measurement_pitch_mm = 0.0;
 		NpsNormalization normalization = NpsNormalization::Nps;
+		/** alpha, beta, fitting_rmse가 유한하고 alpha > 0, fitting_rmse >= 0인 유효한 fit인지 나타낸다. */
+		bool fitting_valid = false;
 	};
 
 	/**

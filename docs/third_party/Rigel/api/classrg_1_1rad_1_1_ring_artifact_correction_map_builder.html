@@ -112,12 +112,13 @@ Static Public Member Functions</h2></td></tr>
 static RingArtifactCorrectionMapPtr&#160;</td><td class="memItemRight" valign="bottom"><b>createMap</b> (<a class="el" href="classrg_1_1_image.html">Image</a>&lt; ushort, 3 &gt; *imageStack)</td></tr>
 <tr class="memdesc:a17a81d677793ec0c47afb21d4a0f4ca0"><td class="mdescLeft">&#160;</td><td class="mdescRight">투영 스택(W, H, V)에 대응하는 프레임 좌표 맵 버퍼를 만든다. <br /></td></tr>
 <tr class="memitem:ad02aba036de3eda74ac902fc0a05f15a" id="r_ad02aba036de3eda74ac902fc0a05f15a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad02aba036de3eda74ac902fc0a05f15a">build</a> (<a class="el" href="classrg_1_1_image.html">Image</a>&lt; ushort, 3 &gt; *imageStack, const RarParameter &amp;param, RingArtifactCorrectionMapPtr map, RingArtifactReductionScratchBufferPtr scratchBuffer=nullptr, Stream *s=nullptr)</td></tr>
-<tr class="memitem:aaeccccb4d8b989e46c98e25382d49108" id="r_aaeccccb4d8b989e46c98e25382d49108"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaeccccb4d8b989e46c98e25382d49108">buildWithStagedAnalysis</a> (<a class="el" href="classrg_1_1_image.html">Image</a>&lt; ushort, 3 &gt; *imageStack, const RarParameter &amp;param, RingArtifactCorrectionMapPtr map, int analysisDeviceID, Stream *s=nullptr)</td></tr>
 <tr class="memitem:afdadff0d65cff9cb01cc9469ba81048f" id="r_afdadff0d65cff9cb01cc9469ba81048f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdadff0d65cff9cb01cc9469ba81048f">apply</a> (<a class="el" href="classrg_1_1_image.html">Image</a>&lt; ushort, 2 &gt; *frame, RingArtifactCorrectionMapPtr map, <a class="el" href="classrg_1_1_image.html">Image</a>&lt; ushort, 2 &gt; *correctedFrame, Stream *s=nullptr)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>MeanCurveNormalization 을 "스택 분석 → 2D 맵 → 프레임별 적용" 으로 분해한다. 분석 단계는 RingArtifactReduction::execute 와 같은 프리미티브·인자·순서를 사용하고, 적용 단계는 불량열 보간과 배율 곱을 한 번에 수행한다.</p>
-<dl class="section note"><dt>Note</dt><dd>분석 입력을 어디에 두느냐가 결과를 가른다. build 는 스택이 있는 메모리 공간에서 비연속 행 뷰로 분석해 execute(3D) 와 맞추고, buildWithStagedAnalysis 는 행 sinogram 을 연속 GPU 버퍼로 옮겨 RingArtifactReductionFilter 와 맞춘다. 두 함수의 결과는 서로 다를 수 있으므로 비교 대상에 맞는 쪽을 골라야 한다. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>분석 입력을 어디에 두느냐가 결과를 가른다. build 는 스택이 있는 메모리 공간에서 비연속 행 뷰로 분석하므로 결과가 execute(3D) 와 맞는다. 행 sinogram 을 연속 버퍼로 스테이징해 분석하는 <a class="el" href="classrg_1_1rad_1_1_ring_artifact_reduction_filter.html" title="투영 스택 전체에 링 아티팩트 저감을 적용하는 필터다.">RingArtifactReductionFilter</a> 와는 결과가 다를 수 있다. </dd>
+<dd>
+이 클래스는 참조 구현이자 테스트용이다. Tool/ToolGroup 실행 경로는 <a class="el" href="classrg_1_1rad_1_1_ring_artifact_reduction_filter.html" title="투영 스택 전체에 링 아티팩트 저감을 적용하는 필터다.">RingArtifactReductionFilter</a> 를 쓴다. </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="afdadff0d65cff9cb01cc9469ba81048f" name="afdadff0d65cff9cb01cc9469ba81048f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afdadff0d65cff9cb01cc9469ba81048f">&#9670;&#160;</a></span>apply()</h2>
@@ -200,60 +201,10 @@ static RingArtifactCorrectionMapPtr&#160;</td><td class="memItemRight" valign="b
   </tr>
 </table>
 </div><div class="memdoc">
-<p>스택 전체를 검출기 행 sinogram 단위로 분석해 맵을 채운다. 분석은 스택이 있는 메모리 공간에서 비연속 행 뷰로 수행하며, 결과는 RingArtifactReduction::execute(3D) 와 비트 단위로 같다(host 기준 검증됨). </p><dl class="section note"><dt>Note</dt><dd>참조 구현이자 테스트용이다. Tool/ToolGroup 실행 경로는 buildWithStagedAnalysis 를 쓴다. </dd></dl>
+<p>스택 전체를 검출기 행 sinogram 단위로 분석해 맵을 채운다. 분석은 스택이 있는 메모리 공간에서 비연속 행 뷰로 수행하며, 결과는 RingArtifactReduction::execute(3D) 와 비트 단위로 같다(host 기준 검증됨). </p><dl class="section note"><dt>Note</dt><dd>참조 구현이자 테스트용이다. 프로덕션 실행 경로의 호출자는 없다. </dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">param</td><td>method 는 MeanCurveNormalization 이어야 한다. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="aaeccccb4d8b989e46c98e25382d49108" name="aaeccccb4d8b989e46c98e25382d49108"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaeccccb4d8b989e46c98e25382d49108">&#9670;&#160;</a></span>buildWithStagedAnalysis()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void rg::rad::RingArtifactCorrectionMapBuilder::buildWithStagedAnalysis </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="classrg_1_1_image.html">Image</a>&lt; ushort, 3 &gt; *</td>          <td class="paramname"><span class="paramname"><em>imageStack</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const RarParameter &amp;</td>          <td class="paramname"><span class="paramname"><em>param</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">RingArtifactCorrectionMapPtr</td>          <td class="paramname"><span class="paramname"><em>map</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>analysisDeviceID</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Stream *</td>          <td class="paramname"><span class="paramname"><em>s</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>각 검출기 행 sinogram 을 지정한 GPU 디바이스의 연속 버퍼로 스테이징한 뒤 분석한다. RingArtifactReductionFilter 와 같은 입력 레이아웃·같은 GPU 프리미티브를 쓰므로 결과가 Filter 경로와 일치한다. 맵은 스택과 같은 메모리 공간에 남는다. </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">analysisDeviceID</td><td>분석을 수행할 GPU 디바이스 ID. </td></tr>
   </table>
   </dd>
 </dl>

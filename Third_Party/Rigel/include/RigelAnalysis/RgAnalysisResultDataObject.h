@@ -2,10 +2,87 @@
 #include "RigelAnalysis/RgAnalysisDef.h"
 #include "RigelPipeline/RgPipelineDataObject.h"
 #include "RigelPipeline/RgPipelineTool.h"
+#include "RigelPipeline/RgReportContent.h"
 
 namespace rg
 {
 	rgPointerDeclaration(AnalysisResultDataObject);
+	rgPointerDeclaration(GCnrAnalysisResult);
+	rgPointerDeclaration(MtfAnalysisResult);
+	rgPointerDeclaration(NpsAnalysisResult);
+	rgPointerDeclaration(SnrAnalysisResult);
+
+	///-------------------------------------------------------------------------------------------------
+	/// @brief	분석 결과 타입별 보고서 내용 생성 규칙이다.
+	///
+	///			기본 template 은 nullptr 을 돌려준다. 보고서 내용을 제공하지 않는 결과 타입은
+	///			조용히 건너뛰며, 지원하는 타입만 특수화를 추가한다.
+	template <typename ResultT>
+	struct ReportContentTraits
+	{
+		/**
+		 * @brief 분석 결과를 보고서 노드로 옮긴다.
+		 * @param result 보고서로 옮길 분석 결과.
+		 * @return 보고서 노드. 지원하지 않는 타입이면 nullptr 이다.
+		 */
+		static ReportNodePtr build(const ResultT& result)
+		{
+			UNREFERENCED_PARAMETER(result);
+			return nullptr;
+		}
+	};
+
+	///-------------------------------------------------------------------------------------------------
+	/// @brief	SNR 분석 결과의 보고서 내용 생성 규칙이다.
+	template <>
+	struct RIGELANALYSIS_API ReportContentTraits<SnrAnalysisResult>
+	{
+		/**
+		 * @brief SNR 분석 결과를 보고서 노드로 옮긴다.
+		 * @param result 보고서로 옮길 SNR 분석 결과.
+		 * @return 측정값을 담은 보고서 섹션.
+		 */
+		static ReportNodePtr build(const SnrAnalysisResult& result);
+	};
+
+	///-------------------------------------------------------------------------------------------------
+	/// @brief CNR/gCNR 분석 결과의 보고서 내용 생성 규칙이다.
+	template <>
+	struct RIGELANALYSIS_API ReportContentTraits<GCnrAnalysisResult>
+	{
+		/**
+		 * @brief CNR/gCNR 분석 결과를 보고서 노드로 옮긴다.
+		 * @param result 보고서로 옮길 CNR/gCNR 분석 결과.
+		 * @return 측정값을 담은 보고서 섹션.
+		 */
+		static ReportNodePtr build(const GCnrAnalysisResult& result);
+	};
+
+	///-------------------------------------------------------------------------------------------------
+	/// @brief MTF 분석 결과의 보고서 내용 생성 규칙이다.
+	template <>
+	struct RIGELANALYSIS_API ReportContentTraits<MtfAnalysisResult>
+	{
+		/**
+		 * @brief MTF 분석 결과를 보고서 노드로 옮긴다.
+		 * @param result 보고서로 옮길 MTF 분석 결과.
+		 * @return 핵심 측정값을 담은 보고서 섹션.
+		 */
+		static ReportNodePtr build(const MtfAnalysisResult& result);
+	};
+
+	///-------------------------------------------------------------------------------------------------
+	/// @brief NPS 분석 결과의 보고서 내용 생성 규칙이다.
+	template <>
+	struct RIGELANALYSIS_API ReportContentTraits<NpsAnalysisResult>
+	{
+		/**
+		 * @brief NPS 분석 결과를 보고서 노드로 옮긴다.
+		 * @param result 보고서로 옮길 NPS 분석 결과.
+		 * @return fitting 측정값을 담은 보고서 섹션.
+		 */
+		static ReportNodePtr build(const NpsAnalysisResult& result);
+	};
 
 	///-------------------------------------------------------------------------------------------------
 	/// @brief	QA 분석 Tool 출력 DataObject 공통 베이스.
@@ -40,7 +117,7 @@ namespace rg
 	///-------------------------------------------------------------------------------------------------
 	/// @brief	분석 결과 타입별 출력 래퍼. 결과 객체는 수정 없이 감싼다.
 	template <typename ResultT>
-	class TypedAnalysisResultDataObject : public AnalysisResultDataObject
+	class TypedAnalysisResultDataObject : public AnalysisResultDataObject, public ReportContentProvider
 	{
 	public:
 		using Self = TypedAnalysisResultDataObject<ResultT>;
@@ -85,6 +162,19 @@ namespace rg
 		std::shared_ptr<ResultT> getResult() const { return m_result; }
 
 		ObjectPtr getResultObject() const override { return m_result; }
+
+		/**
+		 * @brief 감싼 결과를 타입별 traits 로 보고서 노드로 옮긴다.
+		 * @return 보고서 노드. 결과가 없거나 지원하지 않는 타입이면 nullptr 이다.
+		 */
+		ReportNodePtr buildReportNodes() const override
+		{
+			auto result = getResult();
+			if (nullptr == result)
+				return nullptr;
+
+			return ReportContentTraits<ResultT>::build(*result);
+		}
 
 	protected:
 		TypedAnalysisResultDataObject() {}

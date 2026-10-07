@@ -598,15 +598,12 @@ namespace rg
 	/// @ingroup Pipeline
 	struct RIGELPIPELINE_API PipelineRecipeJobSchemaState
 	{
-		String JobKindId;
 		String SchemaFolder;
 
 		template <typename Archive>
 		void serialize(Archive& archive)
 		{
-			archive(
-				rgMakeNvp2("jobKindId", JobKindId),
-				rgMakeNvp2("schemaFolder", SchemaFolder));
+			archive(rgMakeNvp2("schemaFolder", SchemaFolder));
 		}
 	};
 
@@ -618,7 +615,7 @@ namespace rg
 		std::vector<PipelineRecipeJobSchemaState> Jobs;
 
 		PipelineRecipeSchemaState()
-			: Version(1)
+			: Version(2)
 		{
 		}
 

@@ -10,6 +10,7 @@
 #include "RigelUI/RgD2DLabel.h"
 #include "RigelUI/RgD2DLayout.h"
 #include "RigelUI/RgD2DOutlineList.h"
+#include "RigelUI/RgD2DStringResolver.h"
 #include "RigelUI/RgD2DTabControl.h"
 #include "RigelUI/RgD2DTextBox.h"
 
@@ -130,7 +131,11 @@ namespace rg
 				getSelectedLinearConnectionPolicyCandidates() const;
 			String getSelectedLinearConnectionPolicyStableKey() const;
 			String getSelectedLinearConnectionPolicySummary() const;
+			String getSelectedLinearConnectionPolicySummary(
+				const pipelineui::D2DStringResolver& strings) const;
 			String getSelectedLinearConnectionPolicyWarning() const;
+			String getSelectedLinearConnectionPolicyWarning(
+				const pipelineui::D2DStringResolver& strings) const;
 			const std::vector<String>& getDiscoveryWarnings() const;
 			const std::vector<String>& getConfigurationWarnings() const;
 			const std::vector<StudioJobTemplateProfileDefinition>& getProfiles() const;
@@ -392,6 +397,9 @@ namespace rg
 			rgClassNameMacro(StudioJobTemplateConfigurationView);
 
 			static Pointer New(StudioJobTemplateConfigurationPMPtr pm);
+			static Pointer New(
+				StudioJobTemplateConfigurationPMPtr pm,
+				pipelineui::D2DStringResolver strings);
 			~StudioJobTemplateConfigurationView() override;
 
 			StudioJobTemplateConfigurationPMPtr getPM() const;
@@ -466,6 +474,9 @@ namespace rg
 		protected:
 			explicit StudioJobTemplateConfigurationView(
 				StudioJobTemplateConfigurationPMPtr pm);
+			explicit StudioJobTemplateConfigurationView(
+				StudioJobTemplateConfigurationPMPtr pm,
+				pipelineui::D2DStringResolver strings);
 
 		private:
 			String getVisibleDiagnosticText() const;

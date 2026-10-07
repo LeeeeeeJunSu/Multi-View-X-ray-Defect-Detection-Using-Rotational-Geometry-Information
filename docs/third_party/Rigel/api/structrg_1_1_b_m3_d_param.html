@@ -132,14 +132,85 @@ float&#160;</td><td class="memItemRight" valign="bottom"><b>hardThreshold</b> = 
 <tr class="memitem:aa05b2f46c7316b2835c5f45ef01732f0" id="r_aa05b2f46c7316b2835c5f45ef01732f0"><td class="memItemLeft" align="right" valign="top"><a id="aa05b2f46c7316b2835c5f45ef01732f0" name="aa05b2f46c7316b2835c5f45ef01732f0"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>twoStep</b> = true</td></tr>
 <tr class="memdesc:aa05b2f46c7316b2835c5f45ef01732f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">false이면 hard-threshold 단계만 수행(고속, 저품질). <br /></td></tr>
+<tr class="memitem:aaa4ceb1cc74041e2e5059b526f9bcf4b" id="r_aaa4ceb1cc74041e2e5059b526f9bcf4b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa4ceb1cc74041e2e5059b526f9bcf4b">useNoiseProfile</a> = false</td></tr>
+<tr class="memdesc:aaa4ceb1cc74041e2e5059b526f9bcf4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">true 이면 <code>sigma</code> 대신 <code>noiseProfile</code> 의 계수별 잡음 표준편차를 쓴다.  <br /></td></tr>
+<tr class="memitem:a83fb77c90ff53766a6f73b774a860e57" id="r_a83fb77c90ff53766a6f73b774a860e57"><td class="memItemLeft" align="right" valign="top"><a id="a83fb77c90ff53766a6f73b774a860e57" name="a83fb77c90ff53766a6f73b774a860e57"></a>
+<a class="el" href="structrg_1_1_b_m3_d_noise_profile.html">BM3DNoiseProfile</a>&#160;</td><td class="memItemRight" valign="bottom"><b>noiseProfile</b></td></tr>
+<tr class="memdesc:a83fb77c90ff53766a6f73b774a860e57"><td class="mdescLeft">&#160;</td><td class="mdescRight">상관 잡음 프로파일. <code>useNoiseProfile</code> 이 true 일 때만 읽는다. <br /></td></tr>
+<tr class="memitem:ad6026f48f666657da0b4e904c2037a00" id="r_ad6026f48f666657da0b4e904c2037a00"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6026f48f666657da0b4e904c2037a00">noiseScale</a> = 1.0f</td></tr>
+<tr class="memdesc:ad6026f48f666657da0b4e904c2037a00"><td class="mdescLeft">&#160;</td><td class="mdescRight">프로파일 세기 배율. 추정한 잡음이 과소/과대일 때 여기 한 곳에서 조절한다.  <br /></td></tr>
+<tr class="memitem:afc44bb83549e27d9357a884e8b8c7d2a" id="r_afc44bb83549e27d9357a884e8b8c7d2a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc44bb83549e27d9357a884e8b8c7d2a">whiteningMaxGain</a> = 30.0f</td></tr>
+<tr class="memdesc:afc44bb83549e27d9357a884e8b8c7d2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">잡음이 지나치게 약한 주파수에서의 증폭 상한.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>BM3D 잡음 제거 필터의 파라미터. </p>
 <hr  />
 <pre class="fragment">       모든 기본값은 표준 BM3D 설정(Lebrun 2012)의 sigma &lt;= 40 영역을 따른다.
        @li @c sigma 는 입력 픽셀 단위로 준다. 0 이하이면 필터는 no-op(passthrough)이 된다.
+       @li 잡음이 공간적으로 상관된 영상(CT 재구성 슬라이스 등)에서는 @c useNoiseProfile 을 켜고
+           @c noiseProfile 을 실어 준다. 기본값은 꺼짐이라 스칼라 @c sigma 경로가 그대로 동작한다.
+           프로파일은 rgEstimateBM3DNoiseProfile() 로 추정하고 rgApplyBM3DNoiseProfile() 로 싣는다.
        @li @c maxGroup 은 Wiener 단계(step 2)에서 품질 향상을 위해 내부적으로 확대된다. 
-</pre> </div><hr/>The documentation for this struct was generated from the following file:<ul>
+</pre> </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ad6026f48f666657da0b4e904c2037a00" name="ad6026f48f666657da0b4e904c2037a00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6026f48f666657da0b4e904c2037a00">&#9670;&#160;</a></span>noiseScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float rg::BM3DParam::noiseScale = 1.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>프로파일 세기 배율. 추정한 잡음이 과소/과대일 때 여기 한 곳에서 조절한다. </p>
+<hr  />
+ <pre class="fragment">       @c sigmaDct 전체에 곱해진다. 1 보다 크면 더 세게 지운다. 
+</pre> 
+</div>
+</div>
+<a id="aaa4ceb1cc74041e2e5059b526f9bcf4b" name="aaa4ceb1cc74041e2e5059b526f9bcf4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa4ceb1cc74041e2e5059b526f9bcf4b">&#9670;&#160;</a></span>useNoiseProfile</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rg::BM3DParam::useNoiseProfile = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>true 이면 <code>sigma</code> 대신 <code>noiseProfile</code> 의 계수별 잡음 표준편차를 쓴다. </p>
+<hr  />
+ <pre class="fragment">       @c blockSize 가 8 이어야 하고(그 외에는 InvalidArgument), 프로파일의 평균 분산이
+       0 이하이면 필터는 no-op(passthrough)이 된다. 
+</pre> 
+</div>
+</div>
+<a id="afc44bb83549e27d9357a884e8b8c7d2a" name="afc44bb83549e27d9357a884e8b8c7d2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc44bb83549e27d9357a884e8b8c7d2a">&#9670;&#160;</a></span>whiteningMaxGain</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float rg::BM3DParam::whiteningMaxGain = 30.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>잡음이 지나치게 약한 주파수에서의 증폭 상한. </p>
+<hr  />
+ <pre class="fragment">       계수별 분산에 바닥값 @c meanVariance/(whiteningMaxGain^2) 을 강제해, 거의 0 인 계수가
+       Wiener 이득을 무한대로 밀어 올리는 것을 막는다.
+       같은 값이 **백색화 필터의 psd 바닥(1/whiteningMaxGain^2)에도 쓰인다** - 잡음이 거의 없는
+       주파수에서 매칭용 사본이 무한정 증폭되지 않게 하는 상한이다. 
+</pre> 
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li><a class="el" href="_rg_image_b_m3_d_8h_source.html">RgImageBM3D.h</a></li>
 </ul>
 </div><!-- contents -->

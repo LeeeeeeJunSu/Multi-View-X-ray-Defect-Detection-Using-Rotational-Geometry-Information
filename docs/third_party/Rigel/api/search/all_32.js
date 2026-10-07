@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['번진다_0',['끌어오면 &amp;lt;windows.h&amp;gt; 와 STL 이 배포 헤더 전반으로 번진다.',['../_rg_tool_feature_macro_8h.html#autotoc_md22',1,'']]]
+  ['밴드_20규약_0',['반복/재초기화/밴드 규약',['../_rg_image_level_set_segmentation_8h.html#autotoc_md9',1,'']]]
 ];

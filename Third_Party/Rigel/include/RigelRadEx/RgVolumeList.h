@@ -43,7 +43,11 @@ namespace rg
 			{
 				Pointer newObj = New();
 				for (uint i = 0; i < volInfoList.size(); i++)
-					newObj->add(Image3DType::New(memType, volInfoList[i], devID));
+				{
+					auto volume = Image3DType::New(memType, volInfoList[i], devID);
+					volume->setName(volInfoList[i]->getName());
+					newObj->add(volume);
+				}
 				return newObj;
 			}
 

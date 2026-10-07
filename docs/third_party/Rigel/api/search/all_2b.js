@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['단일_20dicom_20파일_202d_20간편_20입출력_20함수_0',['@name 단일 DICOM 파일 (2D) 간편 입출력 함수',['../group___core_function.html#autotoc_md19',1,'']]]
+  ['끌어오면_20와_20stl_20이_20배포_20헤더_20전반으로_20번진다_0',['끌어오면 &amp;lt;windows.h&amp;gt; 와 STL 이 배포 헤더 전반으로 번진다.',['../_rg_tool_feature_macro_8h.html#autotoc_md22',1,'']]]
 ];

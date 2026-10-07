@@ -3,6 +3,7 @@
 #include "RigelVisionStudio/RgVisionStudioApplication.h"
 #include "RigelCore/RgSignal.hpp"
 #include "RigelUI/RgD2DControl.h"
+#include "RigelUI/RgD2DStringResolver.h"
 #include <memory>
 
 namespace rg
@@ -79,6 +80,9 @@ namespace rg
 			rgClassNameMacro(StudioRawVolumeInputView);
 			/** @brief 지정한 PM을 표시하는 View를 생성한다. @param pm 표시할 PM. @return 생성된 View. */
 			static StudioRawVolumeInputViewPtr New(StudioRawVolumeInputPMPtr pm);
+			static StudioRawVolumeInputViewPtr New(
+				StudioRawVolumeInputPMPtr pm,
+				pipelineui::D2DStringResolver strings);
 			/** @brief View와 PM signal 연결을 해제한다. */
 			~StudioRawVolumeInputView() override;
 			/** @brief 대화상자에 배치할 루트 control을 반환한다. @return 루트 control. */
@@ -88,8 +92,11 @@ namespace rg
 			/** @brief PM 상태에서 control 값을 다시 구성한다. */
 			void refresh();
 		protected:
-			/** @brief 지정한 PM과 연결된 View를 초기화한다. @param pm 연결할 PM. */
 			explicit StudioRawVolumeInputView(StudioRawVolumeInputPMPtr pm);
+			/** @brief 지정한 PM과 연결된 View를 초기화한다. @param pm 연결할 PM. */
+			explicit StudioRawVolumeInputView(
+				StudioRawVolumeInputPMPtr pm,
+				pipelineui::D2DStringResolver strings);
 		private:
 			struct State;
 			std::unique_ptr<State> m_state;

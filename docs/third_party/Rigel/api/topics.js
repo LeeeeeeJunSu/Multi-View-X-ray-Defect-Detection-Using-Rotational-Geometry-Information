@@ -7,5 +7,6 @@ var topics =
     [ "Analysis", "group___anal.html", "group___anal" ],
     [ "Registration", "group___reg.html", "group___reg" ],
     [ "Pipeline", "group___pipeline.html", "group___pipeline" ],
+    [ "QA", "group___qa.html", "group___qa" ],
     [ "Learning", "group___learning.html", "group___learning" ]
 ];

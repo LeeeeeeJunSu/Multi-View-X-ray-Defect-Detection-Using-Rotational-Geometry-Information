@@ -16,6 +16,8 @@ namespace rg
 {
 	rgPointerDeclaration(PipelineTool);
 	rgPointerDeclaration(PipelineToolRegistry);
+	// 실행 환경 값이라 헤더에서는 전방선언만 한다. 정의는 .cpp 에서 include 한다.
+	rgPointerDeclaration(ComputationDevices);
 
 	enum class PipelineToolPackageStatus
 	{
@@ -68,6 +70,19 @@ namespace rg
 		Source, ///< 외부 또는 내부 소스에서 데이터를 생성한다.
 		Filter, ///< 입력 데이터를 받아 변환하거나 분석한다.
 		Sink ///< 입력 데이터를 파일, 외부 시스템, 저장소 등으로 내보낸다.
+	};
+
+	/**
+	 * @brief Tool 진행률 안의 구조화된 하위 단계를 나타낸다.
+	 * @ingroup Pipeline
+	 */
+	struct RIGELPIPELINE_API PipelineProgressLevel
+	{
+		String Id; ///< UI가 라벨을 해석하는 안정적인 단계 ID.
+		String Phase; ///< 같은 단계 안에서 현재 동작을 구분하는 phase ID.
+		size_t Completed = 0; ///< 완료된 논리 단위 수.
+		size_t Total = 0; ///< 전체 논리 단위 수. 0이면 해당 단계를 표시하지 않는다.
+		size_t Current = 0; ///< 현재 실행 중인 1-based 논리 단위 번호. 0이면 현재 단위가 없다.
 	};
 
 	/**
@@ -173,6 +188,15 @@ namespace rg
 		 * @brief 파이프라인 Tool을 소멸한다.
 		 */
 		~PipelineTool() override;
+
+		/**
+		 * @brief 구성 변경 revision을 반환한다. 실행 데이터와 결과 갱신은 제외한다.
+		 * @details 저장되지 않는 값이며, 파라미터 직접 편집과 별도 메타데이터의 값 비교를 대체하지 않는다.
+		 */
+		ModifiedTimeType getConfigurationRevision() const;
+
+		/** @brief 기존 수정 시각과 구성 변경 revision을 함께 갱신한다. */
+		void modified() override;
 
 		// Lifecycle and state persistence
 		/**
@@ -479,6 +503,18 @@ namespace rg
 		PipelineRunResultPtr createInputDisplayResult() const;
 
 		/**
+		 * @brief 실행 결과 하나에 대한 보고서 섹션을 만든다.
+		 * @details 기본 구현은 Tool 이름/유형과 상태를 헤더로 두고, 파라미터와 ROI 를 Settings 역할
+		 * 하위 섹션에, ReportContentProvider 를 구현한 출력 데이터의 내용을 Measurements 역할
+		 * 하위 섹션에, 표시 항목을 Images 역할 하위 섹션에 담는다. 상태만 담긴 결과에서도 헤더는
+		 * 만들어진다. 섹션은 Job/ToolGroup 실행 경로에서 결과에 부착되며, Tool::run() 직접 호출에는
+		 * 부착되지 않는다.
+		 * @param toolResult 보고서로 만들 실행 결과. nullptr 이면 헤더만 만든다.
+		 * @return 보고서 섹션.
+		 */
+		virtual ReportSectionPtr buildReportSection(const PipelineRunResultPtr& toolResult) const;
+
+		/**
 		 * @brief 필수 입력 터미널 데이터가 모두 준비되었는지 확인한다.
 		 * @return 필수 입력이 모두 있으면 true이다.
 		 */
@@ -576,6 +612,31 @@ namespace rg
 		 */
 		void invalidateRunCacheSnapshot();
 
+		// Computation devices (execution environment)
+		/**
+		 * @brief 이 Tool 이 계산에 사용할 디바이스 집합을 설정한다.
+		 * @details setProgressCallback 과 같은 성격의 **실행 환경 값**이다. copy()/copyFrom() 으로
+		 * 옮기지 않고, equals() 비교와 saveState()/loadState() 직렬화에도 참여하지 않으며,
+		 * getConfigurationRevision() 을 올리지 않는다 — 디바이스 선택이 바뀌어도 실행 캐시는
+		 * 여전히 유효하다.
+		 * @note 주입된 객체는 **읽기 전용으로 다룬다.** shared_ptr 이므로 Job 복사본·Recipe·여러
+		 * Tool 이 같은 객체를 별칭한다. 변형이 필요하면 copy() 한 사본을 고친다.
+		 * @param devices 사용할 디바이스 집합. nullptr 은 "지정 없음"이며 폴백이 적용된다.
+		 */
+		void setComputationDevices(ComputationDevicesPtr devices);
+
+		/**
+		 * @brief 이번 실행에 한해 디바이스 집합을 교체하고 이전 값을 돌려준다.
+		 * @details 실행 엔진(PipelineJob/PipelineToolGroup) 전용 API 다. 이전 값 반환과 새 값 설치가
+		 * 한 뮤텍스 안에서 원자적으로 일어나므로, RAII 가드가 실행이 끝나면(예외 경로 포함) 원래
+		 * 값을 그대로 되돌릴 수 있다.
+		 * @note public 인 이유는 PipelineToolGroup 이 자식을 PipelineToolPtr(베이스 타입)로 잡기
+		 * 때문이다. protected 로 두면 같은 클래스의 **다른 인스턴스**인 자식에 접근할 수 없다.
+		 * @param next 이번 실행에 설치할 디바이스 집합.
+		 * @return 교체 이전에 설치되어 있던 디바이스 집합.
+		 */
+		ComputationDevicesPtr exchangeComputationDevicesForCurrentRun(ComputationDevicesPtr next);
+
 		// Display preference and progress
 		/**
 		 * @brief Tool 결과를 공유 표시 영역에 표시할지 여부를 반환한다.
@@ -596,6 +657,7 @@ namespace rg
 		void setProgressCallback(std::function<void(float, const String&)> callback);
 		String getProgressToolName() const;
 		String getProgressToolPath() const;
+		std::vector<PipelineProgressLevel> getProgressLevels() const;
 
 		// Progress weight estimation (pre-pass)
 		/**
@@ -667,6 +729,24 @@ namespace rg
 		 * @return 허가되었으면 true이다.
 		 */
 		bool isInPlaceGrantedForCurrentRun() const;
+
+		/**
+		 * @brief 현재 설정된 계산 디바이스 집합을 그대로 반환한다.
+		 * @details "지정이 있었는가"를 구분해야 하는 자리에서 쓴다. 폴백이 필요하면
+		 * resolveComputationDevices() 를 쓴다.
+		 * @return 설정된 디바이스 집합. 지정이 없으면 nullptr 이다.
+		 */
+		ComputationDevicesPtr getComputationDevices() const;
+
+		/**
+		 * @brief 실행에 사용할 계산 디바이스 집합을 결정한다.
+		 * @details 주입값이 있으면 그것을, 없으면 ComputationDevices::New()(시스템의 모든 디바이스)를
+		 * 돌려준다. 따라서 주입하지 않는 호출부의 동작은 기존과 같다.
+		 * @note 반환값은 **읽기 전용으로 다룬다.** 주입값이면 다른 Tool 과 공유되는 객체다.
+		 * @return 실행에 사용할 디바이스 집합.
+		 */
+		ComputationDevicesPtr resolveComputationDevices() const;
+
 		void setRoiSupport(PipelineToolRoiSupport support);
 		void setInputRegionCountPolicy(PipelineInputRegionCountPolicy policy);
 		void setInputRegionEditPolicy(PipelineInputRegionEditPolicy policy);
@@ -706,6 +786,18 @@ namespace rg
 		void endStateRestore();
 		bool isStateRestoreInProgress() const;
 
+		/**
+		 * @brief 저장된 파라미터를 이 Tool 의 현재 스키마로 복사하기 직전에 부른다.
+		 * @details copyValueOf 는 현재 스키마에 없는 키를 조용히 버리므로, 옛 키를 이관해야 하는
+		 * 파생 Tool 이 값을 읽어 둘 수 있는 유일한 자리다. state 경로(loadState)와 archive 경로(load)
+		 * 양쪽에서 불린다.
+		 * @note 이 안에서 PipelineTool 의 잠금을 잡는 공개 API(parameters()/setXxx 등)를 부르지 마라
+		 * — 호출자가 이미 잠금을 쥐고 있을 수 있다. 파생 멤버에 값을 담기만 한다.
+		 * 기본 구현은 아무것도 하지 않는다.
+		 * @param loaded 저장돼 있던 파라미터 트리(현재 스키마와 다를 수 있다).
+		 */
+		virtual void onParametersRestoring(const ParameterGroup& loaded);
+
 		// Terminal setup
 		PipelineTerminalPtr addInputTerminal(const PipelineTerminalDescriptor& descriptor);
 		PipelineTerminalPtr addOutputTerminal(const PipelineTerminalDescriptor& descriptor);
@@ -733,6 +825,8 @@ namespace rg
 		void setLastRunResult(PipelineRunResultPtr result);
 		void reportProgress(float normalizedProgress, const String& message);
 		void setProgressContext(const String& toolName, const String& toolPath);
+		void setProgressContext(const String& toolName, const String& toolPath,
+			const std::vector<PipelineProgressLevel>& levels);
 		void clearProgressContext();
 
 		// Progress shape helpers (for estimateOutputShape/estimateProgressWeight)

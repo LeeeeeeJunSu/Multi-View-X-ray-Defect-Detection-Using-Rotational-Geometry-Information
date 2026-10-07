@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['—_20itk_20비교_20테스트가_20이_20레시피_20그대로_20사용_0',['&lt;code&gt;g&lt;/code&gt; 생성 레시피 (권장 — ITK 비교 테스트가 이 레시피 그대로 사용)',['../classrg_1_1_image_geodesic_active_contour_level_set.html#autotoc_md12',1,'']]]
+  ['md_20참조_0',['공통 부호 규약 (design.md 참조)',['../_rg_image_level_set_segmentation_8h.html#autotoc_md8',1,'']]],
+  ['mpr_20plane·slab_20상태_20계약_1',['RigelRender MPR plane·slab 상태 계약',['../rigel_render_mpr_contract.html',1,'']]]
 ];

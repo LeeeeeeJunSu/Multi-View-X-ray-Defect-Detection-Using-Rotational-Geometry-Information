@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['비교_20테스트가_20이_20레시피_20그대로_20사용_0',['&lt;code&gt;g&lt;/code&gt; 생성 레시피 (권장 — ITK 비교 테스트가 이 레시피 그대로 사용)',['../classrg_1_1_image_geodesic_active_contour_level_set.html#autotoc_md12',1,'']]]
+  ['볼륨_20간편_20입출력_20함수_0',['@name DICOM 시리즈 (3D 볼륨) 간편 입출력 함수',['../group___core_function.html#autotoc_md20',1,'']]]
 ];

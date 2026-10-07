@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['단일_20dicom_20파일_202d_20간편_20입출력_20함수_0',['@name 단일 DICOM 파일 (2D) 간편 입출력 함수',['../group___core_function.html#autotoc_md19',1,'']]]
+  ['경로의_20판정_20주기·오류_20보고_20성능_20구조_0',['GPU 경로의 판정 주기·오류 보고 (성능 구조)',['../_rg_image_level_set_segmentation_8h.html#autotoc_md10',1,'']]]
 ];

@@ -11,6 +11,8 @@ namespace rg
 {
 	namespace pipelineui
 	{
+		class D2DTextFormatCache;
+
 		/**
 		 * @brief D2DHwndHost에 적용할 수 있는 기본 theme preset이다.
 		 */
@@ -22,6 +24,68 @@ namespace rg
 			DarkNavy,
 			/// 중간 명도의 slate theme이다.
 			SlateDim
+		};
+
+		/**
+		 * @brief Direct2D theme 색상 하나와 색상 존재 여부를 함께 보관하는 값이다.
+		 *
+		 * HasColor가 false이면 Color는 사용하지 않으며, host는 해당 theme slot의 기존
+		 * fallback을 유지한다. render target에 종속된 brush를 소유하지 않는다.
+		 * @ingroup Pipeline
+		 */
+		struct RIGELUI_API D2DThemeColor
+		{
+			/// 이 slot에 적용할 색상이 있으면 true이다.
+			bool HasColor = false;
+			/// HasColor가 true일 때 적용할 RGBA 색상이다.
+			D2D1_COLOR_F Color = {};
+		};
+
+		/**
+		 * @brief D2DTheme의 18개 brush 의미와 일치하는 render-target 독립 색상 묶음이다.
+		 *
+		 * 각 필드 이름은 D2DTheme과 동일하며, 색상이 없는 slot은 D2DThemeColor::HasColor를
+		 * false로 둔다. 실제 brush 생성과 수명 관리는 D2DHwndHost가 담당한다.
+		 * @ingroup Pipeline
+		 */
+		struct RIGELUI_API D2DThemeColors
+		{
+			/// 전체 배경 색상이다.
+			D2DThemeColor BackgroundBrush;
+			/// 일반 panel 배경 색상이다.
+			D2DThemeColor PanelBrush;
+			/// header 영역 배경 색상이다.
+			D2DThemeColor HeaderBrush;
+			/// 기본 row 배경 색상이다.
+			D2DThemeColor RowBrush;
+			/// 교차 row 배경 색상이다.
+			D2DThemeColor AlternateRowBrush;
+			/// hover 상태 배경 색상이다.
+			D2DThemeColor HoverBrush;
+			/// selected/pressed 상태 배경 색상이다.
+			D2DThemeColor SelectedBrush;
+			/// 일반 border 색상이다.
+			D2DThemeColor BorderBrush;
+			/// 기본 text 색상이다.
+			D2DThemeColor TextBrush;
+			/// 보조 text 색상이다.
+			D2DThemeColor MutedTextBrush;
+			/// focus 상태 border 색상이다.
+			D2DThemeColor FocusedBorderBrush;
+			/// 주요 강조 색상이다.
+			D2DThemeColor PrimaryBrush;
+			/// 보조 강조 색상이다.
+			D2DThemeColor SecondaryBrush;
+			/// 성공 의미 색상이다.
+			D2DThemeColor SuccessBrush;
+			/// 위험/오류 의미 색상이다.
+			D2DThemeColor DangerBrush;
+			/// 비활성 상태 색상이다.
+			D2DThemeColor DisabledBrush;
+			/// 흰색이다.
+			D2DThemeColor WhiteBrush;
+			/// 비활성 상태 text/icon 전경 색상이다.
+			D2DThemeColor DisabledForegroundBrush;
 		};
 
 		/**
@@ -293,6 +357,57 @@ namespace rg
 		};
 
 		/**
+		 * @brief 공유 IDWriteTextFormat의 정렬과 줄바꿈 상태를 draw scope 동안 보존한다.
+		 *
+		 * 전달된 text format은 소유하지 않으며 이 객체보다 오래 유효해야 한다. nullptr은 허용되고
+		 * 아무 작업도 하지 않는다. 같은 UI/draw thread에서 공유 format을 임시 변경하는 짧은 scope에만
+		 * 사용해야 하며, thread 간 동기화나 text format의 수명 연장을 제공하지 않는다.
+		 * @ingroup Pipeline
+		 */
+		class ScopedTextFormatState
+		{
+		public:
+			/**
+			 * @brief 현재 text alignment, paragraph alignment, word wrapping을 저장한다.
+			 * @param textFormat 상태를 보존할 비소유 text format 포인터. nullptr이면 no-op이다.
+			 */
+			explicit ScopedTextFormatState(IDWriteTextFormat* textFormat) noexcept
+				: m_textFormat(textFormat)
+				, m_textAlignment(textFormat ? textFormat->GetTextAlignment() : DWRITE_TEXT_ALIGNMENT_LEADING)
+				, m_paragraphAlignment(textFormat ? textFormat->GetParagraphAlignment() : DWRITE_PARAGRAPH_ALIGNMENT_NEAR)
+				, m_wordWrapping(textFormat ? textFormat->GetWordWrapping() : DWRITE_WORD_WRAPPING_WRAP)
+			{
+			}
+
+			/**
+			 * @brief 생성 시 저장한 세 상태를 원래 text format에 복원한다.
+			 */
+			~ScopedTextFormatState() noexcept
+			{
+				if (nullptr == m_textFormat)
+					return;
+				m_textFormat->SetTextAlignment(m_textAlignment);
+				m_textFormat->SetParagraphAlignment(m_paragraphAlignment);
+				m_textFormat->SetWordWrapping(m_wordWrapping);
+			}
+
+			/** @brief 저장한 복원 책임이 중복되지 않도록 복사 생성을 허용하지 않는다. */
+			ScopedTextFormatState(const ScopedTextFormatState&) = delete;
+			/** @brief 저장한 복원 책임이 중복되지 않도록 복사 대입을 허용하지 않는다. */
+			ScopedTextFormatState& operator=(const ScopedTextFormatState&) = delete;
+			/** @brief scope와 복원 대상을 고정하기 위해 이동 생성을 허용하지 않는다. */
+			ScopedTextFormatState(ScopedTextFormatState&&) = delete;
+			/** @brief scope와 복원 대상을 고정하기 위해 이동 대입을 허용하지 않는다. */
+			ScopedTextFormatState& operator=(ScopedTextFormatState&&) = delete;
+
+		private:
+			IDWriteTextFormat* m_textFormat;
+			DWRITE_TEXT_ALIGNMENT m_textAlignment;
+			DWRITE_PARAGRAPH_ALIGNMENT m_paragraphAlignment;
+			DWRITE_WORD_WRAPPING m_wordWrapping;
+		};
+
+		/**
 		 * @brief control draw/measure에 전달되는 Direct2D 렌더링 context이다.
 		 *
 		 * D2DHwndHost가 보유한 Direct2D/DWrite 리소스와 현재 theme, DPI scale을 묶어
@@ -314,6 +429,34 @@ namespace rg
 			float DpiScaleX = 1.0f;
 			/// Y축 DPI scale이다.
 			float DpiScaleY = 1.0f;
+			/// D2DHwndHost가 소유하는 text format cache의 비소유 포인터이다.
+			D2DTextFormatCache* TextFormatCache = nullptr;
+			/// OS DPI와 독립적으로 control metrics에 적용할 사용자 UI scale이다.
+			float UiScale = 1.0f;
+
+			/**
+			 * @brief 요청 속성에 맞는 text format을 소유 참조로 반환한다.
+			 * @param family font family 이름.
+			 * @param weight font weight.
+			 * @param style font style.
+			 * @param stretch font stretch.
+			 * @param size 양수인 font size.
+			 * @param locale locale 이름.
+			 * @param out AddRef된 결과를 받을 포인터.
+			 * @return 요청 포맷이면 S_OK, 기본 포맷 fallback이면 S_FALSE, 결과가 없으면 실패 HRESULT.
+			 * @details TextFormatCache를 사용하는 경우 같은 key의 결과는 공유되는 mutable COM 객체다.
+			 * 기본 text format fallback 역시 공유될 수 있다. Cache 없이 WriteFactory를 사용하는 경로는
+			 * 새 format을 만들 수 있다. 반환 포인터는 AddRef된 소유 참조이지만, 공유 결과에 영구적인
+			 * Set* 변경을 적용하면 안 된다. 임시 변경에는 ScopedTextFormatState를 사용한다.
+			 */
+			HRESULT getTextFormat(
+				const wchar_t* family,
+				DWRITE_FONT_WEIGHT weight,
+				DWRITE_FONT_STYLE style,
+				DWRITE_FONT_STRETCH stretch,
+				float size,
+				const wchar_t* locale,
+				IDWriteTextFormat** out) const;
 		};
 	}
 }

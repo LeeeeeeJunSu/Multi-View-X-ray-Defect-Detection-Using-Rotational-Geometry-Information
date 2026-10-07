@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['가이드_0',['파라미터 튜닝 가이드',['../classrg_1_1rad_1_1_dynamic_online_geo_calibration_ex.html#autotoc_md30',1,'']]]
+  ['of_20data_20type_0',['tparam Dim Dimension of data type',['../group___core_function.html#autotoc_md21',1,'']]],
+  ['operations_1',['dirList operations',['../classrg_1_1_directory.html#autotoc_md16',1,'']]]
 ];

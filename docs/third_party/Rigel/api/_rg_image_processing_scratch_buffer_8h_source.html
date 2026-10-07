@@ -112,7 +112,7 @@ initNavTree('_rg_image_processing_scratch_buffer_8h_source.html','','');
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>    {</div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>        <span class="keyword">using </span>Self = ScratchBuffer;</div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T2&gt;</div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>        <span class="keyword">static</span> ScratchBuffer&lt;T, Dim&gt; New(rg::Image&lt;T2, Dim&gt;* img)</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>        <span class="keyword">static</span> ScratchBuffer&lt;T, Dim&gt; New(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T2, Dim&gt;</a>* img)</div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>        {</div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>            ScratchBuffer&lt;T, Dim&gt; ret;</div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>            ret.stagingImage = <a class="code hl_function" href="classrg_1_1_image.html#a299920791c2cd868622a261a1f4d3966">rg::Image&lt;T, Dim&gt;::New</a>(img-&gt;<a class="code hl_function" href="classrg_1_1_buffered_image.html#a21a0b20f915154dcfbe1048219822b0e">getMemType</a>(), img-&gt;<a class="code hl_function" href="classrg_1_1_buffered_image.html#a86beec55c9745258e06ce614374f57e2">getImageInfo</a>(), img-&gt;<a class="code hl_function" href="classrg_1_1_buffered_image.html#a51547628a9f4b1c12a67e8612dcf9da3">getDeviceID</a>());</div>
@@ -120,11 +120,11 @@ initNavTree('_rg_image_processing_scratch_buffer_8h_source.html','','');
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        }</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T2&gt;</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <span class="keyword">static</span> ScratchBuffer&lt;T, Dim&gt; create(rg::Image&lt;T2, Dim&gt;* img)</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        <span class="keyword">static</span> ScratchBuffer&lt;T, Dim&gt; create(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T2, Dim&gt;</a>* img)</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>        {   <span class="keywordflow">return</span> New(img);}</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T2&gt;</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keyword">static</span> <span class="keywordtype">bool</span> valid(Self* scratch, rg::Image&lt;T2, Dim&gt;* src)</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keyword">static</span> <span class="keywordtype">bool</span> valid(Self* scratch, <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T2, Dim&gt;</a>* src)</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        {</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>            <span class="keywordflow">if</span> (<span class="keyword">nullptr</span> == scratch || <span class="keyword">nullptr</span> == src || <span class="keyword">false</span> == src-&gt;<a class="code hl_function" href="classrg_1_1_buffered_image.html#a03335f077eaa6a81fc3673a68121dad1">allocated</a>())</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
@@ -143,11 +143,11 @@ initNavTree('_rg_image_processing_scratch_buffer_8h_source.html','','');
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keyword">struct </span>ScratchBufferN</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    {</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keyword">using </span>Self = ScratchBufferN;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <span class="keyword">using </span>ImageType = <span class="keyword">typename</span> rg::Image&lt;T, Dim&gt;;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <span class="keyword">using </span>ImageType = <span class="keyword">typename</span> <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T, Dim&gt;</a>;</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keyword">using </span>ImagePointer = <span class="keyword">typename</span> <a class="code hl_typedef" href="classrg_1_1_image.html#a2f4e38227096a7421405ec7dc68c094e">rg::Image&lt;T, Dim&gt;::Pointer</a>;</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T2&gt;</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keyword">static</span> ScratchBufferN&lt;T, Dim, NumImgs&gt; New(rg::Image&lt;T2, Dim&gt;* img)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keyword">static</span> ScratchBufferN&lt;T, Dim, NumImgs&gt; New(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T2, Dim&gt;</a>* img)</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        {</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>            ScratchBufferN&lt;T, Dim, NumImgs&gt; ret;</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            <span class="keywordflow">for</span> (uint i = 0; i &lt; NumImgs; i++)</div>
@@ -156,7 +156,7 @@ initNavTree('_rg_image_processing_scratch_buffer_8h_source.html','','');
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        }</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T2&gt;</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keyword">static</span> ScratchBufferN&lt;T, Dim, NumImgs&gt; create(rg::Image&lt;T2, Dim&gt;* img){ <span class="keywordflow">return</span> New(img);}</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keyword">static</span> ScratchBufferN&lt;T, Dim, NumImgs&gt; create(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T2, Dim&gt;</a>* img){   <span class="keywordflow">return</span> New(img);}</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        ScratchBuffer&lt;T, Dim&gt; createSlice(<span class="keywordtype">int</span> i)<span class="keyword"> const</span></div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keyword">        </span>{</div>
@@ -166,7 +166,7 @@ initNavTree('_rg_image_processing_scratch_buffer_8h_source.html','','');
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        }</div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
 <div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T2&gt;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keyword">static</span> <span class="keywordtype">bool</span> valid(Self* scratch, rg::Image&lt;T2, Dim&gt;* src)</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keyword">static</span> <span class="keywordtype">bool</span> valid(Self* scratch, <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T2, Dim&gt;</a>* src)</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        {</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <span class="keywordflow">if</span> (<span class="keyword">nullptr</span> == scratch || <span class="keyword">nullptr</span> == src || <span class="keyword">false</span> == src-&gt;<a class="code hl_function" href="classrg_1_1_buffered_image.html#a03335f077eaa6a81fc3673a68121dad1">allocated</a>())</div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
@@ -192,7 +192,8 @@ initNavTree('_rg_image_processing_scratch_buffer_8h_source.html','','');
 <div class="ttc" id="aclassrg_1_1_image_base_html_a2994cb514c6be94efc95d6b136a924ed"><div class="ttname"><a href="classrg_1_1_image_base.html#a2994cb514c6be94efc95d6b136a924ed">rg::ImageBase::getSize</a></div><div class="ttdeci">const SizeType &amp; getSize() const</div><div class="ttdoc">Gets the image size.</div></div>
 <div class="ttc" id="aclassrg_1_1_image_html_a299920791c2cd868622a261a1f4d3966"><div class="ttname"><a href="classrg_1_1_image.html#a299920791c2cd868622a261a1f4d3966">rg::Image::New</a></div><div class="ttdeci">static Pointer New(RgMemType MemType, int DevID=0)</div><div class="ttdoc">Create new object.</div></div>
 <div class="ttc" id="aclassrg_1_1_image_html_a2f4e38227096a7421405ec7dc68c094e"><div class="ttname"><a href="classrg_1_1_image.html#a2f4e38227096a7421405ec7dc68c094e">rg::Image::Pointer</a></div><div class="ttdeci">std::shared_ptr&lt; Self &gt; Pointer</div><div class="ttdoc">The pointer.</div><div class="ttdef"><b>Definition</b> RgImage.h:33</div></div>
-<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:167</div></div>
+<div class="ttc" id="agroup___pipeline_html_ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08"><div class="ttname"><a href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::ReportNodeKind::Image</a></div><div class="ttdeci">@ Image</div><div class="ttdoc">표시 payload 참조 영상이다.</div><div class="ttdef"><b>Definition</b> RgReportNode.h:30</div></div>
+<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:196</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

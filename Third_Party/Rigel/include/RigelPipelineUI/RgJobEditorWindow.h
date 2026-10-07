@@ -67,6 +67,7 @@ namespace rg
 			 */
 			void clearJobEditorPolicy();
 			const JobEditorPolicy* getJobEditorPolicy() const;
+			void setStringResolver(D2DStringResolver resolver);
 
 		protected:
 			JobEditorWindow();
@@ -81,6 +82,7 @@ namespace rg
 		private:
 			JobEditorPanelPtr m_panel;
 			D2DWindowPtr m_toolListWindow;
+			D2DStringResolver m_strings;
 		};
 	}
 }

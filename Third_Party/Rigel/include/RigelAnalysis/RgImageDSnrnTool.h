@@ -9,6 +9,14 @@ namespace rg
 	rgPointerDeclaration(Image2DDSnrnTool);
 	rgPointerDeclaration(Image2DDSnrnToolFactory);
 
+	/**
+	 * @brief 두 장의 2D 영상에서 dSNRn 을 계산하는 Tool 이다.
+	 *
+	 * 입력 terminal 은 `firstImage`(측정), `secondImage`(반복), `srb`(선택 파라미터 override),
+	 * `offsetImage`(선택) 이다. `offsetImage` 를 연결하면 그 ROI 평균을 offset 평균으로 빼서
+	 * dSNRn 을 계산하고(E2597 정의), 연결하지 않으면 offset 평균을 0 으로 둔다. offset 영상은
+	 * 측정 영상과 같은 픽셀 형식이어야 한다.
+	 */
 	class RIGELANALYSIS_API Image2DDSnrnTool : public ImagePair2DAnalysisToolBase
 	{
 	public:

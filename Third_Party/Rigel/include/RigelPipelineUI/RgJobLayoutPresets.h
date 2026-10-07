@@ -11,21 +11,20 @@ namespace rg
 	{
 		namespace layout
 		{
+			constexpr wchar_t JobEditorDefaultTitle[] = L"Job Editor";
+
+			struct JobLayoutPresetAccess;
 			rgPointerDeclaration(JobLayoutPresetInstance);
 
 			enum class JobLayoutPresetKind
 			{
-				// Deprecated legacy numeric value. No factory creates this kind.
-				AnalysisThreeColumn = 0,
 				ToolAware = 1,
-				TwoColumn = 2,
-				ToolAwareAnalysis = ToolAware,
-				SingleColumnToolPanel = TwoColumn
+				TwoColumn = 2
 			};
 
 			struct RIGELPIPELINEUI_API JobLayoutPresetOptions
 			{
-				String JobEditorTitle = L"Job Editor";
+				String JobEditorTitle = JobEditorDefaultTitle;
 				float JobEditorExpandedSize = 440.0f;
 				float JobEditorCollapsedSize = 30.0f;
 				float JobEditorHeaderHeight = 30.0f;
@@ -36,6 +35,11 @@ namespace rg
 				D2DThickness JobEditorMargin = { 10.0f, 10.0f, 5.0f, 10.0f };
 				D2DThickness ToolPanelMargin = { 5.0f, 10.0f, 5.0f, 10.0f };
 				D2DThickness ToolDisplayMargin = { 5.0f, 10.0f, 10.0f, 10.0f };
+				D2DStringResolver Strings;
+				/// preset 생성 시 geometry에 정확히 한 번 적용하는 사용자 UI scale이다.
+				/// 0.5~3.0 범위로 정규화하며 NaN 또는 무한대는 1.0으로 처리한다.
+				/// 생성된 기존 preset instance는 이후 이 값이 바뀌어도 다시 확대하지 않는다.
+				float UiScale = 1.0f;
 			};
 
 			class RIGELPIPELINEUI_API JobLayoutPresetInstance : public Object
@@ -64,6 +68,7 @@ namespace rg
 				bool handleOwnerMessage(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, LRESULT& result);
 
 			private:
+				friend struct JobLayoutPresetAccess;
 				friend RIGELPIPELINEUI_API JobLayoutPresetInstancePtr CreateToolAwareWorkspace(
 					ToolWorkspacePtr workspace,
 					const JobLayoutPresetOptions& options);
@@ -97,7 +102,8 @@ namespace rg
 					ToolPanelTabsControlPtr panelTabs,
 					ToolPanelTabsControlPtr workspaceBottomPanelTabs,
 					D2DGridPanelPtr displayColumnGrid,
-					JobLayoutPresetKind presetKind);
+					JobLayoutPresetKind presetKind,
+					float toolPanelWidth);
 
 				struct State;
 				std::unique_ptr<State> m_state;

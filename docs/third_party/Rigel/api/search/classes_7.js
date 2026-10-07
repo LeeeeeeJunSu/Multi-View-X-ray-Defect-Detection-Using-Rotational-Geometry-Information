@@ -20,5 +20,6 @@ var searchData=
   ['houghcircle_17',['HoughCircle',['../classrg_1_1_hough_circle.html',1,'rg']]],
   ['houghline_18',['HoughLine',['../classrg_1_1_hough_line.html',1,'rg']]],
   ['houghlinesegment_19',['HoughLineSegment',['../classrg_1_1_hough_line_segment.html',1,'rg']]],
-  ['huvolumesink_20',['HUVolumeSink',['../classrg_1_1rad_1_1_h_u_volume_sink.html',1,'rg::rad']]]
+  ['htmlreportwriter_20',['HtmlReportWriter',['../classrg_1_1_html_report_writer.html',1,'rg']]],
+  ['huvolumesink_21',['HUVolumeSink',['../classrg_1_1rad_1_1_h_u_volume_sink.html',1,'rg::rad']]]
 ];

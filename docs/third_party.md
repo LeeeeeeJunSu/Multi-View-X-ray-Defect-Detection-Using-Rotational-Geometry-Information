@@ -2,10 +2,10 @@
 
 | SDK | 경로 | 버전 확인 |
 | --- | --- | --- |
-| Rigel | [Third_Party/Rigel](../Third_Party/Rigel/) | Rigel 5.0, import library binary version `500`, MSVC `v142` |
+| Rigel | [Third_Party/Rigel](../Third_Party/Rigel/) | 설치 패키지 `5.0.0.4160`, import library binary version `500`, MSVC `v142` |
 | NeuroR | [Third_Party/NeuroR](../Third_Party/NeuroR/) | Release runtime의 `nrt::get_version_str()` 반환값: `NRT_VERSION_5_0_0` |
 
-SDK는 SEC-LinacX-Viewer의 벤더 패키지에서 복사하며, 벤더 헤더·라이브러리·바이너리의 폴더 구조를 유지한다. 벤더 API 문서와 PDF는 내부 자산과 상대 링크 구조를 함께 유지해 `Docs/third_party`로 옮겨 관리한다. SDK 연결과 런타임 배치는 저장소 루트의 [Sdk.cmake](../Sdk.cmake)에서 관리한다. SDK를 교체할 때 헤더·import library·DLL의 버전을 함께 맞춘다.
+Rigel은 2026-10-07에 로컬 설치 경로 `C:\Radviz\RIL\5.0`의 패키지 `5.0.0.4160`으로 갱신했다. 버전은 Windows 설치 프로그램 등록 정보의 `DisplayVersion`으로 확인했다. `include`·`lib`·`bin`을 함께 동기화하고 새 설치본에 없는 기존 파일은 SDK에서 제외했다. NeuroR은 SEC-LinacX-Viewer의 벤더 패키지에서 복사한 버전을 사용한다. 벤더 헤더·라이브러리·바이너리의 폴더 구조를 유지한다. 벤더 API 문서와 PDF는 내부 자산과 상대 링크 구조를 함께 유지해 `Docs/third_party`로 옮겨 관리한다. Rigel 설치본의 `docs`는 `Docs/third_party/Rigel/api`에, RapidXML 안내는 `Docs/third_party/Rigel/rapidxml`에 둔다. SDK 연결과 런타임 배치는 저장소 루트의 [Sdk.cmake](../Sdk.cmake)에서 관리한다. SDK를 교체할 때 헤더·import library·DLL의 버전을 함께 맞춘다.
 
 | 벤더 문서 | 위치 |
 | --- | --- |

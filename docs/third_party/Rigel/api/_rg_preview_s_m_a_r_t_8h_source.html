@@ -160,7 +160,7 @@ initNavTree('_rg_preview_s_m_a_r_t_8h_source.html','','');
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="comment">// 선택 인덱스의 적용 파라미터(SMARTParameter.Bhc 주입용).</span></div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            bhc::BhcParameterPtr getParameter(<span class="keywordtype">size_t</span> idx) <span class="keyword">const</span>;</div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>            <span class="comment">// 엔진 자동 정렬 view(SARPreviewHistory 위임).</span></div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            std::vector&lt;size_t&gt; sortedIndices(rg::Image&lt;uchar, 3&gt;* roiMask = <span class="keyword">nullptr</span>) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            std::vector&lt;size_t&gt; sortedIndices(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;uchar, 3&gt;</a>* roiMask = <span class="keyword">nullptr</span>) <span class="keyword">const</span>;</div>
 <div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>            <span class="comment">// 적용된 MAR 파라미터(SMARTParameter.Mar 주입용).</span></div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>            <span class="keyword">const</span> MarParameter&amp; getMarParameter() <span class="keyword">const</span>;</div>
@@ -211,7 +211,7 @@ initNavTree('_rg_preview_s_m_a_r_t_8h_source.html','','');
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>            <span class="keywordtype">void</span> setGeometry(rg::rad::ThreeDGeometry* val);</div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>            <span class="keywordtype">void</span> setPreviewRoiInfo(rg::ImageInfo&lt;3&gt;* val);     <span class="comment">// 재구성할 단일 슬라이스 ROI</span></div>
 <div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>            <span class="keywordtype">void</span> setParameter(<span class="keyword">const</span> SMARTPreviewParameter&amp; val);</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            <span class="keywordtype">void</span> setCostMask(rg::Image&lt;uchar, 3&gt;* val);        <span class="comment">// EBHC/MdBHC 공통 — fit/cost 평가 영역 제한(nullptr=전체)</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>            <span class="keywordtype">void</span> setCostMask(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;uchar, 3&gt;</a>* val);        <span class="comment">// EBHC/MdBHC 공통 — fit/cost 평가 영역 제한(nullptr=전체)</span></div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>            <span class="keywordtype">void</span> setFdkParameter(<span class="keyword">const</span> FDKParameter&amp; val);     <span class="comment">// 외부에서 재구성 파라미터 주입(non-helical)</span></div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>            <span class="comment">// geometry 가 HelicalGeometry 면 아래 설정으로 Helical backend 를 사용한다(다른 Preview 와 동일 규약).</span></div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>            <span class="keywordtype">void</span> setHelicalFbpParameter(<span class="keyword">const</span> HelicalFBPParameter&amp; val);</div>
@@ -242,8 +242,9 @@ initNavTree('_rg_preview_s_m_a_r_t_8h_source.html','','');
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>        };</div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    }</div>
 <div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>}</div>
-<div class="ttc" id="anamespacerg_1_1rad_html"><div class="ttname"><a href="namespacerg_1_1rad.html">rg::rad</a></div><div class="ttdoc">namespace for rg::rad.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:175</div></div>
-<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:167</div></div>
+<div class="ttc" id="agroup___pipeline_html_ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08"><div class="ttname"><a href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::ReportNodeKind::Image</a></div><div class="ttdeci">@ Image</div><div class="ttdoc">표시 payload 참조 영상이다.</div><div class="ttdef"><b>Definition</b> RgReportNode.h:30</div></div>
+<div class="ttc" id="anamespacerg_1_1rad_html"><div class="ttname"><a href="namespacerg_1_1rad.html">rg::rad</a></div><div class="ttdoc">namespace for rg::rad.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:204</div></div>
+<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:196</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

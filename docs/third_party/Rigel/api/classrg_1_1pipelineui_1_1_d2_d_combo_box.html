@@ -157,6 +157,10 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>toggleExpanded</b> ()
 <tr class="memdesc:ae307c828ec82dd6e831e1ff470064035"><td class="mdescLeft">&#160;</td><td class="mdescRight">combo box를 렌더링한다.  <br /></td></tr>
 <tr class="memitem:a4b7078f2313776d252326ee67ce348fd" id="r_a4b7078f2313776d252326ee67ce348fd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b7078f2313776d252326ee67ce348fd">handleMouseDown</a> (float x, float y) override</td></tr>
 <tr class="memdesc:a4b7078f2313776d252326ee67ce348fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">mouse down으로 dropdown 요청 또는 선택을 처리한다.  <br /></td></tr>
+<tr class="memitem:a32f0234cc4e55993393f4618d24b0efc" id="r_a32f0234cc4e55993393f4618d24b0efc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32f0234cc4e55993393f4618d24b0efc">handleMouseWheel</a> (int wheelDelta, bool horizontal=false) override</td></tr>
+<tr class="memdesc:a32f0234cc4e55993393f4618d24b0efc"><td class="mdescLeft">&#160;</td><td class="mdescRight">포커스가 있는 닫힌 combo의 선택을 휠 방향으로 한 항목 이동한다.  <br /></td></tr>
+<tr class="memitem:adc4b1784e6df2e3d120b2d510afe4dcd" id="r_adc4b1784e6df2e3d120b2d510afe4dcd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc4b1784e6df2e3d120b2d510afe4dcd">handleMouseWheelAt</a> (float x, float y, int wheelDelta, bool horizontal=false) override</td></tr>
+<tr class="memdesc:adc4b1784e6df2e3d120b2d510afe4dcd"><td class="mdescLeft">&#160;</td><td class="mdescRight">combo bounds 안의 휠 입력만 선택 전환에 전달한다.  <br /></td></tr>
 <tr class="memitem:a993df950b1da1862967c1bbf8e739a2e" id="r_a993df950b1da1862967c1bbf8e739a2e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a993df950b1da1862967c1bbf8e739a2e">cancelPointerState</a> () override</td></tr>
 <tr class="memdesc:a993df950b1da1862967c1bbf8e739a2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">진행 중인 dropdown 입력 상태를 취소한다.  <br /></td></tr>
 <tr class="memitem:a96652378c481742c991eb2f06c93aede" id="r_a96652378c481742c991eb2f06c93aede"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96652378c481742c991eb2f06c93aede">handleKeyDown</a> (WPARAM key) override</td></tr>
@@ -292,8 +296,6 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>invalidateResolvedThe
 <tr class="memdesc:a6f4327d8ecf652003a84e90ab4baa8fb inherit pub_methods_classrg_1_1pipelineui_1_1_d2_d_control"><td class="mdescLeft">&#160;</td><td class="mdescRight">mouse move 입력을 처리한다.  <br /></td></tr>
 <tr class="memitem:a728b0aaf33d85e5e7838717b7d814753 inherit pub_methods_classrg_1_1pipelineui_1_1_d2_d_control" id="r_a728b0aaf33d85e5e7838717b7d814753"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1pipelineui_1_1_d2_d_control.html#a728b0aaf33d85e5e7838717b7d814753">handleMouseUp</a> (float x, float y)</td></tr>
 <tr class="memdesc:a728b0aaf33d85e5e7838717b7d814753 inherit pub_methods_classrg_1_1pipelineui_1_1_d2_d_control"><td class="mdescLeft">&#160;</td><td class="mdescRight">mouse up 입력을 처리한다.  <br /></td></tr>
-<tr class="memitem:aa01025e784fb32808238f35e405af1ec inherit pub_methods_classrg_1_1pipelineui_1_1_d2_d_control" id="r_aa01025e784fb32808238f35e405af1ec"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1pipelineui_1_1_d2_d_control.html#aa01025e784fb32808238f35e405af1ec">handleMouseWheel</a> (int wheelDelta, bool horizontal)</td></tr>
-<tr class="memdesc:aa01025e784fb32808238f35e405af1ec inherit pub_methods_classrg_1_1pipelineui_1_1_d2_d_control"><td class="mdescLeft">&#160;</td><td class="mdescRight">mouse wheel 입력을 처리한다.  <br /></td></tr>
 <tr class="memitem:a141c881bfd747f57d006b1286905f954 inherit pub_methods_classrg_1_1pipelineui_1_1_d2_d_control" id="r_a141c881bfd747f57d006b1286905f954"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1pipelineui_1_1_d2_d_control.html#a141c881bfd747f57d006b1286905f954">handleKeyDown</a> (WPARAM key, bool shiftPressed)</td></tr>
 <tr class="memdesc:a141c881bfd747f57d006b1286905f954 inherit pub_methods_classrg_1_1pipelineui_1_1_d2_d_control"><td class="mdescLeft">&#160;</td><td class="mdescRight">shift 상태를 포함한 key down 입력을 처리한다.  <br /></td></tr>
 <tr class="memitem:a05488e52d3079c13d81c4b394dca0191 inherit pub_methods_classrg_1_1pipelineui_1_1_d2_d_control" id="r_a05488e52d3079c13d81c4b394dca0191"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1pipelineui_1_1_d2_d_control.html#a05488e52d3079c13d81c4b394dca0191">handleChar</a> (wchar_t ch)</td></tr>
@@ -813,6 +815,100 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 <dl class="section return"><dt>Returns</dt><dd>입력을 처리했으면 true. </dd></dl>
 
 <p>Reimplemented from <a class="el" href="classrg_1_1pipelineui_1_1_d2_d_control.html#a1180c1ea2599955ee13c82fbd22bee39">rg::pipelineui::D2DControl</a>.</p>
+
+</div>
+</div>
+<a id="a32f0234cc4e55993393f4618d24b0efc" name="a32f0234cc4e55993393f4618d24b0efc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32f0234cc4e55993393f4618d24b0efc">&#9670;&#160;</a></span>handleMouseWheel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rg::pipelineui::D2DComboBox::handleMouseWheel </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>wheelDelta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>horizontal</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>포커스가 있는 닫힌 combo의 선택을 휠 방향으로 한 항목 이동한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">wheelDelta</td><td>양수는 이전 항목, 음수는 다음 항목. 크기와 무관하게 한 번 이동한다. </td></tr>
+    <tr><td class="paramname">horizontal</td><td>수평 휠이면 처리하지 않는다. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>선택이 바뀌었으면 true, 경계 등으로 바뀌지 않았으면 false. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classrg_1_1pipelineui_1_1_d2_d_control.html#aa01025e784fb32808238f35e405af1ec">rg::pipelineui::D2DControl</a>.</p>
+
+</div>
+</div>
+<a id="adc4b1784e6df2e3d120b2d510afe4dcd" name="adc4b1784e6df2e3d120b2d510afe4dcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc4b1784e6df2e3d120b2d510afe4dcd">&#9670;&#160;</a></span>handleMouseWheelAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rg::pipelineui::D2DComboBox::handleMouseWheelAt </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>wheelDelta</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>horizontal</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>combo bounds 안의 휠 입력만 선택 전환에 전달한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>control 좌표계 X. </td></tr>
+    <tr><td class="paramname">y</td><td>control 좌표계 Y. </td></tr>
+    <tr><td class="paramname">wheelDelta</td><td>휠 delta. </td></tr>
+    <tr><td class="paramname">horizontal</td><td>수평 휠 여부. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>선택이 바뀌었으면 true. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classrg_1_1pipelineui_1_1_d2_d_control.html">rg::pipelineui::D2DControl</a>.</p>
 
 </div>
 </div>

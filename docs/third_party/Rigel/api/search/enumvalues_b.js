@@ -52,7 +52,9 @@ var searchData=
   ['logfailurewrite_49',['LogFailureWrite',['../group___core_enum.html#ggaf2499e095a58798a100e0c04de075b31aad460de33d1e61a64ba10ef5575cbb2a',1,'rg']]],
   ['logreturnnullifmissing_50',['LogReturnNullIfMissing',['../group___core_enum.html#gga0dfc463deb4532272f2ad81b6a34a217a496e62bd2bba59edb476117a9b87f497',1,'rg']]],
   ['logthrowifmissing_51',['LogThrowIfMissing',['../group___core_enum.html#gga0dfc463deb4532272f2ad81b6a34a217aa571a4dc5c01ef55ecb04e0b8aacea62',1,'rg']]],
-  ['lowpaircoverage_52',['LowPairCoverage',['../namespacerg_1_1rad.html#a395257440f3898f0d248b691c9e4d2eca1d8093e626fec98f9fe39d8a17b177e6',1,'rg::rad']]],
-  ['lt_53',['LT',['../group___core_enum.html#gga9bbdf55ed1773869431858e0cdc07330ac562607189d77eb9dfb707464c1e7b0b',1,'rg']]],
-  ['lt_54',['lt',['../group___core_enum.html#gga9bbdf55ed1773869431858e0cdc07330ad91af6958918af87d6a057c1cdf5b225',1,'rg']]]
+  ['lower_52',['Lower',['../group___qa_enum.html#gga991ac3d154a419342613a7f133b0ad7eab75fcdd2d72d9e000beab48622402d93',1,'rg']]],
+  ['lowerisbetter_53',['LowerIsBetter',['../group___qa_enum.html#gga2af5075d7ca91f2ffd14261299879ba6aa4373d76485ecf64e9d6b4c1ccd17575',1,'rg']]],
+  ['lowpaircoverage_54',['LowPairCoverage',['../namespacerg_1_1rad.html#a395257440f3898f0d248b691c9e4d2eca1d8093e626fec98f9fe39d8a17b177e6',1,'rg::rad']]],
+  ['lt_55',['LT',['../group___core_enum.html#gga9bbdf55ed1773869431858e0cdc07330ac562607189d77eb9dfb707464c1e7b0b',1,'rg']]],
+  ['lt_56',['lt',['../group___core_enum.html#gga9bbdf55ed1773869431858e0cdc07330ad91af6958918af87d6a057c1cdf5b225',1,'rg']]]
 ];

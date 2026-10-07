@@ -1,0 +1,26 @@
+var structrg_1_1_qa_acquisition_spec =
+[
+    [ "acquisitionId", "structrg_1_1_qa_acquisition_spec.html#a0974173bb292678455a22285a31b8556", null ],
+    [ "binningX", "structrg_1_1_qa_acquisition_spec.html#a8b4689de221a9eaaccd0fb9c63297bf1", null ],
+    [ "binningY", "structrg_1_1_qa_acquisition_spec.html#afdcfa211303b2434c2ec146024343f5d", null ],
+    [ "calibrationIdentity", "structrg_1_1_qa_acquisition_spec.html#a362d7f65058fcf95fc6494e5ac28c13a", null ],
+    [ "capturedAtUtcMs", "structrg_1_1_qa_acquisition_spec.html#a96dc4c15327b3e7e5383c65d801d84a3", null ],
+    [ "contentHashAlgorithm", "structrg_1_1_qa_acquisition_spec.html#aa1f0b356ba17950d1ca18eb0e00d5deb", null ],
+    [ "contentHashDigest", "structrg_1_1_qa_acquisition_spec.html#ac7508af66a72d5483bf36db22e3f4f88", null ],
+    [ "detectorHeight", "structrg_1_1_qa_acquisition_spec.html#a53879a5fdeaeb4ffa42d40a28c98c8bc", null ],
+    [ "detectorIdentity", "structrg_1_1_qa_acquisition_spec.html#a3acb27a932afe424f10d876ffd106012", null ],
+    [ "detectorIntegrationTimeMs", "structrg_1_1_qa_acquisition_spec.html#addd956c273b133e56169ad48f27533c7", null ],
+    [ "detectorWidth", "structrg_1_1_qa_acquisition_spec.html#a6574c6fb1a8c89bf7366bacfc5c1c07f", null ],
+    [ "environmentIdentity", "structrg_1_1_qa_acquisition_spec.html#a7b25d33244d031092b34dab60d6549da", null ],
+    [ "exposureDurationMs", "structrg_1_1_qa_acquisition_spec.html#a3926f3b6b1df12fe7fc3da13afa10f36", null ],
+    [ "exposureState", "structrg_1_1_qa_acquisition_spec.html#a837e762aa0bbb3df63d22236f1e993d8", null ],
+    [ "externalSourceId", "structrg_1_1_qa_acquisition_spec.html#a20de7af9f9565016537edd7dabc160bd", null ],
+    [ "geometryIdentity", "structrg_1_1_qa_acquisition_spec.html#a9912f7bbd509202698c1c98c8b67c671", null ],
+    [ "hasContentHash", "structrg_1_1_qa_acquisition_spec.html#ae4e9de8640e30fcfb3bd372e4cfcea4a", null ],
+    [ "hasDetectorResolution", "structrg_1_1_qa_acquisition_spec.html#aecfc7aaffb6cfa558754ed9c6b7295ff", null ],
+    [ "kVp", "structrg_1_1_qa_acquisition_spec.html#a0f5ce334cf11b005e6fd172c29376464", null ],
+    [ "mA", "structrg_1_1_qa_acquisition_spec.html#ab6f9a45679c57281f7b781ccb41488b8", null ],
+    [ "mAs", "structrg_1_1_qa_acquisition_spec.html#a77701cad04f2853726a2ae7a16ee106a", null ],
+    [ "modeIdentity", "structrg_1_1_qa_acquisition_spec.html#aefd40953465b48327becf2d3f003bf40", null ],
+    [ "timing", "structrg_1_1_qa_acquisition_spec.html#af68da5b0d88d06ef4d0aff87174fa426", null ]
+];

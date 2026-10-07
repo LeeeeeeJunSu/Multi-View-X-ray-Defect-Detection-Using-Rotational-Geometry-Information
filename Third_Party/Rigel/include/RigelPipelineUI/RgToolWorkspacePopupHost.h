@@ -12,6 +12,7 @@ namespace rg
 		rgPointerDeclaration(ToolDisplayRenderer);
 		rgPointerDeclaration(ToolEditorInstance);
 		rgPointerDeclaration(ToolWorkspacePopupHost);
+		struct PopupToolEditorSuppressionLease;
 
 		/**
 		 * @brief 기존 ToolWorkspace를 기본 tabbed popup layout으로 표시하는 window shell이다.
@@ -69,7 +70,8 @@ namespace rg
 			bool attachOwnedNativeParents();
 			void detachOwnedNativeParents();
 			bool configureForTool(PipelineToolPtr tool);
-			void clearPopupContent(bool releaseSuppression);
+			void clearPopupContent();
+			void rollbackFailedShow() noexcept;
 			void connectDisplayUpdates();
 			void disconnectDisplayUpdates();
 			bool refreshPopupToolPanels(PipelineToolPtr tool);
@@ -94,9 +96,9 @@ namespace rg
 			ToolDisplayRendererPtr m_popupDisplayRenderer;
 			String m_popupDisplayRendererKey;
 			String m_activeToolId;
+			std::shared_ptr<PopupToolEditorSuppressionLease> m_suppressionLease;
 			HWND m_owner;
 			bool m_popupActive = false;
-			bool m_suppressionActive = false;
 		};
 	}
 }

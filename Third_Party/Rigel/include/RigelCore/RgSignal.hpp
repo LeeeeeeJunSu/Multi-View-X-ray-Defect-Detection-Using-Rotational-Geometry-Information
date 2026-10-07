@@ -259,6 +259,12 @@ namespace rg {
 
 		using Cont = std::vector<Entry>;
 
+		// 각 인자를 lvalue 로도 slot 에 전달할 수 있으면 여러 slot 에 반복 통지해도 안전하다.
+		// 이동 전용 형식(unique_ptr 등)이나 rvalue 참조 인자는 거짓이 되어 기존 완벽 전달 경로를 유지한다.
+		template <typename... CallArgs>
+		struct RepeatableArgs
+			: details::AllTrue<std::is_convertible<CallArgs&, Args>::value...> {};
+
 	public:
 		using ReturnType = Ret;
 		using SlotType = Slot;
@@ -441,6 +447,9 @@ namespace rg {
 		 * listener는 다음 호출부터 보이며, 실행 전에 해제된 연결은 건너뛴다. 일반 operator()의
 		 * 첫 예외 전파 및 중단 의미는 변경하지 않는다. 기존 연결 객체의 동시 수명 보장 범위를
 		 * 확장하지 않는다.
+		 * @note 인자 전달 규약은 emit과 같다. 통지 대상이 하나면 완벽 전달하고, 둘 이상이면
+		 * lvalue로 전달해 앞선 listener가 인자를 이동해 가지 못하게 한다. lvalue로 전달할 수
+		 * 없는 형식(이동 전용, rvalue 참조)은 기존과 같이 완벽 전달한다.
 		 */
 		template <typename... CallArgs>
 		typename std::enable_if<
@@ -449,34 +458,7 @@ namespace rg {
 			size_t
 		>::type emitEachIsolated(CallArgs&&... args)
 		{
-			std::vector<Entry> snapshot;
-			{
-				std::lock_guard<mt_policy> lock(entriesMutex);
-				if (entries.empty()) return 0;
-				snapshot = entries;
-			}
-
-			size_t failureCount = 0;
-			for (auto& entry : snapshot)
-			{
-				if (entry.conn() && entry.conn()->deleter == nullptr) continue;
-				auto* sig = entry.signal();
-				if (sig)
-				{
-					failureCount += sig->emitEachIsolated(
-						std::forward<CallArgs>(args)...);
-					continue;
-				}
-				try
-				{
-					entry.slot()(std::forward<CallArgs>(args)...);
-				}
-				catch (...)
-				{
-					++failureCount;
-				}
-			}
-			return failureCount;
+			return emitEachIsolatedImpl(std::forward<CallArgs>(args)...);
 		}
 
 	private:
@@ -492,6 +474,46 @@ namespace rg {
 			}
 
 			// 2. Lock을 해제한 상태에서 순회 (Deadlock 및 Iterator 가변성 방지)
+			emitSnapshot(snapshot,
+				std::integral_constant<bool, RepeatableArgs<CallArgs...>::value>(),
+				std::forward<CallArgs>(args)...);
+		}
+
+		// 반복 전달이 가능한 경우: 통지 대상이 하나뿐일 때만 완벽 전달하고,
+		// 둘 이상이면 lvalue로 넘겨 앞선 slot이 인자를 이동해 가지 못하게 한다.
+		template <typename... CallArgs>
+		void emitSnapshot(Cont& snapshot, std::true_type, CallArgs&&... args)
+		{
+			if (snapshot.size() == 1) {
+				emitForwarding(snapshot, std::forward<CallArgs>(args)...);
+				return;
+			}
+
+			for (auto& entry : snapshot) {
+				// 연결이 유효한지 확인 (실행 직전에 해제되었을 수 있음)
+				if (entry.conn() && entry.conn()->deleter == nullptr) continue;
+
+				auto* sig = entry.signal();
+				if (sig) {
+					sig->emit(args...); // 이름 있는 lvalue 이므로 이동이 일어나지 않는다.
+				}
+				else {
+					// [디버깅 팁] 필요시 여기서 entry.tag()를 로그로 남길 수 있습니다.
+					entry.slot()(args...);
+				}
+			}
+		}
+
+		// lvalue로 전달할 수 없는 형식(이동 전용, rvalue 참조)은 기존 동작을 유지한다.
+		template <typename... CallArgs>
+		void emitSnapshot(Cont& snapshot, std::false_type, CallArgs&&... args)
+		{
+			emitForwarding(snapshot, std::forward<CallArgs>(args)...);
+		}
+
+		template <typename... CallArgs>
+		void emitForwarding(Cont& snapshot, CallArgs&&... args)
+		{
 			for (auto& entry : snapshot) {
 				// 연결이 유효한지 확인 (실행 직전에 해제되었을 수 있음)
 				if (entry.conn() && entry.conn()->deleter == nullptr) continue;
@@ -517,6 +539,41 @@ namespace rg {
 				snapshot = entries;
 			}
 
+			emitReturnSnapshot(snapshot, retFunc,
+				std::integral_constant<bool, RepeatableArgs<CallArgs...>::value>(),
+				std::forward<CallArgs>(args)...);
+		}
+
+		template <typename RetFunc, typename... CallArgs>
+		void emitReturnSnapshot(Cont& snapshot, const RetFunc& retFunc, std::true_type, CallArgs&&... args)
+		{
+			if (snapshot.size() == 1) {
+				emitReturnForwarding(snapshot, retFunc, std::forward<CallArgs>(args)...);
+				return;
+			}
+
+			for (auto& entry : snapshot) {
+				if (entry.conn() && entry.conn()->deleter == nullptr) continue;
+
+				auto* sig = entry.signal();
+				if (sig) {
+					sig->emitReturn(retFunc, args...);
+				}
+				else {
+					retFunc(entry.slot()(args...));
+				}
+			}
+		}
+
+		template <typename RetFunc, typename... CallArgs>
+		void emitReturnSnapshot(Cont& snapshot, const RetFunc& retFunc, std::false_type, CallArgs&&... args)
+		{
+			emitReturnForwarding(snapshot, retFunc, std::forward<CallArgs>(args)...);
+		}
+
+		template <typename RetFunc, typename... CallArgs>
+		void emitReturnForwarding(Cont& snapshot, const RetFunc& retFunc, CallArgs&&... args)
+		{
 			for (auto& entry : snapshot) {
 				if (entry.conn() && entry.conn()->deleter == nullptr) continue;
 
@@ -528,6 +585,84 @@ namespace rg {
 					retFunc(entry.slot()(std::forward<CallArgs>(args)...));
 				}
 			}
+		}
+
+		// emitEachIsolated의 실제 구현이다. 중첩 signal 호출이 public 오버로드의 enable_if를
+		// 다시 거치지 않도록 별도 진입점으로 둔다.
+		template <typename... CallArgs>
+		size_t emitEachIsolatedImpl(CallArgs&&... args)
+		{
+			std::vector<Entry> snapshot;
+			{
+				std::lock_guard<mt_policy> lock(entriesMutex);
+				if (entries.empty()) return 0;
+				snapshot = entries;
+			}
+
+			return emitEachIsolatedSnapshot(snapshot,
+				std::integral_constant<bool, RepeatableArgs<CallArgs...>::value>(),
+				std::forward<CallArgs>(args)...);
+		}
+
+		template <typename... CallArgs>
+		size_t emitEachIsolatedSnapshot(Cont& snapshot, std::true_type, CallArgs&&... args)
+		{
+			if (snapshot.size() == 1) {
+				return emitEachIsolatedForwarding(snapshot, std::forward<CallArgs>(args)...);
+			}
+
+			size_t failureCount = 0;
+			for (auto& entry : snapshot)
+			{
+				if (entry.conn() && entry.conn()->deleter == nullptr) continue;
+				auto* sig = entry.signal();
+				if (sig)
+				{
+					failureCount += sig->emitEachIsolatedImpl(args...);
+					continue;
+				}
+				try
+				{
+					entry.slot()(args...);
+				}
+				catch (...)
+				{
+					++failureCount;
+				}
+			}
+			return failureCount;
+		}
+
+		template <typename... CallArgs>
+		size_t emitEachIsolatedSnapshot(Cont& snapshot, std::false_type, CallArgs&&... args)
+		{
+			return emitEachIsolatedForwarding(snapshot, std::forward<CallArgs>(args)...);
+		}
+
+		template <typename... CallArgs>
+		size_t emitEachIsolatedForwarding(Cont& snapshot, CallArgs&&... args)
+		{
+			size_t failureCount = 0;
+			for (auto& entry : snapshot)
+			{
+				if (entry.conn() && entry.conn()->deleter == nullptr) continue;
+				auto* sig = entry.signal();
+				if (sig)
+				{
+					failureCount += sig->emitEachIsolatedImpl(
+						std::forward<CallArgs>(args)...);
+					continue;
+				}
+				try
+				{
+					entry.slot()(std::forward<CallArgs>(args)...);
+				}
+				catch (...)
+				{
+					++failureCount;
+				}
+			}
+			return failureCount;
 		}
 
 		SigConnectionPtr makeConnection(const std::wstring& tag)

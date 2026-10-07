@@ -114,9 +114,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a4a5db1f380a59b6a821aacef9c937de4" id="r_a4a5db1f380a59b6a821aacef9c937de4"><td class="memItemLeft" align="right" valign="top"><a id="a4a5db1f380a59b6a821aacef9c937de4" name="a4a5db1f380a59b6a821aacef9c937de4"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>~D2DGridControl</b> () override</td></tr>
 <tr class="memdesc:a4a5db1f380a59b6a821aacef9c937de4"><td class="mdescLeft">&#160;</td><td class="mdescRight">editor child와 연결을 해제한다. <br /></td></tr>
+<tr class="memitem:a1bb27f2535ed87f67f890f5ea7530257" id="r_a1bb27f2535ed87f67f890f5ea7530257"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bb27f2535ed87f67f890f5ea7530257">beginUpdate</a> () noexcept</td></tr>
+<tr class="memdesc:a1bb27f2535ed87f67f890f5ea7530257"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grid가 소유한 visual 갱신 요청을 batch 처리하기 시작한다.  <br /></td></tr>
+<tr class="memitem:a2a28b9f4e392452625e56282bae0b327" id="r_a2a28b9f4e392452625e56282bae0b327"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a28b9f4e392452625e56282bae0b327">endUpdate</a> ()</td></tr>
+<tr class="memdesc:a2a28b9f4e392452625e56282bae0b327"><td class="mdescLeft">&#160;</td><td class="mdescRight">가장 바깥쪽 batch를 끝내고 대기 중인 visual 갱신을 한 번 전달한다.  <br /></td></tr>
 <tr class="memitem:ac02ce64059edcd8e141bf9465ae95dd6" id="r_ac02ce64059edcd8e141bf9465ae95dd6"><td class="memItemLeft" align="right" valign="top"><a id="ac02ce64059edcd8e141bf9465ae95dd6" name="ac02ce64059edcd8e141bf9465ae95dd6"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clearColumns</b> ()</td></tr>
 <tr class="memdesc:ac02ce64059edcd8e141bf9465ae95dd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">column 목록을 비운다. <br /></td></tr>
+<tr class="memitem:ab9bda386cf5995afe7a636421c6bd92f" id="r_ab9bda386cf5995afe7a636421c6bd92f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9bda386cf5995afe7a636421c6bd92f">setFixedColumnCount</a> (size_t count)</td></tr>
+<tr class="memitem:aace6c3a4f3152b2b6f5939e9ae39b09e" id="r_aace6c3a4f3152b2b6f5939e9ae39b09e"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aace6c3a4f3152b2b6f5939e9ae39b09e">getFixedColumnCount</a> () const</td></tr>
 <tr class="memitem:aed494c10d521273b92a127f96d0043a3" id="r_aed494c10d521273b92a127f96d0043a3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed494c10d521273b92a127f96d0043a3">addColumn</a> (const <a class="el" href="structrg_1_1pipelineui_1_1_d2_d_grid_column.html">D2DGridColumn</a> &amp;column)</td></tr>
 <tr class="memdesc:aed494c10d521273b92a127f96d0043a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">column을 추가한다.  <br /></td></tr>
 <tr class="memitem:ab6a9b5212c4eb58170007d0f1dc725cb" id="r_ab6a9b5212c4eb58170007d0f1dc725cb"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6a9b5212c4eb58170007d0f1dc725cb">numberOfColumns</a> () const</td></tr>
@@ -157,6 +163,9 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearSelection</b> ()
 <tr class="memdesc:a3c5ea4a7e9e04273da510f6ab7f756cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">column이 viewport 안에 보이도록 scroll한다.  <br /></td></tr>
 <tr class="memitem:ab40db44c63aeacd2c3d41788bc6b012d" id="r_ab40db44c63aeacd2c3d41788bc6b012d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab40db44c63aeacd2c3d41788bc6b012d">setScrollOffset</a> (float x, float y)</td></tr>
 <tr class="memdesc:ab40db44c63aeacd2c3d41788bc6b012d"><td class="mdescLeft">&#160;</td><td class="mdescRight">scroll offset을 설정한다.  <br /></td></tr>
+<tr class="memitem:ab9f8cd39e0b2b6f990c59e8ab669c501" id="r_ab9f8cd39e0b2b6f990c59e8ab669c501"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9f8cd39e0b2b6f990c59e8ab669c501">setScrollbarThickness</a> (float thickness)</td></tr>
+<tr class="memdesc:ab9f8cd39e0b2b6f990c59e8ab669c501"><td class="mdescLeft">&#160;</td><td class="mdescRight">이 그리드의 가로·세로 스크롤바 폭을 논리 픽셀로 설정한다.  <br /></td></tr>
+<tr class="memitem:a8fef27961f2c985f8580da0d90d36e10" id="r_a8fef27961f2c985f8580da0d90d36e10"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8fef27961f2c985f8580da0d90d36e10">getScrollbarThickness</a> () const</td></tr>
 <tr class="memitem:a309bfbcfd4114812dcab9121db774091" id="r_a309bfbcfd4114812dcab9121db774091"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a309bfbcfd4114812dcab9121db774091">getScrollX</a> () const</td></tr>
 <tr class="memdesc:a309bfbcfd4114812dcab9121db774091"><td class="mdescLeft">&#160;</td><td class="mdescRight">가로 scroll offset을 반환한다.  <br /></td></tr>
 <tr class="memitem:aad8632fff4f99ccf450740df54c8beae" id="r_aad8632fff4f99ccf450740df54c8beae"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aad8632fff4f99ccf450740df54c8beae">getScrollY</a> () const</td></tr>
@@ -373,6 +382,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:ad1dff3c4963b04e6437dc3918c6e67e8" id="r_ad1dff3c4963b04e6437dc3918c6e67e8"><td class="memItemLeft" align="right" valign="top"><a id="ad1dff3c4963b04e6437dc3918c6e67e8" name="ad1dff3c4963b04e6437dc3918c6e67e8"></a>
 RgFastSignal&lt; void(size_t)&gt;&#160;</td><td class="memItemRight" valign="bottom"><b>SelectionChangedEvent</b></td></tr>
 <tr class="memdesc:ad1dff3c4963b04e6437dc3918c6e67e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">선택 row 변경 시 row index를 전달하는 signal이다. <br /></td></tr>
+<tr class="memitem:aa3283cd894e66e2b93fdee2a6a2ea9f0" id="r_aa3283cd894e66e2b93fdee2a6a2ea9f0"><td class="memItemLeft" align="right" valign="top"><a id="aa3283cd894e66e2b93fdee2a6a2ea9f0" name="aa3283cd894e66e2b93fdee2a6a2ea9f0"></a>
+RgFastSignal&lt; void(size_t)&gt;&#160;</td><td class="memItemRight" valign="bottom"><b>ColumnClickedEvent</b></td></tr>
+<tr class="memdesc:aa3283cd894e66e2b93fdee2a6a2ea9f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">크기 조절이 아닌 header click의 열 index. <br /></td></tr>
 <tr class="memitem:a64ed2d0e3ef664316b5a20d3aa6fd192" id="r_a64ed2d0e3ef664316b5a20d3aa6fd192"><td class="memItemLeft" align="right" valign="top"><a id="a64ed2d0e3ef664316b5a20d3aa6fd192" name="a64ed2d0e3ef664316b5a20d3aa6fd192"></a>
 RgFastSignal&lt; void(size_t, float)&gt;&#160;</td><td class="memItemRight" valign="bottom"><b>ColumnWidthChangedEvent</b></td></tr>
 <tr class="memdesc:a64ed2d0e3ef664316b5a20d3aa6fd192"><td class="mdescLeft">&#160;</td><td class="mdescRight">column width 변경 시 column index와 width를 전달하는 signal이다. <br /></td></tr>
@@ -515,6 +527,34 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="a1bb27f2535ed87f67f890f5ea7530257" name="a1bb27f2535ed87f67f890f5ea7530257"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bb27f2535ed87f67f890f5ea7530257">&#9670;&#160;</a></span>beginUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DGridControl::beginUpdate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Grid가 소유한 visual 갱신 요청을 batch 처리하기 시작한다. </p>
+<p>UI thread에서만 호출한다. 호출은 중첩할 수 있다. </p>
+
+</div>
+</div>
 <a id="a438b4c9b9b90de31349a1f13863875b1" name="a438b4c9b9b90de31349a1f13863875b1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a438b4c9b9b90de31349a1f13863875b1">&#9670;&#160;</a></span>cancelEdit()</h2>
 
@@ -653,6 +693,26 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a2a28b9f4e392452625e56282bae0b327" name="a2a28b9f4e392452625e56282bae0b327"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a28b9f4e392452625e56282bae0b327">&#9670;&#160;</a></span>endUpdate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DGridControl::endUpdate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>가장 바깥쪽 batch를 끝내고 대기 중인 visual 갱신을 한 번 전달한다. </p>
+<p>UI thread에서만 호출한다. 대응하는 <a class="el" href="#a1bb27f2535ed87f67f890f5ea7530257" title="Grid가 소유한 visual 갱신 요청을 batch 처리하기 시작한다.">beginUpdate()</a>가 없으면 아무 작업도 하지 않는다. visual listener가 예외를 던지면 batch 상태를 먼저 복구한 뒤 예외를 전파한다. </p>
 
 </div>
 </div>
@@ -872,6 +932,24 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="aace6c3a4f3152b2b6f5939e9ae39b09e" name="aace6c3a4f3152b2b6f5939e9ae39b09e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aace6c3a4f3152b2b6f5939e9ae39b09e">&#9670;&#160;</a></span>getFixedColumnCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t rg::pipelineui::D2DGridControl::getFixedColumnCount </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>요청한 고정 열 수. </dd></dl>
+
+</div>
+</div>
 <a id="a627ea152de9a7f2cb61002e00bc15a29" name="a627ea152de9a7f2cb61002e00bc15a29"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a627ea152de9a7f2cb61002e00bc15a29">&#9670;&#160;</a></span>getHeaderHeight()</h2>
 
@@ -955,6 +1033,24 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 <p>row 높이를 반환한다. </p>
 <dl class="section return"><dt>Returns</dt><dd>row height. </dd></dl>
+
+</div>
+</div>
+<a id="a8fef27961f2c985f8580da0d90d36e10" name="a8fef27961f2c985f8580da0d90d36e10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fef27961f2c985f8580da0d90d36e10">&#9670;&#160;</a></span>getScrollbarThickness()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float rg::pipelineui::D2DGridControl::getScrollbarThickness </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>이 그리드의 스크롤바 폭. 기본값은 10 논리 픽셀이다. </dd></dl>
 
 </div>
 </div>
@@ -1745,6 +1841,29 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="ab9bda386cf5995afe7a636421c6bd92f" name="ab9bda386cf5995afe7a636421c6bd92f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9bda386cf5995afe7a636421c6bd92f">&#9670;&#160;</a></span>setFixedColumnCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DGridControl::setFixedColumnCount </td>
+          <td>(</td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">count</td><td>왼쪽 고정 열 수. 기본값 0이며 기존 좌표를 유지한다. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ac315509318cc998648c3d3ad81a3efff" name="ac315509318cc998648c3d3ad81a3efff"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac315509318cc998648c3d3ad81a3efff">&#9670;&#160;</a></span>setMinColumnWidth()</h2>
 
@@ -1789,6 +1908,31 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">height</td><td>row height. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab9f8cd39e0b2b6f990c59e8ab669c501" name="ab9f8cd39e0b2b6f990c59e8ab669c501"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9f8cd39e0b2b6f990c59e8ab669c501">&#9670;&#160;</a></span>setScrollbarThickness()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DGridControl::setScrollbarThickness </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>thickness</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>이 그리드의 가로·세로 스크롤바 폭을 논리 픽셀로 설정한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">thickness</td><td>8~32 범위로 제한할 폭. </td></tr>
   </table>
   </dd>
 </dl>

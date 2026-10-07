@@ -121,38 +121,53 @@ initNavTree('_rg_vision_studio_runner_8h_source.html','','');
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>            JobSelectionFailed,</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>            InputLoadFailed,</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>            RunFailed,</div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>            ResultExportFailed</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        };</div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keyword">struct </span>RIGELVISIONSTUDIO_API StudioHeadlessRunOptions</div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        {</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> PackageFolder;</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>            <span class="keywordtype">size_t</span> JobIndex = 0;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>            std::vector&lt;String&gt; InputFiles;</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> ResultOutputFolder;</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>            StudioOptions Studio;</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        };</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        <span class="keyword">struct </span>RIGELVISIONSTUDIO_API StudioHeadlessRunResult</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        {</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>            StudioHeadlessRunStatus Status = StudioHeadlessRunStatus::Succeeded;</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            StudioRecipeDocumentDiagnostic Diagnostic;</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>            <a class="code hl_enumeration" href="namespacerg.html#ac14f7b909553351e41a819a3b9d84592">PipelineRunStatus</a> PipelineStatus = PipelineRunStatus::NotRun;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> Message;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> ResultSummaryPath;</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            <span class="keywordtype">int</span> ExitCode = 0;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>            ResultExportFailed,</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>            ReportExportFailed</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        };</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <span class="keyword">struct </span>RIGELVISIONSTUDIO_API StudioHeadlessRunOptions</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> PackageFolder;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>            <span class="keywordtype">size_t</span> JobIndex = 0;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>            PipelineToolNodeId InputNodeId = InvalidPipelineToolNodeId;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>            std::vector&lt;String&gt; InputFiles;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> ResultOutputFolder;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> ReportOutputFolder;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> ReportLayoutTemplateFile;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>            <a class="code hl_enumeration" href="group___pipeline.html#ga3c61e34141059ca33955065b853a12ae">ReportOutputFormat</a> ReportFormat = ReportOutputFormat::Html;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>            StudioOptions Studio;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        };</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>            <span class="keywordtype">bool</span> succeeded() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        };</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        RIGELVISIONSTUDIO_API StudioHeadlessRunResult RunStudioRecipeHeadless(</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            <span class="keyword">const</span> StudioHeadlessRunOptions&amp; options,</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            PipelineToolRegistryPtr registry);</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    }</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>}</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="keyword">struct </span>RIGELVISIONSTUDIO_API StudioHeadlessRunResult</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        {</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>            StudioHeadlessRunStatus Status = StudioHeadlessRunStatus::Succeeded;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            StudioRecipeDocumentDiagnostic Diagnostic;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>            <a class="code hl_enumeration" href="namespacerg.html#ac14f7b909553351e41a819a3b9d84592">PipelineRunStatus</a> PipelineStatus = PipelineRunStatus::NotRun;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> Message;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> ResultSummaryPath;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>            <a class="code hl_enumvalue" href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">String</a> ReportIndexPath;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            <span class="keywordtype">size_t</span> ReportItemCount = 0;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            <span class="keywordtype">size_t</span> ReportSucceededItemCount = 0;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>            <span class="keywordtype">size_t</span> ReportSkippedImageCount = 0;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>            <span class="keywordtype">int</span> ExitCode = 0;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>            <span class="keywordtype">bool</span> succeeded() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        };</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        RIGELVISIONSTUDIO_API StudioHeadlessRunResult RunStudioRecipeHeadless(</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>            <span class="keyword">const</span> StudioHeadlessRunOptions&amp; options,</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            PipelineToolRegistryPtr registry);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="group___pipeline.html#gad173a2dac83599caf629e107813f04c5">   75</a></span>        RIGELVISIONSTUDIO_API StudioHeadlessRunResult <a class="code hl_function" href="group___pipeline.html#gad173a2dac83599caf629e107813f04c5">RunStudioBatchReportHeadless</a>(</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>            <span class="keyword">const</span> StudioHeadlessRunOptions&amp; options,</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>            PipelineToolRegistryPtr registry);</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    }</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>}</div>
+<div class="ttc" id="agroup___pipeline_html_ga3c61e34141059ca33955065b853a12ae"><div class="ttname"><a href="group___pipeline.html#ga3c61e34141059ca33955065b853a12ae">rg::ReportOutputFormat</a></div><div class="ttdeci">ReportOutputFormat</div><div class="ttdoc">보고서를 어떤 파일 형식으로 출력할지 나타낸다.</div><div class="ttdef"><b>Definition</b> RgReportWriter.h:22</div></div>
+<div class="ttc" id="agroup___pipeline_html_gad173a2dac83599caf629e107813f04c5"><div class="ttname"><a href="group___pipeline.html#gad173a2dac83599caf629e107813f04c5">rg::rvs::RunStudioBatchReportHeadless</a></div><div class="ttdeci">RIGELVISIONSTUDIO_API StudioHeadlessRunResult RunStudioBatchReportHeadless(const StudioHeadlessRunOptions &amp;options, PipelineToolRegistryPtr registry)</div><div class="ttdoc">레시피 패키지를 열어 실행하고 실행 결과를 보고서로 남긴다.</div></div>
 <div class="ttc" id="agroup___viz_enum_html_ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98"><div class="ttname"><a href="group___viz_enum.html#ggae1f278438f80ba331ca2cf71c2c52b0aa27118326006d3829667a400ad23d5d98">rg::viz::GraphicPropertyValueType::String</a></div><div class="ttdeci">@ String</div><div class="ttdoc">String 옵션을 의미합니다.</div><div class="ttdef"><b>Definition</b> RgGraphicObject.h:67</div></div>
-<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:167</div></div>
-<div class="ttc" id="anamespacerg_html_ac14f7b909553351e41a819a3b9d84592"><div class="ttname"><a href="namespacerg.html#ac14f7b909553351e41a819a3b9d84592">rg::PipelineRunStatus</a></div><div class="ttdeci">PipelineRunStatus</div><div class="ttdoc">PipelineTool 또는 PipelineJob 실행 결과 상태를 나타낸다.</div><div class="ttdef"><b>Definition</b> RgPipelineRunResult.h:17</div></div>
+<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:196</div></div>
+<div class="ttc" id="anamespacerg_html_ac14f7b909553351e41a819a3b9d84592"><div class="ttname"><a href="namespacerg.html#ac14f7b909553351e41a819a3b9d84592">rg::PipelineRunStatus</a></div><div class="ttdeci">PipelineRunStatus</div><div class="ttdoc">PipelineTool 또는 PipelineJob 실행 결과 상태를 나타낸다.</div><div class="ttdef"><b>Definition</b> RgPipelineRunResult.h:18</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

@@ -3,6 +3,7 @@
 #include "RgCommand.h"
 #include "RgJobEditorPanel.h"
 #include "RgJobEditorWindow.h"
+#include "RgJobReportPanel.h"
 #include "RgJobLayoutPresets.h"
 #include "RgParameterGridSplitHost.h"
 #include "RgImageProcessingJobEditorPanel.h"

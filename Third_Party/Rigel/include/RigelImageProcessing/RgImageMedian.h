@@ -15,6 +15,12 @@ namespace rg
 	/// 		Such noise reduction is a typical pre-processing step to improve the results of later processing 
 	/// 		(for example, edge detection on an image). Median filtering is very widely used in digital image 
 	/// 		processing because, under certain conditions, it preserves edges while removing noise.
+	///
+	/// 		Every pixel is filtered, including the ones near the image border. Window positions
+	/// 		outside the image are mirrored back without repeating the edge pixel
+	/// 		(`... c b | a b c d | c b a ...`), so an outlier sitting on the border is removed
+	/// 		just like an interior one. An axis of size 1 has nothing to mirror onto and always
+	/// 		refers to itself. The kernel size must be odd on every axis.
 	/// @image html "ip_median_filter.png"
 	/// @image latex "ip_median_filter.png" width=0.8\textwidth
 	///

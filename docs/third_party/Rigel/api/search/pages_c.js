@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['tparam_20dim_20dimension_20of_20data_20type_0',['tparam Dim Dimension of data type',['../group___core_function.html#autotoc_md21',1,'']]],
-  ['type_1',['tparam Dim Dimension of data type',['../group___core_function.html#autotoc_md21',1,'']]]
+  ['library_205_200_0',['Rigel Imaging Library 5.0',['../index.html',1,'']]],
+  ['lifecycle와_20scene_1',['Lifecycle와 Scene',['../rigel_render_measurement_contract.html#rigel_render_measurement_lifecycle',1,'']]]
 ];

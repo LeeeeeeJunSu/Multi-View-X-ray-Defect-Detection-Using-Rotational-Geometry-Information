@@ -103,52 +103,117 @@ initNavTree('index.html','','');
   <div class="headertitle"><div class="title">Rigel Imaging Library 5.0 </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p>Rigel Imaging Library는 X-ray / CT Imaging SDK를 위한 C++ 기반 영상 처리 라이브러리입니다.</p>
-<p>RIL은 GPU와 Host 실행 경로를 선택적으로 사용할 수 있도록 설계되었으며, CT reconstruction, image processing, visualization, analysis, registration을 하나의 SDK 안에서 구성할 수 있도록 공통 자료구조와 알고리즘 API를 제공합니다.</p>
-<h2>빠른 이동</h2>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadLeft">목적</th><th class="markdownTableHeadLeft">이동 위치</th><th class="markdownTableHeadLeft">설명</th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">모듈별 API 탐색</td><td class="markdownTableBodyLeft"><a href="topics.html">API Modules</a></td><td class="markdownTableBodyLeft">Core, Image Processing, Rad, Viz 등 기능 영역별 API를 확인합니다.</td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">클래스 목록 확인</td><td class="markdownTableBodyLeft"><a href="annotated.html">Classes</a></td><td class="markdownTableBodyLeft">이름을 알고 있는 타입을 전체 클래스 목록에서 찾습니다.</td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">특정 심볼 검색</td><td class="markdownTableBodyLeft">좌측 검색창</td><td class="markdownTableBodyLeft">함수, 클래스, enum 이름을 직접 입력해 이동합니다.</td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">사용자 매뉴얼</td><td class="markdownTableBodyLeft"><a href="../Rigel-Imaging-Library.pdf">PDF Manual</a></td><td class="markdownTableBodyLeft">설치, 사용 흐름, 예제 중심 설명은 사용자 매뉴얼을 참고합니다.</td></tr>
-</table>
-<h2>모듈 개요</h2>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadLeft">모듈</th><th class="markdownTableHeadLeft">주요 역할</th><th class="markdownTableHeadLeft">먼저 볼 항목</th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="group___core.html">Core</a></td><td class="markdownTableBodyLeft">초기화, 이미지, 행렬, DICOM, 파라미터, 예외, 공통 타입을 제공합니다.</td><td class="markdownTableBodyLeft"><a class="el" href="group___core_class.html">Core Classes</a></td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft"><a class="el" href="group___i_p.html">Image Processing</a></td><td class="markdownTableBodyLeft">X-ray 전처리, 보정, 향상, 변환, 통계, NADE 등 영상 처리 API를 제공합니다.</td><td class="markdownTableBodyLeft"><a class="el" href="group___i_p_function.html">Image Processing Functions</a></td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="group___viz.html">Viz</a></td><td class="markdownTableBodyLeft">2D image display, graphic object, layer, coordinate space, interaction을 구성합니다.</td><td class="markdownTableBodyLeft"><a class="el" href="group___viz_class.html">Viz Classes</a></td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft"><a class="el" href="group___rad.html">Rad</a></td><td class="markdownTableBodyLeft">CT geometry, projection, reconstruction, artifact correction, calibration API를 제공합니다.</td><td class="markdownTableBodyLeft"><a class="el" href="group___rad_class.html">Rad Classes</a></td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft"><a class="el" href="group___anal.html">Analysis</a></td><td class="markdownTableBodyLeft">Blob, contour, template matching, image quality, segmentation 분석 기능을 제공합니다.</td><td class="markdownTableBodyLeft"><a class="el" href="group___anal_class.html">Analysis Classes</a></td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft"><a class="el" href="group___reg.html">Registration</a></td><td class="markdownTableBodyLeft">영상 및 point set 기반 registration workflow를 구성합니다.</td><td class="markdownTableBodyLeft"><a class="el" href="group___reg_class.html">Registration Classes</a></td></tr>
-</table>
-<h2>대표 API 진입점</h2>
-<p>처음 API를 탐색한다면 다음 타입을 출발점으로 삼는 것이 좋습니다.</p>
-<ul>
-<li><a class="el" href="classrg_1_1_image.html">rg::Image&lt;T, Dim&gt;</a>: 1D signal, 2D image, 3D volume을 표현하는 기본 이미지 컨테이너입니다.</li>
-<li><a class="el" href="classrg_1_1_parameter.html">rg::Parameter&lt;T&gt;</a>: 알고리즘 설정값과 UI property를 연결하는 공통 파라미터 타입입니다.</li>
-<li><a class="el" href="classrg_1_1rad_1_1_projection_geometry.html">rg::rad::ProjectionGeometry&lt;Dim&gt;</a>: projection/reconstruction geometry의 공통 기반입니다.</li>
-<li><a class="el" href="classrg_1_1rad_1_1_three_d_geometry.html">rg::rad::ThreeDGeometry</a>: conebeam CT와 3D reconstruction geometry를 구성합니다.</li>
-<li><a class="el" href="classrg_1_1viz_1_1_image_display.html">rg::viz::ImageDisplay</a>: 이미지 표시, layer, interaction의 중심 display 객체입니다.</li>
-</ul>
-<h2>문서 범위</h2>
-<p>이 API 문서는 공개 배포 API를 기준으로 구성되어 있습니다. 내부 구현 세부사항, 테스트 전용 helper, 아직 배포 대상이 아닌 실험 기능은 첫 화면의 탐색 대상에서 제외합니다. 자세한 사용 흐름과 예제 중심 설명은 사용자 매뉴얼을 참고하고, 정확한 함수 signature와 타입 관계는 이 API Reference에서 확인합니다.</p>
-<h2>지원 정보</h2>
-<p>RADVIZ 홈페이지: <a href="http://www.radviz.co.kr">http://www.radviz.co.kr</a><br  />
- 문의: <a href="#" onclick="location.href='mai'+'lto:'+'ele'+'ct'+'r@r'+'ad'+'viz'+'.c'+'o.k'+'r'; return false;">electr@radviz.co.kr</a> </p>
+<div class="textblock"><p> 
+
+<div class="rigel-home">
+  <div class="rigel-home__hero">
+    <div class="rigel-home__eyebrow">RIGEL IMAGING LIBRARY</div>
+    <h1>X-ray / CT 애플리케이션을 위한 C++ Imaging SDK</h1>
+    <p>공통 영상 자료구조에서 전처리, CT reconstruction, visualization, analysis까지 하나의 공개 API로 구성합니다.</p>
+    <div class="rigel-home__actions">
+      <a class="rigel-home__button rigel-home__button--primary" href="topics.html">API Modules</a>
+      <a class="rigel-home__button" href="annotated.html">All Classes</a>
+      <a class="rigel-home__button" href="../Rigel-Imaging-Library.pdf">사용자 매뉴얼</a>
+    </div>
+  </div>
+
+  <div class="rigel-home__section">
+    <div class="rigel-home__section-heading">
+      <h2>기능별 API 찾기</h2>
+      <p>하려는 작업에 가까운 모듈에서 공개 타입과 함수를 탐색하세요.</p>
+    </div>
+    <div class="rigel-home__modules">
+      <div class="rigel-home__card">
+        <h3><a href="group___core.html">Core</a></h3>
+        <p>초기화, 이미지, 행렬, DICOM, 파라미터, 예외와 공통 타입</p>
+      </div>
+      <div class="rigel-home__card">
+        <h3><a href="group___i_p.html">Image Processing</a></h3>
+        <p>X-ray 전처리, 보정, 향상, 변환, 통계와 영상 처리 함수</p>
+      </div>
+      <div class="rigel-home__card">
+        <h3><a href="group___rad.html">Rad</a></h3>
+        <p>CT geometry, projection, reconstruction, 보정과 calibration</p>
+      </div>
+      <div class="rigel-home__card">
+        <h3><a href="group___viz.html">Viz</a></h3>
+        <p>2D image display, graphic object, layer와 interaction</p>
+      </div>
+      <div class="rigel-home__card">
+        <h3><a href="group___anal.html">Analysis</a></h3>
+        <p>Blob, contour, template matching, 화질 평가와 segmentation</p>
+      </div>
+      <div class="rigel-home__card">
+        <h3><a href="group___reg.html">Registration</a></h3>
+        <p>영상 및 point set 기반 registration workflow</p>
+      </div>
+      <div class="rigel-home__card">
+        <h3><a href="group___pipeline.html">Pipeline</a></h3>
+        <p>Job, tool, data object, execution과 Pipeline UI API</p>
+      </div>
+      <div class="rigel-home__card">
+        <h3><a href="group___learning.html">Learning</a></h3>
+        <p>학습 기반 영상 처리에 사용하는 공개 타입과 함수</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="rigel-home__section rigel-home__section--soft">
+    <div class="rigel-home__section-heading">
+      <h2>처음 사용하는 개발자</h2>
+      <p>아래 순서로 보면 필요한 API까지 빠르게 도달할 수 있습니다.</p>
+    </div>
+    <div class="rigel-home__steps">
+      <div class="rigel-home__step" data-step="types">
+        <span class="rigel-home__step-number">1</span>
+        <div>
+          <h3>기본 타입 이해</h3>
+          <p><a class="el" href="classrg_1_1_image.html">rg::Image&lt;T, Dim&gt;</a>와 <a class="el" href="classrg_1_1_parameter.html">rg::Parameter&lt;T&gt;</a>에서 데이터와 설정의 공통 표현을 확인합니다.</p>
+        </div>
+      </div>
+      <div class="rigel-home__step" data-step="modules">
+        <span class="rigel-home__step-number">2</span>
+        <div>
+          <h3>기능 모듈 선택</h3>
+          <p><a href="topics.html">API Modules</a>에서 목적에 맞는 기능 영역과 관련 타입을 좁힙니다.</p>
+        </div>
+      </div>
+      <div class="rigel-home__step" data-step="reference">
+        <span class="rigel-home__step-number">3</span>
+        <div>
+          <h3>정확한 API 확인</h3>
+          <p><a href="annotated.html">All Classes</a>와 좌측 검색에서 함수 signature, 타입 관계와 계약을 확인합니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rigel-home__section rigel-home__split">
+    <div>
+      <h2>대표 API 진입점</h2>
+      <ul class="rigel-home__api-list">
+        <li><a class="el" href="classrg_1_1_image.html">rg::Image&lt;T, Dim&gt;</a> — signal, image, volume을 표현하는 기본 컨테이너</li>
+        <li><a class="el" href="classrg_1_1_parameter.html">rg::Parameter&lt;T&gt;</a> — 알고리즘 설정값을 연결하는 공통 파라미터</li>
+        <li><a class="el" href="classrg_1_1rad_1_1_projection_geometry.html">rg::rad::ProjectionGeometry&lt;Dim&gt;</a> — projection과 reconstruction geometry의 공통 기반</li>
+        <li><a class="el" href="classrg_1_1rad_1_1_three_d_geometry.html">rg::rad::ThreeDGeometry</a> — conebeam CT와 3D reconstruction geometry</li>
+        <li><a class="el" href="classrg_1_1viz_1_1_image_display.html">rg::viz::ImageDisplay</a> — image, layer와 interaction의 중심 display 객체</li>
+      </ul>
+    </div>
+    <div class="rigel-home__document-roles">
+      <h2>문서를 나누어 보는 방법</h2>
+      <p><strong>설치와 사용 흐름은 사용자 매뉴얼</strong>에서 확인합니다.</p>
+      <p><strong>정확한 타입과 함수 계약은 API Reference</strong>에서 확인합니다.</p>
+      <p>이 문서는 공개 배포 API를 기준으로 하며 내부 구현과 테스트 전용 helper는 탐색 대상에서 제외합니다.</p>
+    </div>
+  </div>
+
+  <div class="rigel-home__support">
+    <span>RADVIZ</span>
+    <a href="http://www.radviz.co.kr">www.radviz.co.kr</a>
+    <a href="mailto:electr@radviz.co.kr">electr@radviz.co.kr</a>
+  </div>
+</div>
+ </p>
 </div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->

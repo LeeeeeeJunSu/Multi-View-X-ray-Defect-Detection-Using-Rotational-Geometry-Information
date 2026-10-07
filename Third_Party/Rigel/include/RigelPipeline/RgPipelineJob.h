@@ -12,6 +12,10 @@ namespace rg
 {
 	rgPointerDeclaration(PipelineToolRegistry);
 	rgPointerDeclaration(PipelineToolGroup);
+	// 배포 public header 는 자기가 쓰는 타입의 전방선언을 스스로 갖는다. 지금은
+	// RgPipelineGraph.h → RgPipelineTool.h 를 타고 들어오지만 그 경로가 바뀌면 조용히 깨진다.
+	// 중복 선언은 무해하다.
+	rgPointerDeclaration(ComputationDevices);
 
 	/**
 	 * @brief PipelineJob 실행 진행률을 외부 객체에 통지하는 observer 인터페이스.
@@ -56,6 +60,7 @@ namespace rg
 		size_t GraphIndex = static_cast<size_t>(-1); ///< Job graph 내 Tool 인덱스.
 		size_t ToolIndex = static_cast<size_t>(-1); ///< 실행 plan 내 0-based 위치.
 		size_t ToolCount = 0; ///< 실행 plan에 포함된 Tool 총개수.
+		size_t CompletedToolCount = 0; ///< 성공적으로 완료된 실행 plan Tool 개수.
 		float OverallProgress = 0.0f; ///< Job 전체 진행률(0~1).
 		float ToolProgress = 0.0f; ///< 현재 Tool 내부 진행률(0~1).
 		String Message; ///< 진행 상태 메시지.
@@ -65,6 +70,7 @@ namespace rg
 		PipelineProgressPreviewRuntimeControlPtr PreviewRuntimeControl; ///< 실행 중 preview 옵션 capability.
 		String ToolName; ///< UI display name for the current progress item.
 		String ToolPath; ///< UI display path including ToolGroup child context.
+		std::vector<PipelineProgressLevel> ProgressLevels; ///< 현재 Tool이 제공한 구조화된 하위 진행 단계.
 	};
 
 	/**
@@ -167,6 +173,15 @@ namespace rg
 		 * @brief PipelineJob을 소멸한다.
 		 */
 		~PipelineJob() override;
+
+		/**
+		 * @brief 구성 변경 revision을 반환한다. 실행 데이터와 결과 갱신은 제외한다.
+		 * @details 저장되지 않는 값이며, 파라미터 직접 편집과 별도 메타데이터의 값 비교를 대체하지 않는다.
+		 */
+		ModifiedTimeType getConfigurationRevision() const;
+
+		/** @brief 기존 수정 시각과 구성 변경 revision을 함께 갱신한다. */
+		void modified() override;
 
 		/**
 		 * @brief Job의 Tool, 연결, 설정을 복사한 새 Job을 생성한다.
@@ -365,6 +380,15 @@ namespace rg
 		String makeUniqueToolName(const String& baseName) const;
 		PipelineToolNameValidationResult validateToolName(const String& name,
 			PipelineToolNodeId selfNodeId = InvalidPipelineToolNodeId) const;
+		/**
+		 * @brief 직접 소유 Tool의 사용자 이름을 검증하여 변경한다.
+		 * @param nodeId 이 Job에서 변경할 stable node ID.
+		 * @param newName ASCII 공백을 정리할 새 이름. UTF-16 128단위 제한과 형제 이름의
+		 * ASCII 대소문자 무시 중복 검사를 적용하며 자동 suffix는 붙이지 않는다.
+		 * @return 정규화된 이름과 검증 결과. 실패하면 기존 이름을 보존한다.
+		 * @details 실제 변경에만 Object 수정 시각을 갱신한다. 이름은 metadata이므로
+		 * configuration revision, NodeId, parameter scope, 연결과 실행 cache는 유지한다.
+		 */
 		PipelineToolNameValidationResult renameTool(PipelineToolNodeId nodeId, const String& newName);
 
 		/**
@@ -497,6 +521,26 @@ namespace rg
 		bool isInPlaceExecutionEnabled() const;
 
 		/**
+		 * @brief 이 Job 이 실행할 Tool 들에 지시할 계산 디바이스 집합을 설정한다.
+		 * @details 앱이 소유하는 실행 환경 값이다. Job 은 실행 직전에 각 Tool 에 주입하고 실행이
+		 * 끝나면(예외 경로 포함) 원래 값을 되돌리며, ToolGroup 이 자식에 이어서 전파한다.
+		 * 지정하지 않으면 Tool 이 시스템의 모든 디바이스로 폴백한다.
+		 *
+		 * 세 함수가 이 값을 다르게 다루는 근거는 각자가 답하는 질문이 다르기 때문이다.
+		 * - copy() = "같은 Job 인가" → **옮긴다.**
+		 * - equals() = "같은 내용인가" → **보지 않는다.** GPU 가 다른 장비의 같은 Job 은 같은 Job 이다.
+		 * - saveState() = "저장할 문서인가" → **넣지 않는다.** device id 는 장비마다 다르다.
+		 * @param devices 사용할 디바이스 집합. nullptr 은 "지정 없음"이다.
+		 */
+		void setComputationDevices(ComputationDevicesPtr devices);
+
+		/**
+		 * @brief 이 Job 에 설정된 계산 디바이스 집합을 반환한다.
+		 * @return 설정된 디바이스 집합. 지정이 없으면 nullptr 이다.
+		 */
+		ComputationDevicesPtr getComputationDevices() const;
+
+		/**
 		 * @brief Job 전체를 worker thread에서 비동기 실행한다.
 		 * @return 실행 시작에 성공하면 true이다.
 		 */
@@ -592,10 +636,12 @@ namespace rg
 		bool applyImageIntensityParameterDomain(PipelineToolPtr tool) const;
 		void transferConnectedInputData(PipelineToolPtr tool) const;
 		PipelineRunResultPtr makeToolStatusResult(PipelineRunStatus status, const String& message = String()) const;
+		void attachJobRootReportSection(const PipelineRunResultPtr& result, const String& startedAt,
+			double elapsedMilliseconds) const;
 		bool isSuccessfulToolStatus(PipelineRunStatus status) const;
 		bool copyFromIfNotRunning(const PipelineJob* rhs);
 		void notifyProgress(PipelineToolPtr runningTool, size_t runningToolIndex, float toolProgress,
-			const String& message, bool samplePreview = false);
+			const String& message, bool samplePreview = false, bool toolCompleted = false);
 		bool saveToolSchema(PipelineToolPtr tool, PipelineToolSchemaState& state) const;
 		bool loadToolSchema(const PipelineToolSchemaState& state, PipelineToolRegistryPtr registry,
 			PipelineToolPtr& tool, PipelineParameterOperationResult* result = nullptr) const;

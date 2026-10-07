@@ -145,8 +145,6 @@ Classes</h2></td></tr>
 <tr class="memitem:BatchFDKConebeamReconstruction" id="r_BatchFDKConebeamReconstruction"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_batch_f_d_k_conebeam_reconstruction.html">BatchFDKConebeamReconstruction</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="classrg_1_1rad_1_1_batch_f_d_k_conebeam_reconstruction.html" title="A BatchFDKConebeamReconstruction api.">BatchFDKConebeamReconstruction</a> api.  <a href="classrg_1_1rad_1_1_batch_f_d_k_conebeam_reconstruction.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BeamStopBasedScatterEstimator" id="r_BeamStopBasedScatterEstimator"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_beam_stop_based_scatter_estimator.html">BeamStopBasedScatterEstimator</a></td></tr>
-<tr class="memitem:BPFParameter" id="r_BPFParameter"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrg_1_1rad_1_1_b_p_f_parameter.html">BPFParameter</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">InternalBPF의 원형 cone-beam DBP 설정입니다.  <a href="structrg_1_1rad_1_1_b_p_f_parameter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:BuildFieldOfViewMaskFilter" id="r_BuildFieldOfViewMaskFilter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_build_field_of_view_mask_filter.html">BuildFieldOfViewMaskFilter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="classrg_1_1rad_1_1_build_field_of_view_mask_filter.html" title="A BuildFieldOfViewMaskFilter api. CT reconstruction constitutes one CT Volume for hundreds of project...">BuildFieldOfViewMaskFilter</a> api. CT reconstruction constitutes one CT Volume for hundreds of projection images. Each projection image contributes a value to the Volume through a process called <a class="el" href="classrg_1_1rad_1_1_backprojection.html" title="A Backprojection api. Backprojection, the latter part of FBP (Filtered Backprojection),...">Backprojection</a>. In this process, some pixels of the CT Volume are not processed for all projected images, but only some of them are processed. Since it is difficult to reflect the exact CT Number, these values may cause problems when performing quantitative data analysis. The mask image is filled with the "insideVal" value inside the FOV and the "outsideVal" value inside the FOV.  <a href="classrg_1_1rad_1_1_build_field_of_view_mask_filter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:CalibrationPhantomBallDetector" id="r_CalibrationPhantomBallDetector"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_calibration_phantom_ball_detector.html">CalibrationPhantomBallDetector</a></td></tr>
@@ -269,12 +267,6 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="classrg_1_1rad_1_1_attenuation_volume_sink.html" title="A AttenuationVolumeSink. This class implements functionality for storing reconstructed 3D volume data...">AttenuationVolumeSink</a>. This class implements functionality for storing reconstructed 3D volume data. This object is used to store 3D volume objects represented by CT number. The VolumeSink object allows setting a <a class="el" href="classrg_1_1rad_1_1_volume_list.html" title="VolumeList provides the capability to store multiple 3D images (Volumes). Rigel&#39;s reconstruction obje...">VolumeList</a> instead of a single volume, enabling simultaneous reconstruction of multiple ROIs.  <a href="classrg_1_1rad_1_1_h_u_volume_sink.html#details">More...</a><br /></td></tr>
 <tr class="memitem:IFDKProgressCallback" id="r_IFDKProgressCallback"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_i_f_d_k_progress_callback.html">IFDKProgressCallback</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Interface for monitoring progress during the CT <a class="el" href="classrg_1_1rad_1_1_f_d_k.html" title="Feldkamp-Davis-Kress(FDK) 알고리즘을 구현한 재구성 클래스입니다.">FDK</a> reconstruction process.  <a href="classrg_1_1rad_1_1_i_f_d_k_progress_callback.html#details">More...</a><br /></td></tr>
-<tr class="memitem:InternalBPF" id="r_InternalBPF"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_internal_b_p_f.html">InternalBPF</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">projection source와 volume sink를 연결하는 float 전용 원형 cone-beam BPF입니다.  <a href="classrg_1_1rad_1_1_internal_b_p_f.html#details">More...</a><br /></td></tr>
-<tr class="memitem:InternalFDK" id="r_InternalFDK"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_internal_f_d_k.html">InternalFDK</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="classrg_1_1rad_1_1_f_d_k.html" title="Feldkamp-Davis-Kress(FDK) 알고리즘을 구현한 재구성 클래스입니다.">FDK</a> (Feldkamp-Davis-Kress) algorithm is an algorithm used to reconstruct a CT (Computed Tomography) 3D volume using X-ray images The <a class="el" href="classrg_1_1rad_1_1_f_d_k.html" title="Feldkamp-Davis-Kress(FDK) 알고리즘을 구현한 재구성 클래스입니다.">FDK</a> algorithm is widely used in medical diagnostics and finds applications in various fields where 3D image reconstruction is required. This class implements a highly efficient high-speed <a class="el" href="classrg_1_1rad_1_1_f_d_k.html" title="Feldkamp-Davis-Kress(FDK) 알고리즘을 구현한 재구성 클래스입니다.">FDK</a> (Feldkamp-Davis-Kress) reconstruction algorithm. Moreover, using the <a class="el" href="classrg_1_1rad_1_1_f_d_k.html" title="Feldkamp-Davis-Kress(FDK) 알고리즘을 구현한 재구성 클래스입니다.">FDK</a> object allows for ultra-fast processing of large-scale CT data by leveraging single or multiple GPUs. The <a class="el" href="classrg_1_1rad_1_1_f_d_k.html" title="Feldkamp-Davis-Kress(FDK) 알고리즘을 구현한 재구성 클래스입니다.">FDK</a> object supports various types of scan geometries, as shown in the following diagram.  <a href="classrg_1_1rad_1_1_internal_f_d_k.html#details">More...</a><br /></td></tr>
-<tr class="memitem:InternalHelicalFBP" id="r_InternalHelicalFBP"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_internal_helical_f_b_p.html">InternalHelicalFBP</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Helical CT 대용량 볼륨 스트리밍 <a class="el" href="classrg_1_1rad_1_1_f_b_p.html" title="Fanbeam Filtered Backprojection 알고리즘을 구현한 재구성 클래스입니다.">FBP</a> 재구성. 투영 스택과 출력 볼륨이 GPU 에 담기지 않는 규모를 z-슬랩 행진으로 분할 처리한다 (slab-outer 스트리밍, 설계 문서 부록 A-5 및 HelicalCT_NextPlan_LargeVolumeStreaming.md).  <a href="classrg_1_1rad_1_1_internal_helical_f_b_p.html#details">More...</a><br /></td></tr>
 <tr class="memitem:IProjectionSource" id="r_IProjectionSource"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_i_projection_source.html">IProjectionSource</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A <a class="el" href="classrg_1_1rad_1_1_i_projection_source.html" title="A IProjectionSource. This base class implement basic functionalities to provide projection inputs to ...">IProjectionSource</a>. This base class implement basic functionalities to provide projection inputs to reconstruction objects such as <a class="el" href="classrg_1_1rad_1_1_f_d_k.html" title="Feldkamp-Davis-Kress(FDK) 알고리즘을 구현한 재구성 클래스입니다.">FDK</a> or <a class="el" href="classrg_1_1rad_1_1_s_i_r.html" title="Statistical Iterative Reconstruction(SIR)을 수행하는 클래스입니다.">SIR</a>. You can instantiate a subclass that matches the format of the input projection data and use it.  <a href="classrg_1_1rad_1_1_i_projection_source.html#details">More...</a><br /></td></tr>
 <tr class="memitem:IterativeReconstruction" id="r_IterativeReconstruction"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_iterative_reconstruction.html">IterativeReconstruction</a></td></tr>
@@ -322,6 +314,8 @@ Classes</h2></td></tr>
 <tr class="memitem:Recon" id="r_Recon"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_recon.html">Recon</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CT 재구성을 위한 모든 객체들의 최상위 클래스로, 공통적인 기능을 제공합니다.  <a href="classrg_1_1rad_1_1_recon.html#details">More...</a><br /></td></tr>
 <tr class="memitem:RingArtifactCorrectionMapBuilder" id="r_RingArtifactCorrectionMapBuilder"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_ring_artifact_correction_map_builder.html">RingArtifactCorrectionMapBuilder</a></td></tr>
+<tr class="memitem:RingArtifactReductionFilter" id="r_RingArtifactReductionFilter"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_ring_artifact_reduction_filter.html">RingArtifactReductionFilter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">투영 스택 전체에 링 아티팩트 저감을 적용하는 필터다.  <a href="classrg_1_1rad_1_1_ring_artifact_reduction_filter.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SART" id="r_SART"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1rad_1_1_s_a_r_t.html">SART</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classrg_1_1rad_1_1_s_a_r_t.html" title="SART — Ordered-Subset Simultaneous Algebraic Reconstruction Technique. 멀티GPU/멀티패스를 지원한다.">SART</a> — Ordered-Subset Simultaneous Algebraic Reconstruction Technique. 멀티GPU/멀티패스를 지원한다.  <a href="classrg_1_1rad_1_1_s_a_r_t.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SDUV" id="r_SDUV"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structrg_1_1rad_1_1_s_d_u_v.html">SDUV</a></td></tr>
@@ -496,8 +490,18 @@ Enumerations</h2></td></tr>
 <tr class="memdesc:af789aebeed9fc0aa5b3645b926cbf398"><td class="mdescLeft">&#160;</td><td class="mdescRight">탐색 모드. Local = 현재 geometry 값 주변 소폭(운영 drift 보정, 기본). FullGrid = 넓은 전수 탐색(초기·대폭 오정렬, 옵션). <br /></td></tr>
 <tr class="memitem:abd986ef3d16a4e933d896d825a05c7e1" id="r_abd986ef3d16a4e933d896d825a05c7e1"><td class="memItemLeft" align="right" valign="top"><a id="abd986ef3d16a4e933d896d825a05c7e1" name="abd986ef3d16a4e933d896d825a05c7e1"></a>enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd986ef3d16a4e933d896d825a05c7e1">AutoAlignmentSeedSource</a> </td></tr>
 <tr class="memdesc:abd986ef3d16a4e933d896d825a05c7e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">채택된 CoR 시드의 출처. None = 시드 없음(focus 단독 경로). <br /></td></tr>
+<tr class="memitem:ac95baaee1c620f9891e9a5713741c387" id="r_ac95baaee1c620f9891e9a5713741c387"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac95baaee1c620f9891e9a5713741c387">AutoAlignmentInvalidReason</a> { <a class="el" href="#ac95baaee1c620f9891e9a5713741c387a6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="#ac95baaee1c620f9891e9a5713741c387aedf41d35083d1b8bc96997d3f647dd5e">NoRoi</a>
+, <a class="el" href="#ac95baaee1c620f9891e9a5713741c387a2bdc34def3da8d7a7c7faf813b0e46ba">NonFiniteFocus</a>
+ }</td></tr>
+<tr class="memdesc:ac95baaee1c620f9891e9a5713741c387"><td class="mdescLeft">&#160;</td><td class="mdescRight">결과를 쓸 수 없게 만든 사유. None = 정상.  <a href="#ac95baaee1c620f9891e9a5713741c387">More...</a><br /></td></tr>
 <tr class="memitem:aa92ba454fbe5075e86af9fcb2023ba29" id="r_aa92ba454fbe5075e86af9fcb2023ba29"><td class="memItemLeft" align="right" valign="top"><a id="aa92ba454fbe5075e86af9fcb2023ba29" name="aa92ba454fbe5075e86af9fcb2023ba29"></a>enum &#160;</td><td class="memItemRight" valign="bottom">: uint </td></tr>
 <tr class="memdesc:aa92ba454fbe5075e86af9fcb2023ba29"><td class="mdescLeft">&#160;</td><td class="mdescRight">[#537 실험 표면] 특징점 patch 반경의 <b>검증된 값</b>(단위: 정합 입력 영상 픽셀). 0 = 미설정(매처 기본 8 그대로). 이 셋 밖의 값은 실측에서 확인된 적이 없다 — 특히 24 는 볼 피치를 넘겨 이웃 볼이 한 패치에 들어오면서 악화됐다. <br /></td></tr>
+<tr class="memitem:a2c4c9ae7ab5e8cca5fd455112f92529b" id="r_a2c4c9ae7ab5e8cca5fd455112f92529b"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c4c9ae7ab5e8cca5fd455112f92529b">LowFreqSeedQuality</a> { <a class="el" href="#a2c4c9ae7ab5e8cca5fd455112f92529bae16b5b7f26f54214445cbe38d72c2828">Fast</a>
+, <a class="el" href="#a2c4c9ae7ab5e8cca5fd455112f92529baeb6d8ae6f20283755b339c0dc273988b">Standard</a>
+, <a class="el" href="#a2c4c9ae7ab5e8cca5fd455112f92529baa15adae4bec50f3317d666972d3b9aeb">Precise</a>
+ }</td></tr>
+<tr class="memdesc:a2c4c9ae7ab5e8cca5fd455112f92529b"><td class="mdescLeft">&#160;</td><td class="mdescRight">저주파 시드 탐색의 품질 프리셋 — 시간/품질 트레이드(탐색 평가 예산). 12Layer High 실측(시더 시간 / 최종 X NRMSE, 공칭 0.951): Fast ≈ 2분 / 0.62 · Standard ≈ 4분 / 0.415 · Precise ≈ 8분 / 0.373 (Standard 0.291). 예산 외 탐색 파라미터(뷰 서브샘플 4 등)는 실측 최적으로 내부 고정한다 — 서브샘플 8 이상은 각도 언더샘플링 스트릭이 채점을 지배해 붕괴한다(#577 stride/budget 격자).  <a href="#a2c4c9ae7ab5e8cca5fd455112f92529b">More...</a><br /></td></tr>
 <tr class="memitem:ga0db8c6835c180b10ffdda58758e2fe28" id="r_ga0db8c6835c180b10ffdda58758e2fe28"><td class="memItemLeft" align="right" valign="top"><a id="ga0db8c6835c180b10ffdda58758e2fe28" name="ga0db8c6835c180b10ffdda58758e2fe28"></a>enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___rad_enum.html#ga0db8c6835c180b10ffdda58758e2fe28">JitterDiagnosticLevel</a> : int </td></tr>
 <tr class="memdesc:ga0db8c6835c180b10ffdda58758e2fe28"><td class="mdescLeft">&#160;</td><td class="mdescRight">AutoJitterCorrection 진단 수집 수준. Off = 수집 없음(제품 기본 — 오버헤드 0). Trace = step별 곡선/focus/뷰별 등록 통계. TraceWithMatches = Trace + per-feature 매치(용량 큼 — 720뷰×150점×수 step ≈ 수십 MB). <br /></td></tr>
 <tr class="memitem:ga517e5c1aea7a7445bc7db398fd35b9b2" id="r_ga517e5c1aea7a7445bc7db398fd35b9b2"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___rad_enum.html#ga517e5c1aea7a7445bc7db398fd35b9b2">BeamStopMethod</a> {  }</td></tr>
@@ -605,6 +609,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a6273ffbe56d5a2c5cc9980dbbc8abee1" id="r_a6273ffbe56d5a2c5cc9980dbbc8abee1"><td class="memItemLeft" align="right" valign="top"><a id="a6273ffbe56d5a2c5cc9980dbbc8abee1" name="a6273ffbe56d5a2c5cc9980dbbc8abee1"></a>
 uint&#160;</td><td class="memItemRight" valign="bottom"><b>clampJitterFeaturePatchRadius</b> (uint val, bool &amp;outClamped)</td></tr>
 <tr class="memdesc:a6273ffbe56d5a2c5cc9980dbbc8abee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">[#537 실험 표면] 패치 반경 입력 검증. 검증된 집합 {0(미설정), 8, 12, 16} 이 아니면 기본(0 = 매처 기본)으로 클램프하고 outClamped=true 를 돌려준다(호출부가 경고 로그). 헤더 inline 인 이유는 단위테스트가 공개 표면 없이 이 규칙만 고정할 수 있게 하려는 것. <br /></td></tr>
+<tr class="memitem:a3790c8cf4bd899da1f7be606a7b66f74" id="r_a3790c8cf4bd899da1f7be606a7b66f74"><td class="memItemLeft" align="right" valign="top"><a id="a3790c8cf4bd899da1f7be606a7b66f74" name="a3790c8cf4bd899da1f7be606a7b66f74"></a>
+int&#160;</td><td class="memItemRight" valign="bottom"><b>lowFreqSeedBudgetOf</b> (<a class="el" href="#a2c4c9ae7ab5e8cca5fd455112f92529b">LowFreqSeedQuality</a> q)</td></tr>
+<tr class="memdesc:a3790c8cf4bd899da1f7be606a7b66f74"><td class="mdescLeft">&#160;</td><td class="mdescRight">품질 프리셋 → 탐색 평가 예산. 헤더 inline 인 이유는 단위테스트가 매핑을 고정하기 위함. <br /></td></tr>
 <tr class="memitem:ga7cba7bd2e75e9ceb2bcdf1a725dce923" id="r_ga7cba7bd2e75e9ceb2bcdf1a725dce923"><td class="memItemLeft" align="right" valign="top">RIGELRADEX_API std::vector&lt; std::vector&lt; <a class="el" href="structrg_1_1_point.html">RgPoint2f</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___rad_function.html#ga7cba7bd2e75e9ceb2bcdf1a725dce923">generateBeamStopArrayPositions</a> (RgImage2fPtr ref_img, float threshold, int numGridX, int numGridY, <a class="el" href="group___rad_enum.html#ga517e5c1aea7a7445bc7db398fd35b9b2">BeamStopMethod</a> method=BeamStopMethod::BSA)</td></tr>
 <tr class="memdesc:ga7cba7bd2e75e9ceb2bcdf1a725dce923"><td class="mdescLeft">&#160;</td><td class="mdescRight">Air 이미지로부터 빔 스톱/홀 어레이 위치 생성  <br /></td></tr>
 <tr class="memitem:gad3d663685dd2a5dbf609f570a32e8f5c" id="r_gad3d663685dd2a5dbf609f570a32e8f5c"><td class="memItemLeft" align="right" valign="top">RIGELRADEX_API std::vector&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group___rad_function.html#gad3d663685dd2a5dbf609f570a32e8f5c">computeSignedViewAngularGaps</a> (<a class="el" href="classrg_1_1rad_1_1_three_d_geometry.html">ThreeDGeometry</a> *geometry)</td></tr>
@@ -681,6 +688,41 @@ template&lt;typename T&gt; </div>
 </div>
 </div>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
+<a id="ac95baaee1c620f9891e9a5713741c387" name="ac95baaee1c620f9891e9a5713741c387"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac95baaee1c620f9891e9a5713741c387">&#9670;&#160;</a></span>AutoAlignmentInvalidReason</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#ac95baaee1c620f9891e9a5713741c387">rg::rad::AutoAlignmentInvalidReason</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>결과를 쓸 수 없게 만든 사유. None = 정상. </p>
+<hr  />
+ <pre class="fragment">       호출부가 `isfinite` 한 줄로만 판정하면 "왜"를 알 수 없어 일반 메시지밖에 못 낸다.
+       사유를 함께 실어 사용자에게 다음 조치를 안내한다. 
+</pre> <table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac95baaee1c620f9891e9a5713741c387a6adf97f83acf6453d4a6a4b1070f3754" name="ac95baaee1c620f9891e9a5713741c387a6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"><p>정상 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac95baaee1c620f9891e9a5713741c387aedf41d35083d1b8bc96997d3f647dd5e" name="ac95baaee1c620f9891e9a5713741c387aedf41d35083d1b8bc96997d3f647dd5e"></a>NoRoi&#160;</td><td class="fielddoc"><p>판별 가능한 ROI 를 하나도 못 찾았다 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="ac95baaee1c620f9891e9a5713741c387a2bdc34def3da8d7a7c7faf813b0e46ba" name="ac95baaee1c620f9891e9a5713741c387a2bdc34def3da8d7a7c7faf813b0e46ba"></a>NonFiniteFocus&#160;</td><td class="fielddoc"><p>재구성 sharpness 가 비유한(inf/NaN) — 투영의 불량 화소가 대표 원인 </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 <a id="a7896b1c5281d97ddb33257d60047e06a" name="a7896b1c5281d97ddb33257d60047e06a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7896b1c5281d97ddb33257d60047e06a">&#9670;&#160;</a></span>BallBearingArrangementType</h2>
 
@@ -768,6 +810,38 @@ template&lt;typename T&gt; </div>
 <tr><td class="fieldname"><a id="a6f577e00831f9e4bf9de2f9d7bd4a3c3a84e5bb03570894d02d267cefa61e89a8" name="a6f577e00831f9e4bf9de2f9d7bd4a3c3a84e5bb03570894d02d267cefa61e89a8"></a>W2DHalf&#160;</td><td class="fielddoc"><p>0.5 · validity (full-scan w2d 상수형) </p>
 </td></tr>
 <tr><td class="fieldname"><a id="a6f577e00831f9e4bf9de2f9d7bd4a3c3a4cbd550f720558dd050f3aaad7e0e8eb" name="a6f577e00831f9e4bf9de2f9d7bd4a3c3a4cbd550f720558dd050f3aaad7e0e8eb"></a>W3D&#160;</td><td class="fielddoc"><p>w3d · validity (cone angle 의존 3D weighting) </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a id="a2c4c9ae7ab5e8cca5fd455112f92529b" name="a2c4c9ae7ab5e8cca5fd455112f92529b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c4c9ae7ab5e8cca5fd455112f92529b">&#9670;&#160;</a></span>LowFreqSeedQuality</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a2c4c9ae7ab5e8cca5fd455112f92529b">rg::rad::LowFreqSeedQuality</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>저주파 시드 탐색의 품질 프리셋 — 시간/품질 트레이드(탐색 평가 예산). 12Layer High 실측(시더 시간 / 최종 X NRMSE, 공칭 0.951): Fast ≈ 2분 / 0.62 · Standard ≈ 4분 / 0.415 · Precise ≈ 8분 / 0.373 (Standard 0.291). 예산 외 탐색 파라미터(뷰 서브샘플 4 등)는 실측 최적으로 내부 고정한다 — 서브샘플 8 이상은 각도 언더샘플링 스트릭이 채점을 지배해 붕괴한다(#577 stride/budget 격자). </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a2c4c9ae7ab5e8cca5fd455112f92529bae16b5b7f26f54214445cbe38d72c2828" name="a2c4c9ae7ab5e8cca5fd455112f92529bae16b5b7f26f54214445cbe38d72c2828"></a>Fast&#160;</td><td class="fielddoc"><p>예산 240 평가 </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2c4c9ae7ab5e8cca5fd455112f92529baeb6d8ae6f20283755b339c0dc273988b" name="a2c4c9ae7ab5e8cca5fd455112f92529baeb6d8ae6f20283755b339c0dc273988b"></a>Standard&#160;</td><td class="fielddoc"><p>예산 480 평가 (기본) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a2c4c9ae7ab5e8cca5fd455112f92529baa15adae4bec50f3317d666972d3b9aeb" name="a2c4c9ae7ab5e8cca5fd455112f92529baa15adae4bec50f3317d666972d3b9aeb"></a>Precise&#160;</td><td class="fielddoc"><p>예산 960 평가 </p>
 </td></tr>
 </table>
 

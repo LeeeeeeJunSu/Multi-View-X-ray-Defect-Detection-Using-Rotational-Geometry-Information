@@ -2,10 +2,12 @@
 
 #include "RgImageWatershedSegmentation.h"
 #include "RgImageRegionGrowing.h"
+#include "RgLagTool.h"
 #include "RgMtfTool.h"
 #include "RgNpsTool.h"
 #include "RgImageDSnrnTool.h"
 #include "RgImageQualityTools.h"
+#include "RgQaRecipeReport.h"
 #include "RgBpcTool.h"
 #include "RgFfcTool.h"
 #include "RgSRbTool.h"

@@ -113,6 +113,8 @@ initNavTree('classrg_1_1_image_b_m3_d.html','','classrg_1_1_image_b_m3_d-members
 Static Public Member Functions</h2></td></tr>
 <tr class="memitem:af6422b4fea8a9aeed53a16e53ebd93ba" id="r_af6422b4fea8a9aeed53a16e53ebd93ba"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6422b4fea8a9aeed53a16e53ebd93ba">execute</a> (<a class="el" href="classrg_1_1_image.html">Image</a>&lt; T, Dim &gt; *input, const <a class="el" href="structrg_1_1_b_m3_d_param.html">BM3DParam</a> &amp;param, <a class="el" href="classrg_1_1_image.html">Image</a>&lt; T, Dim &gt; *output, Stream *s=nullptr)</td></tr>
 <tr class="memdesc:af6422b4fea8a9aeed53a16e53ebd93ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">BM3D 잡음 제거를 실행한다.  <br /></td></tr>
+<tr class="memitem:ae2dcf04b6576c7f4c59c92c6385fdacf" id="r_ae2dcf04b6576c7f4c59c92c6385fdacf"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structrg_1_1_b_m3_d_noise_profile.html">BM3DNoiseProfile</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2dcf04b6576c7f4c59c92c6385fdacf">estimateNoiseProfile</a> (<a class="el" href="classrg_1_1_image.html">Image</a>&lt; T, Dim &gt; *input, int blockSize=64, float flatFraction=0.10f)</td></tr>
+<tr class="memdesc:ae2dcf04b6576c7f4c59c92c6385fdacf"><td class="mdescLeft">&#160;</td><td class="mdescRight">영상의 평탄한 영역에서 상관 잡음 프로파일을 추정한다.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><div class="compoundTemplParams">template&lt;typename T, uint Dim&gt;<br />
@@ -130,6 +132,10 @@ class rg::ImageBM3D&lt; T, Dim &gt;</div><p>BM3D(Block-Matching and 3D filtering
 
        **단점:** 연산량이 크고(데이터 의존적 그룹화 + 겹침 누적), @c sigma 추정값에 민감하다.
 
+       잡음이 백색이 아니면(이웃 화소끼리 상관) 스칼라 @c sigma 로는 저주파 잡음을 지우지 못한다.
+       그 경우 rg::BM3DParam::useNoiseProfile 을 켜면 8x8 DCT 계수별 잡음 크기로 임계·Wiener 를
+       적용하고, 프로파일에 @c psd 가 있으면 블록 매칭을 잡음 백색화 사본에서 수행한다.
+
        2D grayscale 영상만 지원한다.
 </pre><dl class="tparams"><dt>Template Parameters</dt><dd>
   <table class="tparams">
@@ -139,6 +145,63 @@ class rg::ImageBM3D&lt; T, Dim &gt;</div><p>BM3D(Block-Matching and 3D filtering
   </dd>
 </dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ae2dcf04b6576c7f4c59c92c6385fdacf" name="ae2dcf04b6576c7f4c59c92c6385fdacf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2dcf04b6576c7f4c59c92c6385fdacf">&#9670;&#160;</a></span>estimateNoiseProfile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, uint Dim&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structrg_1_1_b_m3_d_noise_profile.html">BM3DNoiseProfile</a> <a class="el" href="classrg_1_1_image_b_m3_d.html">rg::ImageBM3D</a>&lt; T, Dim &gt;::estimateNoiseProfile </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classrg_1_1_image.html">Image</a>&lt; T, Dim &gt; *</td>          <td class="paramname"><span class="paramname"><em>input</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>blockSize</em></span><span class="paramdefsep"> = </span><span class="paramdefval">64</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>flatFraction</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0.10f</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>영상의 평탄한 영역에서 상관 잡음 프로파일을 추정한다. </p>
+<hr  />
+ <pre class="fragment">       @c blockSize 크기 블록을 @c blockSize/2 간격으로 겹쳐 훑되 가장자리 한 블록은 제외하고,
+       포화·바닥에 닿은 블록을 버린 뒤 각 블록에서 2차 다항식 추세를 뺀 잔차의 표준편차를 잰다.
+       그 중 **표준편차가 최소값의 2배를 넘는 블록은 구조(에지·줄무늬·질감)를 품은 것으로 보고
+       먼저 버린다.** 남은 블록에서 표준편차가 낮은 @c flatFraction 만큼(최소 8개)을 평탄 영역으로
+       보고, 그 잔차에서 8x8 DCT 계수별 표준편차와 파워 스펙트럼을 구한다.
+       2배 문턱을 통과한 블록이 8개에 못 미치면 추정을 포기한다(@c valid 가 거짓).
+
+       같은 입력에 대해 항상 같은 결과를 돌려준다. GPU 영상이면 host 사본에서 계산한다.
+       @c psd 는 @c blockSize 가 64 일 때만 채운다(64x64 규약).
+</pre><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">input</td><td>입력 영상. </td></tr>
+    <tr><td class="paramname">blockSize</td><td>평탄도 판정에 쓰는 블록 한 변의 길이. **16 이상이면서 8 의 배수**여야 한다(8x8 부블록 DCT 를 전제한다). 그 외에는 InvalidArgument 다. <code>psd</code> 는 <b>64 일 때만</b> 채운다(64x64 규약). </td></tr>
+    <tr><td class="paramname">flatFraction</td><td>평탄 블록으로 채택할 비율. **0 초과 1 이하**여야 하며 그 외에는 InvalidArgument 다.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>추정한 프로파일. 평탄 블록이 8개에 못 미치면 <code>valid</code> 가 거짓이다. </dd></dl>
+
+</div>
+</div>
 <a id="af6422b4fea8a9aeed53a16e53ebd93ba" name="af6422b4fea8a9aeed53a16e53ebd93ba"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af6422b4fea8a9aeed53a16e53ebd93ba">&#9670;&#160;</a></span>execute()</h2>
 

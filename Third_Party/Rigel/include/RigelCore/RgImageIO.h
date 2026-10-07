@@ -3,6 +3,7 @@
 
 #pragma once
 #include "RgImage.h"
+#include <vector>
 
 ///-------------------------------------------------------------------------------------------------
 /// @ingroup CoreFunction
@@ -116,6 +117,77 @@ inline void rgSaveImage(const rg::String& filename, RgImage2sPtr img) { rgSaveIm
 /// @param	img			The image.
 
 inline void rgSaveImage(const rg::String& filename, RgImage2fPtr img) { rgSaveImage(filename, img.get()); }
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	영상을 PNG 형식으로 메모리 버퍼에 인코딩한다.
+///
+/// @details	파일을 만들지 않고 인코딩 결과 바이트열만 돌려준다. 보고서처럼 영상을 문서 안에
+/// 			직접 담아야 하는 경로에서 사용한다. GPU 영상은 내부에서 host 로 내려 처리한다.
+/// @note	입력 영상을 변형하지 않는다.
+/// @exception	rg::RuntimeError	영상이 할당되지 않았거나 인코딩에 실패하면 발생한다.
+///
+/// @param        	img			인코딩할 영상.
+/// @param [out]	outBytes	인코딩된 PNG 바이트열. 호출 시 내용을 비우고 다시 채운다.
+
+RIGELCORE_API void rgEncodeImagePng(RgImage2b* img, std::vector<unsigned char>& outBytes);
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	RGB 영상을 PNG 형식으로 메모리 버퍼에 인코딩한다.
+///
+/// @note	입력 영상을 변형하지 않는다. BGR 변환은 별도 임시 버퍼에서 수행한다.
+/// @exception	rg::RuntimeError	영상이 할당되지 않았거나 인코딩에 실패하면 발생한다.
+///
+/// @param        	img			인코딩할 영상.
+/// @param [out]	outBytes	인코딩된 PNG 바이트열.
+
+RIGELCORE_API void rgEncodeImagePng(RgImage2rgb* img, std::vector<unsigned char>& outBytes);
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	RGBA 영상을 PNG 형식으로 메모리 버퍼에 인코딩한다.
+///
+/// @note	입력 영상을 변형하지 않는다. BGRA 변환은 별도 임시 버퍼에서 수행한다.
+/// @exception	rg::RuntimeError	영상이 할당되지 않았거나 인코딩에 실패하면 발생한다.
+///
+/// @param        	img			인코딩할 영상.
+/// @param [out]	outBytes	인코딩된 PNG 바이트열.
+
+RIGELCORE_API void rgEncodeImagePng(RgImage2rgba* img, std::vector<unsigned char>& outBytes);
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	영상을 PNG 형식으로 메모리 버퍼에 인코딩한다.
+///
+/// @note	입력 영상을 변형하지 않는다.
+///
+/// @param        	img			인코딩할 영상.
+/// @param [out]	outBytes	인코딩된 PNG 바이트열.
+
+inline void rgEncodeImagePng(RgImage2bPtr img, std::vector<unsigned char>& outBytes) { rgEncodeImagePng(img.get(), outBytes); }
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	RGB 영상을 PNG 형식으로 메모리 버퍼에 인코딩한다.
+///
+/// @note	입력 영상을 변형하지 않는다.
+///
+/// @param        	img			인코딩할 영상.
+/// @param [out]	outBytes	인코딩된 PNG 바이트열.
+
+inline void rgEncodeImagePng(RgImage2rgbPtr img, std::vector<unsigned char>& outBytes) { rgEncodeImagePng(img.get(), outBytes); }
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	RGBA 영상을 PNG 형식으로 메모리 버퍼에 인코딩한다.
+///
+/// @note	입력 영상을 변형하지 않는다.
+///
+/// @param        	img			인코딩할 영상.
+/// @param [out]	outBytes	인코딩된 PNG 바이트열.
+
+inline void rgEncodeImagePng(RgImage2rgbaPtr img, std::vector<unsigned char>& outBytes) { rgEncodeImagePng(img.get(), outBytes); }
 
 ///-------------------------------------------------------------------------------------------------
 /// @ingroup CoreFunction

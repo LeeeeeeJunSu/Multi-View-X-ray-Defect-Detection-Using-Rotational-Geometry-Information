@@ -3,6 +3,7 @@
 #include "RigelVisionStudio/RgVisionStudioApplication.h"
 #include "RigelCore/RgSignal.hpp"
 #include "RigelUI/RgD2DControl.h"
+#include "RigelUI/RgD2DStringResolver.h"
 
 #include <memory>
 
@@ -63,6 +64,9 @@ namespace rg
 			rgClassNameMacro(StudioRawImageInputView);
 
 			static StudioRawImageInputViewPtr New(StudioRawImageInputPMPtr pm);
+			static StudioRawImageInputViewPtr New(
+				StudioRawImageInputPMPtr pm,
+				pipelineui::D2DStringResolver strings);
 			~StudioRawImageInputView() override;
 
 			StudioRawImageInputPMPtr getPM() const;
@@ -72,6 +76,9 @@ namespace rg
 
 		protected:
 			explicit StudioRawImageInputView(StudioRawImageInputPMPtr pm);
+			explicit StudioRawImageInputView(
+				StudioRawImageInputPMPtr pm,
+				pipelineui::D2DStringResolver strings);
 
 		private:
 			struct State;

@@ -3,21 +3,33 @@
 #include "RigelUI/RgD2DControl.h"
 
 #include <dwrite.h>
+#include <functional>
 #include <memory>
 
 /**
  * @file RgD2DTextBox.h
- * @brief 단일 행 text edit control을 정의한다.
+ * @brief 단일 행 및 opt-in 다중 행 text edit control을 정의한다.
  */
 
 namespace rg
 {
-	namespace pipelineui
+		namespace pipelineui
 	{
 		rgPointerDeclaration(D2DTextBox);
+		class D2DTextInputTargetAdapter;
 
 		/**
-		 * @brief 단일 행 text 입력, caret, selection, placeholder를 제공하는 edit control이다.
+		 * @brief TextBox 축 ScrollBar의 표시 정책이다.
+		 */
+		enum class D2DTextBoxScrollBarVisibility
+		{
+			Hidden,
+			Auto,
+			Visible
+		};
+
+		/**
+		 * @brief text 입력, caret, selection, placeholder를 제공하는 edit control이다.
 		 *
 		 * D2DTextBox는 keyboard 입력과 mouse drag selection을 처리하고, edit 시작/변경/완료
 		 * signal을 발생시킨다. 숫자 입력 등 특수 edit control은 insertChar(), getTextRect()를
@@ -47,6 +59,34 @@ namespace rg
 			const String& getText() const;
 
 			/**
+			 * @brief 현재 편집 이력을 되돌릴 수 있는지 반환한다.
+			 * @return 적용 가능한 Undo transaction이 있으면 true.
+			 */
+			bool canUndo() const;
+
+			/**
+			 * @brief 되돌린 편집 이력을 다시 적용할 수 있는지 반환한다.
+			 * @return 적용 가능한 Redo transaction이 있으면 true.
+			 */
+			bool canRedo() const;
+
+			/**
+			 * @brief 마지막 text 편집 transaction을 되돌린다.
+			 * @return transaction을 실제 적용했으면 true.
+			 *
+			 * focus와 enabled 상태에는 의존하지 않으며 read-only 상태에서는 적용하지 않는다.
+			 */
+			bool undo();
+
+			/**
+			 * @brief 마지막으로 되돌린 text 편집 transaction을 다시 적용한다.
+			 * @return transaction을 실제 적용했으면 true.
+			 *
+			 * focus와 enabled 상태에는 의존하지 않으며 read-only 상태에서는 적용하지 않는다.
+			 */
+			bool redo();
+
+			/**
 			 * @brief placeholder text를 설정한다.
 			 * @param placeholder text가 비었을 때 표시할 문자열.
 			 */
@@ -69,6 +109,53 @@ namespace rg
 			 * @return read-only이면 true.
 			 */
 			bool isReadOnly() const;
+
+			/**
+			 * @brief 다중 행 편집 모드를 설정한다.
+			 * @param multiline true이면 Enter, 세로 탐색, 내부 스크롤을 사용하는 다중 행 모드다.
+			 *
+			 * 기본값은 false이며 기존 단일 행 Enter 완료 동작을 유지한다. 모드를 바꿔도 text,
+			 * selection, 편집 event 상태는 보존된다.
+			 */
+			void setMultiline(bool multiline);
+
+			/**
+			 * @brief 다중 행 편집 모드 여부를 반환한다.
+			 * @return 다중 행이면 true.
+			 */
+			bool isMultiline() const;
+
+			/**
+			 * @brief 다중 행에서 긴 줄을 viewport 폭에 맞춰 줄바꿈할지 설정한다.
+			 * @param wordWrap 줄바꿈하면 true.
+			 *
+			 * 기본값은 true다. 단일 행에서는 설정을 저장하지만 화면 동작에는 영향을 주지 않는다.
+			 */
+			void setWordWrap(bool wordWrap);
+
+			/**
+			 * @brief 저장된 word-wrap 설정을 반환한다.
+			 * @return word-wrap 설정.
+			 */
+			bool getWordWrap() const;
+
+			/**
+			 * @brief vertical ScrollBar 표시 정책을 설정한다.
+			 * @param visibility 표시 정책. 기본값은 Hidden이다.
+			 */
+			void setVerticalScrollBarVisibility(D2DTextBoxScrollBarVisibility visibility);
+
+			/** @brief vertical ScrollBar 표시 정책을 반환한다. */
+			D2DTextBoxScrollBarVisibility getVerticalScrollBarVisibility() const;
+
+			/**
+			 * @brief horizontal ScrollBar 표시 정책을 설정한다.
+			 * @param visibility 표시 정책. 기본값은 Hidden이다.
+			 */
+			void setHorizontalScrollBarVisibility(D2DTextBoxScrollBarVisibility visibility);
+
+			/** @brief horizontal ScrollBar 표시 정책을 반환한다. */
+			D2DTextBoxScrollBarVisibility getHorizontalScrollBarVisibility() const;
 
 			/**
 			 * @brief 현재 선택된 text를 clipboard로 복사한다.
@@ -377,6 +464,12 @@ namespace rg
 			bool handleMouseUp(float x, float y) override;
 
 			/**
+			 * @brief 다중 행 viewport의 내부 scroll을 처리한다.
+			 * @return 실제 offset이 바뀌어 입력을 소비했으면 true.
+			 */
+			bool handleMouseWheel(int wheelDelta, bool horizontal) override;
+
+			/**
 			 * @brief pointer/capture 상태를 취소한다.
 			 * @return 상태가 변경되었으면 true.
 			 */
@@ -403,6 +496,9 @@ namespace rg
 			 * @return 입력을 처리했으면 true.
 			 */
 			bool handleChar(wchar_t ch) override;
+
+			bool advanceAnimation(uint64_t nowMs) override;
+			bool hasActiveAnimation() const override;
 
 			/**
 			 * @brief 현재 text 폭을 측정한다.
@@ -465,8 +561,18 @@ namespace rg
 			void scrollCaretIntoView(IDWriteFactory* writeFactory, IDWriteTextFormat* textFormat, const D2D1_RECT_F& textRect);
 			void notifyTextEdited(const String& oldText);
 			void beginEdit();
+			void endHistoryCoalescing();
 
 		private:
+			friend class D2DTextInputTargetAdapter;
+			void requestCompositionCancellation();
+			bool resolveScrollMetrics() const;
+			bool updateMultilineLayout() const;
+			D2D1_RECT_F getEffectiveTextRect() const;
+			bool handleScrollBarMouseDown(float x, float y);
+			bool hitTestScrollBar(float x, float y) const;
+			void moveCaretPage(int direction, bool extendSelection);
+			void moveCaretHorizontalWithAffinity(bool right, bool extendSelection);
 			struct Impl;
 			std::unique_ptr<Impl> m_impl;
 		};

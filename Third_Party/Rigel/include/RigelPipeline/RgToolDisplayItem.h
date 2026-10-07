@@ -208,6 +208,18 @@ namespace rg
 		 */
 		void clearSeries();
 
+		/**
+		 * @brief 보고서에 차트 원본 데이터 표를 포함할지 반환한다.
+		 * @return 포함하면 true. 기본값은 true 이다.
+		 */
+		bool getIncludeDataTableInReport() const;
+
+		/**
+		 * @brief 보고서의 차트 원본 데이터 표 포함 여부를 설정한다.
+		 * @param include 포함 여부.
+		 */
+		void setIncludeDataTableInReport(bool include);
+
 	protected:
 		PipelineChartDataObject();
 
@@ -216,6 +228,7 @@ namespace rg
 		String m_xLabel;
 		String m_yLabel;
 		std::vector<PipelineChartSeries> m_series;
+		bool m_includeDataTableInReport;
 	};
 
 	/**
@@ -364,11 +377,24 @@ namespace rg
 		 */
 		void setVolume(PipelineDataObjectPtr volume);
 
+		/**
+		 * @brief 볼륨 단면과 함께 PixelMap을 표시할지 설정한다.
+		 * @param visible PixelMap 표시 여부.
+		 */
+		void setPixelMapVisible(bool visible);
+
+		/**
+		 * @brief 볼륨 단면과 함께 PixelMap을 표시하는지 반환한다.
+		 * @return PixelMap 표시 여부.
+		 */
+		bool isPixelMapVisible() const;
+
 	protected:
 		Image3DToolDisplayPayload();
 
 	private:
 		PipelineDataObjectPtr m_volume;
+		bool m_pixelMapVisible;
 	};
 
 	/**

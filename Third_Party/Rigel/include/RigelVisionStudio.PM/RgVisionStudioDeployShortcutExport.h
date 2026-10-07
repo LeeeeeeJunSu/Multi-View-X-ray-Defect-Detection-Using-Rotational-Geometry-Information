@@ -4,6 +4,7 @@
 #include "RigelCore/RgSignal.hpp"
 #include "RigelUI/RgD2DButton.h"
 #include "RigelUI/RgD2DControl.h"
+#include "RigelUI/RgD2DStringResolver.h"
 #include "RigelUI/RgD2DLabel.h"
 #include "RigelUI/RgD2DTextBox.h"
 
@@ -107,6 +108,8 @@ namespace rg
 			const StudioProfileIconPreview& getPreview() const;
 			String getIconSourceText() const;
 			const String& getDiagnostic() const;
+			void setStringResolver(pipelineui::D2DStringResolver strings);
+			const pipelineui::D2DStringResolver& getStringResolver() const;
 			bool canExport() const;
 			bool shouldClose() const;
 			bool wasExported() const;
@@ -144,6 +147,9 @@ namespace rg
 			rgClassNameMacro(StudioDeployShortcutExportView);
 
 			static StudioDeployShortcutExportViewPtr New(StudioDeployShortcutExportPMPtr pm);
+			static StudioDeployShortcutExportViewPtr New(
+				StudioDeployShortcutExportPMPtr pm,
+				pipelineui::D2DStringResolver strings);
 			~StudioDeployShortcutExportView() override;
 
 			StudioDeployShortcutExportPMPtr getPM() const;
@@ -162,6 +168,9 @@ namespace rg
 
 		protected:
 			explicit StudioDeployShortcutExportView(StudioDeployShortcutExportPMPtr pm);
+			explicit StudioDeployShortcutExportView(
+				StudioDeployShortcutExportPMPtr pm,
+				pipelineui::D2DStringResolver strings);
 
 		private:
 			struct State;

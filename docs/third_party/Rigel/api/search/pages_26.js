@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['성능_20구조_0',['GPU 경로의 판정 주기·오류 보고 (성능 구조)',['../_rg_image_level_set_segmentation_8h.html#autotoc_md10',1,'']]],
-  ['성능_20주의_1',['성능 주의',['../_rg_image_grab_cut_8h.html#autotoc_md2',1,'메모리/성능 주의'],['../_rg_image_graph_cut_8h.html#autotoc_md7',1,'메모리/성능 주의']]]
+  ['배포_20헤더_20전반으로_20번진다_0',['끌어오면 &amp;lt;windows.h&amp;gt; 와 STL 이 배포 헤더 전반으로 번진다.',['../_rg_tool_feature_macro_8h.html#autotoc_md22',1,'']]]
 ];

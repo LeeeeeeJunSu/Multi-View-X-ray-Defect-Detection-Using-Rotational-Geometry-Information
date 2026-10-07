@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['typedef_0',['Typedef',['../group___core_typedef.html',1,'Typedef'],['../group___anal_typedef.html',1,'Typedef'],['../group___learning_typedef.html',1,'Typedef']]]
+  ['rad_0',['Rad',['../group___rad.html',1,'']]],
+  ['registration_1',['Registration',['../group___reg.html',1,'']]]
 ];

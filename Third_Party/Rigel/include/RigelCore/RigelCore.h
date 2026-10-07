@@ -219,7 +219,8 @@ RIGELCORE_API void rgCheckFeature(rg::RilFeatureConstants feature, bool bExitIfF
 ///
 /// 		enum 이름을 자동 변환하지 않는다 — 큐레이션된 언어 중립(영어) 제품명 표다.
 /// 		이름은 enum 순서가 아니라 제품 체계를 따른다. 예: RIL_CT 는 "Rad",
-/// 		RIL_IRT 은 "Rad Advanced / Iterative Reconstruction", RIL_PRO 는 "Pro".
+/// 		RIL_IRT 은 "Rad Advanced / Iterative Reconstruction",
+/// 		RIL_XIQ 는 "Xray Image Quality - Measurement / Enhancement".
 /// 		자동 생성하면 enum 을 손볼 때마다 사용자 대면 문구가 조용히 따라 바뀐다.
 ///
 /// 		문장은 조립하지 않는다. 제품명만 돌려주고 "무엇이 필요하다"는 문장은 호출부가 만든다.
@@ -253,6 +254,27 @@ RIGELCORE_API bool rgIsFeatureSuppressed(rg::RilFeatureConstants feature);
 /// @ingroup CoreFunction
 /// @brief	모든 억제를 해제한다.
 RIGELCORE_API void rgClearFeatureSuppressions();
+
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	지금 실행 중인 RigelCore 에 라이선스 보호가 적용되어 있는지 돌려준다.
+///
+/// 		답하는 것은 **바이너리의 상태 하나**다 — 라이선스를 보유했는지, 활성화됐는지,
+/// 		동글이 꽂혀 있는지와는 무관하다. 보호는 빌드 이후 별도 후처리 단계에서만 적용되므로,
+/// 		로컬 개발 빌드는 항상 거짓이고 배포본은 참이다.
+///
+/// 		**이 값이 거짓이면 라이선스 SDK 호출이 전부 에뮬레이션으로 간다.** 활성화·등록 상태
+/// 		조회가 설정 파일(WinlicenseSDK.ini)의 값을 그대로 돌려주므로 성공한 것처럼 보이지만
+/// 		실제로는 아무것도 설치되지 않는다. 그 차이를 사용자에게 알려야 하는 화면
+/// 		(예: 라이선스 활성기)이 이 함수를 쓴다.
+///
+/// 		**rgInit() 전에도 부를 수 있다 — 초기화 상태와 무관하다.** 이 헤더의 다른 함수는
+/// 		대개 rgInit() 이후를 전제하지만, 이 함수는 그렇지 않다. rgInit() 자체가 실패하는
+/// 		상황을 진단하려는 호출자가 바로 이 답을 필요로 하기 때문이다.
+///
+/// @return	보호가 적용된 바이너리면 true.
+RIGELCORE_API bool rgLicenseProtectionActive();
 
 
 
@@ -292,8 +314,70 @@ namespace rg
 RIGELCORE_API void rgRegisterGlobalResource(rg::GlobalResource* val);
 
 
+namespace rg
+{
+	///-------------------------------------------------------------------------------------------------
+	/// @ingroup CoreClass
+	/// @brief	소프트웨어 라이선스 활성화·해제의 결과. rgActivateSoftwareEx() 가 채운다.
+	///
+	/// 		**서버 응답을 되살리기 위한 구조체다.** 종전 rgActivateSoftware() 는 실패를
+	/// 		숫자 두 개(Status·WinsockError)로만 알렸고, WinLicense 가 돌려준 서버 응답은
+	/// 		받아 두고도 한 번도 쓰이지 않았다. 사용자에게 실제 사유를 보여주려면 그 문자열이
+	/// 		호출자까지 와야 한다.
+	struct RIGELCORE_API ActivationResult
+	{
+		///-------------------------------------------------------------------------------------------------
+		/// SDK 가 돌려준 wlActivation* 원본 값.
+		///
+		/// **기본값이 0 이 아니다.** wlActivationOk 가 0 이라 0 을 "아직 채우지 않았다"로 쓸 수
+		/// 없다. 호출 전에 성공으로 읽히면 실패가 성공으로 보고된다.
+		int Status = -1;
+
+		/// Winsock 오류 번호. 서버에 닿지 못한 경우에만 의미가 있다.
+		int WinsockError = 0;
+
+		///-------------------------------------------------------------------------------------------------
+		/// 서버가 돌려준 응답 원문.
+		///
+		/// **UTF-8 로 디코드한다.** 보내는 쪽이 UTF-8 로 인코딩하므로 현재 ANSI 코드페이지로
+		/// 읽으면 한글 Windows 에서 깨진다.
+		String ServerOutput;
+	};
+}
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	소프트웨어 라이선스를 활성화하고 결과를 구조체로 돌려준다. **예외를 던지지 않는다.**
+///
+/// 		out 은 **성공·실패 양쪽에서** 채운다 — WLRegActivateSoftware 는 두 경우 모두
+/// 		서버 응답 버퍼를 받는다.
+///
+/// 		실패 로그(rg::LogError)는 여기서 한 번만 남긴다. rgActivateSoftware() 는 이
+/// 		함수에 위임하고 같은 문장으로 예외만 던진다.
+///
+/// @param	code	활성화 코드.
+/// @param	out		결과를 받을 구조체.
+/// @return	활성화에 성공했으면 true.
+RIGELCORE_API bool rgActivateSoftwareEx(rg::String code, rg::ActivationResult& out);
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	소프트웨어 라이선스를 해제하고 결과를 구조체로 돌려준다. **예외를 던지지 않는다.**
+/// @see	rgActivateSoftwareEx
+RIGELCORE_API bool rgDeactivateSoftwareEx(rg::String code, rg::ActivationResult& out);
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	소프트웨어 라이선스를 활성화한다.
+///
+/// 		**실패는 예외로만 알린다. false 를 돌려주지 않는다.** 호출자들이 반환값에 else 를
+/// 		두지 않고 쓰고 있어, 실패를 false 로 바꾸면 실패가 조용해진다.
+/// 		실패 사유를 화면에 표시해야 하면 rgActivateSoftwareEx() 를 쓴다.
 RIGELCORE_API bool rgActivateSoftware(rg::String code);
 
+/// @ingroup CoreFunction
+/// @brief	소프트웨어 라이선스를 해제한다. 실패 시 예외를 던진다.
+/// @see	rgActivateSoftware
 RIGELCORE_API bool rgDeactivateSoftware(rg::String code);
 
 RIGELCORE_API bool rgIsActivatedSoftware();
@@ -301,3 +385,49 @@ RIGELCORE_API bool rgIsActivatedSoftware();
 RIGELCORE_API rg::String rgCurrentHardwareID();
 
 RIGELCORE_API rg::String rgBindingHardwareID();
+
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	활성화 코드를 이 장비에 보관한다. **해제(Deactivate)의 유일한 입력원이다.**
+///
+/// 		WinLicense SDK 에는 설치된 라이선스에서 활성화 코드를 되찾는 API 가 없는데,
+/// 		해제는 그 코드를 필수 인자로 받는다. 활성화할 때 남겨 두지 않으면 고객은 PC 를
+/// 		폐기·교체할 때 자기 라이선스를 회수할 수 없고, 서버의 동시 사용 자리도 돌아오지 않는다.
+///
+/// 		**보관 위치를 호출자에게 노출하지 않는다.** 라이선스 파일 위치 규약을 아는 것은
+/// 		RigelCore 뿐이고, 앱이 그 규약의 사본을 갖는 순간 둘이 갈린다.
+///
+/// 		**평문으로 둔다.** 코드만으로는 다른 장비에서 쓸 수 없다 - 서버가 활성화 시
+/// 		하드웨어 지문에 묶어 라이선스를 굽는다.
+///
+/// 		코드는 보관 전에 정규화된다(BOM·개행 제거, 앞뒤 공백 제거). 호출자가 다듬었는지
+/// 		여부와 무관하게 파일은 하나의 형태가 된다.
+///
+/// @param	code	보관할 활성화 코드.
+/// @return	보관했으면 true. **실패를 활성화 실패로 다루지 않는다** - 라이선스는 이미
+/// 		설치됐고, 쓰기 권한이 없는 설치 경로에서는 조용히 실패할 수 있다.
+/// 		호출자는 사용자에게 한 줄 알리는 데 그친다
+RIGELCORE_API bool rgStoreActivationCode(const rg::String& code);
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	이 장비에 보관된 활성화 코드를 읽는다.
+///
+/// 		**이 기능은 소급되지 않는다.** 도입 이전에 활성화한 장비에는 보관된 코드가 없어
+/// 		빈 문자열이 나온다. 그 경우 사용자는 발급 메일의 코드를 직접 붙여 넣어야 한다.
+///
+/// @return	보관된 코드. 없거나 읽지 못하면 빈 문자열.
+/// @see	rgStoreActivationCode
+RIGELCORE_API rg::String rgLoadActivationCode();
+
+///-------------------------------------------------------------------------------------------------
+/// @ingroup CoreFunction
+/// @brief	보관된 활성화 코드를 지운다. 해제에 성공한 뒤 부른다.
+///
+/// 		**해제에 실패했을 때는 부르지 않는다.** 실패의 다수는 재시도로 풀리는데
+/// 		(네트워크·서버 일시 오류) 코드를 지우면 재시도할 수단 자체가 사라진다.
+///
+/// @return	지웠거나 애초에 없었으면 true.
+/// @see	rgStoreActivationCode
+RIGELCORE_API bool rgClearActivationCode();

@@ -6,8 +6,9 @@ var searchData=
   ['jobeditorpanel_3',['JobEditorPanel',['../classrg_1_1pipelineui_1_1_job_editor_panel.html',1,'rg::pipelineui']]],
   ['jobeditorpolicy_4',['JobEditorPolicy',['../classrg_1_1_job_editor_policy.html',1,'rg']]],
   ['jobeditorwindow_5',['JobEditorWindow',['../classrg_1_1pipelineui_1_1_job_editor_window.html',1,'rg::pipelineui']]],
-  ['jobtemplate_6',['JobTemplate',['../classrg_1_1_job_template.html',1,'rg']]],
-  ['jobtemplatepresets_7',['JobTemplatePresets',['../classrg_1_1_job_template_presets.html',1,'rg']]],
-  ['jsondocument_8',['JsonDocument',['../classrg_1_1_json_document.html',1,'rg']]],
-  ['jsonnode_9',['JsonNode',['../classrg_1_1_json_node.html',1,'rg']]]
+  ['jobreportpanel_6',['JobReportPanel',['../classrg_1_1pipelineui_1_1_job_report_panel.html',1,'rg::pipelineui']]],
+  ['jobtemplate_7',['JobTemplate',['../classrg_1_1_job_template.html',1,'rg']]],
+  ['jobtemplatepresets_8',['JobTemplatePresets',['../classrg_1_1_job_template_presets.html',1,'rg']]],
+  ['jsondocument_9',['JsonDocument',['../classrg_1_1_json_document.html',1,'rg']]],
+  ['jsonnode_10',['JsonNode',['../classrg_1_1_json_node.html',1,'rg']]]
 ];

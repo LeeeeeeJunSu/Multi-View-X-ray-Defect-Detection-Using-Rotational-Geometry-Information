@@ -206,7 +206,11 @@ var group___pipeline =
     ] ],
     [ "rg::PipelineImage2DItemDescriptor", "classrg_1_1_pipeline_image2_d_item_descriptor.html", null ],
     [ "rg::PipelineImage2DItemMetadata", "classrg_1_1_pipeline_image2_d_item_metadata.html", [
-      [ "getGraphics", "classrg_1_1_pipeline_image2_d_item_metadata.html#ad0e8dcf1dd8143ee926c53be100cc667", null ]
+      [ "clearLinearityExposurePercent", "classrg_1_1_pipeline_image2_d_item_metadata.html#a8e474dfa73018ffb73be5e6060537ea9", null ],
+      [ "getGraphics", "classrg_1_1_pipeline_image2_d_item_metadata.html#ad0e8dcf1dd8143ee926c53be100cc667", null ],
+      [ "getLinearityExposurePercent", "classrg_1_1_pipeline_image2_d_item_metadata.html#a800ad4ee3eb1e38d3151742049c2f151", null ],
+      [ "hasLinearityExposurePercent", "classrg_1_1_pipeline_image2_d_item_metadata.html#ac6da210d43f10bd4c70ca39abb54d182", null ],
+      [ "setLinearityExposurePercent", "classrg_1_1_pipeline_image2_d_item_metadata.html#a5fa54a61fc90424ca8aa9eeca0a1d38c", null ]
     ] ],
     [ "rg::PipelineImage2DProviderDataObject", "classrg_1_1_pipeline_image2_d_provider_data_object.html", [
       [ "getItem", "classrg_1_1_pipeline_image2_d_provider_data_object.html#a66ba1cb5a66611b7a7332a49aaed4bfe", null ],
@@ -220,6 +224,7 @@ var group___pipeline =
       [ "onPipelineProgress", "classrg_1_1_pipeline_progress_observer.html#ac15e289a05a003ec34451976f3f75d87", null ]
     ] ],
     [ "rg::PipelineProgressSnapshot", "structrg_1_1_pipeline_progress_snapshot.html", [
+      [ "CompletedToolCount", "structrg_1_1_pipeline_progress_snapshot.html#a06cd3f3f18d967b10cd1f0e19e269570", null ],
       [ "GraphIndex", "structrg_1_1_pipeline_progress_snapshot.html#ae7b88ef173beec1ba8e32fa106acec4f", null ],
       [ "HasPreview", "structrg_1_1_pipeline_progress_snapshot.html#a78bc0fff567bce859f64c86bddc3ef5e", null ],
       [ "IsProgressUpdate", "structrg_1_1_pipeline_progress_snapshot.html#a05f99ba5c4aa31060a494f014c96bc6d", null ],
@@ -227,6 +232,7 @@ var group___pipeline =
       [ "OverallProgress", "structrg_1_1_pipeline_progress_snapshot.html#a288dbbd1426d37e47cca95a961e1669a", null ],
       [ "Preview", "structrg_1_1_pipeline_progress_snapshot.html#a111e7039bebd42158cdb618f2702665b", null ],
       [ "PreviewRuntimeControl", "structrg_1_1_pipeline_progress_snapshot.html#a0a9765e851c89ded7e6d4e4c515b12a6", null ],
+      [ "ProgressLevels", "structrg_1_1_pipeline_progress_snapshot.html#afbe73a6f9c97b3ca18c01c970d4bb45f", null ],
       [ "Tool", "structrg_1_1_pipeline_progress_snapshot.html#af84956fd81619260669cb9ab1b7719d1", null ],
       [ "ToolCount", "structrg_1_1_pipeline_progress_snapshot.html#ac71d025d3dfd9493ccafbeda284d4c8a", null ],
       [ "ToolIndex", "structrg_1_1_pipeline_progress_snapshot.html#acd6cafa498a8b5b51b1e6129523d2548", null ],
@@ -254,6 +260,8 @@ var group___pipeline =
       [ "disconnect", "classrg_1_1_pipeline_job.html#aefe1b49195f566227988666efab395e4", null ],
       [ "equals", "classrg_1_1_pipeline_job.html#a655b11f842bf7c0a81a3ea67db580d43", null ],
       [ "equals", "classrg_1_1_pipeline_job.html#a1c846e4040e76fd9fe749e274b09d58b", null ],
+      [ "getComputationDevices", "classrg_1_1_pipeline_job.html#a4701788f6df21201642f4c8dd725bd16", null ],
+      [ "getConfigurationRevision", "classrg_1_1_pipeline_job.html#a2f82e16392297624aac8e61dc6a90288", null ],
       [ "getConnections", "classrg_1_1_pipeline_job.html#af5c5174aa6530a0ab75540c27ed19f60", null ],
       [ "getImageIntensityParameterDomain", "classrg_1_1_pipeline_job.html#a3b3eb41773e5374c00e08cfa1d025aa5", null ],
       [ "getLastRunResult", "classrg_1_1_pipeline_job.html#ab5d739e522d90793345eafdfa7105102", null ],
@@ -275,12 +283,14 @@ var group___pipeline =
       [ "load", "classrg_1_1_pipeline_job.html#a74b0117815d42daeb91dfdb00091c408", null ],
       [ "load", "classrg_1_1_pipeline_job.html#a4da9457c2c24a9259567b17a233dcfce", null ],
       [ "loadExternalAssets", "classrg_1_1_pipeline_job.html#aabc3faa3371abed4cbd0231e55f5d0f3", null ],
+      [ "modified", "classrg_1_1_pipeline_job.html#a6f92a00c614ff2bd8c5e8f49f09bcd93", null ],
       [ "moveTool", "classrg_1_1_pipeline_job.html#a3d0ff866131ae1ac1bf1683bbc7dd626", null ],
       [ "moveToolByNodeId", "classrg_1_1_pipeline_job.html#a59710d1f70ffbd7216b898d3f2ca540c", null ],
       [ "numberOfTools", "classrg_1_1_pipeline_job.html#ace27fba0d3a21f6f314f0089d1a69279", null ],
       [ "removeProgressObserver", "classrg_1_1_pipeline_job.html#ab24e931435c037e1cfd599493f9fa6d5", null ],
       [ "removeProgressSnapshotObserver", "classrg_1_1_pipeline_job.html#afea6d86f45ebca5588f2a1b406d939ba", null ],
       [ "removeTool", "classrg_1_1_pipeline_job.html#aababba3c36c36d20dc3664866a5487f0", null ],
+      [ "renameTool", "classrg_1_1_pipeline_job.html#a554d5723c7efe11ab3b49749648a1e6f", null ],
       [ "replaceTool", "classrg_1_1_pipeline_job.html#a2850b20f8903f5cf119f2c7cfcf84532", null ],
       [ "run", "classrg_1_1_pipeline_job.html#a11f49e2e97c2ce27aa2003eb9fe350a5", null ],
       [ "run", "classrg_1_1_pipeline_job.html#a469168cb6300c41d612d9415d6015ae8", null ],
@@ -288,6 +298,7 @@ var group___pipeline =
       [ "run", "classrg_1_1_pipeline_job.html#a33306fd3b04e2639bf6fe9020f409448", null ],
       [ "save", "classrg_1_1_pipeline_job.html#a4f987f62a4f1d41cc4d581e4c7e9c913", null ],
       [ "saveExternalAssets", "classrg_1_1_pipeline_job.html#a56ba7a923d444edb9e918bb30dbb0737", null ],
+      [ "setComputationDevices", "classrg_1_1_pipeline_job.html#a8a9e546fe2256f11b4d2bc9bdd73b178", null ],
       [ "setInPlaceExecutionEnabled", "classrg_1_1_pipeline_job.html#acc7b7159978b74ef7df25beb0abd557e", null ],
       [ "setName", "classrg_1_1_pipeline_job.html#a1f6b8aca67154d40b3a5ac3afd19141c", null ],
       [ "setToolProgressWeight", "classrg_1_1_pipeline_job.html#a2fb5d495aeae1660a2aecedb33ba2b8d", null ],
@@ -300,6 +311,13 @@ var group___pipeline =
       [ "getParameter", "classrg_1_1_pipeline_parameter_data_object.html#a68d0b8b0733755da6dc55700794eeb41", null ],
       [ "setParameter", "classrg_1_1_pipeline_parameter_data_object.html#a7fbb3b3784e2038b04b8a8d909755b6b", null ],
       [ "setParameterCopy", "classrg_1_1_pipeline_parameter_data_object.html#ad10a05c082776451f41881e3559ced0d", null ]
+    ] ],
+    [ "rg::PipelinePixelSetDataObject", "classrg_1_1_pipeline_pixel_set_data_object.html", [
+      [ "~PipelinePixelSetDataObject", "classrg_1_1_pipeline_pixel_set_data_object.html#a8e0d89c099ec2fe26312b745d5e2855a", null ],
+      [ "getImageSize", "classrg_1_1_pipeline_pixel_set_data_object.html#ab9f1ed75b1270b28ede54ca2c93268c4", null ],
+      [ "getPixelCount", "classrg_1_1_pipeline_pixel_set_data_object.html#a13610c9f3c0236a9213066343560a728", null ],
+      [ "getPixels", "classrg_1_1_pipeline_pixel_set_data_object.html#a7fea7e21f7065d13360928081fca99c9", null ],
+      [ "getValueName", "classrg_1_1_pipeline_pixel_set_data_object.html#aab9de363517253d2da714ceebcbaf7c2", null ]
     ] ],
     [ "rg::PipelineProgressPreviewProperty", "structrg_1_1_pipeline_progress_preview_property.html", [
       [ "DisplayName", "structrg_1_1_pipeline_progress_preview_property.html#a4ec14291a6a734e661635780903b5d0b", null ],
@@ -347,6 +365,7 @@ var group___pipeline =
       [ "clearOutputs", "classrg_1_1_pipeline_run_result.html#a8c4e4ce2ce6d5eaf332a0f968dcbd4c0", null ],
       [ "clearToolResults", "classrg_1_1_pipeline_run_result.html#ae05d9d06ce6dc95986c824db70645fcf", null ],
       [ "collectDisplayItemPaths", "classrg_1_1_pipeline_run_result.html#a648cdd73e3dfea22685410ff1e27d4ae", null ],
+      [ "collectReport", "classrg_1_1_pipeline_run_result.html#a3846235bbafecc8ca09e9cd1f6688775", null ],
       [ "getData", "classrg_1_1_pipeline_run_result.html#aa9f7f16468d2fd150b89e98825a0d442", null ],
       [ "getDefaultDisplayItem", "classrg_1_1_pipeline_run_result.html#ad1c53d9089d847fd7d3d7354354c9d01", null ],
       [ "getDisplayItem", "classrg_1_1_pipeline_run_result.html#a48d3e4243e94bf37fa828762a3f220b4", null ],
@@ -355,6 +374,8 @@ var group___pipeline =
       [ "getException", "classrg_1_1_pipeline_run_result.html#ae120a04108201c3cde5d98eaebd9119b", null ],
       [ "getMessage", "classrg_1_1_pipeline_run_result.html#ae0ae2515e8f89caebfd5be1b093510ff", null ],
       [ "getOutput", "classrg_1_1_pipeline_run_result.html#aeb4e16fee0d973c0d069e1fd9b667924", null ],
+      [ "getOutputNames", "classrg_1_1_pipeline_run_result.html#aa1573cd8c1ca392e334f5360ea39f657", null ],
+      [ "getReportSection", "classrg_1_1_pipeline_run_result.html#a5db4601aa109b306d053d14132a6090b", null ],
       [ "getStatus", "classrg_1_1_pipeline_run_result.html#a6dde7d37d9dd2331a4ae21ebcdc7fedc", null ],
       [ "getToolResult", "classrg_1_1_pipeline_run_result.html#a4e88ed3858801f9acc5185c1b2a01570", null ],
       [ "getToolResultAtPath", "classrg_1_1_pipeline_run_result.html#aa3248610a8178e095e1349000448544e", null ],
@@ -370,6 +391,7 @@ var group___pipeline =
       [ "setInputConsumed", "classrg_1_1_pipeline_run_result.html#a79dd9b7c89f28e236ec01f8eb2932b27", null ],
       [ "setMessage", "classrg_1_1_pipeline_run_result.html#a0e16c7991db1492e5c3be808ef9ce2b3", null ],
       [ "setOutput", "classrg_1_1_pipeline_run_result.html#a6597d80009ccafa52c03929fa1de1abe", null ],
+      [ "setReportSection", "classrg_1_1_pipeline_run_result.html#a338b5ac951ac0c0a870578ab98c3d5d4", null ],
       [ "setStatus", "classrg_1_1_pipeline_run_result.html#aae413c62a45511ad9a655bf853f611a8", null ]
     ] ],
     [ "rg::PipelineBypassDeployState", "structrg_1_1_pipeline_bypass_deploy_state.html", null ],
@@ -418,8 +440,16 @@ var group___pipeline =
       [ "setEstimatedShape", "classrg_1_1_pipeline_terminal.html#aa66e0c382697494131608ede5a6739c1", null ],
       [ "setOwnerTool", "classrg_1_1_pipeline_terminal.html#a57e99acf11223c86861191e52a65d152", null ]
     ] ],
+    [ "rg::PipelineProgressLevel", "structrg_1_1_pipeline_progress_level.html", [
+      [ "Completed", "structrg_1_1_pipeline_progress_level.html#ac3e0d4dfd4b4edd73c6938264ac7aebe", null ],
+      [ "Current", "structrg_1_1_pipeline_progress_level.html#a0435906b5426b36f5ad6afd5c3294126", null ],
+      [ "Id", "structrg_1_1_pipeline_progress_level.html#a220c1a074bc88335f2843a246135ef40", null ],
+      [ "Phase", "structrg_1_1_pipeline_progress_level.html#a4664cefffcbea77fa06cc8dac1fae441", null ],
+      [ "Total", "structrg_1_1_pipeline_progress_level.html#a01da83a6da66e17255526404db7c89b6", null ]
+    ] ],
     [ "rg::PipelineTool", "classrg_1_1_pipeline_tool.html", [
       [ "~PipelineTool", "classrg_1_1_pipeline_tool.html#a53eacd9208a27a0156b359f325a5bb65", null ],
+      [ "buildReportSection", "classrg_1_1_pipeline_tool.html#a98ac88d7b1203509b63e367297c5e036", null ],
       [ "copy", "classrg_1_1_pipeline_tool.html#a7bbb8839ece744b70a981c517daa4afe", null ],
       [ "copyFrom", "classrg_1_1_pipeline_tool.html#a3f33fd42ed1eacb25cee000d82b4406b", null ],
       [ "createInputDisplayResult", "classrg_1_1_pipeline_tool.html#a9b6bf98216c598c0e8ac506f78a6fc10", null ],
@@ -427,9 +457,12 @@ var group___pipeline =
       [ "equals", "classrg_1_1_pipeline_tool.html#aec62b1cd766a34f8d55e87940392b8bf", null ],
       [ "estimateOutputShape", "classrg_1_1_pipeline_tool.html#af68cad9b2851db6a150d42a6e4ff5dda", null ],
       [ "estimateProgressWeight", "classrg_1_1_pipeline_tool.html#a6809a2fc277142730e3fdb3013ce585f", null ],
+      [ "exchangeComputationDevicesForCurrentRun", "classrg_1_1_pipeline_tool.html#a691ea3612dd16812b8d9816c40e01317", null ],
       [ "getAllowedInputRegionGeometryTypes", "classrg_1_1_pipeline_tool.html#aa030cad43466e1e6675528f2162309dc", null ],
       [ "getBypassDeployState", "classrg_1_1_pipeline_tool.html#a55f8ad743a611be49cb3a79a52777e22", null ],
       [ "getCategory", "classrg_1_1_pipeline_tool.html#aee5038ef301fad24579005dc95898d03", null ],
+      [ "getComputationDevices", "classrg_1_1_pipeline_tool.html#aecff73485ed05ef2765bd89c937be556", null ],
+      [ "getConfigurationRevision", "classrg_1_1_pipeline_tool.html#a261d053a847e5732f3ffb6f2c56b1677", null ],
       [ "getDescription", "classrg_1_1_pipeline_tool.html#a7bf7e0364e07448ddc109c7348f25679", null ],
       [ "getEffectiveInputRegions", "classrg_1_1_pipeline_tool.html#a699e4ac1aa2b6b692bdd87f73ef39e3c", null ],
       [ "getId", "classrg_1_1_pipeline_tool.html#a78548349d8669650c0c5a385070cded3", null ],
@@ -466,7 +499,10 @@ var group___pipeline =
       [ "isOutputTerminalConnected", "classrg_1_1_pipeline_tool.html#a969ef009eebde06f5711242cd12f042e", null ],
       [ "loadExternalAssets", "classrg_1_1_pipeline_tool.html#a4fce63bb9272f199e126ae4416b61491", null ],
       [ "loadState", "classrg_1_1_pipeline_tool.html#a3f94d7f200e2c96d53b79aa919267cf5", null ],
+      [ "modified", "classrg_1_1_pipeline_tool.html#a5656a571e5e7bca3010032476bd2b34f", null ],
+      [ "onParametersRestoring", "classrg_1_1_pipeline_tool.html#a40cb2da838a79ba162a7e84c10a44c51", null ],
       [ "outputShape", "classrg_1_1_pipeline_tool.html#a40abb7dcb408fdd35f260618fc428ab1", null ],
+      [ "resolveComputationDevices", "classrg_1_1_pipeline_tool.html#af6e813194a0f4d20af60382394b47718", null ],
       [ "run", "classrg_1_1_pipeline_tool.html#aed76b13f80ca9542467721d86c762d31", null ],
       [ "runBypass", "classrg_1_1_pipeline_tool.html#a5b56b69a7e7d8a8b6694c1592ed24b27", null ],
       [ "saveExternalAssets", "classrg_1_1_pipeline_tool.html#a6fad163816937f5c7e76debf3aa1165f", null ],
@@ -474,6 +510,7 @@ var group___pipeline =
       [ "setBypassDeployEditable", "classrg_1_1_pipeline_tool.html#af942d0312e45e65424739e48a63f0dfd", null ],
       [ "setBypassDeployEditableDefault", "classrg_1_1_pipeline_tool.html#a2f7f1a3e3dbed9994471f1db2125f514", null ],
       [ "setBypassEnabled", "classrg_1_1_pipeline_tool.html#a70ca8083556fb5b3a1d9fee40f535439", null ],
+      [ "setComputationDevices", "classrg_1_1_pipeline_tool.html#a2527081d8dfa49ef7e07623d62efdd77", null ],
       [ "setInPlaceGrantedForCurrentRun", "classrg_1_1_pipeline_tool.html#aab75faf78e109957a5067432c95a6d30", null ],
       [ "setInPlaceSupported", "classrg_1_1_pipeline_tool.html#aab7b4017a4ff9b35126e64a891505360", null ],
       [ "setInputTerminalData", "classrg_1_1_pipeline_tool.html#ad557af949e3a7a86ec3f30320410678e", null ],
@@ -503,6 +540,7 @@ var group___pipeline =
       [ "addInputBoundaryTerminal", "classrg_1_1_pipeline_tool_group.html#a2c3ff3762befac2e48b9c64473c737cb", null ],
       [ "addOutputBoundaryTerminal", "classrg_1_1_pipeline_tool_group.html#afff0ded8f62dcf2f02b36e414710c8a4", null ],
       [ "addTool", "classrg_1_1_pipeline_tool_group.html#a9983a6efd54a760b3c1aa1bcde92c5ef", null ],
+      [ "buildReportSection", "classrg_1_1_pipeline_tool_group.html#a1bbc1a46f6afa0af484b8985c665af16", null ],
       [ "canConnect", "classrg_1_1_pipeline_tool_group.html#ad186a6714e366437ea1d9ecfe2c507cb", null ],
       [ "clearTools", "classrg_1_1_pipeline_tool_group.html#a6b9fb533ba8b329d542cfae228d035cb", null ],
       [ "connect", "classrg_1_1_pipeline_tool_group.html#aff47ce778546f18dd7ea6810d30aa831", null ],
@@ -537,6 +575,7 @@ var group___pipeline =
       [ "removeInputBoundaryTerminal", "classrg_1_1_pipeline_tool_group.html#a8d095f0a9f53d1afaaa32addc53f607a", null ],
       [ "removeOutputBoundaryTerminal", "classrg_1_1_pipeline_tool_group.html#a5453237400fb855c067af0995fe64d7e", null ],
       [ "removeTool", "classrg_1_1_pipeline_tool_group.html#abe3ed8ecb956228a6bdbbdff22d3984c", null ],
+      [ "renameTool", "classrg_1_1_pipeline_tool_group.html#a6b6e03512cd6b32e85a884c819786d3e", null ],
       [ "replaceTool", "classrg_1_1_pipeline_tool_group.html#ad76f77c753b2a44a4352fec0b16c03fe", null ],
       [ "run", "classrg_1_1_pipeline_tool_group.html#a9d726b0137b579b0bb83b4dd0ed76682", null ],
       [ "saveDerivedGroupSchemaState", "classrg_1_1_pipeline_tool_group.html#a7a22b150ff8402a2a651601b0c28cc83", null ],
@@ -544,7 +583,8 @@ var group___pipeline =
       [ "saveExternalAssets", "classrg_1_1_pipeline_tool_group.html#a95897585b60fa65eb5686a5acf8470c3", null ],
       [ "saveState", "classrg_1_1_pipeline_tool_group.html#a222e2bb20964fdc632372f99fe345431", null ],
       [ "setInPlaceExecutionEnabled", "classrg_1_1_pipeline_tool_group.html#ae63c40dbb06af51932837c76458d21b3", null ],
-      [ "updateInputSnapshot", "classrg_1_1_pipeline_tool_group.html#aa90b3086ab9d94c9871b6b15b7d321cb", null ]
+      [ "updateInputSnapshot", "classrg_1_1_pipeline_tool_group.html#aa90b3086ab9d94c9871b6b15b7d321cb", null ],
+      [ "validateToolName", "classrg_1_1_pipeline_tool_group.html#a0c5c8b323fa8b79c332b0a5defdbfab3", null ]
     ] ],
     [ "rg::ScopedPipelineLicenseDecisionCache", "classrg_1_1_scoped_pipeline_license_decision_cache.html", null ],
     [ "rg::PipelineToolGroupFactory", "classrg_1_1_pipeline_tool_group_factory.html", [
@@ -582,6 +622,188 @@ var group___pipeline =
       [ "registerFactoryIfMissing", "classrg_1_1_pipeline_tool_registry.html#a236cbc8f63ba191266b783a5af085341", null ],
       [ "unregisterFactory", "classrg_1_1_pipeline_tool_registry.html#a33959930fb6d2607d4c1a8e7e62cf5a4", null ]
     ] ],
+    [ "rg::ReportBuilder", "classrg_1_1_report_builder.html", [
+      [ "ReportBuilder", "classrg_1_1_report_builder.html#a8e4d16cc2147a83954bcb19222dc8aa1", null ],
+      [ "~ReportBuilder", "classrg_1_1_report_builder.html#a2ea45defca1cb166eee096e1ae56bcf0", null ],
+      [ "build", "classrg_1_1_report_builder.html#ae237ea88887fdb342c3ed003c7ebda27", null ],
+      [ "buildBatch", "classrg_1_1_report_builder.html#a748ac6d569698f2bc0ebcaa567f1f770", null ]
+    ] ],
+    [ "rg::ReportContentProvider", "classrg_1_1_report_content_provider.html", [
+      [ "~ReportContentProvider", "classrg_1_1_report_content_provider.html#a953b8f3223beb1984bcb1a05d46e1743", null ],
+      [ "buildReportNodes", "classrg_1_1_report_content_provider.html#aadebd8831fec1b38e5480e120691aa10", null ]
+    ] ],
+    [ "rg::ReportDocument", "classrg_1_1_report_document.html", [
+      [ "~ReportDocument", "classrg_1_1_report_document.html#a3520485abe27eb845980ecda17c1fb44", null ],
+      [ "getGeneratedTime", "classrg_1_1_report_document.html#afa60365e9594612d7c3eb49095e4bbc3", null ],
+      [ "getIncludeImages", "classrg_1_1_report_document.html#a28a50e733b74f5276d27393a9c633cf8", null ],
+      [ "getLayout", "classrg_1_1_report_document.html#ab410eb6331846a97e9e067d7a6e88e78", null ],
+      [ "getRoot", "classrg_1_1_report_document.html#acfc72d675814acf05329cb459d57dd2b", null ],
+      [ "getTitle", "classrg_1_1_report_document.html#abec6d12fcf1a47a532f5ef76cb121e98", null ],
+      [ "setGeneratedTime", "classrg_1_1_report_document.html#adfee424edc362ad63ced86a420db3733", null ],
+      [ "setIncludeImages", "classrg_1_1_report_document.html#ac279abcafc6f9f8c279d9f44f289b561", null ],
+      [ "setLayout", "classrg_1_1_report_document.html#abb490273972907b1b1b675983a3cd1e1", null ],
+      [ "setRoot", "classrg_1_1_report_document.html#a9f0443a0fdc77605b1024c3ab1935591", null ],
+      [ "setTitle", "classrg_1_1_report_document.html#a3edaf856dd5c1c8eae4b75ba274ab880", null ]
+    ] ],
+    [ "rg::ReportNodeDirective", "structrg_1_1_report_node_directive.html", [
+      [ "ReportNodeDirective", "structrg_1_1_report_node_directive.html#a9cea0ad8cdd57007197b19ae75d6722b", null ],
+      [ "ReportNodeDirective", "structrg_1_1_report_node_directive.html#a3c87883ae69f8532da7c3ad10e56b98c", null ],
+      [ "ImageWidth", "structrg_1_1_report_node_directive.html#a8d9d9b95282ee620d37374af4c1202c9", null ],
+      [ "Included", "structrg_1_1_report_node_directive.html#a200f0d7fbd123fd1c677edbc48641f6c", null ],
+      [ "Key", "structrg_1_1_report_node_directive.html#a666a143fdf201a597005829931c1b5d9", null ],
+      [ "Order", "structrg_1_1_report_node_directive.html#ae1cc7cd8d177b25b9b90a65ebaff2b3c", null ]
+    ] ],
+    [ "rg::ReportLayout", "classrg_1_1_report_layout.html", [
+      [ "~ReportLayout", "classrg_1_1_report_layout.html#ab4c39b51d4ae86d52f57b5aed27cbe58", null ],
+      [ "clearDirectives", "classrg_1_1_report_layout.html#a2b80868f11a5cc93da338f05322dedae", null ],
+      [ "copy", "classrg_1_1_report_layout.html#a2869ce4059c7e1b238e8eec3dff0b732", null ],
+      [ "equals", "classrg_1_1_report_layout.html#aba4eb71c0dabfea08513aec2ce746764", null ],
+      [ "equals", "classrg_1_1_report_layout.html#ae69fe08a2f54f978e25f861b34821714", null ],
+      [ "findDirective", "classrg_1_1_report_layout.html#a8e7ab26ef7d07308bae0c589b3c00081", null ],
+      [ "getDefaultImageWidth", "classrg_1_1_report_layout.html#abd63d5797911977280ac086c552cc84b", null ],
+      [ "getDirectives", "classrg_1_1_report_layout.html#acd9b6762531cadd50994f57cb9e42764", null ],
+      [ "getImagePlacement", "classrg_1_1_report_layout.html#abff55af239a01dc0526a0717df505a01", null ],
+      [ "getNodeImageWidth", "classrg_1_1_report_layout.html#a0f51d96ba27491f9c904415f6aa83348", null ],
+      [ "getNodeOrder", "classrg_1_1_report_layout.html#a70e63197285d2f95561e824d15c517d7", null ],
+      [ "isNodeIncluded", "classrg_1_1_report_layout.html#a2850f12ad66a40bcf7c8ac82bcae7faa", null ],
+      [ "load", "classrg_1_1_report_layout.html#ad0ef2a64c934804471abe1cf43667d11", null ],
+      [ "save", "classrg_1_1_report_layout.html#a9f178be80aef13df610e40e945438bd2", null ],
+      [ "setDefaultImageWidth", "classrg_1_1_report_layout.html#a7b9ce9922feaef297c1299eb8a569574", null ],
+      [ "setImagePlacement", "classrg_1_1_report_layout.html#ad3cfe97b4b88a55d438fbcb50d590097", null ],
+      [ "setNodeImageWidth", "classrg_1_1_report_layout.html#a3dba7251c4cb9757f637f1a9062f0cc0", null ],
+      [ "setNodeIncluded", "classrg_1_1_report_layout.html#a9e71ea7a9376552c4179f0cc4f9948e1", null ],
+      [ "setNodeOrder", "classrg_1_1_report_layout.html#a80336524cf037e452bc78a8c69aefcb2", null ]
+    ] ],
+    [ "rg::ReportLayoutNodeEntry", "structrg_1_1_report_layout_node_entry.html", [
+      [ "Depth", "structrg_1_1_report_layout_node_entry.html#acc42c8aa7fbb7af2e29dd17fb60148b6", null ],
+      [ "Key", "structrg_1_1_report_layout_node_entry.html#aca1a4f93576d4c87e8642a204d6062ac", null ],
+      [ "Kind", "structrg_1_1_report_layout_node_entry.html#a6c9e75205c324a54364b5125476d5566", null ],
+      [ "Role", "structrg_1_1_report_layout_node_entry.html#ae18f0d451fee79712162baff3257c83d", null ],
+      [ "Title", "structrg_1_1_report_layout_node_entry.html#a2150f4a8989248a0abfc01a08769374f", null ]
+    ] ],
+    [ "rg::ReportLayoutManager", "classrg_1_1_report_layout_manager.html", [
+      [ "ReportLayoutManager", "classrg_1_1_report_layout_manager.html#a927c67eee3eede571f3e50c18aa21731", null ],
+      [ "~ReportLayoutManager", "classrg_1_1_report_layout_manager.html#a23c9ac0cfa1b546e5b10be7cc7ef9604", null ],
+      [ "applyLayout", "classrg_1_1_report_layout_manager.html#ab509db7d5392889c5b47924e1a5faad4", null ],
+      [ "createDefaultLayout", "classrg_1_1_report_layout_manager.html#a6ac7961228b1dc99101da362d4423785", null ],
+      [ "flatten", "classrg_1_1_report_layout_manager.html#ad78eda2817d5ae0d94455a98b2301a77", null ]
+    ] ],
+    [ "rg::ReportNode", "classrg_1_1_report_node.html", [
+      [ "~ReportNode", "classrg_1_1_report_node.html#a5ef85a9f5fd57af4670cb67c0f031ca3", null ],
+      [ "getId", "classrg_1_1_report_node.html#a37e5b8d152eb759a089c43b40f655db1", null ],
+      [ "getNodeKind", "classrg_1_1_report_node.html#ab403165538b127fbee876179bb0280ef", null ],
+      [ "getTitle", "classrg_1_1_report_node.html#a848375d26100b5ce2a2a2cb8c124c8e4", null ],
+      [ "setId", "classrg_1_1_report_node.html#a18147a9034cbfafdf624fe1d304c858b", null ],
+      [ "setTitle", "classrg_1_1_report_node.html#a6688c3220e6f1ef80a423196aedead50", null ]
+    ] ],
+    [ "rg::ReportSection", "classrg_1_1_report_section.html", [
+      [ "~ReportSection", "classrg_1_1_report_section.html#aa5ff87e477f8e7a8f802779f8382b577", null ],
+      [ "addChild", "classrg_1_1_report_section.html#a53b1047b0d4e301f432596ef60f67abd", null ],
+      [ "clearChildren", "classrg_1_1_report_section.html#a371d259532f1c700d6423f2e6b0f0e21", null ],
+      [ "getChild", "classrg_1_1_report_section.html#ad8c9777462a50423a7e9c94d7d858c1e", null ],
+      [ "getChildren", "classrg_1_1_report_section.html#a5d94d9f24f7f50c06aedd24ddc74c0ec", null ],
+      [ "getNodeKind", "classrg_1_1_report_section.html#a8126efcd132064529660a9ea781017ab", null ],
+      [ "getRole", "classrg_1_1_report_section.html#a6467761218704ad384cab1c68a914918", null ],
+      [ "numberOfChildren", "classrg_1_1_report_section.html#ad6b05ec52b7c5463f4f2b2b7c62e8c95", null ],
+      [ "setRole", "classrg_1_1_report_section.html#a83bf5bd31eb1d89622f9fd9fc8b189ed", null ]
+    ] ],
+    [ "rg::ReportValue", "classrg_1_1_report_value.html", [
+      [ "~ReportValue", "classrg_1_1_report_value.html#a40a2c6a309c5067bb7e0868054ca2c84", null ],
+      [ "formatValue", "classrg_1_1_report_value.html#ae2b3babe0d8423a248409964cc072e02", null ],
+      [ "getBoolValue", "classrg_1_1_report_value.html#a9b4325baf25f3942454f89cc99b8135f", null ],
+      [ "getIntValue", "classrg_1_1_report_value.html#a18857310056cfa296196af438c60e73f", null ],
+      [ "getNodeKind", "classrg_1_1_report_value.html#a5c0fea56d99dbf48e9f2bf14dd2d99ad", null ],
+      [ "getPrecision", "classrg_1_1_report_value.html#a5f3462f58c37f022d49eebc006bc5f04", null ],
+      [ "getRealValue", "classrg_1_1_report_value.html#aa058aaf00f43800938358d3a61514615", null ],
+      [ "getTextValue", "classrg_1_1_report_value.html#a1b4e3f64e99d1e99f7ce1e8de69eb84f", null ],
+      [ "getUnit", "classrg_1_1_report_value.html#a45397a6365615f2ece63acdbe5d91e48", null ],
+      [ "getValueKind", "classrg_1_1_report_value.html#a7654b01d4abe75f463bd188bc39223c2", null ],
+      [ "setPrecision", "classrg_1_1_report_value.html#a674bc98a51d3a2324ca62d512765e09f", null ],
+      [ "setUnit", "classrg_1_1_report_value.html#ad60248fee7e203cc1e04dbba2716f7ee", null ]
+    ] ],
+    [ "rg::ReportTable", "classrg_1_1_report_table.html", [
+      [ "~ReportTable", "classrg_1_1_report_table.html#a3c6b45e0e108ef721341e32c5d9417c9", null ],
+      [ "addRow", "classrg_1_1_report_table.html#ab8f72df3dac3ebad9a7871e041a87e4c", null ],
+      [ "getColumns", "classrg_1_1_report_table.html#a28c876ae1fb23d89bdb362488dbf5c45", null ],
+      [ "getNodeKind", "classrg_1_1_report_table.html#a7d6107fed5ed798fa9755c4f5fc4b4c4", null ],
+      [ "getRows", "classrg_1_1_report_table.html#a03e48abe3b656abd70eb7ae3dca96663", null ],
+      [ "numberOfRows", "classrg_1_1_report_table.html#a9c2f1c576932f5dce33d53620dffbb92", null ],
+      [ "setColumns", "classrg_1_1_report_table.html#ae2cede45b51f35a3e524fec068965d99", null ]
+    ] ],
+    [ "rg::ReportMatrix", "classrg_1_1_report_matrix.html", [
+      [ "~ReportMatrix", "classrg_1_1_report_matrix.html#a7bddf702ee8d27c375a24f5dbb431ac9", null ],
+      [ "getColumnLabels", "classrg_1_1_report_matrix.html#ae2c5811f7abf900516411dd392652719", null ],
+      [ "getMatrix", "classrg_1_1_report_matrix.html#aee7101324126b42f32f56e42e3925336", null ],
+      [ "getNodeKind", "classrg_1_1_report_matrix.html#aa83beeb40f0cfa4d4f1ff069305f08ad", null ],
+      [ "getRowLabels", "classrg_1_1_report_matrix.html#a3b6c3b367a737d968ef149a9efb63220", null ],
+      [ "setColumnLabels", "classrg_1_1_report_matrix.html#aa4cca8f3351e3ea1621518c8d7d11295", null ],
+      [ "setMatrix", "classrg_1_1_report_matrix.html#a1a84b982ae801e1ed9777ba97295f3cd", null ],
+      [ "setRowLabels", "classrg_1_1_report_matrix.html#ab2befd4db23d765079c1134b88b8e4c2", null ]
+    ] ],
+    [ "rg::ReportImage", "classrg_1_1_report_image.html", [
+      [ "~ReportImage", "classrg_1_1_report_image.html#ae1475d7a1c6a5b20d4cdf786c0e3fd20", null ],
+      [ "getCaption", "classrg_1_1_report_image.html#a50ce620aa100070a60869d1aedfa599d", null ],
+      [ "getNodeKind", "classrg_1_1_report_image.html#a647102cd50db47cb1b530380626b5dd1", null ],
+      [ "getPayload", "classrg_1_1_report_image.html#a2c0423c2197eb7317c4ee7ea5d2dec39", null ],
+      [ "getWidth", "classrg_1_1_report_image.html#a8f3d070331806718a752ded55ffd3127", null ],
+      [ "setCaption", "classrg_1_1_report_image.html#a7daff0902a15195312b6c8b9706b5ba0", null ],
+      [ "setPayload", "classrg_1_1_report_image.html#a76f7f0e5b387a0c317e8f7bcf76be322", null ],
+      [ "setWidth", "classrg_1_1_report_image.html#a5e225ab7daf15c94bee2c397d58f2361", null ]
+    ] ],
+    [ "rg::ReportChart", "classrg_1_1_report_chart.html", [
+      [ "~ReportChart", "classrg_1_1_report_chart.html#a95b63142b424fc5a513e19663ef7c5e1", null ],
+      [ "getChartData", "classrg_1_1_report_chart.html#a4bd36dcb0f3203d247067fadb510c71c", null ],
+      [ "getNodeKind", "classrg_1_1_report_chart.html#a34dde37d45ee011b377933798e13cd5a", null ],
+      [ "setChartData", "classrg_1_1_report_chart.html#a1a88945f3d8c9e0bb427cd135858babc", null ]
+    ] ],
+    [ "rg::ReportWriter", "classrg_1_1_report_writer.html", [
+      [ "~ReportWriter", "classrg_1_1_report_writer.html#a0a97e00a23992271c3ed2b3b62478c49", null ],
+      [ "beginDocument", "classrg_1_1_report_writer.html#acb3e79a51fa50d636a665c2a4a88e664", null ],
+      [ "beginSection", "classrg_1_1_report_writer.html#ab822543ebaca5853103744a5a11aaa19", null ],
+      [ "endDocument", "classrg_1_1_report_writer.html#a30f02880381444f5e7b4d3a3168091b7", null ],
+      [ "endSection", "classrg_1_1_report_writer.html#abec4f7e7c1a05a7b9941634ee32c2726", null ],
+      [ "getLastReportFilePath", "classrg_1_1_report_writer.html#acdd41d1ef25b58af672afab5b699ff8a", null ],
+      [ "numberOfSkippedImages", "classrg_1_1_report_writer.html#ac74635e255c5c318724d840d898b343f", null ],
+      [ "numberOfWrittenImages", "classrg_1_1_report_writer.html#aa3170aacdcda571a6fa72f3bb042c235", null ],
+      [ "write", "classrg_1_1_report_writer.html#aa5c7e8ed3ee757e1fedae6d43af9a50e", null ],
+      [ "writeChart", "classrg_1_1_report_writer.html#a0b0a6bbf338bdd4e2adeda35b1082eb6", null ],
+      [ "writeImage", "classrg_1_1_report_writer.html#ab3e42dbc9595963a013da5fdba32ba01", null ],
+      [ "writeMatrix", "classrg_1_1_report_writer.html#aa88a4f6a5d08473fd4ce4c462e469413", null ],
+      [ "writeTable", "classrg_1_1_report_writer.html#aee8f8545b5da50c211fafe9131c6dd06", null ],
+      [ "writeValue", "classrg_1_1_report_writer.html#aa7f29b6e472d5752cdb2681d0e5b67aa", null ]
+    ] ],
+    [ "rg::MarkdownReportWriter", "classrg_1_1_markdown_report_writer.html", [
+      [ "MarkdownReportWriter", "classrg_1_1_markdown_report_writer.html#af3d400251e5c60752da07f97f922ed34", null ],
+      [ "~MarkdownReportWriter", "classrg_1_1_markdown_report_writer.html#a830b2d8cc84a7185bcb3a2ba545661ae", null ],
+      [ "beginDocument", "classrg_1_1_markdown_report_writer.html#a8c1264e7b82a3586471956a3eeb950a1", null ],
+      [ "beginSection", "classrg_1_1_markdown_report_writer.html#a2958602cc8739b71b9be612db0dcc0a8", null ],
+      [ "endDocument", "classrg_1_1_markdown_report_writer.html#a4b57d85f08f9ec46f0b12690f2365186", null ],
+      [ "endSection", "classrg_1_1_markdown_report_writer.html#abdba0767917163f8760d9a70b7086f63", null ],
+      [ "getLastReportFilePath", "classrg_1_1_markdown_report_writer.html#a152657bd3b270eda0fadb3aca0e3fe77", null ],
+      [ "numberOfSkippedImages", "classrg_1_1_markdown_report_writer.html#a216a258c3ac3ded6c13f3d5321e779dc", null ],
+      [ "numberOfWrittenImages", "classrg_1_1_markdown_report_writer.html#aa71ebe917ec39635322938aca1126fe2", null ],
+      [ "writeChart", "classrg_1_1_markdown_report_writer.html#ae78a9032496859d2e24906a23dd2d7b9", null ],
+      [ "writeImage", "classrg_1_1_markdown_report_writer.html#ac6c2c0e57a59df8961594b3f942f6fc5", null ],
+      [ "writeMatrix", "classrg_1_1_markdown_report_writer.html#af79827a450f3687a019b0f2759889cb9", null ],
+      [ "writeTable", "classrg_1_1_markdown_report_writer.html#aab0cb2eda502c3fd8a0219ca3a9540ba", null ],
+      [ "writeValue", "classrg_1_1_markdown_report_writer.html#afa061af085d82d1719bb3b86efa1c3ee", null ]
+    ] ],
+    [ "rg::HtmlReportWriter", "classrg_1_1_html_report_writer.html", [
+      [ "HtmlReportWriter", "classrg_1_1_html_report_writer.html#aaeab7b20d299708aa7f72f675bff655f", null ],
+      [ "~HtmlReportWriter", "classrg_1_1_html_report_writer.html#a0c46fe23ff245e5948ec0eb27a840127", null ],
+      [ "beginDocument", "classrg_1_1_html_report_writer.html#a1d1c1cc04c6f8672257002e0a76d0b97", null ],
+      [ "beginSection", "classrg_1_1_html_report_writer.html#a71ee7702f2664ae7fc636a76135ffb78", null ],
+      [ "endDocument", "classrg_1_1_html_report_writer.html#a977c02a87bb2515e0408a72e0e3f9b34", null ],
+      [ "endSection", "classrg_1_1_html_report_writer.html#a4c36decbf236c72116f4fb0b8aa62565", null ],
+      [ "getLastReportFilePath", "classrg_1_1_html_report_writer.html#a438820425530d4dbf41b4850194c2056", null ],
+      [ "numberOfSkippedImages", "classrg_1_1_html_report_writer.html#a092f3feae8b0b7ae76bccb416d610a4d", null ],
+      [ "numberOfWrittenImages", "classrg_1_1_html_report_writer.html#ab1b4aada354bccbdd8855b4fd494b8ab", null ],
+      [ "writeChart", "classrg_1_1_html_report_writer.html#a15739aa2f9d00e496f5db03a47e9c290", null ],
+      [ "writeImage", "classrg_1_1_html_report_writer.html#ada6410201a7a4cf164c02bc820c7dbdf", null ],
+      [ "writeMatrix", "classrg_1_1_html_report_writer.html#a6c401cee5120dbfa49b20b5cfec1ef52", null ],
+      [ "writeTable", "classrg_1_1_html_report_writer.html#ad9514f215a6782f8f2f4d10e300e38f8", null ],
+      [ "writeValue", "classrg_1_1_html_report_writer.html#aeefc6e46ad8860e654bd9eaf6c7c48c7", null ]
+    ] ],
     [ "rg::PipelineChartPoint", "structrg_1_1_pipeline_chart_point.html", [
       [ "PipelineChartPoint", "structrg_1_1_pipeline_chart_point.html#a779900d17eed235cefefef3b301fe627", null ],
       [ "PipelineChartPoint", "structrg_1_1_pipeline_chart_point.html#ad4360cce874d4b99b2d443b04ef52750", null ],
@@ -605,10 +827,12 @@ var group___pipeline =
       [ "addAreaSeries", "classrg_1_1_pipeline_chart_data_object.html#a20937836626f21650d037a1ce2c1c81d", null ],
       [ "addSeries", "classrg_1_1_pipeline_chart_data_object.html#aa63908bf72d8b5a3c9943c296814105e", null ],
       [ "clearSeries", "classrg_1_1_pipeline_chart_data_object.html#a9979111b7773492d290af486a0862804", null ],
+      [ "getIncludeDataTableInReport", "classrg_1_1_pipeline_chart_data_object.html#a2e1d2c3ea313060615df86ac23b63be6", null ],
       [ "getSeries", "classrg_1_1_pipeline_chart_data_object.html#aca3e5cf82f54c840808627fd11b793a0", null ],
       [ "getTitle", "classrg_1_1_pipeline_chart_data_object.html#a4a05716558de48546a3707fb73ab60f1", null ],
       [ "getXLabel", "classrg_1_1_pipeline_chart_data_object.html#ab9a8e7685286490eb14997c422317459", null ],
       [ "getYLabel", "classrg_1_1_pipeline_chart_data_object.html#a0e3f66862f43f91a8aed75c450ebddf6", null ],
+      [ "setIncludeDataTableInReport", "classrg_1_1_pipeline_chart_data_object.html#a26a9858093e8fb5e7c93af29f4f0600c", null ],
       [ "setTitle", "classrg_1_1_pipeline_chart_data_object.html#a7d9ea03af6c38fb6d50a2bb939aa52bc", null ],
       [ "setXLabel", "classrg_1_1_pipeline_chart_data_object.html#aafb69f4bdedc6487e1c8e584a6a9bce3", null ],
       [ "setYLabel", "classrg_1_1_pipeline_chart_data_object.html#a34bced76edae174c46e772be2bcb0938", null ]
@@ -630,6 +854,8 @@ var group___pipeline =
       [ "~Image3DToolDisplayPayload", "classrg_1_1_image3_d_tool_display_payload.html#a529a59a5df75837cb4b02402577564dc", null ],
       [ "getKind", "classrg_1_1_image3_d_tool_display_payload.html#a95502fd7a008b5454da8060a36fd0a6a", null ],
       [ "getVolume", "classrg_1_1_image3_d_tool_display_payload.html#a4da518134037514124f4f27613257182", null ],
+      [ "isPixelMapVisible", "classrg_1_1_image3_d_tool_display_payload.html#a9c0aea5a53f6d11d6b1673fbb92f3616", null ],
+      [ "setPixelMapVisible", "classrg_1_1_image3_d_tool_display_payload.html#aeb189b6f1e9abb779dec547fe6ebc44e", null ],
       [ "setVolume", "classrg_1_1_image3_d_tool_display_payload.html#a3f33b8a9db76031dd070e82c453e868d", null ]
     ] ],
     [ "rg::ChartToolDisplayPayload", "classrg_1_1_chart_tool_display_payload.html", [
@@ -648,6 +874,7 @@ var group___pipeline =
       [ "AffectedNodeId", "structrg_1_1pipelineui_1_1_command_result.html#aecaf388f24875862b20eb409fe1b2b77", null ],
       [ "BlockedReason", "structrg_1_1pipelineui_1_1_command_result.html#a3dbd8ff887a0486e9a1ae90713294568", null ],
       [ "Changed", "structrg_1_1pipelineui_1_1_command_result.html#a4e08429c5a1ab9ab3db5548386ad9ea2", null ],
+      [ "NameChangedTool", "structrg_1_1pipelineui_1_1_command_result.html#a91a4d01e7d0653b53fe00bf7c06fa255", null ],
       [ "Status", "structrg_1_1pipelineui_1_1_command_result.html#abd5f2e7bac7ec08e71987481cc7a763c", null ],
       [ "Succeeded", "structrg_1_1pipelineui_1_1_command_result.html#aaeca0e9bff3147746cd490297c56019c", null ],
       [ "Undoable", "structrg_1_1pipelineui_1_1_command_result.html#a9474c16288d3533ab0a1ace04591d0e7", null ]
@@ -759,6 +986,7 @@ var group___pipeline =
       [ "measure", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ae1413244af7fc38e0857466ccefb5ee4", null ],
       [ "moveSelectedTool", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a94eaf63ec14d3ba64eed2fd9db04bac5", null ],
       [ "numberOfTools", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a848e777c5f40d20f80c38acad0fbb308", null ],
+      [ "redo", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a7c9cb0e0aabdd7227f1cd39a93173879", null ],
       [ "refresh", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a5edd5b2935cd0a1fcb542cd3e5fea930", null ],
       [ "removeSelectedTool", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ae831dbb3cd9de246a4c2d7dda256f4b4", null ],
       [ "replaceSelectedToolFromRegistry", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a56dd8b61a39edcf2de5457d824f7dcc1", null ],
@@ -784,6 +1012,7 @@ var group___pipeline =
       [ "terminalAtClientPosition", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a2d19920989ce960dbad836375adfb15f", null ],
       [ "toggleJobNameCaret", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ad23c191127c0f3e16f6ab223fa18616b", null ],
       [ "toggleToolExpansion", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ae3c7e73721c0891be70153b9f6133a39", null ],
+      [ "undo", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ad99e0dad36242c3e96864916d445299e", null ],
       [ "AddFeedbackRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a210ec4306501030e864281fdfdfa2229", null ],
       [ "ContextMenuRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a0f7635745d58c8906198abd56b5d64a4", null ],
       [ "JobNameEditFinishedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a813ac6f29e03e5843e9cc5af170e1330", null ],
@@ -794,6 +1023,7 @@ var group___pipeline =
       [ "ToolDeleteConfirmationRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a4fb8a676c31a954f9e85d953d4f2c5ca", null ],
       [ "ToolEditRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a385a66504ca9ebe872d462b9337a82b9", null ],
       [ "ToolListRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ae214d38347ebc0e86b228ef26f88a97f", null ],
+      [ "ToolNameChangedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#aa0071bb2142582b6680abda5ecf8e5de", null ],
       [ "ToolSelectedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a72e706a1f6811a645d577554fdfb6ca9", null ],
       [ "ViewInvalidatedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#af14674342baf9aa8e2f2ed00ebe28a35", null ]
     ] ],
@@ -805,6 +1035,45 @@ var group___pipeline =
       [ "onDestroy", "classrg_1_1pipelineui_1_1_job_editor_window.html#a3a8caadd03de81c2e3be074c274db284", null ],
       [ "setJobEditorPolicy", "classrg_1_1pipelineui_1_1_job_editor_window.html#adf1b0624b1516db3b3f4654ed9fccdfe", null ],
       [ "setPipelineJob", "classrg_1_1pipelineui_1_1_job_editor_window.html#af7de1f9c76c00cd0a4bb8a2a897608a1", null ]
+    ] ],
+    [ "rg::pipelineui::JobReportPanel", "classrg_1_1pipelineui_1_1_job_report_panel.html", [
+      [ "~JobReportPanel", "classrg_1_1pipelineui_1_1_job_report_panel.html#a0271b0e317e8c32aede00ab5e0782330", null ],
+      [ "buildDocument", "classrg_1_1pipelineui_1_1_job_report_panel.html#a3a622cc51d1290f85f0460abd9398974", null ],
+      [ "exportMarkdown", "classrg_1_1pipelineui_1_1_job_report_panel.html#abdf0482aa31202d42ce1f3f3756d797e", null ],
+      [ "exportReport", "classrg_1_1pipelineui_1_1_job_report_panel.html#a5180f17a2a2e254b2b4cd12da0365162", null ],
+      [ "getDefaultImageWidth", "classrg_1_1pipelineui_1_1_job_report_panel.html#ac030dc5e6a7210c6a0e44313a20fadd2", null ],
+      [ "getImagePlacement", "classrg_1_1pipelineui_1_1_job_report_panel.html#adee0a3f01af90f50b9ad37499e12c917", null ],
+      [ "getLastExportedReportPath", "classrg_1_1pipelineui_1_1_job_report_panel.html#a8bbe8b70f416cfea873a28b23b42b8bc", null ],
+      [ "getLayout", "classrg_1_1pipelineui_1_1_job_report_panel.html#aac142d870d61d326b2b3ff88717eb133", null ],
+      [ "getOutputFormat", "classrg_1_1pipelineui_1_1_job_report_panel.html#a86868f1196fdcf7c3bcf09d35e4c87e0", null ],
+      [ "getRow", "classrg_1_1pipelineui_1_1_job_report_panel.html#a1fe05fdd27aa0fd940ecfe4eaf3e8edf", null ],
+      [ "getRowImageWidth", "classrg_1_1pipelineui_1_1_job_report_panel.html#a31cb53bca6ef9c3246b1daec17f4cff6", null ],
+      [ "getRunResult", "classrg_1_1pipelineui_1_1_job_report_panel.html#ac5ba75a6785175289231a9c25e4b14ac", null ],
+      [ "getSelectedRowIndex", "classrg_1_1pipelineui_1_1_job_report_panel.html#a3097296b8e7e4de0f64bbc5aa830e86b", null ],
+      [ "getToolUiService", "classrg_1_1pipelineui_1_1_job_report_panel.html#a173f4dc2163d717612ebe62b9f56b236", null ],
+      [ "isRowImageWidthApplicable", "classrg_1_1pipelineui_1_1_job_report_panel.html#a6466e4a68b35bd72f13274105c9c3d1e", null ],
+      [ "isRowIncluded", "classrg_1_1pipelineui_1_1_job_report_panel.html#ac25c28ae1556e05158ae6a9439e3e94f", null ],
+      [ "isRowIncludedBySelf", "classrg_1_1pipelineui_1_1_job_report_panel.html#aab7a9203bd83cf6cb3144ff46d6b7897", null ],
+      [ "loadLayoutTemplate", "classrg_1_1pipelineui_1_1_job_report_panel.html#a7f0d768bbd5f8bbcc5a499892fbe7509", null ],
+      [ "moveRow", "classrg_1_1pipelineui_1_1_job_report_panel.html#a484e3060feeb9d4a4f6f882b77ba199e", null ],
+      [ "moveSelectedRow", "classrg_1_1pipelineui_1_1_job_report_panel.html#a1d5cf237fcd1b2eb0c27e582c8e22d1e", null ],
+      [ "numberOfRows", "classrg_1_1pipelineui_1_1_job_report_panel.html#a95a08b719dca3e5c1a8d785ea5738543", null ],
+      [ "requestExportMarkdown", "classrg_1_1pipelineui_1_1_job_report_panel.html#a8a5d1fc1c290e2f62599e3824ea5787d", null ],
+      [ "requestExportReport", "classrg_1_1pipelineui_1_1_job_report_panel.html#adaf5a96ac952f4918d536962eba52a1e", null ],
+      [ "requestLoadLayoutTemplate", "classrg_1_1pipelineui_1_1_job_report_panel.html#a18506482b6446fa2e7bd5ab400e45f0d", null ],
+      [ "requestSaveLayoutTemplate", "classrg_1_1pipelineui_1_1_job_report_panel.html#a7860fda24ce5f80f29879e455ca7e7cc", null ],
+      [ "saveLayoutTemplate", "classrg_1_1pipelineui_1_1_job_report_panel.html#aeb4a45ce504cb6673fa51bf24ada0f9f", null ],
+      [ "selectRow", "classrg_1_1pipelineui_1_1_job_report_panel.html#a3b9b9cfb066c077ae3a42910091fc877", null ],
+      [ "setDefaultImageWidth", "classrg_1_1pipelineui_1_1_job_report_panel.html#ab311d0ef3832db34e3d3a53969718997", null ],
+      [ "setImagePlacement", "classrg_1_1pipelineui_1_1_job_report_panel.html#ab58f261faa8544dd4915abcb6cac70e8", null ],
+      [ "setLayout", "classrg_1_1pipelineui_1_1_job_report_panel.html#a35be69e6ef0d0555dd20125cfcb03765", null ],
+      [ "setOutputFormat", "classrg_1_1pipelineui_1_1_job_report_panel.html#ac1425f9b32ab2c250b350da6a8c7a3ef", null ],
+      [ "setRowImageWidth", "classrg_1_1pipelineui_1_1_job_report_panel.html#a9ea57b19a904c9ee8a468aaef88fb65b", null ],
+      [ "setRowIncluded", "classrg_1_1pipelineui_1_1_job_report_panel.html#ac977e4fd246055ec1a0ddbcf0e55e705", null ],
+      [ "setRunResult", "classrg_1_1pipelineui_1_1_job_report_panel.html#ae8db3e7301f29fb471aaa12a14317ec1", null ],
+      [ "setToolUiService", "classrg_1_1pipelineui_1_1_job_report_panel.html#ab43163a0555ba39301de5549a77441c5", null ],
+      [ "LayoutChangedEvent", "classrg_1_1pipelineui_1_1_job_report_panel.html#aeb12285e75ee633554a9eb4a9c6ffd6a", null ],
+      [ "ReportExportedEvent", "classrg_1_1pipelineui_1_1_job_report_panel.html#a6f7462c031f94aa99af5a4b5e329d6b4", null ]
     ] ],
     [ "rg::pipelineui::ToolDisplayState", "structrg_1_1pipelineui_1_1_tool_display_state.html", [
       [ "HasTransform", "structrg_1_1pipelineui_1_1_tool_display_state.html#a10b29a626318bd127e7d9222f36a34c7", null ],
@@ -818,10 +1087,12 @@ var group___pipeline =
       [ "findSelectedDisplayItemIndex", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#a9ae14435307a63830073d59247f2a150", null ],
       [ "getSelectedDisplayItem", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#aacb1de9ef6a0c5a2ea9d9bd3dd979104", null ],
       [ "DisplayItems", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#a525ddbfe801140d49e0b39674ea9d121", null ],
+      [ "Image2DProviderGeneration", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#aee37d52f967a1457dc71b19ebe72c5f3", null ],
       [ "InitialDisplayState", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#ac4521f15b66627c5f69c807b45cdfdec", null ],
       [ "PreviewImageIndex", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#ac6bb20eeb61a8883e2e17a2164fe1dfe", null ],
       [ "RunResult", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#a5ad36b1b7cc62521058e2bdf5f4cfb2a", null ],
       [ "SelectedDisplayItemId", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#a234f632aee1c38b33868afc35016dfef", null ],
+      [ "SelectedDisplayItemOrigin", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#a5720dc3d0641de6f83b92113c74618fa", null ],
       [ "Tool", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#ab710c242575dbd46ff0a5b43aa9dd291", null ],
       [ "ToolNodeId", "structrg_1_1pipelineui_1_1_tool_display_snapshot.html#a3307a829e7b6da08a0ae87756449cbf7", null ]
     ] ],
@@ -943,6 +1214,7 @@ var group___pipeline =
     ] ],
     [ "rg::pipelineui::ToolWorkspace", "classrg_1_1pipelineui_1_1_tool_workspace.html", [
       [ "closeToolList", "group___pipeline.html#ga40498c2248fee3fe03a152fd30e129fc", null ],
+      [ "getJobReportPanel", "classrg_1_1pipelineui_1_1_tool_workspace.html#a01e365717d7ceeb30ecdc6475ed66ef0", null ],
       [ "setImage2DProviderBrowserVisible", "group___pipeline.html#ga149cc6d424278fc6508de9040d015b32", null ]
     ] ],
     [ "rg::pipelineui::ToolWorkspaceViewParts", "classrg_1_1pipelineui_1_1_tool_workspace_view_parts.html", null ],
@@ -959,9 +1231,130 @@ var group___pipeline =
       [ "draw", "classrg_1_1pipelineui_1_1_d2_d_list_icon_renderer.html#a42f05c7d6cccd56599daa713b5ed0c1f", null ],
       [ "operator=", "classrg_1_1pipelineui_1_1_d2_d_list_icon_renderer.html#af1c51fdd39b12e87c64d567b7e33d534", null ]
     ] ],
+    [ "rg::pipelineui::D2DMetrics", "structrg_1_1pipelineui_1_1_d2_d_metrics.html", [
+      [ "scaled", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a8696c7b8b7efc234fc5351b8d5ac5af6", null ],
+      [ "cornerRadius", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a5ef7de7edd3637606095cf3548a0035f", null ],
+      [ "fontSizeBody", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a0a1ead2fa27471b2bc2956dd9e1247fb", null ],
+      [ "fontSizeCaption", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#aa8dc2e176eec483462a4aea2d2324fcc", null ],
+      [ "fontSizeTitle", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a8e628a1a31c81b1d98ab2b2218e09b51", null ],
+      [ "headerHeight", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a3c7c24040087f685c819491fcc418535", null ],
+      [ "iconSizeMedium", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#aedc265b0ae94b9a5fc2db03bfcd1e88f", null ],
+      [ "iconSizeSmall", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a93698a0d2e728d7bad3638923283ba06", null ],
+      [ "rowHeight", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a9736e66107bfd89f38f8981fa6c5d2d0", null ],
+      [ "spacingL", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a5b49afbe7a46545ba4c94a19d143446e", null ],
+      [ "spacingM", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a3a055334f107868bad24bde76c7bf6ea", null ],
+      [ "spacingS", "structrg_1_1pipelineui_1_1_d2_d_metrics.html#a419bada7a6baa29b01b3fbf2f356f753", null ]
+    ] ],
+    [ "rg::pipelineui::D2DThemeColor", "structrg_1_1pipelineui_1_1_d2_d_theme_color.html", [
+      [ "Color", "structrg_1_1pipelineui_1_1_d2_d_theme_color.html#a35d7e581078a5a90d531f23651891ff1", null ],
+      [ "HasColor", "structrg_1_1pipelineui_1_1_d2_d_theme_color.html#a2c5c8dba35fd9138176c06f65c104600", null ]
+    ] ],
+    [ "rg::pipelineui::D2DThemeColors", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html", [
+      [ "AlternateRowBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#ad0ea98f132e384ef302c275483767c47", null ],
+      [ "BackgroundBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a557e415c2b59cf80f9621eefc0ee4208", null ],
+      [ "BorderBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a07885213a8d45bf5066fa3a3451f89b8", null ],
+      [ "DangerBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#ae93ce8a2baccea3d3f47e52b6f3aa2c1", null ],
+      [ "DisabledBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a7baa0b9e4bfa0fa7d4758e953c90cad7", null ],
+      [ "DisabledForegroundBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a3933633b5d6b8d2547ebea4f75a7f051", null ],
+      [ "FocusedBorderBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a65bc87af6a6a214f92b0170198860d29", null ],
+      [ "HeaderBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a9d38417cf31e18d508e8d500bfdf5ab3", null ],
+      [ "HoverBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#aae0ebbb18f350ae76807f28c25a100b4", null ],
+      [ "MutedTextBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#aaa44fff6c83eadebbbeb0a135a98a5ef", null ],
+      [ "PanelBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#ac0d7337bace5986f1840486753f7c119", null ],
+      [ "PrimaryBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a1d3c7fa72c1278fd0e05770fe9b77e8b", null ],
+      [ "RowBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a8b7ffc7f86170f92ee4b33bd92eed75e", null ],
+      [ "SecondaryBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a8f9ddf393a25d16cfa06b254982873cf", null ],
+      [ "SelectedBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a9cb5051a03f2f7b09f26d14d1b12a4e2", null ],
+      [ "SuccessBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#abcae88cf872a505cee8731a7616ed1b1", null ],
+      [ "TextBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a13293b96eb7682db8e3f73bc786be24f", null ],
+      [ "WhiteBrush", "structrg_1_1pipelineui_1_1_d2_d_theme_colors.html#a4c99db49145146f55821411f6a259f34", null ]
+    ] ],
+    [ "rg::pipelineui::ScopedTextFormatState", "classrg_1_1pipelineui_1_1_scoped_text_format_state.html", [
+      [ "ScopedTextFormatState", "classrg_1_1pipelineui_1_1_scoped_text_format_state.html#a815035c435cace774d60c6af00c9f736", null ],
+      [ "~ScopedTextFormatState", "classrg_1_1pipelineui_1_1_scoped_text_format_state.html#ae684afbf7f5ffe1ae01a9072a1e57c24", null ],
+      [ "ScopedTextFormatState", "classrg_1_1pipelineui_1_1_scoped_text_format_state.html#a1daec6493dceb5d592be143e53d01d81", null ],
+      [ "ScopedTextFormatState", "classrg_1_1pipelineui_1_1_scoped_text_format_state.html#a438139a000cee753361053f6b281fb1f", null ],
+      [ "operator=", "classrg_1_1pipelineui_1_1_scoped_text_format_state.html#aceba2c275788d932eeb4cddd6269b8b4", null ],
+      [ "operator=", "classrg_1_1pipelineui_1_1_scoped_text_format_state.html#a979183caadb82e6df8760879f0800d79", null ]
+    ] ],
     [ "rg::rvs::StudioJobTemplateConfigurationApplyResult", "structrg_1_1rvs_1_1_studio_job_template_configuration_apply_result.html", [
       [ "Diagnostic", "structrg_1_1rvs_1_1_studio_job_template_configuration_apply_result.html#a8bd08e240b317db0506896424cf97d9b", null ],
       [ "Status", "structrg_1_1rvs_1_1_studio_job_template_configuration_apply_result.html#a48432ee801788d37c2bc92f022de095f", null ]
+    ] ],
+    [ "rg::rvs::StudioQaBaselinePM", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html", [
+      [ "approvalId", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html#ab691f68dbc21ca8640d717952843bbec", null ],
+      [ "availableMetrics", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html#a5bf20972c1839c7107ac47beb6dd3d73", null ],
+      [ "clearApproval", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html#a25f7bd35a8f4284ef230e6524547b76a", null ],
+      [ "conflictingMetrics", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html#a1c904f55152788b4b224dd3d8f6d8414", null ],
+      [ "previewAll", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html#a70987cfb49783492e9c47944388c6d84", null ],
+      [ "resetDraft", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html#ae19bcb2d64754bba9d639ddeda177154", null ],
+      [ "sync", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html#acdc4692a40af310e36c44ffca00f937c", null ],
+      [ "toggleMetric", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html#a964ff3f63868ef2377281ea9bd85ccf1", null ],
+      [ "toggleRun", "classrg_1_1rvs_1_1_studio_qa_baseline_p_m.html#afdca568e4cb21aaea579dddf6887de21", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorPM", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html", [
+      [ "ReferenceCommit", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#acfadf24b190468eee717302ba802a105", null ],
+      [ "StudioQaMonitorPM", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#ac0e87ed0335dbb17089421a41c910677", null ],
+      [ "~StudioQaMonitorPM", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a37b09ee7c9d064c9ad52a00261652619", null ],
+      [ "activate", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a368ffbe3dd1ad93692704af041cc4033", null ],
+      [ "apply", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#af8f573088f03920015f386d74d2a636b", null ],
+      [ "baseline", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a9e12cfa64fe330cebb4f71cf0d7cfe46", null ],
+      [ "close", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a2d5fc62331a81168e45f699e71050002", null ],
+      [ "closeDetail", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#afb6efd552292a79a59aa1eb3c7cfabd5", null ],
+      [ "connection", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a5afeb1d9b50335ad471fdda2dd268bd2", null ],
+      [ "detail", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#ab664f4245166ddc02fce6e02d74ab5a9", null ],
+      [ "displayChanged", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a7956bf107b3cce804a4898ff7dd6868b", null ],
+      [ "displayReason", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#aa3b66665fb6ba154353b44c1477d5b4b", null ],
+      [ "freezeReference", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#af30d087ead64bd6bce8da22906925738", null ],
+      [ "openCell", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a7bc76b791a2aa4f58fe6b038a6606e99", null ],
+      [ "openDebug", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a96b8b6a78f749667cd439f16e2b06430", null ],
+      [ "openTool", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a8027d97c761efe52443515c7caf4d450", null ],
+      [ "openTrend", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a117bc1160dc04734f80287ff29efb6a7", null ],
+      [ "poll", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a13c22b548f6c679a0b9ff719a77655ca", null ],
+      [ "query", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a4c4372e374a449a93913881a7cb9d68e", null ],
+      [ "referencePath", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a31c014162682f9376bf119d648bdbbd3", null ],
+      [ "referenceReason", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a470665b726f1057f9e2a9f3dc9608137", null ],
+      [ "result", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a638323db4891f50da33174d22e364157", null ],
+      [ "saveDisplay", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#af51f241efa16b9b9c591d6041b3f003b", null ],
+      [ "setReferencePath", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a8b5d704ef3735ef4cdcc044663a7a833", null ],
+      [ "table", "classrg_1_1rvs_1_1_studio_qa_monitor_p_m.html#a7a5d2a8f74c9b4189695833ac601dc13", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorColumn", "structrg_1_1rvs_1_1_studio_qa_monitor_column.html", [
+      [ "Fixed", "structrg_1_1rvs_1_1_studio_qa_monitor_column.html#a39b821c6bf9803c241c688b85bb70c44", null ],
+      [ "Group", "structrg_1_1rvs_1_1_studio_qa_monitor_column.html#a6687b2943fe863f43f145398196fb4c8", null ],
+      [ "Source", "structrg_1_1rvs_1_1_studio_qa_monitor_column.html#af5d8eb39f94022237b6ea1072d588a4f", null ],
+      [ "Sources", "structrg_1_1rvs_1_1_studio_qa_monitor_column.html#af078dc7e8cab4d03adeacef189c7c5f5", null ],
+      [ "Width", "structrg_1_1rvs_1_1_studio_qa_monitor_column.html#aa0a1cbbf8e2328066f8c106556e8ac1a", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorTableRow", "structrg_1_1rvs_1_1_studio_qa_monitor_table_row.html", [
+      [ "Cells", "structrg_1_1rvs_1_1_studio_qa_monitor_table_row.html#a64efc69d53afa379a377c7153ce5e610", null ],
+      [ "RunId", "structrg_1_1rvs_1_1_studio_qa_monitor_table_row.html#a1009545d593d808ce7732a3218c981f5", null ],
+      [ "Statuses", "structrg_1_1rvs_1_1_studio_qa_monitor_table_row.html#a75e6a4e4ac0e6bf5e8a0b7024f37666e", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorTable", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html", [
+      [ "StudioQaMonitorTable", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a5478c93837d078d6968b7b7154ec7741", null ],
+      [ "~StudioQaMonitorTable", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a2d7df847beba01bf417c897d42592425", null ],
+      [ "activeColumn", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#adbe5a89df6f9c726e9f44ace7d6848c7", null ],
+      [ "catalog", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a9b1060c9ef3e553c34d5e71dcae4230d", null ],
+      [ "columns", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a527ef9b93e8adee11ddbf23508e844df", null ],
+      [ "configure", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a467344f12b88cfcd9f73e80138cb04aa", null ],
+      [ "configureSummary", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#ad14761de7e4ab834c49749ea0acbba8c", null ],
+      [ "logicalKey", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a3d2424166e9b5798d8bce353c6b83eb1", null ],
+      [ "move", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a704f6848676eae3f38332fe806e4c3aa", null ],
+      [ "resolveSource", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#aa90946455d85df4cd6ab5485fccc4129", null ],
+      [ "restore", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#aad6dd5511dca7c3c6727dfa8ccba3c7b", null ],
+      [ "rows", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#ac4ec950bddd8ec10ded43f7496ee4be4", null ],
+      [ "select", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a8f699167d523c6cc8b561c9d32d6f2aa", null ],
+      [ "selectedRun", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a051c4f61ba446b7e3a93ff12eb8d55b0", null ],
+      [ "serialize", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#ae6304930f67397df9539f38584ecba92", null ],
+      [ "setLabelResolver", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a5a1c8a39ee8843eef9c3ec2d79b0a883", null ],
+      [ "setResult", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a8e018e07d4cde7dc6a1d6cf8737becb0", null ],
+      [ "setSpec", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a7a73e3da90bb70662428a5bc51811c64", null ],
+      [ "setToolDetailLayout", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a3513486420416928c64b3443a5dad396", null ],
+      [ "sortBy", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a78da874b6f06cfd359b3f669e62daa96", null ],
+      [ "spec", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a4596c894d7f64131483e1069d476c48e", null ],
+      [ "summaryColumns", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a0b3aab08b7c5c6dcd285e50478530b2b", null ],
+      [ "toolDetail", "classrg_1_1rvs_1_1_studio_qa_monitor_table.html#a9a2c43a0051ed90e932ca87d858195b4", null ]
     ] ],
     [ "rg::rvs::StudioRawVolumeInputPM", "classrg_1_1rvs_1_1_studio_raw_volume_input_p_m.html", [
       [ "~StudioRawVolumeInputPM", "classrg_1_1rvs_1_1_studio_raw_volume_input_p_m.html#a8a7ef979fc9004f35e04599d2c927a01", null ],
@@ -977,7 +1370,7 @@ var group___pipeline =
     ] ],
     [ "rg::rvs::StudioRawVolumeInputView", "classrg_1_1rvs_1_1_studio_raw_volume_input_view.html", [
       [ "~StudioRawVolumeInputView", "classrg_1_1rvs_1_1_studio_raw_volume_input_view.html#a38f83405ab403d8f6b575e15096be837", null ],
-      [ "StudioRawVolumeInputView", "classrg_1_1rvs_1_1_studio_raw_volume_input_view.html#af3f636d88d29ddef58c3832248720123", null ],
+      [ "StudioRawVolumeInputView", "classrg_1_1rvs_1_1_studio_raw_volume_input_view.html#ad01b4d0eab9aac91aab0b669dcb9c8b9", null ],
       [ "commitAndAccept", "classrg_1_1rvs_1_1_studio_raw_volume_input_view.html#a800b9fde62e000e98d046935fbacfcce", null ],
       [ "getRootControl", "classrg_1_1rvs_1_1_studio_raw_volume_input_view.html#a6a2f00cf90aa7a4e69495fe96ebea790", null ],
       [ "refresh", "classrg_1_1rvs_1_1_studio_raw_volume_input_view.html#a2d0089cd846159920d530a834c6054ae", null ]
@@ -1004,6 +1397,13 @@ var group___pipeline =
       [ "FileName", "classrg_1_1rvs_1_1_studio_load_raw_volume_command.html#ace72006a3f4ca2142f6eb7ab3ff62ec2", null ],
       [ "Info", "classrg_1_1rvs_1_1_studio_load_raw_volume_command.html#a55ebd91149229bc1dc65b957bec8e592", null ]
     ] ],
+    [ "rg::rvs::StudioCreateBatchReportCommand", "classrg_1_1rvs_1_1_studio_create_batch_report_command.html", [
+      [ "StudioCreateBatchReportCommand", "classrg_1_1rvs_1_1_studio_create_batch_report_command.html#a1e26c2906664f18e1701c8919e881e58", null ],
+      [ "getCommandTypeId", "classrg_1_1rvs_1_1_studio_create_batch_report_command.html#a360a6a1264eb9de961fe91af39551dbd", null ],
+      [ "Folder", "classrg_1_1rvs_1_1_studio_create_batch_report_command.html#a268339029426d6293d198ca29462a184", null ],
+      [ "Format", "classrg_1_1rvs_1_1_studio_create_batch_report_command.html#a68a674379736d163afc51d4cdcd499c1", null ],
+      [ "LayoutTemplateFile", "classrg_1_1rvs_1_1_studio_create_batch_report_command.html#a5449551362ce0e9ce8a048d93cad98a7", null ]
+    ] ],
     [ "rg::rvs::StudioJobTemplateCatalogApplyResult", "structrg_1_1rvs_1_1_studio_job_template_catalog_apply_result.html", [
       [ "Diagnostic", "structrg_1_1rvs_1_1_studio_job_template_catalog_apply_result.html#aebcb4b3cd3334b406d0e49a8768a2521", null ],
       [ "Status", "structrg_1_1rvs_1_1_studio_job_template_catalog_apply_result.html#acf315983943458548bf6dc7f6c096305", null ]
@@ -1017,5 +1417,87 @@ var group___pipeline =
       [ "getRuntimeCatalog", "classrg_1_1rvs_1_1_studio_job_template_configuration_host_state.html#ac4209ac2a9a9e8a78cf4649aec34cbc7", null ],
       [ "isRestartRequired", "classrg_1_1rvs_1_1_studio_job_template_configuration_host_state.html#a440ebe2319168f8676759b3f80f92efc", null ],
       [ "markRestartRequired", "classrg_1_1rvs_1_1_studio_job_template_configuration_host_state.html#a18f17abffd988acb832a6efb551ad1f2", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorConnectionSpec", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_spec.html", [
+      [ "BaselineRoot", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_spec.html#a634295fefae6792bbfab5ef76bf6437f", null ],
+      [ "MonitoringRoot", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_spec.html#a59be4d115deec21fea424eb38878a068", null ],
+      [ "RunRoot", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_spec.html#a1b17513c6a2cd6a16e40c090106292a1", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorReference", "structrg_1_1rvs_1_1_studio_qa_monitor_reference.html", [
+      [ "Digest", "structrg_1_1rvs_1_1_studio_qa_monitor_reference.html#ac6d048daf7eadcbbf8eb6a7a4636b396", null ],
+      [ "Path", "structrg_1_1rvs_1_1_studio_qa_monitor_reference.html#a186acb64450b7296e074fc71222b7cb2", null ],
+      [ "Version", "structrg_1_1rvs_1_1_studio_qa_monitor_reference.html#ae7b28e57a7da42edbcdb54dedcd027c8", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorConnectionSnapshot", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_snapshot.html", [
+      [ "Generation", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_snapshot.html#a098a9b796bf2d74f517fd8b6dbe57950", null ],
+      [ "ReasonCode", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_snapshot.html#adac6361e5cc1b11d4c4e9c285baa5222", null ],
+      [ "Revision", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_snapshot.html#a189ac519163fe3b90478c1a2d68c576f", null ],
+      [ "Roots", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_snapshot.html#a283f4b1149e5467c448a3e16c61d072f", null ],
+      [ "State", "structrg_1_1rvs_1_1_studio_qa_monitor_connection_snapshot.html#ab8b12fddf869addec1ebdf48c946d840", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorTicketSnapshot", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html", [
+      [ "ApprovedBaseline", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#ad75d130829b835568de4800c3e151fb7", null ],
+      [ "ApprovedPlan", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#adf0e80cbb23663b435a19873b71b8c32", null ],
+      [ "BaselinePreview", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#ab81e92542dce32538bbad08fbca4f302", null ],
+      [ "Baselines", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#a8d81a3c30d3a4e2d65d0e20cdaac03c4", null ],
+      [ "CommitStarted", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#ad987dd4f008240d99806da50e34fbf15", null ],
+      [ "Generation", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#abe1a74a726b30b6c1c1679669d3ff348", null ],
+      [ "ReasonCode", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#a3c5b854649f0018d31a8f0c3b784c4c6", null ],
+      [ "Reference", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#a37b3a6d4cba4338fb13f146bef27846a", null ],
+      [ "Result", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#ae06fdd8e8a32c97d5bbda51e666d470d", null ],
+      [ "RuleSets", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#a3923162c3edd6b88b212ea520d81d8eb", null ],
+      [ "RuleTrial", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#ad3d1a149ff7d7c1a24f156c76964ee4c", null ],
+      [ "SavedRuleSet", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#af3ba4c8dea49baf04684218ec3a5a385", null ],
+      [ "Status", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#ab3b2e6b9a0160a105fb2dc7310b4253c", null ],
+      [ "StorageRoot", "structrg_1_1rvs_1_1_studio_qa_monitor_ticket_snapshot.html#ae06367cec0d71edbd407f5384ec4e76b", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorTicket", "classrg_1_1rvs_1_1_studio_qa_monitor_ticket.html", [
+      [ "cancel", "classrg_1_1rvs_1_1_studio_qa_monitor_ticket.html#af03906e1ca57dcc0ba6e17ad9ea5b39b", null ],
+      [ "snapshot", "classrg_1_1rvs_1_1_studio_qa_monitor_ticket.html#a357ab70a2767d35afe7a5dd9becb581a", null ],
+      [ "waitFor", "classrg_1_1rvs_1_1_studio_qa_monitor_ticket.html#a872c257e287c095b884f6134dc40d1c3", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorSessionService", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html", [
+      [ "~StudioQaMonitorSessionService", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#ad2f50a35277b09d9b83def264d6e42f3", null ],
+      [ "approveBaseline", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a1850fff3f92e58f5b381ce4470e4a0b5", null ],
+      [ "connect", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a5ffa14018adb33d3213bed40ac475ce8", null ],
+      [ "connection", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a285dbdd40c262776894fceca05e6f3c3", null ],
+      [ "disconnect", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a5e2bfe02f98ab8630862ae0b902f823f", null ],
+      [ "freezeReference", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a4540429c6ad2ffaf4f1407f5108de208", null ],
+      [ "listBaselines", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a272b1435fbe4c7afaca2adb4a4dadaf0", null ],
+      [ "previewBaseline", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a18db2e06fb39d754b434c76e50a16514", null ],
+      [ "query", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a19dab36810ec7519191d4c84ddfc8de5", null ],
+      [ "queryTable", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#ad5773c1b98bafc81f30c62c30073d1ea", null ],
+      [ "shutdown", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a4f330a11d4a1cefe5339a8bc2192e3e7", null ],
+      [ "viewScope", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#a515dae0b069fe9b16cfa081f9614a66f", null ],
+      [ "viewStore", "classrg_1_1rvs_1_1_studio_qa_monitor_session_service.html#aa278b529e3a7a1073d7261df945905c4", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorTool", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html", [
+      [ "Pointer", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a7d06d15ab74f84eec5dfba29ca2dbab7", null ],
+      [ "Self", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#ab90b3a27353517130d7740484d987cea", null ],
+      [ "StudioQaMonitorTool", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#af5e3142a704f31c5727c7b30bb151068", null ],
+      [ "~StudioQaMonitorTool", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a630dfe91a0b5ab3e5ff6e9db0d71d4df", null ],
+      [ "activateView", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a091f44c8101f7ce149396ba40e7e357d", null ],
+      [ "applyQuerySpec", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#acc578b6c2cbaede76b2d459149b0df30", null ],
+      [ "bind", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a8b43c70a53a0c23c2fbc0b0ee38734e1", null ],
+      [ "copy", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a66d0591105a3e03f781b959155c9a911", null ],
+      [ "copyFrom", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#ad8c11035e179d78d92f4e77bcf32bbcd", null ],
+      [ "lastTicket", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a1c7a3bed5f89651a1f1ebd16161defb1", null ],
+      [ "querySpec", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a8584c337f874978ff1bca18f0ab38a7d", null ],
+      [ "referencePayload", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#af3c3e04f532324a89ec0ced6442bbf7b", null ],
+      [ "run", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#affb365504d051b82f94f0bd28b37ec30", null ],
+      [ "service", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a8da2bb32f9ba62f98dea5137d0b36eb1", null ],
+      [ "setViewPayload", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a2d84166d72ea34827d440dc8a755991d", null ],
+      [ "submitQuery", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#a1253b824968b115b20d97945e9bb5d1a", null ],
+      [ "viewPayload", "classrg_1_1rvs_1_1_studio_qa_monitor_tool.html#ae9ac0d3a3a9e0a175e3b750495f249a0", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorViewLoad", "structrg_1_1rvs_1_1_studio_qa_monitor_view_load.html", [
+      [ "Error", "structrg_1_1rvs_1_1_studio_qa_monitor_view_load.html#a02e2717d929ca2a5a81f5b22e0c0473d", null ],
+      [ "Payload", "structrg_1_1rvs_1_1_studio_qa_monitor_view_load.html#a14276a273726c2ca042450df27ed7270", null ]
+    ] ],
+    [ "rg::rvs::StudioQaMonitorViewStore", "classrg_1_1rvs_1_1_studio_qa_monitor_view_store.html", [
+      [ "StudioQaMonitorViewStore", "classrg_1_1rvs_1_1_studio_qa_monitor_view_store.html#a76d24cd54311c2392825449970209736", null ],
+      [ "load", "classrg_1_1rvs_1_1_studio_qa_monitor_view_store.html#a9fa8d7810039c1a198b3c61b6f8a3e6a", null ],
+      [ "path", "classrg_1_1rvs_1_1_studio_qa_monitor_view_store.html#a2a10c69d341be9a807887c9e7bcebd03", null ],
+      [ "save", "classrg_1_1rvs_1_1_studio_qa_monitor_view_store.html#a7441fb446e6ab60e6c4fc8a8e6891577", null ]
     ] ]
 ];

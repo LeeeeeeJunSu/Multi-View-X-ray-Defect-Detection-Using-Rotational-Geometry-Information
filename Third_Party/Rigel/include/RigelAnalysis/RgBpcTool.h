@@ -6,10 +6,15 @@
 
 namespace rg
 {
-	rgPointerDeclaration(PipelineImage2DProviderDataObject);
 	rgPointerDeclaration(BpcTool);
 	rgPointerDeclaration(BpcToolFactory);
 
+	/**
+	 * @brief detector calibration 영상에서 불량 화소를 분석하는 Pipeline Tool이다.
+	 * @details reference는 필수 terminal이며 offset과 lagClassification 영상은 선택 terminal이다. 실행 성공 후 typed
+	 * `BpcAnalysisResult`를 result terminal에 게시하며 export 경로가 있으면 BadPixelMap도 저장한다.
+	 * @ingroup AnalClass
+	 */
 	class RIGELANALYSIS_API BpcTool : public Image2DAnalysisToolBase
 	{
 	public:
@@ -19,51 +24,40 @@ namespace rg
 		rgNewMacro(Self);
 		rgClassNameMacro(BpcTool);
 
-		~BpcTool() override;
+		/** @brief Tool을 해제한다. */ ~BpcTool() override;
 
-		PipelineRunResultPtr run(Win32Event& stopEvent) override;
-		PipelineToolPtr copy() const override;
+		/** @brief 현재 image terminal과 parameter로 BPC 분석을 실행한다. @param stopEvent 취소 event. @return 실행 결과. */ PipelineRunResultPtr run(Win32Event& stopEvent) override;
+		/** @return 설정을 복사한 Tool. */ PipelineToolPtr copy() const override;
+		/** @param ratio 과응답 판정 비율. */ void setOverRespondingRatio(float ratio);
+		/** @return 과응답 판정 비율. */ float getOverRespondingRatio() const;
+		/** @param ratio 저응답 판정 비율. */ void setUnderRespondingRatio(float ratio);
+		/** @return 저응답 판정 비율. */ float getUnderRespondingRatio() const;
+		/** @param ratio dead pixel 판정 비율. */ void setDeadPixelRatio(float ratio);
+		/** @return dead pixel 판정 비율. */ float getDeadPixelRatio() const;
+		/** @param ratio lagging 판정 비율. */ void setLaggingRatio(float ratio);
+		/** @return lagging 판정 비율. */ float getLaggingRatio() const;
+		/** @param length bad line으로 분류할 최소 연속 길이. */ void setMinBadLineLength(int length);
+		/** @return bad line 최소 길이. */ int getMinBadLineLength() const;
 
-		void setImageProvider(PipelineImage2DProviderDataObjectPtr provider);
-		PipelineImage2DProviderDataObjectPtr getImageProvider() const;
-		void setFlat50ImageIndex(int index);
-		int getFlat50ImageIndex() const;
-		void setOffsetImageIndex(int index);
-		int getOffsetImageIndex() const;
-		void setLagImageIndex(int index);
-		int getLagImageIndex() const;
-		void setOverRespondingRatio(float ratio);
-		float getOverRespondingRatio() const;
-		void setUnderRespondingRatio(float ratio);
-		float getUnderRespondingRatio() const;
-		void setDeadPixelRatio(float ratio);
-		float getDeadPixelRatio() const;
-		void setLaggingRatio(float ratio);
-		float getLaggingRatio() const;
-		void setMinBadLineLength(int length);
-		int getMinBadLineLength() const;
-
-		///-------------------------------------------------------------------------------------------------
-		/// @brief	Sets the bad pixel map export file path (*.bpm).
-		///
-		/// When the path is not empty, the analyzed bad pixel map is exported to the file
-		/// after a successful run. Leave empty to skip the export.
-
+		/** @brief BadPixelMap export 경로를 설정한다. @param fileName `.bpm` 경로. 빈 값이면 export하지 않는다. */
 		void setBadPixelMapExportFile(const String& fileName);
+		/** @return BadPixelMap export 경로 또는 빈 문자열. */
 		const String& getBadPixelMapExportFile() const;
 
 		/**
 		 * @brief 마지막 실행의 Bad Pixel 분석 결과를 반환한다.
-		 * @return Bad Pixel 분석 결과. 아직 실행하지 않았거나 실패했으면 null 이다.
+		 * @return Bad Pixel 분석 결과. 분석 전 또는 분석 자체가 실패했으면 null이다. 분석 후 export만
+		 * 실패한 경우에는 typed 결과가 유지된다.
 		 */
 		BpcAnalysisResultPtr getBpcResult() const;
 
 		rgPipelineToolDefaultSerialization(BpcTool);
 
 	protected:
-		BpcTool();
+		/** @brief 기본 parameter와 terminal 계약으로 Tool을 생성한다. */ BpcTool();
 	};
 
+	/** @brief `rigel.pipeline.image2dBpc` Tool을 생성하는 factory이다. @ingroup AnalClass */
 	class RIGELANALYSIS_API BpcToolFactory : public PipelineToolFactory
 	{
 	public:
@@ -76,12 +70,12 @@ namespace rg
 		/// 요구 Feature 는 값이므로 cpp 의 rgToolRequiresFeaturesImpl 에 둔다.
 		rgToolRequiresFeatures();
 
-		~BpcToolFactory() override;
-		String getToolTypeId() const override;
-		PipelineToolPtr create() const override;
+		/** @brief factory를 해제한다. */ ~BpcToolFactory() override;
+		/** @return 안정된 BPC ToolTypeId. */ String getToolTypeId() const override;
+		/** @return 새 BpcTool. */ PipelineToolPtr create() const override;
 
 	protected:
-		BpcToolFactory();
+		/** @brief factory를 생성한다. */ BpcToolFactory();
 	};
 }
 

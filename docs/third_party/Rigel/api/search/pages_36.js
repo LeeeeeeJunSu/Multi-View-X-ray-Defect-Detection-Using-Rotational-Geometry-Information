@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['중요_0',['중요',['../_rg_image_grab_cut_8h.html#autotoc_md0',1,'규약 (중요)'],['../_rg_image_graph_cut_8h.html#autotoc_md6',1,'규약 (중요)'],['../_rg_image_random_walker_8h.html#autotoc_md13',1,'규약 (중요)']]]
+  ['에너지_0',['반복과 에너지',['../_rg_image_grab_cut_8h.html#autotoc_md1',1,'']]],
+  ['에지맵_20권장_20사항_1',['에지맵 권장 사항',['../classrg_1_1_image_gradient_vector_flow.html#autotoc_md24',1,'']]]
 ];

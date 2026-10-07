@@ -14,6 +14,8 @@ var classrg_1_1pipelineui_1_1_d2_d_combo_box =
     [ "getSelectedValue", "classrg_1_1pipelineui_1_1_d2_d_combo_box.html#aa01f0c0a714f445879ffc6e06bf3532e", null ],
     [ "handleKeyDown", "classrg_1_1pipelineui_1_1_d2_d_combo_box.html#a96652378c481742c991eb2f06c93aede", null ],
     [ "handleMouseDown", "classrg_1_1pipelineui_1_1_d2_d_combo_box.html#a4b7078f2313776d252326ee67ce348fd", null ],
+    [ "handleMouseWheel", "classrg_1_1pipelineui_1_1_d2_d_combo_box.html#a32f0234cc4e55993393f4618d24b0efc", null ],
+    [ "handleMouseWheelAt", "classrg_1_1pipelineui_1_1_d2_d_combo_box.html#adc4b1784e6df2e3d120b2d510afe4dcd", null ],
     [ "hitTestItem", "classrg_1_1pipelineui_1_1_d2_d_combo_box.html#a81af47325fc74c107a5f6f710e0b6204", null ],
     [ "isExpanded", "classrg_1_1pipelineui_1_1_d2_d_combo_box.html#acf28359f88218c7dfead796e8d0cf5cc", null ],
     [ "isSelectionCommitTransitionActive", "classrg_1_1pipelineui_1_1_d2_d_combo_box.html#a898b05535b8049f52bd852f07067bbdc", null ],

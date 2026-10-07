@@ -8,6 +8,7 @@ var classrg_1_1_pipeline_run_result =
     [ "clearOutputs", "classrg_1_1_pipeline_run_result.html#a8c4e4ce2ce6d5eaf332a0f968dcbd4c0", null ],
     [ "clearToolResults", "classrg_1_1_pipeline_run_result.html#ae05d9d06ce6dc95986c824db70645fcf", null ],
     [ "collectDisplayItemPaths", "classrg_1_1_pipeline_run_result.html#a648cdd73e3dfea22685410ff1e27d4ae", null ],
+    [ "collectReport", "classrg_1_1_pipeline_run_result.html#a3846235bbafecc8ca09e9cd1f6688775", null ],
     [ "getData", "classrg_1_1_pipeline_run_result.html#aa9f7f16468d2fd150b89e98825a0d442", null ],
     [ "getDefaultDisplayItem", "classrg_1_1_pipeline_run_result.html#ad1c53d9089d847fd7d3d7354354c9d01", null ],
     [ "getDisplayItem", "classrg_1_1_pipeline_run_result.html#a48d3e4243e94bf37fa828762a3f220b4", null ],
@@ -16,6 +17,8 @@ var classrg_1_1_pipeline_run_result =
     [ "getException", "classrg_1_1_pipeline_run_result.html#ae120a04108201c3cde5d98eaebd9119b", null ],
     [ "getMessage", "classrg_1_1_pipeline_run_result.html#ae0ae2515e8f89caebfd5be1b093510ff", null ],
     [ "getOutput", "classrg_1_1_pipeline_run_result.html#aeb4e16fee0d973c0d069e1fd9b667924", null ],
+    [ "getOutputNames", "classrg_1_1_pipeline_run_result.html#aa1573cd8c1ca392e334f5360ea39f657", null ],
+    [ "getReportSection", "classrg_1_1_pipeline_run_result.html#a5db4601aa109b306d053d14132a6090b", null ],
     [ "getStatus", "classrg_1_1_pipeline_run_result.html#a6dde7d37d9dd2331a4ae21ebcdc7fedc", null ],
     [ "getToolResult", "classrg_1_1_pipeline_run_result.html#a4e88ed3858801f9acc5185c1b2a01570", null ],
     [ "getToolResultAtPath", "classrg_1_1_pipeline_run_result.html#aa3248610a8178e095e1349000448544e", null ],
@@ -31,5 +34,6 @@ var classrg_1_1_pipeline_run_result =
     [ "setInputConsumed", "classrg_1_1_pipeline_run_result.html#a79dd9b7c89f28e236ec01f8eb2932b27", null ],
     [ "setMessage", "classrg_1_1_pipeline_run_result.html#a0e16c7991db1492e5c3be808ef9ce2b3", null ],
     [ "setOutput", "classrg_1_1_pipeline_run_result.html#a6597d80009ccafa52c03929fa1de1abe", null ],
+    [ "setReportSection", "classrg_1_1_pipeline_run_result.html#a338b5ac951ac0c0a870578ab98c3d5d4", null ],
     [ "setStatus", "classrg_1_1_pipeline_run_result.html#aae413c62a45511ad9a655bf853f611a8", null ]
 ];

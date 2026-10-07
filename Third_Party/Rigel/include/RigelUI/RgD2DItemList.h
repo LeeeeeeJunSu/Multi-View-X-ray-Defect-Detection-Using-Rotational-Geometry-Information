@@ -17,6 +17,10 @@ namespace rg
 	namespace pipelineui
 	{
 		rgPointerDeclaration(D2DItemList);
+		namespace detail
+		{
+			class D2DItemListViewAccess;
+		}
 		class D2DScrollState;
 
 		/**
@@ -376,6 +380,7 @@ namespace rg
 			D2DItemList();
 
 		private:
+			friend class detail::D2DItemListViewAccess;
 			struct HitAction
 			{
 				size_t RowIndex;
@@ -392,20 +397,41 @@ namespace rg
 			D2D1_RECT_F expanderRect(size_t rowIndex) const;
 			D2D1_RECT_F actionRectD2D(size_t rowIndex, size_t actionIndex) const;
 			D2D1_RECT_F scrollTrackRect() const;
+			D2D1_RECT_F dragPreviewRect(float pointerX, float pointerY) const;
+			D2D1_RECT_F dragPreviewIconRect(const D2D1_RECT_F& previewRect) const;
+			D2D1_RECT_F dragPreviewTextRect(const D2D1_RECT_F& previewRect) const;
 			bool hitTestScrollTrack(float x, float y) const;
 			bool hitTestScrollThumb(float x, float y) const;
 			size_t dropTargetRow(float y) const;
 			size_t firstVisibleRow() const;
 			size_t lastVisibleRow() const;
+			void updateResolvedMetrics(float uiScale) const;
 
 		private:
 			struct Impl;
 			std::unique_ptr<Impl> m_impl;
 			mutable D2DScrollState* m_scrollState;
-			float m_rowHeight;
-			float m_iconSize;
-			float m_actionSize;
-			float m_scrollBarWidth;
+			mutable float m_rowHeight;
+			mutable float m_iconSize;
+			mutable float m_actionSize;
+			mutable float m_scrollBarWidth;
+			mutable float m_rowFillInset;
+			mutable float m_rowFillVerticalInset;
+			mutable float m_minTextWidth;
+			mutable float m_dragMarkerInset;
+			mutable float m_dragMarkerStroke;
+			mutable float m_previewMinWidth;
+			mutable float m_previewMaxWidth;
+			mutable float m_previewOuterMargin;
+			mutable float m_previewPointerOffsetX;
+			mutable float m_previewPointerOffsetY;
+			mutable float m_previewClampInset;
+			mutable float m_previewIconLeft;
+			mutable float m_previewTextLeft;
+			mutable float m_previewTextRight;
+			mutable float m_actionHitPadding;
+			mutable float m_uiScale;
+			bool m_rowHeightOverridden;
 			bool m_drawBorder;
 			RowContentDrawCallback m_rowContentDrawCallback;
 		};

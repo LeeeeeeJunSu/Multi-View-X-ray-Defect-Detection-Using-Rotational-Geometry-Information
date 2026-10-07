@@ -21,6 +21,39 @@ namespace rg
 
 		using StudioShellCommandContext = StudioApplicationCommandContext;
 
+		/** @brief QA Monitor의 명시적으로 확인한 참조를 하나의 undo 단위로 적용한다. */
+		class RIGELVISIONSTUDIO_API StudioSetQaMonitorReferenceCommand final : public pipelineui::Command
+		{
+		public:
+			/** @brief 비동기 확인 당시의 document, Job, Tool 및 이전 값을 보존한다. */
+			StudioSetQaMonitorReferenceCommand(StudioRecipeDocumentPtr document, StudioJobId jobId,
+				std::vector<String> scope, PipelineToolPtr tool, String oldPayload, String newPayload);
+			String getCommandTypeId() const override;
+			pipelineui::CommandExecutionKind executionKind() const override;
+			pipelineui::CommandSchedulePolicy schedulePolicy() const override;
+			std::weak_ptr<StudioRecipeDocument> Document; ///< 확인 당시 문서.
+			StudioJobId JobId; ///< 안정적인 Job 식별자.
+			std::vector<String> ToolScopePath; ///< 영속 Tool 경로.
+			std::weak_ptr<PipelineTool> Tool; ///< 최초 적용 시 교체 여부 검증.
+			String OldPayload, NewPayload; ///< 원자적으로 교체할 참조.
+		};
+
+		class RIGELVISIONSTUDIO_API StudioSetQaMonitorPlanCommand final : public pipelineui::Command
+		{
+		public:
+			/** @brief 비동기 확인 당시의 document, Job, Tool 및 이전 값을 보존한다. */
+			StudioSetQaMonitorPlanCommand(StudioRecipeDocumentPtr document, StudioJobId jobId,
+				std::vector<String> scope, PipelineToolPtr tool, String oldPayload, String newPayload);
+			String getCommandTypeId() const override;
+			pipelineui::CommandExecutionKind executionKind() const override;
+			pipelineui::CommandSchedulePolicy schedulePolicy() const override;
+			std::weak_ptr<StudioRecipeDocument> Document; ///< 확인 당시 문서.
+			StudioJobId JobId; ///< 안정적인 Job 식별자.
+			std::vector<String> ToolScopePath; ///< 영속 Tool 경로.
+			std::weak_ptr<PipelineTool> Tool; ///< 최초 적용 시 교체 여부 검증.
+			String OldPayload, NewPayload; ///< 원자적으로 교체할 참조.
+		};
+
 		class RIGELVISIONSTUDIO_API StudioRequestAddJobPopupCommand final : public pipelineui::Command
 		{
 		public:
@@ -221,9 +254,13 @@ namespace rg
 			explicit StudioDeleteLoadedImageCommand(
 				size_t imageIndex,
 				PipelineToolNodeId targetNodeId = InvalidPipelineToolNodeId);
+			explicit StudioDeleteLoadedImageCommand(
+				std::vector<size_t> imageIndices,
+				PipelineToolNodeId targetNodeId = InvalidPipelineToolNodeId);
 			String getCommandTypeId() const override;
 
 			size_t ImageIndex = 0;
+			std::vector<size_t> ImageIndices;
 			PipelineToolNodeId TargetNodeId = InvalidPipelineToolNodeId;
 		};
 
@@ -260,6 +297,77 @@ namespace rg
 			String getCommandTypeId() const override;
 
 			String Folder;
+		};
+
+		/**
+		 * @brief 선택 Job 의 실행 결과 보고서 생성을 요청하는 Command 이다.
+		 * @ingroup Pipeline
+		 */
+		class RIGELVISIONSTUDIO_API StudioCreateBatchReportCommand final : public pipelineui::Command
+		{
+		public:
+			/**
+			 * @brief 출력 폴더와 레이아웃 템플릿, 출력 형식을 보관하는 Command 를 만든다.
+			 * @param folder 보고서를 쓸 폴더.
+			 * @param layoutTemplateFile 적용할 레이아웃 템플릿 파일. 선택 항목이다.
+			 * @param format 보고서 출력 형식. 기본값은 Html 이다.
+			 */
+			explicit StudioCreateBatchReportCommand(
+				const String& folder,
+				const String& layoutTemplateFile = String(),
+				ReportOutputFormat format = ReportOutputFormat::Html);
+			/** @brief Command type ID 를 반환한다. @return 고정 type ID. */
+			String getCommandTypeId() const override;
+
+			String Folder; ///< 보고서를 쓸 폴더.
+			String LayoutTemplateFile; ///< 적용할 레이아웃 템플릿 파일.
+			ReportOutputFormat Format = ReportOutputFormat::Html; ///< 보고서 출력 형식.
+		};
+
+		class RIGELVISIONSTUDIO_API StudioCreateRecipeQaReportCommand final : public pipelineui::Command
+		{
+		public:
+			explicit StudioCreateRecipeQaReportCommand(
+				const String& folder,
+				ReportOutputFormat format = ReportOutputFormat::Html);
+			String getCommandTypeId() const override;
+
+			String Folder;
+			ReportOutputFormat Format = ReportOutputFormat::Html;
+		};
+
+		class RIGELVISIONSTUDIO_API StudioCreateRecipeReportCommand final : public pipelineui::Command
+		{
+		public:
+			explicit StudioCreateRecipeReportCommand(
+				const String& folder,
+				ReportOutputFormat format = ReportOutputFormat::Html);
+			String getCommandTypeId() const override;
+
+			String Folder;
+			ReportOutputFormat Format = ReportOutputFormat::Html;
+		};
+
+		class RIGELVISIONSTUDIO_API StudioCancelBatchReportCommand final : public pipelineui::Command
+		{
+		public:
+			StudioCancelBatchReportCommand();
+			String getCommandTypeId() const override;
+			bool canBypassBusyGate() const override;
+		};
+		class RIGELVISIONSTUDIO_API StudioCancelRecipeQaReportCommand final : public pipelineui::Command
+		{
+		public:
+			StudioCancelRecipeQaReportCommand();
+			String getCommandTypeId() const override;
+			bool canBypassBusyGate() const override;
+		};
+		class RIGELVISIONSTUDIO_API StudioCancelRecipeReportCommand final : public pipelineui::Command
+		{
+		public:
+			StudioCancelRecipeReportCommand();
+			String getCommandTypeId() const override;
+			bool canBypassBusyGate() const override;
 		};
 
 		class RIGELVISIONSTUDIO_API StudioSaveRuntimeParametersCommand final : public pipelineui::Command

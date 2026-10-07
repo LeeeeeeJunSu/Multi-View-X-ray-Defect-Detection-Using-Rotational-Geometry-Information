@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['에너지_0',['반복과 에너지',['../_rg_image_grab_cut_8h.html#autotoc_md1',1,'']]],
-  ['에지맵_20권장_20사항_1',['에지맵 권장 사항',['../classrg_1_1_image_gradient_vector_flow.html#autotoc_md24',1,'']]]
+  ['볼륨_20간편_20입출력_20함수_0',['@name DICOM 시리즈 (3D 볼륨) 간편 입출력 함수',['../group___core_function.html#autotoc_md20',1,'']]]
 ];

@@ -1,6 +1,7 @@
 #pragma once
 #include "RigelCore/RgObject.h"
 #include "RigelRad/RgThreeDGeometry.h"   // GeometryParameter, ThreeDGeometryPtr, RgVec2f
+#include <vector>
 
 namespace rg
 {
@@ -54,10 +55,15 @@ namespace rg
 			/// @brief 게이트 판단 근거: 전체-뷰 coarse recon 의 전역 focus.
 			///        Base = 입력 geometry, Candidate = 추정 보정 후보 f(+XY),
 			///        Corrected = 최종 채택 상태(채택 시 Candidate, 기각 시 Base 와 동일).
-			///        이 값은 게이트 시점의 focus 다 — 이후 lfx/적응형 스무딩 후처리(#411/#416)는 미반영.
+			///        이 값은 게이트 시점의 focus 다 — 이후 적응형 스무딩 후처리(#416)는 미반영.
 			double getGlobalFocusBase() const;
 			double getGlobalFocusCandidate() const;
 			double getGlobalFocusCorrected() const;
+			/// @brief [#577] 저주파 시드(setLowFreqSeedSearch 또는 setLowFreqSeed 주입)가 최종 결과에
+			///        실제로 적용됐는지. 옵션 off·시드 미산출·게이트 전면 기각(시드도 함께 소멸)이면
+			///        false. UI 표시·진단용이며 기본 경로에서는 항상 false.
+			bool   isLowFreqSeedApplied() const;
+
 
 			// (per-feature 매치 진단은 AutoJitterDiagnostics 로 이동 —
 			//  AutoJitterCorrection::setDiagnosticLevel / getDiagnostics 참조.)
@@ -69,6 +75,7 @@ namespace rg
 			/// @brief 재투영 per-view Y 잔차. 크기는 base geometry 뷰 수와 일치해야 한다(불일치 시 예외).
 			void setPerViewOffsetsY(const std::vector<float>& val);
 			void setAccepted(bool val);
+			void setLowFreqSeedApplied(bool val);
 			void setNumRejectedViews(int val);
 			void setGlobalFocus(double base, double candidate, double corrected);
 

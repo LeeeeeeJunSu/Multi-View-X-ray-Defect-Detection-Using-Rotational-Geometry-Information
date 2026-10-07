@@ -118,7 +118,7 @@ initNavTree('_rg_image_distance_transform_8h_source.html','','');
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>        <span class="keyword">using </span>ImagePointer = <span class="keyword">typename</span> <a class="code hl_typedef" href="classrg_1_1_image.html#a2f4e38227096a7421405ec7dc68c094e">rg::Image&lt;float, Dim&gt;::Pointer</a>;</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> TMask&gt;</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <span class="keyword">static</span> Self New(rg::Image&lt;TMask, Dim&gt;* img)</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <span class="keyword">static</span> Self New(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;TMask, Dim&gt;</a>* img)</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>        {</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>            Self ret;</div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>            <span class="keywordflow">for</span> (uint i = 0; i &lt; 2; ++i)</div>
@@ -145,13 +145,13 @@ initNavTree('_rg_image_distance_transform_8h_source.html','','');
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        }</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> TMask&gt;</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">static</span> Self create(rg::Image&lt;TMask, Dim&gt;* img)</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">static</span> Self create(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;TMask, Dim&gt;</a>* img)</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        {</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>            <span class="keywordflow">return</span> New(img);</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        }</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keyword">template</span> &lt;<span class="keyword">typename</span> TMask&gt;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keyword">static</span> <span class="keywordtype">bool</span> valid(Self* scratch, rg::Image&lt;TMask, Dim&gt;* src)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keyword">static</span> <span class="keywordtype">bool</span> valid(Self* scratch, <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;TMask, Dim&gt;</a>* src)</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>        {</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            <span class="keywordflow">if</span> (<span class="keyword">nullptr</span> == scratch || <span class="keyword">nullptr</span> == src || <span class="keyword">false</span> == src-&gt;<a class="code hl_function" href="classrg_1_1_buffered_image.html#a03335f077eaa6a81fc3673a68121dad1">allocated</a>())</div>
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                <span class="keywordflow">return</span> <span class="keyword">false</span>;</div>
@@ -286,7 +286,8 @@ initNavTree('_rg_image_distance_transform_8h_source.html','','');
 <div class="ttc" id="aclassrg_1_1_image_html"><div class="ttname"><a href="classrg_1_1_image.html">rg::Image</a></div><div class="ttdoc">It is a basic image object used in Rigel and supports multiple formats and multiple dimensions....</div><div class="ttdef"><b>Definition</b> RgImage.h:29</div></div>
 <div class="ttc" id="aclassrg_1_1_image_html_a299920791c2cd868622a261a1f4d3966"><div class="ttname"><a href="classrg_1_1_image.html#a299920791c2cd868622a261a1f4d3966">rg::Image::New</a></div><div class="ttdeci">static Pointer New(RgMemType MemType, int DevID=0)</div><div class="ttdoc">Create new object.</div></div>
 <div class="ttc" id="aclassrg_1_1_image_html_a2f4e38227096a7421405ec7dc68c094e"><div class="ttname"><a href="classrg_1_1_image.html#a2f4e38227096a7421405ec7dc68c094e">rg::Image::Pointer</a></div><div class="ttdeci">std::shared_ptr&lt; Self &gt; Pointer</div><div class="ttdoc">The pointer.</div><div class="ttdef"><b>Definition</b> RgImage.h:33</div></div>
-<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:167</div></div>
+<div class="ttc" id="agroup___pipeline_html_ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08"><div class="ttname"><a href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::ReportNodeKind::Image</a></div><div class="ttdeci">@ Image</div><div class="ttdoc">표시 payload 참조 영상이다.</div><div class="ttdef"><b>Definition</b> RgReportNode.h:30</div></div>
+<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:196</div></div>
 <div class="ttc" id="astructrg_1_1_size_html_a99bb5833bde9a057f6d38e2e120cc441"><div class="ttname"><a href="structrg_1_1_size.html#a99bb5833bde9a057f6d38e2e120cc441">rg::Size::getArea</a></div><div class="ttdeci">_DEV_HOST_DEVICE_ T getArea() const</div><div class="ttdoc">Gets the area.</div><div class="ttdef"><b>Definition</b> RgSize.hpp:421</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -376,7 +376,7 @@ namespace rg
 		///
 		/// Serializes the string into the given archive.
 		///
-		/// @tparam	Archive	Type of the archive (e.g. Boost.Serialization archive).
+		/// @tparam	Archive	Type of the serialization archive.
 		/// @param	ar	   	Archive to serialize to.
 		/// @param	version	Version of the serialization format (if applicable).
 		template <typename Archive>
@@ -387,7 +387,7 @@ namespace rg
 		///
 		/// Restores the string from the given archive.
 		///
-		/// @tparam	Archive	Type of the archive (e.g. Boost.Serialization archive).
+		/// @tparam	Archive	Type of the serialization archive.
 		/// @param	ar	   	Archive to deserialize from.
 		/// @param	version	Version of the serialization format (if applicable).
 		template <typename Archive>

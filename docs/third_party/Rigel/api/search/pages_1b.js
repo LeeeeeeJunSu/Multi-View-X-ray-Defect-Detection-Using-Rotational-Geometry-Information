@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['박스는_20파라미터가_20아니다_0',['박스는 파라미터가 아니다',['../_rg_image_grab_cut_tool_8h.html#autotoc_md5',1,'']]]
+  ['구조_0',['GPU 경로의 판정 주기·오류 보고 (성능 구조)',['../_rg_image_level_set_segmentation_8h.html#autotoc_md10',1,'']]]
 ];

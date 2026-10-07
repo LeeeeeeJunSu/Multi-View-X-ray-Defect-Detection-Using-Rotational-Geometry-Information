@@ -117,6 +117,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:af342e5c7417c49f68172d02ce9b8cb01"><td class="mdescLeft">&#160;</td><td class="mdescRight">편집할 PipelineJob과 UI 편집 정책을 함께 설정한다.  <br /></td></tr>
 <tr class="memitem:a7d5866f6e9364ecefd8bffb38c663e6f" id="r_a7d5866f6e9364ecefd8bffb38c663e6f"><td class="memItemLeft" align="right" valign="top">PipelineJobPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d5866f6e9364ecefd8bffb38c663e6f">getPipelineJob</a> () const</td></tr>
 <tr class="memdesc:a7d5866f6e9364ecefd8bffb38c663e6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">현재 PipelineJob을 반환한다.  <br /></td></tr>
+<tr class="memitem:ad99e0dad36242c3e96864916d445299e" id="r_ad99e0dad36242c3e96864916d445299e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad99e0dad36242c3e96864916d445299e">undo</a> ()</td></tr>
+<tr class="memdesc:ad99e0dad36242c3e96864916d445299e"><td class="mdescLeft">&#160;</td><td class="mdescRight">마지막 편집 명령을 되돌린다.  <br /></td></tr>
+<tr class="memitem:a7c9cb0e0aabdd7227f1cd39a93173879" id="r_a7c9cb0e0aabdd7227f1cd39a93173879"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c9cb0e0aabdd7227f1cd39a93173879">redo</a> ()</td></tr>
+<tr class="memdesc:a7c9cb0e0aabdd7227f1cd39a93173879"><td class="mdescLeft">&#160;</td><td class="mdescRight">되돌린 편집 명령을 다시 적용한다.  <br /></td></tr>
 <tr class="memitem:ad596b592ccd45da3a0cca268d6f7341b" id="r_ad596b592ccd45da3a0cca268d6f7341b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad596b592ccd45da3a0cca268d6f7341b">setPipelineToolGroup</a> (PipelineToolGroupPtr toolGroup)</td></tr>
 <tr class="memdesc:ad596b592ccd45da3a0cca268d6f7341b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classrg_1_1_pipeline_tool_group.html" title="여러 PipelineTool을 하나의 Tool처럼 묶어 실행하는 복합 Tool.">PipelineToolGroup</a> 내부 graph를 편집 대상으로 설정한다.  <br /></td></tr>
 <tr class="memitem:ae1e6adda92355d33a40650f6db256424" id="r_ae1e6adda92355d33a40650f6db256424"><td class="memItemLeft" align="right" valign="top">PipelineToolGroupPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1e6adda92355d33a40650f6db256424">getPipelineToolGroup</a> () const</td></tr>
@@ -444,6 +448,9 @@ RgFastSignal&lt; void(PipelineToolPtr)&gt;&#160;</td><td class="memItemRight" va
 <tr class="memitem:a6bf23075fd546f616e3bffc1e603dd55" id="r_a6bf23075fd546f616e3bffc1e603dd55"><td class="memItemLeft" align="right" valign="top"><a id="a6bf23075fd546f616e3bffc1e603dd55" name="a6bf23075fd546f616e3bffc1e603dd55"></a>
 RgFastSignal&lt; void(PipelineToolPtr)&gt;&#160;</td><td class="memItemRight" valign="bottom"><b>ToolAddedEvent</b></td></tr>
 <tr class="memdesc:a6bf23075fd546f616e3bffc1e603dd55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool이 Job에 추가되었을 때 추가된 Tool을 전달하는 signal이다. <br /></td></tr>
+<tr class="memitem:aa0071bb2142582b6680abda5ecf8e5de" id="r_aa0071bb2142582b6680abda5ecf8e5de"><td class="memItemLeft" align="right" valign="top"><a id="aa0071bb2142582b6680abda5ecf8e5de" name="aa0071bb2142582b6680abda5ecf8e5de"></a>
+RgFastSignal&lt; void(PipelineToolPtr)&gt;&#160;</td><td class="memItemRight" valign="bottom"><b>ToolNameChangedEvent</b></td></tr>
+<tr class="memdesc:aa0071bb2142582b6680abda5ecf8e5de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool 이름 변경과 Undo/Redo 후 발생한다. 그래프 실행이나 파라미터 갱신을 요청하지 않는다. <br /></td></tr>
 <tr class="memitem:a6f4d4c328da719b5b1a7995369f13e7d" id="r_a6f4d4c328da719b5b1a7995369f13e7d"><td class="memItemLeft" align="right" valign="top"><a id="a6f4d4c328da719b5b1a7995369f13e7d" name="a6f4d4c328da719b5b1a7995369f13e7d"></a>
 RgFastSignal&lt; void(PipelineRunResultPtr)&gt;&#160;</td><td class="memItemRight" valign="bottom"><b>JobRunFinishedEvent</b></td></tr>
 <tr class="memdesc:a6f4d4c328da719b5b1a7995369f13e7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Job 실행이 끝났을 때 run result를 전달하는 signal이다. <br /></td></tr>
@@ -1515,6 +1522,26 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="a7c9cb0e0aabdd7227f1cd39a93173879" name="a7c9cb0e0aabdd7227f1cd39a93173879"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c9cb0e0aabdd7227f1cd39a93173879">&#9670;&#160;</a></span>redo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rg::pipelineui::JobEditorPanel::redo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>되돌린 편집 명령을 다시 적용한다. </p>
+<dl class="section return"><dt>Returns</dt><dd>실행 중이거나 재실행할 수 없으면 false. </dd></dl>
+
+</div>
+</div>
 <a id="ae831dbb3cd9de246a4c2d7dda256f4b4" name="ae831dbb3cd9de246a4c2d7dda256f4b4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae831dbb3cd9de246a4c2d7dda256f4b4">&#9670;&#160;</a></span>removeSelectedTool()</h2>
 
@@ -2027,6 +2054,26 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>상태 변경에 성공하면 true. </dd></dl>
+
+</div>
+</div>
+<a id="ad99e0dad36242c3e96864916d445299e" name="ad99e0dad36242c3e96864916d445299e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad99e0dad36242c3e96864916d445299e">&#9670;&#160;</a></span>undo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rg::pipelineui::JobEditorPanel::undo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>마지막 편집 명령을 되돌린다. </p>
+<dl class="section return"><dt>Returns</dt><dd>실행 중이거나 되돌릴 수 없으면 false. </dd></dl>
 
 </div>
 </div>

@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog Version="1" Locale="ko-KR" Domain="RigelPipelineUI">
+  <String Key="ToolList.Title" Value="Tool 목록" Comment="도구 목록 창" />
+  <String Key="ToolList.Search" Value="검색" Comment="도구 목록" />
+  <String Key="ToolList.SearchPlaceholder" Value="Tool 이름으로 검색" Comment="도구 목록" />
+  <String Key="ToolList.Add" Value="추가" Comment="도구 목록" />
+  <String Key="JobEditor.Title" Value="Job 편집기" Comment="작업 편집기 창" />
+  <String Key="JobEditor.AddTool" Value="Tool 추가" Comment="작업 편집기 동작" />
+  <String Key="JobEditor.Run" Value="Job 실행" Comment="작업 편집기 동작" />
+  <String Key="JobEditor.Job" Value="Job" Comment="작업 편집기 레이블" />
+  <String Key="JobEditor.Group" Value="그룹" Comment="작업 편집기 레이블" />
+  <String Key="JobEditor.DeleteConnection" Value="연결 삭제" Comment="작업 편집기 메뉴" />
+  <String Key="JobEditor.DeleteTool" Value="Tool 삭제" Comment="작업 편집기 메뉴" />
+  <String Key="JobEditor.SelectToolDescription" Value="Tool 또는 터미널을 선택하십시오." Comment="작업 편집기 빈 설명" />
+  <String Key="ToolEditor.Settings" Value="Tool 설정" Comment="도구 편집기 창" />
+  <String Key="Category.Image Processing" Value="영상 처리" Comment="기본 범주" />
+  <String Key="Category.Analysis" Value="분석" Comment="기본 범주" />
+  <String Key="Category.Reconstruction" Value="재구성" Comment="기본 범주" />
+  <String Key="ToolEditor.ShowAdvanced" Value="고급 항목 표시" Comment="공통 도구 편집기" />
+  <String Key="ToolEditor.Setting" Value="설정" Comment="공통 도구 편집기 탭" />
+  <String Key="ToolEditor.InputRegions" Value="입력 영역" Comment="공통 도구 편집기 탭" />
+  <String Key="ToolEditor.Result" Value="결과" Comment="공통 도구 편집기 탭" />
+  <String Key="Common.False" Value="아니요" Comment="공통 불리언 값" />
+  <String Key="Common.True" Value="예" Comment="공통 불리언 값" />
+  <String Key="ToolResult.DisplayOptions" Value="표시 옵션" Comment="공통 결과 패널" />
+  <String Key="ToolResult.Opacity" Value="불투명도" Comment="공통 결과 패널" />
+  <String Key="ToolResult.OpacityRange" Value="(0~255)" Comment="공통 결과 패널" />
+  <String Key="ToolResult.ShowOverlay" Value="오버레이 표시" Comment="공통 결과 패널" />
+  <String Key="ToolResult.ShowGraphics" Value="그래픽 표시" Comment="공통 결과 패널" />
+  <String Key="ToolResult.AlwaysCenterSelection" Value="선택 항목을 항상 가운데 배치" Comment="공통 결과 패널" />
+  <String Key="ToolResult.Column.ID" Value="ID" Comment="공통 결과 패널 열" />
+  <String Key="ToolRegion.Display" Value="표시" Comment="공통 영역 패널" />
+  <String Key="ToolRegion.Tools" Value="Tool" Comment="공통 영역 패널" />
+  <String Key="ToolRegion.Regions" Value="영역" Comment="공통 영역 패널" />
+  <String Key="ToolRegion.ReadOnly" Value="입력 영역은 읽기 전용입니다." Comment="공통 영역 패널" />
+  <String Key="ToolRegion.ShowInput" Value="입력 영역 표시" Comment="공통 영역 패널" />
+  <String Key="ToolRegion.Column.Type" Value="형식" Comment="공통 영역 패널 열" />
+  <String Key="ToolRegion.Column.ID" Value="ID" Comment="공통 영역 패널 열" />
+  <String Key="ToolRegion.Column.X" Value="X" Comment="공통 영역 패널 열" />
+  <String Key="ToolRegion.Column.Y" Value="Y" Comment="공통 영역 패널 열" />
+  <String Key="ToolRegion.Column.Width" Value="너비" Comment="공통 영역 패널 열" />
+  <String Key="ToolRegion.Column.Height" Value="높이" Comment="공통 영역 패널 열" />
+  <String Key="ToolRegion.Column.Radius" Value="반지름" Comment="공통 영역 패널 열" />
+  <String Key="ToolRegion.Column.Angle" Value="각도" Comment="공통 영역 패널 열" />
+  <String Key="ToolRegion.Type.Box" Value="사각형" Comment="공통 영역 형식" />
+  <String Key="ToolRegion.Type.Circle" Value="원" Comment="공통 영역 형식" />
+  <String Key="ToolRegion.Type.RotatedBox" Value="회전 사각형" Comment="공통 영역 형식" />
+  <String Key="ToolRegion.Type.Ellipse" Value="타원" Comment="공통 영역 형식" />
+  <String Key="Progress.Title" Value="진행 상태" Comment="진행 팝업" />
+  <String Key="Progress.Running" Value="실행 중..." Comment="진행 팝업" />
+  <String Key="Progress.Total" Value="전체" Comment="진행 단계" />
+  <String Key="Progress.Current" Value="현재" Comment="진행 단계" />
+  <String Key="Progress.Epochs" Value="에포크" Comment="진행 단계" />
+  <String Key="Progress.Iterations" Value="반복" Comment="진행 단계" />
+  <String Key="Progress.TrainingIterations" Value="학습 반복" Comment="진행 단계" />
+  <String Key="Progress.ValidationIterations" Value="검증 반복" Comment="진행 단계" />
+  <String Key="Progress.Abort" Value="중단" Comment="진행 팝업" />
+  <String Key="Progress.Aborting" Value="중단 중..." Comment="진행 팝업" />
+  <String Key="Progress.Close" Value="닫기" Comment="진행 팝업" />
+  <String Key="Progress.Failure.Description" Value="설명" Comment="진행 실패 필드" />
+  <String Key="Progress.Failure.Source" Value="소스" Comment="진행 실패 필드" />
+  <String Key="Progress.Failure.Filename" Value="파일 이름" Comment="진행 실패 필드" />
+  <String Key="Progress.Failure.LineNo" Value="줄 번호" Comment="진행 실패 필드" />
+  <String Key="Progress.Failure.Detail" Value="상세" Comment="진행 실패 필드" />
+  <String Key="Progress.Preview.Enabled" Value="학습 미리보기" Comment="진행 미리보기" />
+  <String Key="Progress.Preview.Every" Value="매" Comment="진행 미리보기" />
+  <String Key="Progress.Preview.Callbacks" Value="콜백마다" Comment="진행 미리보기" />
+  <String Key="Tool.rigel.pipeline.image2dGaussianBlur.Name" Value="Gaussian Blur" Comment="기본 도구" />
+  <String Key="Tool.rigel.pipeline.image2dGaussianBlur.Description" Value="2D 영상에 Gaussian Blur를 적용합니다." Comment="기본 도구" />
+  <String Key="Parameter.rigel.pipeline.image2dGaussianBlur.sigma.Name" Value="Sigma" Comment="기본 파라미터" />
+  <String Key="Parameter.rigel.pipeline.image2dGaussianBlur.sigma.Description" Value="Gaussian 표준 편차입니다." Comment="기본 파라미터" />
+  <String Key="Parameter.rigel.pipeline.image2dGaussianBlur.kernelSize.Name" Value="Kernel Size" Comment="기본 파라미터" />
+  <String Key="Parameter.rigel.pipeline.image2dGaussianBlur.kernelSize.Description" Value="Gaussian 커널의 크기입니다." Comment="기본 파라미터" />
+  <String Key="Tool.rigel.pipeline.image3dGaussianBlur.Name" Value="Gaussian Blur 3D" Comment="기본 도구" />
+  <String Key="Tool.rigel.pipeline.image3dGaussianBlur.Description" Value="3D 영상에 Gaussian Blur를 적용합니다." Comment="기본 도구" />
+  <String Key="Parameter.rigel.pipeline.image3dGaussianBlur.sigma.Name" Value="Sigma" Comment="기본 파라미터" />
+  <String Key="Parameter.rigel.pipeline.image3dGaussianBlur.sigma.Description" Value="Gaussian 표준 편차입니다." Comment="기본 파라미터" />
+  <String Key="Parameter.rigel.pipeline.image3dGaussianBlur.kernelSize.Name" Value="Kernel Size" Comment="기본 파라미터" />
+  <String Key="Parameter.rigel.pipeline.image3dGaussianBlur.kernelSize.Description" Value="Gaussian 커널의 크기입니다." Comment="기본 파라미터" />
+  <String Key="ToolEditor.ModelHistory.Title" Value="모델 기록" Comment="사용자 정의 Tool 패널 제목" />
+  <String Key="ToolEditor.TrainingReport.Title" Value="학습 보고서" Comment="사용자 정의 Tool 패널 제목" />
+  <String Key="ToolEditor.BPC.ResultTitle" Value="BPC 결과" Comment="BPC 패널 제목" />
+  <String Key="ToolEditor.BPC.ShowOverlay" Value="오버레이 표시" Comment="BPC 표시 옵션" />
+  <String Key="ToolEditor.BPC.ShowGraphics" Value="그래픽 표시" Comment="BPC 표시 옵션" />
+  <String Key="ToolEditor.BPC.NoResult" Value="결과 없음" Comment="BPC 빈 결과" />
+  <String Key="ToolEditor.BPC.NoResponse" Value="무응답" Comment="BPC 지표" />
+  <String Key="ToolEditor.BPC.OutOfRange" Value="범위 이탈" Comment="BPC 지표" />
+  <String Key="ToolEditor.BPC.Noise" Value="노이즈" Comment="BPC 지표" />
+  <String Key="ToolEditor.BPC.Lag" Value="잔상" Comment="BPC 지표" />
+  <String Key="ToolEditor.BPC.BadNeighbor" Value="불량 인접 픽셀" Comment="BPC 지표" />
+  <String Key="ToolEditor.BPC.RelevantCluster" Value="유효 클러스터" Comment="BPC 지표" />
+  <String Key="ToolEditor.BPC.IrrelevantCluster" Value="무효 클러스터" Comment="BPC 지표" />
+  <String Key="ToolEditor.BPC.BadLineSegment" Value="불량 선분" Comment="BPC 지표" />
+  <String Key="ToolEditor.BPC.Dot" Value="점" Comment="BPC 결과 탭" />
+  <String Key="ToolEditor.BPC.Line" Value="선" Comment="BPC 결과 탭" />
+  <String Key="ToolEditor.BPC.Cluster" Value="클러스터" Comment="BPC 결과 탭" />
+  <String Key="ToolEditor.BPC.Column.Axis" Value="축" Comment="BPC 표 열" />
+  <String Key="ToolEditor.BPC.Column.Length" Value="길이" Comment="BPC 표 열" />
+  <String Key="ToolEditor.BPC.Column.Pixels" Value="픽셀" Comment="BPC 표 열" />
+  <String Key="ToolEditor.BPC.Column.CenterX" Value="중심 X" Comment="BPC 표 열" />
+  <String Key="ToolEditor.BPC.Column.CenterY" Value="중심 Y" Comment="BPC 표 열" />
+  <String Key="ToolEditor.BPC.DotCount" Value="점 %d개" Comment="BPC 결과 개수" />
+  <String Key="ToolEditor.BPC.LineCount" Value="선 %d개" Comment="BPC 결과 개수" />
+  <String Key="ToolEditor.BPC.ClusterCount" Value="클러스터 %d개" Comment="BPC 결과 개수" />
+  <String Key="ToolEditor.BPC.Summary" Value="점 %d개, 선 %d개, 클러스터 %d개" Comment="BPC 결과 요약" />
+  <String Key="ToolEditor.DSNR.ResultTitle" Value="DSNR 결과" Comment="DSNR 패널 제목" />
+  <String Key="ToolEditor.DSNR.MeanGV" Value="평균 GV" Comment="DSNR 지표" />
+  <String Key="ToolEditor.DSNR.MeanOV" Value="평균 OV" Comment="DSNR 지표" />
+  <String Key="ToolEditor.DSNR.DifferenceStddev" Value="차이 표준편차" Comment="DSNR 지표" />
+  <String Key="ToolEditor.DSNR.RunHint" Value="DSNR Tool을 실행하면 분석 값이 표시됩니다." Comment="DSNR 빈 결과" />
+  <String Key="ToolEditor.FFC.ResultTitle" Value="FFC 결과" Comment="FFC 패널 제목" />
+  <String Key="ToolEditor.FFC.NonUniformity" Value="비균일도" Comment="FFC 구역" />
+  <String Key="ToolEditor.FFC.Linearity" Value="선형성" Comment="FFC 구역" />
+  <String Key="ToolEditor.FFC.MaxDeviation" Value="최대 편차 (%)" Comment="FFC 지표" />
+  <String Key="ToolEditor.FFC.FailPixelCount" Value="실패 픽셀 수" Comment="FFC 지표" />
+  <String Key="ToolEditor.FFC.FailRatio" Value="실패 비율 (%)" Comment="FFC 지표" />
+  <String Key="ToolEditor.FFC.ExposurePercent" Value="노출 (%)" Comment="FFC 차트 축" />
+  <String Key="ToolEditor.FFC.MeanSignal" Value="평균 신호" Comment="FFC 차트 범례" />
+  <String Key="ToolEditor.SNR.ResultTitle" Value="SNR 결과" Comment="SNR 패널 제목" />
+  <String Key="ToolEditor.CNR.ResultTitle" Value="CNR/gCNR 결과" Comment="CNR 패널 제목" />
+  <String Key="ToolEditor.CNR.ForegroundBackgroundMean" Value="전경/배경 평균" Comment="CNR 지표" />
+  <String Key="ToolEditor.CNR.BackgroundStddev" Value="배경 표준편차" Comment="CNR 지표" />
+  <String Key="ToolEditor.CNR.ForegroundBackgroundCount" Value="전경/배경 개수" Comment="CNR 지표" />
+  <String Key="ToolEditor.NPS.SummaryTitle" Value="NPS 요약" Comment="NPS 패널 제목" />
+  <String Key="ToolEditor.DQE.ResultTitle" Value="DQE 결과" Comment="DQE 패널 제목" />
+  <String Key="ToolEditor.DQE.QValue" Value="Q 값" Comment="DQE 지표" />
+  <String Key="ToolEditor.DQE.CurvePoints" Value="곡선 점 수" Comment="DQE 지표" />
+  <String Key="ToolEditor.Quality.ShowSubRoi" Value="하위 ROI 표시" Comment="품질 표시 옵션" />
+  <String Key="ToolEditor.MTF.ResultTitle" Value="MTF 결과" Comment="MTF 패널 제목" />
+  <String Key="ToolEditor.MTF.Summary" Value="MTF 요약" Comment="MTF 요약" />
+  <String Key="ToolEditor.MTF.NyquistFrequency" Value="Nyquist 주파수" Comment="MTF 지표" />
+  <String Key="ToolEditor.MTF.InlierRatio" Value="Inlier 비율" Comment="MTF 지표" />
+  <String Key="ToolEditor.MTF.DetectedAngle" Value="검출 각도" Comment="MTF 지표" />
+  <String Key="ToolEditor.MTF.RunHint" Value="MTF Tool을 실행하면 분석 값이 표시됩니다." Comment="MTF 빈 결과" />
+  <String Key="ToolEditor.Registration.ResultTitle" Value="Registration 결과" Comment="Registration 패널 제목" />
+  <String Key="ToolEditor.SRb.ResultTitle" Value="SRb 결과" Comment="SRb 패널 제목" />
+  <String Key="ToolEditor.SRb.Summary" Value="SRb 요약" Comment="SRb 요약" />
+  <String Key="ToolEditor.SRb.DetectedAngle" Value="검출 각도" Comment="SRb 지표" />
+  <String Key="ToolEditor.SRb.RunHint" Value="SRb Tool을 실행하면 분석 값이 표시됩니다." Comment="SRb 빈 결과" />
+  <String Key="ToolEditor.SRb.WirePairMeasurement" Value="SRb Wire Pair 측정" Comment="SRb 결과 표" />
+  <String Key="ToolEditor.SRb.NoResult" Value="결과 없음" Comment="SRb 상태" />
+  <String Key="ToolEditor.SRb.Success" Value="성공" Comment="SRb 상태" />
+  <String Key="ToolEditor.SRb.SuccessPartial" Value="성공 (일부 Phantom)" Comment="SRb 상태" />
+  <String Key="ToolEditor.SRb.InvalidInput" Value="잘못된 입력" Comment="SRb 상태" />
+  <String Key="ToolEditor.SRb.InvalidPhantomSpec" Value="잘못된 Phantom 사양" Comment="SRb 상태" />
+  <String Key="ToolEditor.SRb.AngleDetectionFailed" Value="각도 검출 실패" Comment="SRb 상태" />
+  <String Key="ToolEditor.SRb.WirePairDetectionFailed" Value="Wire Pair 검출 실패" Comment="SRb 상태" />
+  <String Key="ToolEditor.SRb.NotImplemented" Value="미구현" Comment="SRb 상태" />
+  <String Key="ToolEditor.SRb.Unknown" Value="알 수 없음" Comment="SRb 상태" />
+  <String Key="ToolEditor.SRb.Column.Pair" Value="쌍" Comment="SRb 표 열" />
+  <String Key="ToolEditor.SRb.Column.Diameter" Value="직경" Comment="SRb 표 열" />
+  <String Key="ToolEditor.SRb.Column.Dip" Value="Dip" Comment="SRb 표 열" />
+  <String Key="ToolEditor.Column.Metric" Value="지표" Comment="공통 결과 열" />
+  <String Key="ToolEditor.Column.Value" Value="값" Comment="공통 결과 열" />
+  <String Key="ToolEditor.Metric.Mean" Value="평균" Comment="공통 결과 지표" />
+  <String Key="ToolEditor.Metric.StdDev" Value="표준편차" Comment="공통 결과 지표" />
+  <String Key="ToolEditor.Metric.Stddev" Value="표준편차" Comment="공통 결과 지표" />
+  <String Key="ToolEditor.Metric.PixelCount" Value="픽셀 수" Comment="공통 결과 지표" />
+  <String Key="ToolEditor.Metric.Exposure" Value="노출" Comment="공통 결과 지표" />
+  <String Key="ToolEditor.Metric.Result" Value="결과" Comment="공통 결과 지표" />
+  <String Key="ToolEditor.Metric.Status" Value="상태" Comment="공통 결과 지표" />
+  <String Key="ToolEditor.Metric.Valid" Value="유효" Comment="공통 결과 지표" />
+  <String Key="ToolEditor.Metric.Pass" Value="통과" Comment="공통 결과 값" />
+  <String Key="ToolEditor.Metric.Fail" Value="실패" Comment="공통 결과 값" />
+  <String Key="ToolEditor.Chart.PixelValue" Value="픽셀 값" Comment="공통 차트 축" />
+  <String Key="ToolEditor.Chart.Probability" Value="확률" Comment="공통 차트 축" />
+  <String Key="ToolEditor.Chart.FrequencyLpPerMm" Value="주파수 (lp/mm)" Comment="공통 차트 축" />
+  <String Key="ToolEditor.Chart.NormalizedHistogram" Value="정규화 히스토그램" Comment="공통 차트 제목" />
+  <String Key="ToolEditor.Chart.Foreground" Value="전경" Comment="공통 차트 범례" />
+  <String Key="ToolEditor.Chart.Background" Value="배경" Comment="공통 차트 범례" />
+  <String Key="ToolEditor.Chart.Fit" Value="피팅" Comment="공통 차트 범례" />
+  <String Key="ToolEditor.Chart.Profile" Value="프로파일" Comment="공통 차트 제목" />
+  <String Key="ToolEditor.Chart.PositionMm" Value="위치 (mm)" Comment="공통 차트 축" />
+  <String Key="ToolEditor.Chart.Sample" Value="샘플" Comment="공통 차트 축" />
+  <String Key="JobEditor.Bypass" Value="Bypass" Comment="Job 편집 동작" />
+  <String Key="JobEditor.RunToTool" Value="이 Tool까지 실행" Comment="Job 편집 동작" />
+  <String Key="Common.Delete" Value="삭제" Comment="공통 동작" />
+  <String Key="ToolEditor.TrainingReport.OpenFolder" Value="폴더 열기" Comment="학습 보고서 대화상자" />
+  <String Key="ToolEditor.TrainingReport.FolderPathEmpty" Value="폴더 경로가 비어 있습니다." Comment="학습 보고서 오류" />
+  <String Key="ToolEditor.TrainingReport.CreateFolderFailed" Value="폴더를 만들지 못했습니다:&#10;" Comment="학습 보고서 오류 접두사" />
+  <String Key="ToolEditor.TrainingReport.OpenFolderFailed" Value="폴더를 열지 못했습니다:&#10;" Comment="학습 보고서 오류 접두사" />
+  <String Key="ToolEditor.TrainingReport.Epoch" Value="Epoch" Comment="학습 보고서 차트 축" />
+  <String Key="ToolEditor.TrainingReport.NoEpochMetrics" Value="Epoch 지표가 없습니다." Comment="학습 보고서 빈 상태" />
+  <String Key="ToolEditor.TrainingReport.Checkpoint" Value="Checkpoint" Comment="학습 보고서 동작" />
+  <String Key="ToolEditor.TrainingReport.Model" Value="Model" Comment="학습 보고서 동작" />
+  <String Key="ImageProcessingJob.InputMode" Value="입력 모드" Comment="기존 ImageProcessingJob 입력 모드 레이블" />
+  <String Key="ImageProcessingJob.InputMode.KeepFormat" Value="형식 유지" Comment="기존 ImageProcessingJob 입력 모드" />
+  <String Key="ImageProcessingJob.InputMode.ForceFloat" Value="Float 강제" Comment="기존 ImageProcessingJob 입력 모드" />
+  <String Key="ImageProcessingJob.InputMode.NormalizeFloat" Value="Float 정규화" Comment="기존 ImageProcessingJob 입력 모드" />
+  <String Key="ImageProcessingJob.Input" Value="입력" Comment="기존 ImageProcessingJob 입력 행" />
+  <String Key="ImageProcessingJob.WindowTitle" Value="Image Processing 위젯" Comment="기존 ImageProcessingJob 창 제목" />
+  <String Key="JobEditor.WindowTitle" Value="Pipeline Job 편집기" Comment="독립 Job 편집기 창 제목" />
+  <String Key="JobReport.Title" Value="보고서" Comment="Job 보고서 제목" />
+  <String Key="JobReport.Title.NoResult" Value="보고서 (실행 결과 없음)" Comment="Job 보고서 빈 제목" />
+  <String Key="JobReport.Column.Content" Value="구성" Comment="Job 보고서 열" />
+  <String Key="JobReport.Column.Kind" Value="종류" Comment="Job 보고서 열" />
+  <String Key="JobReport.Column.Include" Value="포함" Comment="Job 보고서 열" />
+  <String Key="JobReport.Column.ImageWidth" Value="영상 폭" Comment="Job 보고서 열" />
+  <String Key="JobReport.Include.Included" Value="포함" Comment="Job 보고서 포함 상태" />
+  <String Key="JobReport.Include.Excluded" Value="제외" Comment="Job 보고서 포함 상태" />
+  <String Key="JobReport.Placement.Inline" Value="영상을 본문에 배치" Comment="Job 보고서 영상 배치" />
+  <String Key="JobReport.Placement.GroupedAtEnd" Value="영상을 문서 끝에 모아 배치" Comment="Job 보고서 영상 배치" />
+  <String Key="JobReport.Format.Markdown" Value="Markdown (report.md + images)" Comment="Job 보고서 형식" />
+  <String Key="JobReport.Format.Html" Value="HTML (report.html 한 파일)" Comment="Job 보고서 형식" />
+  <String Key="JobReport.Format" Value="형식" Comment="Job 보고서 옵션 레이블" />
+  <String Key="JobReport.ImageWidthPixels" Value="영상 폭(px)" Comment="Job 보고서 옵션 레이블" />
+  <String Key="JobReport.MoveUp" Value="위로" Comment="Job 보고서 동작" />
+  <String Key="JobReport.MoveDown" Value="아래로" Comment="Job 보고서 동작" />
+  <String Key="JobReport.SaveTemplate" Value="템플릿 저장" Comment="Job 보고서 동작" />
+  <String Key="JobReport.LoadTemplate" Value="템플릿 불러오기" Comment="Job 보고서 동작" />
+  <String Key="JobReport.Export" Value="보고서 내보내기" Comment="Job 보고서 동작" />
+  <String Key="JobReport.Kind.Settings" Value="설정" Comment="Job 보고서 노드 종류" />
+  <String Key="JobReport.Kind.Measurements" Value="측정값" Comment="Job 보고서 노드 종류" />
+  <String Key="JobReport.Kind.Images" Value="영상" Comment="Job 보고서 노드 종류" />
+  <String Key="JobReport.Kind.Section" Value="섹션" Comment="Job 보고서 노드 종류" />
+  <String Key="JobReport.Kind.Value" Value="값" Comment="Job 보고서 노드 종류" />
+  <String Key="JobReport.Kind.Table" Value="표" Comment="Job 보고서 노드 종류" />
+  <String Key="JobReport.Kind.Matrix" Value="행렬" Comment="Job 보고서 노드 종류" />
+  <String Key="JobReport.Kind.Image" Value="영상" Comment="Job 보고서 노드 종류" />
+  <String Key="JobReport.Kind.Chart" Value="차트" Comment="Job 보고서 노드 종류" />
+  <String Key="Display.Image.Fit" Value="영상 맞춤" Comment="영상 표시 동작" />
+  <String Key="Display.Image.Center" Value="영상 가운데 정렬" Comment="영상 표시 동작" />
+  <String Key="Display.Image.ResetRange" Value="강도 범위 재설정" Comment="영상 표시 동작" />
+  <String Key="Display.Image.AdjustPixelMap" Value="픽셀 맵 조정" Comment="영상 표시 동작" />
+  <String Key="Display.Image.Pointer" Value="포인터" Comment="영상 표시 도구" />
+  <String Key="Display.Image.Box" Value="상자" Comment="영상 표시 도구" />
+  <String Key="Display.Image.Line" Value="선" Comment="영상 표시 도구" />
+  <String Key="Display.Image.Profile" Value="프로파일" Comment="영상 표시 도구" />
+  <String Key="Display.Image3D.Slice.Empty" Value="슬라이스 - / -" Comment="빈 볼륨 슬라이스 위치" />
+  <String Key="Display.Image3D.Slice.Format" Value="슬라이스 %d / %d" Comment="현재 볼륨 슬라이스 위치" />
+  <String Key="Display.Chart.Fit" Value="차트 맞춤" Comment="차트 표시 동작" />
+  <String Key="Display.Unsupported.NoRenderer" Value="선택한 항목을 표시할 renderer가 없습니다." Comment="지원하지 않는 표시 상태" />
+  <String Key="Display.Unsupported.NoItem" Value="표시 항목이 없습니다&#10;입력을 연결하거나 Tool을 실행하세요." Comment="빈 표시 상태" />
+  <String Key="Display.Unsupported.ItemPrefix" Value="지원하지 않는 표시 항목&#10;" Comment="지원하지 않는 표시 접두사" />
+  <String Key="ToolGroupEditor.Save" Value="저장" Comment="Tool 그룹 편집기 동작" />
+  <String Key="ToolGroupEditor.Cancel" Value="취소" Comment="Tool 그룹 편집기 동작" />
+  <String Key="ToolEditor.Timeout.Prefix" Value="Tool 변경 제한 시간 초과: " Comment="Tool 변경 제한 시간 접두사" />
+  <String Key="ToolEditor.Timeout.Suffix" Value=" ms. Tool 변경이 취소되었습니다." Comment="Tool 변경 제한 시간 접미사" />
+  <String Key="ToolEditor.Threshold.Histogram" Value="히스토그램" Comment="임계값 편집기 레이블" />
+  <String Key="ToolEditor.Threshold.Threshold" Value="임계값" Comment="임계값 편집기 레이블" />
+  <String Key="ToolEditor.Threshold.BrightBackground" Value="밝은 배경" Comment="임계값 편집기 옵션" />
+  <String Key="ToolEditor.Threshold.Segmentation" Value="분할" Comment="임계값 상세 제목" />
+  <String Key="ToolEditor.Matching.Settings" Value="설정" Comment="Matching 설정 섹션" />
+  <String Key="ToolEditor.Matching.Pattern" Value="패턴" Comment="Matching 패턴 섹션" />
+  <String Key="ToolEditor.Matching.ShowResultRoi" Value="결과 ROI 표시" Comment="Matching 결과 옵션" />
+  <String Key="ToolEditor.Matching.DetectedPrimitive" Value="검출 Primitive" Comment="Matching 그래픽 모드" />
+  <String Key="ToolEditor.Matching.AllPrimitive" Value="모든 Primitive" Comment="Matching 그래픽 모드" />
+  <String Key="ToolEditor.Matching.ShowEdge" Value="Edge 표시" Comment="Matching 결과 옵션" />
+  <String Key="ToolEditor.Matching.Angle" Value="각도" Comment="Matching 결과 열" />
+  <String Key="ToolEditor.Matching.Score" Value="점수" Comment="Matching 결과 열" />
+  <String Key="ToolEditor.Registration.Metric" Value="지표" Comment="Registration 결과 열" />
+  <String Key="ToolEditor.Registration.Value" Value="값" Comment="Registration 결과 열" />
+  <String Key="ToolEditor.Registration.Parameter" Value="파라미터" Comment="Registration 결과 열" />
+  <String Key="ToolEditor.Registration.PoseMatrix" Value="Pose 행렬" Comment="Registration 결과 레이블" />
+  <String Key="ToolEditor.Registration.LevelResults" Value="Level 결과" Comment="Registration 결과 레이블" />
+  <String Key="ToolEditor.Jitter.GaugeRemoved" Value="게이지 제거" Comment="Jitter 차트 변형" />
+  <String Key="ToolEditor.Jitter.Raw" Value="원본" Comment="Jitter 차트 변형" />
+  <String Key="ToolEditor.Jitter.Trajectory" Value="궤적" Comment="Jitter 차트 탭" />
+  <String Key="ToolEditor.Jitter.Features" Value="특징" Comment="Jitter 차트 탭" />
+  <String Key="ToolEditor.Jitter.Convergence" Value="수렴" Comment="Jitter 차트 탭" />
+  <String Key="ToolEditor.Geometry.InputsChangedDuringRun" Value="실행 중 입력이 변경되었습니다" Comment="Geometry 분석 상태" />
+  <String Key="ToolEditor.Geometry.OverallScore" Value="종합 점수" Comment="Geometry 대시보드 레이블" />
+  <String Key="ToolEditor.Geometry.Enabled" Value="활성" Comment="Geometry 대시보드 레이블" />
+  <String Key="ToolEditor.Geometry.AnalysisDashboard" Value="분석 대시보드" Comment="Geometry 대시보드 제목" />
+  <String Key="Common.Add" Value="추가" Comment="공통 동작" />
+  <String Key="Common.Remove" Value="제거" Comment="공통 동작" />
+  <String Key="Common.Clear" Value="지우기" Comment="공통 동작" />
+  <String Key="ToolEditor.Geometry.ImageSize" Value="영상 크기" Comment="Geometry 입력 레이블" />
+  <String Key="ToolEditor.Geometry.SpacingMm" Value="간격 mm" Comment="Geometry 입력 레이블" />
+  <String Key="ToolEditor.Geometry.On" Value="사용" Comment="Geometry 목록 열" />
+  <String Key="ToolEditor.Geometry.Geometry" Value="Geometry" Comment="Geometry 목록 열" />
+  <String Key="ToolEditor.Geometry.Views" Value="View 수" Comment="Geometry 목록 열" />
+  <String Key="ToolEditor.Geometry.ProjectionMismatch" Value="Projection 불일치" Comment="Geometry 차트 제목" />
+  <String Key="ToolEditor.Geometry.Parameter" Value="Geometry 파라미터" Comment="Geometry 차트 제목" />
+  <String Key="ToolEditor.Geometry.Projection" Value="Projection" Comment="Geometry Projection 목록 열" />
+  <String Key="ToolEditor.Geometry.FitVectorField" Value="벡터 필드 맞춤" Comment="Geometry 동작" />
+  <String Key="ToolEditor.Geometry.FileFilter" Value="Geometry 파일 (*.txt)|*.txt" Comment="Geometry 파일 열기 필터" />
+  <String Key="ToolEditor.Geometry.FailedToAddPrefix" Value="추가 실패: " Comment="Geometry 오류 접두사" />
+  <String Key="ToolEditor.Geometry.FilesFailedSuffix" Value="개 파일 실패)" Comment="Geometry 오류 개수 접미사" />
+  <String Key="ToolEditor.Geometry.Idle" Value="대기" Comment="Geometry 분석 상태" />
+  <String Key="ToolEditor.Geometry.Mismatch" Value="불일치" Comment="Geometry 차트 레이블" />
+  <String Key="ToolEditor.Geometry.ProjectionIndex" Value="Projection 인덱스" Comment="Geometry 차트 축" />
+  <String Key="ToolEditor.Geometry.RawPrefix" Value="원본 " Comment="Geometry 툴팁 접두사" />
+  <String Key="ToolEditor.Geometry.MeanDeltaPrefix" Value="평균 |Δ| " Comment="Geometry 요약 접두사" />
+  <String Key="ToolEditor.Geometry.DeltaSeparator" Value=", delta " Comment="Geometry 툴팁 구분자" />
+  <String Key="ToolEditor.Geometry.RmsSeparator" Value=", RMS " Comment="Geometry 요약 구분자" />
+  <String Key="ToolEditor.Geometry.MaxDeltaSeparator" Value=", 최대 |Δ| " Comment="Geometry 요약 구분자" />
+  <String Key="ToolEditor.Geometry.AtSeparator" Value=" @ " Comment="Geometry 요약 구분자" />
+  <String Key="ToolEditor.Geometry.ProjectionPrefix" Value="Projection " Comment="Geometry Projection 접두사" />
+  <String Key="ToolEditor.Geometry.AnalysisTitle" Value="Geometry 분석" Comment="Geometry 오류 대화상자 제목" />
+  <String Key="ToolEditor.Geometry.Reproducibility" Value="Geometry 재현성" Comment="Geometry 작업공간 제목" />
+  <String Key="ToolPalette.Tools" Value="Tools" Comment="통합 Tool palette 레이블" />
+  <String Key="ToolPalette.All" Value="전체" Comment="전체 Tool palette 레이블" />
+  <String Key="ToolLicense.Unavailable.Title" Value="사용할 수 없음" Comment="사용할 수 없는 Tool 패널 제목" />
+  <String Key="ToolLicense.Unavailable.DefaultReason" Value="현재 라이선스로 이 Tool을 사용할 수 없습니다." Comment="사용할 수 없는 Tool 기본 사유" />
+  <String Key="ToolLicense.Unavailable.GroupStopsJob" Value="이 그룹에는 라이선스 기능이 필요하고 건너뛸 수 없는 단계가 있어 Job이 여기서 중지됩니다. 그룹 안에서 건너뛸 수 있는 단계는 중지 원인이 아닙니다." Comment="사용할 수 없는 Tool 그룹 설명" />
+  <String Key="ToolLicense.Unavailable.Bypassed" Value="이 단계는 자동으로 건너뛰고 나머지 Job은 끝까지 실행됩니다. 입력이 변경 없이 전달되므로 이후 결과는 전체 라이선스 실행과 다릅니다." Comment="건너뛸 수 있는 Tool 설명" />
+  <String Key="ToolLicense.Unavailable.StopsJob" Value="이 단계는 건너뛸 수 없으므로 필요한 라이선스 기능을 사용할 수 있을 때까지 Job이 여기서 중지됩니다." Comment="Job을 중지하는 Tool 설명" />
+  <String Key="ToolLicense.Unavailable.SettingsDisabled" Value="Tool을 사용할 수 없는 동안에는 설정을 편집할 수 없습니다." Comment="사용할 수 없는 Tool 설정 설명" />
+  <String Key="ToolEditor.Display.InputPrefix" Value="입력: " Comment="입력 표시 접두사" />
+  <String Key="ToolEditor.Display.OutputPrefix" Value="출력: " Comment="출력 표시 접두사" />
+  <String Key="ToolEditor.Blob.Count" Value="개수" Comment="Blob 히스토그램 축" />
+  <String Key="ToolEditor.Blob.FeatureMatrix" Value="특징 행렬" Comment="Blob 특징 행렬 제목" />
+  <String Key="ToolEditor.Blob.Histogram" Value="히스토그램" Comment="Blob 히스토그램 series" />
+  <String Key="ToolEditor.Blob.Object" Value="객체" Comment="Blob 객체 열" />
+  <String Key="ToolEditor.Blob.Selected" Value="선택됨" Comment="Blob 선택 marker" />
+  <String Key="ToolEditor.Matching.Scale" Value="크기 비율" Comment="Matching 결과 열" />
+  <String Key="ToolEditor.Matching.Action.SelectPatternArea" Value="Pattern 영역 선택" Comment="Matching 동작" />
+  <String Key="ToolEditor.Matching.Action.ConfirmPatternArea" Value="Pattern 영역 확정" Comment="Matching 동작" />
+  <String Key="ToolEditor.Matching.Action.TrainPattern" Value="Pattern 학습" Comment="Matching 동작" />
+  <String Key="ToolEditor.Matching.Action.SavePatternSetup" Value="Pattern 설정 저장" Comment="Matching 동작" />
+  <String Key="ToolEditor.Matching.Action.LoadPatternSetup" Value="Pattern 설정 불러오기" Comment="Matching 동작" />
+  <String Key="ToolEditor.Matching.Action.Pointer" Value="포인터(Camera + Manipulator)" Comment="Matching mask 동작" />
+  <String Key="ToolEditor.Matching.Action.ExcludeMask" Value="제외 mask 브러시" Comment="Matching mask 동작" />
+  <String Key="ToolEditor.Matching.Action.RestoreMask" Value="복원 mask 지우개" Comment="Matching mask 동작" />
+  <String Key="ToolEditor.Matching.Action.ResetMask" Value="Mask 재설정" Comment="Matching mask 동작" />
+  <String Key="ToolEditor.Matching.Action.FitImage" Value="영상 맞춤" Comment="Matching 보기 동작" />
+  <String Key="ToolEditor.Matching.Action.ShowTrainEdge" Value="학습 Edge 표시" Comment="Geometric Matching 동작" />
+  <String Key="ToolEditor.Matching.Action.ShowTrainPrimitives" Value="학습 Primitive 표시" Comment="Geometric Matching 동작" />
+  <String Key="ToolEditor.Matching.Status.SelectPatternAreaStep1" Value="1. Pattern 영역을 선택하세요." Comment="Matching 흐름 상태" />
+  <String Key="ToolEditor.Matching.Status.AdjustRoiStep2" Value="2. ROI를 조정한 후 Pattern 영역을 확정하세요." Comment="Matching 흐름 상태" />
+  <String Key="ToolEditor.Matching.Status.EditMaskStep3" Value="3. 필요하면 mask를 편집한 후 Pattern을 학습하세요." Comment="Matching 흐름 상태" />
+  <String Key="ToolEditor.Matching.Status.MissingInput" Value="입력 영상이 없거나 지원되지 않습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ApplyFailed" Value="Pattern 적용에 실패했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ApplyBeforeMaskEdit" Value="Mask를 편집하기 전에 Pattern을 적용하세요." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.MaskAlreadyReset" Value="Mask가 이미 재설정되었습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ToolMissing" Value="Tool이 없습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.MaskSyncFailed" Value="Mask 동기화에 실패했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.TrainFailed" Value="학습에 실패했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.SaveFolderEmpty" Value="저장 폴더가 비어 있습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ApplyBeforeSave" Value="저장하기 전에 Pattern을 적용하세요." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.TrainBeforeSave" Value="Mask 변경 사항을 저장하기 전에 Pattern을 학습하세요." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.PatternMaskMissing" Value="Pattern mask가 없습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.CreateSaveFolderFailed" Value="저장 폴더를 만들지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.SaveInputFailed" Value="입력 영상을 저장하지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.SavePatternFailed" Value="Pattern 영상을 저장하지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.SaveMaskFailed" Value="Pattern mask를 저장하지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.SaveParametersFailed" Value="Tool 파라미터를 저장하지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.SaveFailed" Value="저장에 실패했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.SaveSucceeded" Value="Pattern 설정을 저장했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.LoadFolderEmpty" Value="불러오기 폴더가 비어 있습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ToolDataMissing" Value="Tool 데이터 파일이 없습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.LoadParametersFailed" Value="Tool 파라미터를 불러오지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.LoadPatternFailed" Value="Pattern 영상을 불러오지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.LoadMaskFailed" Value="Pattern mask를 불러오지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ApplyLoadedPatternFailed" Value="불러온 Pattern을 적용하지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ApplyLoadedMaskFailed" Value="불러온 mask를 적용하지 못했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.TrainAfterLoadFailed" Value="불러온 후 학습에 실패했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.LoadFailed" Value="불러오기에 실패했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.MaskEdited" Value="Mask가 편집되었습니다. 적용하려면 학습하세요." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.PatternChanged" Value="Pattern이 변경되었습니다. 학습이 필요합니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.PatternApplied" Value="Pattern을 적용했습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.PointerMode" Value="포인터 모드: 이동, 확대/축소 및 그래픽 조정." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.SelectRoiFirst" Value="먼저 Pattern 영역을 선택하세요." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ExcludeMode" Value="제외 mask 브러시 모드." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.RestoreMode" Value="복원 mask 지우개 모드." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ImageFitted" Value="영상을 화면에 맞췄습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.ParametersChanged" Value="Pattern 파라미터가 변경되었습니다. 학습이 필요합니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.TrainCompleted" Value="학습이 완료되었습니다." Comment="Matching 상태" />
+  <String Key="ToolEditor.Matching.Status.TrainGraphicPrefix" Value="학습 완료. Graphic: " Comment="Matching 상태 접두사" />
+  <String Key="ToolEditor.Matching.Status.PrimitiveCountSuffix" Value="개 Primitive." Comment="Matching 상태 접미사" />
+  <String Key="ToolEditor.Matching.Status.TrainEdgePrefix" Value="학습 완료. Edge: " Comment="Matching 상태 접두사" />
+  <String Key="ToolEditor.Matching.Status.PixelCountSuffix" Value=" px." Comment="Matching 상태 접미사" />
+  <String Key="ToolEditor.Matching.Status.TrainLevelsPrefix" Value="학습 완료. Level: " Comment="Matching 상태 접두사" />
+  <String Key="ToolEditor.Matching.Status.NoResult" Value="결과가 없습니다." Comment="Matching 결과 상태" />
+  <String Key="ToolEditor.Matching.Status.MatchesPrefix" Value="일치 항목: " Comment="Matching 결과 접두사" />
+  <String Key="ToolEditor.Matching.Status.TimeSeparator" Value=" / 시간: " Comment="Matching 결과 구분자" />
+  <String Key="ToolEditor.ModelHistory.Column.Field" Value="필드" Comment="모델 기록 열" />
+  <String Key="ToolEditor.ModelHistory.Column.Value" Value="값" Comment="모델 기록 열" />
+  <String Key="ToolEditor.ModelHistory.Column.Metric" Value="지표" Comment="모델 기록 열" />
+  <String Key="ToolEditor.ModelHistory.Column.TrainingMean" Value="학습 평균" Comment="모델 기록 열" />
+  <String Key="ToolEditor.ModelHistory.Column.ValidationMean" Value="검증 평균" Comment="모델 기록 열" />
+  <String Key="ToolEditor.ModelHistory.Field.ModelPath" Value="모델 경로" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.HistoryFile" Value="기록 파일" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.ModelName" Value="모델 이름" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.LearningType" Value="학습 유형" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.NetworkType" Value="네트워크 유형" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.CreatedAt" Value="생성 시각" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.StartingEpochs" Value="시작 Epoch 수" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.TrainedEpochs" Value="학습된 Epoch 수" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.EpochsThisRun" Value="이번 실행 Epoch 수" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.TrainingItems" Value="학습 항목 수" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.ValidationItems" Value="검증 항목 수" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.TrainingRatio" Value="학습 비율" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.RequestedEpochs" Value="요청 Epoch 수" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Field.BatchSize" Value="Batch 크기" Comment="모델 기록 필드" />
+  <String Key="ToolEditor.ModelHistory.Status.EmptyModelPath" Value="모델 경로가 비어 있습니다." Comment="모델 기록 상태" />
+  <String Key="ToolEditor.ModelHistory.Status.HistoryMissing" Value="학습 기록이 없습니다." Comment="모델 기록 상태" />
+  <String Key="ToolEditor.ModelHistory.Status.ModelEntryMissing" Value="이 모델의 기록 항목이 없습니다." Comment="모델 기록 상태" />
+  <String Key="ToolEditor.ModelHistory.Status.ReadFailed" Value="학습 기록을 읽지 못했습니다." Comment="모델 기록 상태" />
+  <String Key="ToolEditor.ModelHistory.Status.ParseFailed" Value="학습 기록을 해석하지 못했습니다." Comment="모델 기록 상태" />
+  <String Key="ToolEditor.SRb.Peaks" Value="피크" Comment="SRb 차트 series" />
+  <String Key="ToolEditor.SRb.Dips" Value="딥" Comment="SRb 차트 series" />
+  <String Key="ToolEditor.Matching.RunStatus.Succeeded" Value="성공" Comment="Matching 실행 상태" />
+  <String Key="ToolEditor.Matching.RunStatus.Failed" Value="실패" Comment="Matching 실행 상태" />
+  <String Key="ToolEditor.Matching.RunStatus.Canceled" Value="취소됨" Comment="Matching 실행 상태" />
+  <String Key="ToolEditor.Matching.RunStatus.Unknown" Value="알 수 없음" Comment="Matching 실행 상태" />
+  <String Key="ToolEditor.Matching.Status.SaveFailedPrefix" Value="저장 실패: " Comment="Matching 예외 접두사" />
+  <String Key="ToolEditor.Matching.Status.LoadFailedPrefix" Value="불러오기 실패: " Comment="Matching 예외 접두사" />
+  <String Key="ToolEditor.BPC.FullLineCount" Value="전체 라인 %f개" Comment="BPC 전체 라인 수" />
+  <String Key="ToolWorkspace.Progress.Running" Value="실행 중..." Comment="Workspace 진행 상태" />
+  <String Key="ToolWorkspace.Progress.RunFailed" Value="실행 실패." Comment="Workspace 실행 상태" />
+  <String Key="ToolWorkspace.Progress.JobTitle" Value="Pipeline Job" Comment="Workspace 진행 제목" />
+  <String Key="ToolWorkspace.Progress.Tool" Value="Tool" Comment="Workspace 대상 기본값" />
+  <String Key="ToolWorkspace.Progress.Preparing" Value="%s 준비 중." Comment="Workspace 준비 형식" />
+  <String Key="ToolWorkspace.Progress.PreparingCached" Value="%s 준비 중: %s 캐시됨." Comment="Workspace 캐시 준비 형식" />
+  <String Key="ToolWorkspace.Progress.PreparingDetail" Value="%s 준비 중: %s" Comment="Workspace 준비 상세 형식" />
+  <String Key="ToolWorkspace.Progress.ToolRunFailed" Value="Tool 실행 실패." Comment="Workspace 대상 Tool 실행 실패" />
+  <String Key="ToolWorkspace.Progress.JobRunFailed" Value="Pipeline Job 실행 실패." Comment="Workspace Job 실행 실패" />
+  <String Key="ToolWorkspace.Progress.LicenseNoticePrefix" Value="완료되었습니다. 현재 라이선스로 인해 일부 단계가 건너뛰어졌습니다:&#10;" Comment="Workspace 라이선스 안내 접두사" />
+  <String Key="ToolWorkspace.Progress.Canceled" Value="취소됨." Comment="Workspace 취소 상태" />
+  <String Key="ToolEditor.RunStatus.NotRun" Value="실행 안 함" Comment="Tool 편집기 실행 상태" />
+  <String Key="ToolEditor.RunStatus.Skipped" Value="건너뜀" Comment="Tool 편집기 실행 상태" />
+  <String Key="ToolEditor.RunStatus.Cached" Value="캐시됨" Comment="Tool 편집기 실행 상태" />
+  <String Key="ToolEditor.RunStatus.Blocked" Value="차단됨" Comment="Tool 편집기 실행 상태" />
+  <String Key="ToolEditor.RunStatus.Succeeded" Value="성공" Comment="Tool 편집기 실행 상태" />
+  <String Key="ToolEditor.RunStatus.Failed" Value="실패" Comment="Tool 편집기 실행 상태" />
+  <String Key="ToolEditor.RunStatus.Canceled" Value="취소됨" Comment="Tool 편집기 실행 상태" />
+  <String Key="ToolEditor.RunStatus.Unknown" Value="알 수 없음" Comment="Tool 편집기 실행 상태" />
+  <String Key="ToolEditor.RunStatus.NoTool" Value="Tool 없음" Comment="Tool 편집기 빈 실행 상태" />
+  <String Key="ToolList.Detail.EmptySelection" Value="선택한 Tool을 삽입하려면 두 번 클릭하거나 Enter 또는 추가를 사용하세요." Comment="Tool 목록 미선택 안내" />
+  <String Key="ToolList.Detail.NoDescription" Value="설명 없음." Comment="Tool 목록 빈 설명" />
+  <String Key="ToolList.Detail.SelectTool" Value="Tool을 선택하세요" Comment="Tool 목록 미선택 제목" />
+  <String Key="ToolList.ToolGroupPreset" Value="ToolGroup 프리셋" Comment="이름 없는 ToolGroup 프리셋" />
+  <String Key="Category.Uncategorized" Value="미분류" Comment="Tool 목록 카테고리" />
+  <String Key="Category.Favorites" Value="즐겨찾기" Comment="Tool 목록 카테고리" />
+  <String Key="Category.Tool Groups" Value="Tool 그룹" Comment="Tool 목록 카테고리" />
+  <String Key="ToolEditor.Registration.Row.Elapsed" Value="경과 시간" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.Iterations" Value="반복 횟수" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.FunctionEvals" Value="함수 평가 횟수" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.BestCost" Value="최적 비용" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.StopCondition" Value="중지 조건" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.MaximumIteration" Value="최대 반복 횟수" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.CostDeltaTolerance" Value="비용 변화 허용오차" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.PositionDeltaTolerance" Value="위치 변화 허용오차" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.LevelCount" Value="Level 수" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.PoseMatrix" Value="Pose 행렬" Comment="Registration 결과 행" />
+  <String Key="ToolEditor.Registration.Row.Level" Value="Level" Comment="Registration Level 행" />
+  <String Key="ToolEditor.Registration.Row.Execution" Value="실행" Comment="Registration Level 행" />
+  <String Key="ToolEditor.Registration.Row.Shrink" Value="축소 배율" Comment="Registration Level 행" />
+  <String Key="ToolEditor.Registration.Row.InitialCost" Value="초기 비용" Comment="Registration Level 행" />
+  <String Key="ToolEditor.Registration.Row.ParameterType" Value="Parameter 유형" Comment="Registration Level 행" />
+  <String Key="ToolEditor.Registration.Row.MoreLevels" Value="추가 Level" Comment="Registration Level 행" />
+  <String Key="ToolEditor.Registration.Phase.Initial" Value="초기" Comment="Registration 결과 단계" />
+  <String Key="ToolEditor.Registration.Phase.Best" Value="최적" Comment="Registration 결과 단계" />
+  <String Key="ToolEditor.Registration.Phase.Last" Value="마지막" Comment="Registration 결과 단계" />
+  <String Key="ToolEditor.Registration.MoreLevels.Format" Value="총 %d개 중 첫 번째 Level 결과만 표시합니다." Comment="Registration 추가 Level 요약" />
+  <String Key="ToolEditor.SettingState.NoTool" Value="Tool 없음" Comment="Tool 설정 상태" />
+  <String Key="ToolEditor.SettingState.UpToDate" Value="최신 상태" Comment="Tool 설정 상태" />
+  <String Key="ToolEditor.SettingState.UpdateRequired" Value="업데이트 필요" Comment="Tool 설정 상태" />
+  <String Key="ToolEditor.SettingState.Updating" Value="업데이트 중" Comment="Tool 설정 상태" />
+  <String Key="ToolEditor.SettingState.Unknown" Value="알 수 없음" Comment="Tool 설정 상태" />
+</Catalog>

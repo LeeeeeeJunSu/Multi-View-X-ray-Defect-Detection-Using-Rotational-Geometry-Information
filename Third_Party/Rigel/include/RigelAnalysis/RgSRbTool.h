@@ -41,6 +41,11 @@ namespace rg
 		SRbWirePairMappingMode getWirePairMappingMode() const;
 		void setPhantomPreset(SRbPhantomPreset preset);
 		SRbPhantomPreset getPhantomPreset() const;
+		/// 영상 평면에 투영된 wire 길이(mm). 0 이면 미지정이며 띠 폭 비율 진단이 꺼진다.
+		void setWireLengthMm(float wireLengthMm);
+		float getWireLengthMm() const;
+		void setReadingMode(SRbReadingMode mode);
+		SRbReadingMode getReadingMode() const;
 		SRbPhantomSpec getPhantomSpec() const;
 
 		/**

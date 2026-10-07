@@ -3,6 +3,8 @@
 #include "RigelPipeline/RgPipelineToolNodeId.h"
 #include "RigelUI/RgD2DCommand.h"
 #include "RigelUI/RgD2DLayout.h"
+#include "RigelUI/RgD2DToolBar.h"
+#include "RigelUI/RgD2DStringResolver.h"
 #include <functional>
 #include <memory>
 
@@ -59,6 +61,7 @@ namespace rg
 			using ContextMenuRequestCallback = std::function<bool(RgPoint2i)>;
 			using CommandBusyProvider = std::function<bool()>;
 			using RunCommandPreflightCallback = std::function<bool(std::shared_ptr<RunJobCommand>)>;
+			using HeaderCommandCallback = std::function<void(const String&)>;
 
 			rgNewMacro(Self);
 			rgClassNameMacro(JobEditorPanel);
@@ -71,6 +74,8 @@ namespace rg
 			RgFastSignal<void(PipelineToolPtr)> ToolAddedEvent;
 			RgFastSignal<void()> GraphTopologyChangedEvent;
 			RgFastSignal<void(PipelineToolPtr)> ExecutionStateChangedEvent;
+			/// Tool 이름 변경과 Undo/Redo 후 발생한다. 그래프 실행이나 파라미터 갱신을 요청하지 않는다.
+			RgFastSignal<void(PipelineToolPtr)> ToolNameChangedEvent;
 			/// Job 실행이 끝났을 때 run result를 전달하는 signal이다.
 			RgFastSignal<void(PipelineRunResultPtr)> JobRunFinishedEvent;
 			RgFastSignal<void()> JobRunStartedEvent;
@@ -113,6 +118,10 @@ namespace rg
 			 * @return 설정된 PipelineJob.
 			 */
 			PipelineJobPtr getPipelineJob() const;
+			/** @brief 마지막 편집 명령을 되돌린다. @return 실행 중이거나 되돌릴 수 없으면 false. */
+			bool undo();
+			/** @brief 되돌린 편집 명령을 다시 적용한다. @return 실행 중이거나 재실행할 수 없으면 false. */
+			bool redo();
 
 			/**
 			 * @brief PipelineToolGroup 내부 graph를 편집 대상으로 설정한다.
@@ -186,6 +195,12 @@ namespace rg
 			 * @return 설정된 PipelineToolRegistry.
 			 */
 			PipelineToolRegistryPtr getToolRegistry() const;
+			void setStringResolver(D2DStringResolver resolver);
+			const D2DStringResolver& getStringResolver() const;
+			void setHeaderCommandExtensions(
+				std::vector<D2DToolBarItem> items,
+				HeaderCommandCallback invokedCallback);
+			void clearHeaderCommandExtensions();
 
 			/**
 			 * @brief Tool list 표시를 요청한다.

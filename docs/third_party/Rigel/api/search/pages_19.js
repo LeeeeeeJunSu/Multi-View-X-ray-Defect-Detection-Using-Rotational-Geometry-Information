@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['레시피_0',['Snake 조합 레시피 (',['../classrg_1_1_image_gradient_vector_flow.html#autotoc_md25',1,'']]],
-  ['레시피_20권장_20—_20itk_20비교_20테스트가_20이_20레시피_20그대로_20사용_1',['&lt;code&gt;g&lt;/code&gt; 생성 레시피 (권장 — ITK 비교 테스트가 이 레시피 그대로 사용)',['../classrg_1_1_image_geodesic_active_contour_level_set.html#autotoc_md12',1,'']]],
-  ['레시피_20그대로_20사용_2',['&lt;code&gt;g&lt;/code&gt; 생성 레시피 (권장 — ITK 비교 테스트가 이 레시피 그대로 사용)',['../classrg_1_1_image_geodesic_active_contour_level_set.html#autotoc_md12',1,'']]]
+  ['계약_0',['계약',['../rigel_render_measurement_contract.html',1,'RigelRender 기본 측정 계약'],['../rigel_render_coordinate_contract.html',1,'RigelRender 좌표 변환 계약'],['../rigel_render_camera_contract.html',1,'RigelRender camera 상태 계약'],['../rigel_render_clipping_contract.html',1,'RigelRender clipping 상태 계약'],['../rigel_render_mpr_contract.html',1,'RigelRender MPR plane·slab 상태 계약']]]
 ];

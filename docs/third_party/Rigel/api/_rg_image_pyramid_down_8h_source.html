@@ -118,14 +118,14 @@ initNavTree('_rg_image_pyramid_down_8h_source.html','','');
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>    <span class="keyword">class </span>RIGELIMAGEPROCESSING_API ImagePyramidDown</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    {</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <span class="keyword">static</span> <span class="keywordtype">void</span> execute(rg::Image&lt;T, Dim&gt;* input, rg::Image&lt;T, Dim&gt;* output, ConvolutionKernel&lt;Dim&gt;&amp; kernel, uint shrinkFactor = 2);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>        <span class="keyword">static</span> <span class="keywordtype">void</span> execute(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T, Dim&gt;</a>* input, <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T, Dim&gt;</a>* output, ConvolutionKernel&lt;Dim&gt;&amp; kernel, uint shrinkFactor = 2);</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    };</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T, u<span class="keywordtype">int</span> Dim&gt;</div>
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keyword">class </span>RIGELIMAGEPROCESSING_API ImageGaussianPyramidDown</div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    {</div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <span class="keyword">static</span> <span class="keywordtype">void</span> execute(rg::Image&lt;T, Dim&gt;* input, rg::Image&lt;T, Dim&gt;* output, <span class="keywordtype">float</span> sigma, uint shrinkFactor = 2);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        <span class="keyword">static</span> <span class="keywordtype">void</span> execute(<a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T, Dim&gt;</a>* input, <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::Image&lt;T, Dim&gt;</a>* output, <span class="keywordtype">float</span> sigma, uint shrinkFactor = 2);</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    };</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
@@ -169,7 +169,8 @@ initNavTree('_rg_image_pyramid_down_8h_source.html','','');
 <div class="ttc" id="aclassrg_1_1_image_html"><div class="ttname"><a href="classrg_1_1_image.html">rg::Image</a></div><div class="ttdoc">It is a basic image object used in Rigel and supports multiple formats and multiple dimensions....</div><div class="ttdef"><b>Definition</b> RgImage.h:29</div></div>
 <div class="ttc" id="aclassrg_1_1_image_html_a299920791c2cd868622a261a1f4d3966"><div class="ttname"><a href="classrg_1_1_image.html#a299920791c2cd868622a261a1f4d3966">rg::Image::New</a></div><div class="ttdeci">static Pointer New(RgMemType MemType, int DevID=0)</div><div class="ttdoc">Create new object.</div></div>
 <div class="ttc" id="aclassrg_1_1_image_html_a2f4e38227096a7421405ec7dc68c094e"><div class="ttname"><a href="classrg_1_1_image.html#a2f4e38227096a7421405ec7dc68c094e">rg::Image::Pointer</a></div><div class="ttdeci">std::shared_ptr&lt; Self &gt; Pointer</div><div class="ttdoc">The pointer.</div><div class="ttdef"><b>Definition</b> RgImage.h:33</div></div>
-<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:167</div></div>
+<div class="ttc" id="agroup___pipeline_html_ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08"><div class="ttname"><a href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7abe53a0541a6d36f6ecb879fa2c584b08">rg::ReportNodeKind::Image</a></div><div class="ttdeci">@ Image</div><div class="ttdoc">표시 payload 참조 영상이다.</div><div class="ttdef"><b>Definition</b> RgReportNode.h:30</div></div>
+<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:196</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

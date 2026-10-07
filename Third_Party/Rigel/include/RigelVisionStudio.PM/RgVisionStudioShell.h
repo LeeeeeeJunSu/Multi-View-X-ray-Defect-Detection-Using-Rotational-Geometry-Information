@@ -7,6 +7,7 @@
 #include "RigelPipelineUI/RgToolUiService.h"
 #include "RigelUI/RgD2DControl.h"
 #include "RigelUI/RgD2DThumbnailControl.h"
+#include "RigelUI/RgD2DStringResolver.h"
 #include "RigelUI/RgD2DWindow.h"
 
 #include <functional>
@@ -16,15 +17,27 @@
 
 namespace rg
 {
+	class Win32Event;
+
 	namespace rvs
 	{
+		struct StudioShellViewAccess;
 		RIGELVISIONSTUDIO_PM_API String GetStudioModeDisplayName(StudioMode mode);
 		RIGELVISIONSTUDIO_PM_API bool ApplyStudioModeTheme(pipelineui::D2DWindowPtr window, StudioMode mode);
-		using StudioImageSelectionLoader = std::function<PipelineImage2DDataObjectPtr(const String&, String&)>;
+		/** @brief 지정 테마를 Studio 창에 적용한다. @param window 대상 창. @param mode 현재 Studio 모드. @param themePresetId 설정에 저장된 테마 식별자. @return 적용에 성공하면 true. */
+		RIGELVISIONSTUDIO_PM_API bool ApplyStudioModeTheme(
+			pipelineui::D2DWindowPtr window,
+			StudioMode mode,
+			const String& themePresetId);
+		using StudioImageSelectionLoader = std::function<PipelineImage2DDataObjectPtr(
+			const String&,
+			String&,
+			const Win32Event&)>;
 		using StudioThumbnailImageLoader = std::function<bool(
 			PipelineImage2DProviderDataObjectPtr,
 			size_t,
-			pipelineui::D2DThumbnailImage&)>;
+			pipelineui::D2DThumbnailImage&,
+			const Win32Event&)>;
 
 		struct RIGELVISIONSTUDIO_PM_API StudioShellOptions : public StudioApplicationOptions
 		{
@@ -34,6 +47,13 @@ namespace rg
 			std::function<bool()> OpenPackageDialogHandler;
 			StudioImageSelectionLoader ImageSelectionLoader;
 			StudioThumbnailImageLoader ThumbnailImageLoader;
+			std::function<void(StudioRecipeQaReportCompletionId)> RecipeQaReportCompleted;
+			std::function<void(StudioRecipeReportCompletionId)> RecipeReportCompleted;
+			std::function<void()> BatchImageRunRequested;
+			std::function<void()> BatchImageResultsRequested;
+			String ActiveLocaleId = L"en-US";
+			pipelineui::D2DStringResolver Strings;
+			pipelineui::D2DStringResolver PipelineStrings;
 		};
 
 		struct RIGELVISIONSTUDIO_PM_API StudioTemplateOption
@@ -41,6 +61,10 @@ namespace rg
 			String JobKindId;
 			String DisplayName;
 			String Description;
+			/// 이 Template 이 런타임에 입력을 어떻게 받는지. 상세 패널의 입력 행이 쓴다.
+			StudioInputSourceCapability InputCapability = StudioInputSourceCapability::None;
+			/// resolve 가 끝난 Tool 팔레트 표시 이름. View 는 도메인을 직접 조회하지 않는다.
+			std::vector<String> ToolPaletteNames;
 			bool IsSelected = false;
 			bool IsEnabled = true;
 		};
@@ -49,7 +73,6 @@ namespace rg
 		{
 			StudioJobId JobId = InvalidStudioJobId;
 			String DisplayName;
-			String JobKindId;
 			bool IsSelected = false;
 		};
 
@@ -67,36 +90,21 @@ namespace rg
 			~StudioShellPM() override;
 
 			StudioApplicationControllerPtr getApplicationController() const;
-			StudioRecipeDocumentPtr getDocument() const;
-			PipelineToolRegistryPtr getToolRegistry() const;
 			pipelineui::ToolUiServicePtr getToolUiService() const;
 			StudioImageSelectionLoader getImageSelectionLoader() const;
 			StudioThumbnailImageLoader getThumbnailImageLoader() const;
-			const StudioOptions& getStudioOptions() const;
+			const String& getActiveLocaleId() const;
+			const pipelineui::D2DStringResolver& getStringResolver() const;
+			const pipelineui::D2DStringResolver& getPipelineStringResolver() const;
+			String resolveString(const String& key, const String& englishFallback) const;
 
 			bool isEmptyStateVisible() const;
-			bool hasSelectedJob() const;
-			StudioJobId getSelectedJobId() const;
-			int getSelectedJobIndex() const;
-
 			size_t numberOfJobComboItems() const;
 			StudioJobComboItem getJobComboItem(size_t index) const;
-
-			bool canAddJob() const;
-			bool canDeleteSelectedJob() const;
-			bool canRenameSelectedJob() const;
-			bool canDeleteLoadedImageForSelectedJob() const;
-			bool canLoadImages() const;
-			bool canExportDeploySchema() const;
-			bool isDirty() const;
-			bool hasPackageFolder() const;
-			const String& getPackageFolder() const;
-			bool hasDeploySchemaFolder() const;
-			const String& getDeploySchemaFolder() const;
-			bool flushPendingEdits();
-			void setPendingEditFlushCallback(std::function<bool()> callback);
-			StudioPendingEditFlushCallbackId addPendingEditFlushCallback(std::function<bool()> callback);
-			bool removePendingEditFlushCallback(StudioPendingEditFlushCallbackId callbackId);
+			/** @brief 현재 Image2D 썸네일 선택 인덱스를 반환한다. 활성 입력 문맥이 바뀌면 활성 항목으로 초기화한다. */
+			std::vector<size_t> getSelectedImage2DThumbnailIndices() const;
+			/** @brief 현재 Image2D 썸네일 선택을 UI 상태로 저장한다. @return 저장 상태가 바뀌었으면 true이다. */
+			bool setSelectedImage2DThumbnailIndices(const std::vector<size_t>& imageIndices);
 
 			void requestAddJobPopup();
 			void cancelAddJobPopup();
@@ -108,101 +116,25 @@ namespace rg
 			bool activateTemplate(const String& jobKindId);
 			bool confirmAddJob();
 
-			bool selectJob(StudioJobId jobId);
-			bool selectJobByIndex(size_t index);
-			bool deleteSelectedJob();
-			bool loadImagesForSelectedJob(const std::vector<String>& fileNames);
-			bool loadImagesForSelectedJob(
-				const std::vector<String>& fileNames,
-				PipelineToolNodeId targetNodeId,
-				const std::vector<String>& targetToolScopePath = {});
-			bool loadRawImagesForSelectedJob(
-				const std::vector<String>& fileNames,
-				const StudioRawImage2DInfo& info);
-			bool loadRawImagesForSelectedJob(
-				const std::vector<String>& fileNames,
-				const StudioRawImage2DInfo& info,
-				PipelineToolNodeId targetNodeId);
-			/** @brief 표준 영상 파일을 원자적으로 추가한다. @param fileNames 추가할 파일. @return 추가 또는 경로 중복 no-op이면 true. 실패하면 기존 상태를 유지한다. @note PM API는 Job을 자동 실행하지 않는다. @ingroup Pipeline */
-			bool addImagesForSelectedJob(const std::vector<String>& fileNames);
-			/** @brief 지정 입력에 표준 영상 파일을 원자적으로 추가한다. @param fileNames 추가할 파일. @param targetNodeId 입력 Tool node ID. @return 추가 또는 경로 중복 no-op이면 true. 실패하면 기존 상태를 유지한다. @note PM API는 Job을 자동 실행하지 않는다. @ingroup Pipeline */
-			bool addImagesForSelectedJob(
-				const std::vector<String>& fileNames,
-				PipelineToolNodeId targetNodeId);
-			/** @brief 기존 RAW 계약과 일치하는 파일을 원자적으로 추가한다. @param fileNames 추가할 RAW 파일. @param info pixel type, size, spacing. @return 추가 또는 경로 중복 no-op이면 true. 실패하면 기존 상태를 유지한다. @note PM API는 Job을 자동 실행하지 않는다. @ingroup Pipeline */
-			bool addRawImagesForSelectedJob(
-				const std::vector<String>& fileNames,
-				const StudioRawImage2DInfo& info);
-			/** @brief 지정 입력에 기존 RAW 계약과 일치하는 파일을 원자적으로 추가한다. @param fileNames 추가할 RAW 파일. @param info pixel type, size, spacing. @param targetNodeId 입력 Tool node ID. @return 추가 또는 경로 중복 no-op이면 true. 실패하면 기존 상태를 유지한다. @note PM API는 Job을 자동 실행하지 않는다. @ingroup Pipeline */
-			bool addRawImagesForSelectedJob(
-				const std::vector<String>& fileNames,
-				const StudioRawImage2DInfo& info,
-				PipelineToolNodeId targetNodeId);
-			/** @brief 선택 입력을 검증된 외부 Provider로 교체한다. @param provider shared ownership으로 보관할 non-empty File/Memory Provider. @return 성공하면 true. descriptor/storage/RAW 계약이 잘못되면 false이며 기존 상태를 유지한다. @note PM API는 materialize하거나 Job을 자동 실행하지 않는다. @ingroup Pipeline */
-			bool setImageProviderForSelectedJob(PipelineImage2DProviderPtr provider);
-			/** @brief 선택 입력에 검증된 외부 Provider를 lazy append한다. @param provider shared ownership으로 보관할 non-empty File/Memory Provider. @return 원자적 추가에 성공하면 true. identity 중복 또는 descriptor/storage/RAW 계약 오류는 false이며 기존 상태를 유지한다. @note PM API는 materialize하거나 Job을 자동 실행하지 않는다. @ingroup Pipeline */
-			bool addImageProviderForSelectedJob(PipelineImage2DProviderPtr provider);
-			/** @brief 선택 Job의 RAW 3D 입력을 준비한다. @param fileName RAW 경로. @param info RAW metadata. @return 준비에 성공하면 true. */
-			bool loadRawVolumeForSelectedJob(const String& fileName, const StudioRawImage3DInfo& info);
-			/** @brief 선택 Job에 메모리 3D 입력을 주입한다. @param data 3D 데이터. @return 준비에 성공하면 true. */
-			bool setVolumeForSelectedJob(PipelineImage3DDataObjectPtr data);
-			bool selectLoadedImageForSelectedJob(size_t imageIndex, bool notifyChanged = true);
-			bool selectLoadedImageForSelectedJob(
+			bool applyLoadedImageForSelectedJob(
 				size_t imageIndex,
-				PipelineToolNodeId targetNodeId,
+				PipelineImage2DDataObjectPtr imageData,
+				PipelineToolNodeId targetNodeId = InvalidPipelineToolNodeId,
 				bool notifyChanged = true);
 			bool applyLoadedImageForSelectedJob(
 				size_t imageIndex,
 				PipelineImage2DDataObjectPtr imageData,
-				bool notifyChanged = true);
-			bool applyLoadedImageForSelectedJob(
-				size_t imageIndex,
-				PipelineImage2DDataObjectPtr imageData,
-				PipelineToolNodeId targetNodeId,
-				bool notifyChanged = true);
+				bool notifyChanged) = delete;
 			void reportImage2DLoadFailure(const String& message, bool notifyChanged = true);
-			bool deleteLoadedImageForSelectedJob(size_t imageIndex);
-			bool deleteLoadedImageForSelectedJob(
-				size_t imageIndex,
-				PipelineToolNodeId targetNodeId);
-			PipelineToolNodeId getActiveImage2DInputNodeId() const;
-			bool setActiveImage2DInputNodeId(PipelineToolNodeId nodeId);
-			bool reconcileImage2DInputSourcesForSelectedJob();
-			bool canShowImage2DThumbnails() const;
-			size_t numberOfImage2DThumbnailItems() const;
-			StudioImage2DThumbnailItem getImage2DThumbnailItem(size_t index) const;
-			int getSelectedImage2DThumbnailIndex() const;
-			PipelineImage2DDataObjectPtr getImage2DThumbnailData(size_t index) const;
-			StudioImage2DProviderItem getImage2DProviderItemForSelectedJob(size_t index) const;
-			StudioImage2DProviderItem getImage2DProviderItemForSelectedJob(
-				size_t index,
-				PipelineToolNodeId targetNodeId) const;
 			pipelineui::CommandSubmitResult submitCommand(
 				pipelineui::CommandPtr command,
 				pipelineui::CommandSubmitOptions options = pipelineui::CommandSubmitOptions::None);
-			bool canUndo() const;
-			bool canRedo() const;
-			bool undo();
-			bool redo();
-			void clearCommandHistory();
-			bool requestLoadImages();
 			bool hasLoadImagesDialogHandler() const;
 			bool requestLoadImagesFromHostDialog() const;
 			/** @brief Shell의 Add Images 요청을 처리할 host callback을 지정한다. @param handler 추가 대화상자와 명령 제출을 수행할 callback. 빈 callback은 host handler만 해제하며 ToolUiService가 있으면 기본 파일 대화상자를 계속 사용할 수 있다. @ingroup Pipeline */
 			void setAddImagesDialogHandler(std::function<bool()> handler);
 			bool hasOpenPackageDialogHandler() const;
 			bool requestOpenPackageFromHostDialog() const;
-			bool requestSavePackage();
-			bool requestSavePackageAs(const String& folder);
-			bool requestOpenPackage(const String& folder, StudioUnsavedChangeDecision decision);
-			bool requestExportDeploySchema(const String& folder);
-			bool requestCreateDeployShortcut(
-				const String& deploySchemaFolder,
-				const String& shortcutPath);
-			bool requestOpenDeploySchema(const String& folder, StudioUnsavedChangeDecision decision);
-			bool requestSaveRuntimeParameters();
-			bool requestResetRuntimeParameters();
-			bool requestNewDocument(StudioUnsavedChangeDecision decision);
 
 			StudioShellIntent getLastIntent() const;
 			const String& getStatusText() const;
@@ -235,6 +167,8 @@ namespace rg
 			rgClassNameMacro(StudioShellView);
 
 			static StudioShellViewPtr New(StudioShellPMPtr pm);
+			/** @brief 초기 사용자 UI 배율로 Shell view를 만든다. @param pm Shell PM. @param uiScale 사용자 UI 배율. @return 새 Shell view. */
+			static StudioShellViewPtr New(StudioShellPMPtr pm, float uiScale);
 			~StudioShellView() override;
 
 			StudioShellPMPtr getPM() const;
@@ -243,6 +177,10 @@ namespace rg
 			size_t numberOfToolListButtons() const;
 			String getToolListButtonLabel(size_t index) const;
 			bool showToolList(size_t index);
+			/** @brief 현재 Shell chrome의 사용자 UI 배율을 반환한다. @return 정규화된 UI 배율. */
+			float getUiScale() const;
+			/** @brief 동일 workspace를 유지하며 Shell chrome을 새 배율로 교체한다. @param uiScale 새 UI 배율. @return 교체에 성공하면 true. */
+			bool setUiScale(float uiScale);
 
 			void refresh();
 			bool addImageSource();
@@ -253,14 +191,24 @@ namespace rg
 
 		protected:
 			explicit StudioShellView(StudioShellPMPtr pm);
+			/** @brief 초기 UI 배율로 Shell view를 초기화한다. @param pm Shell PM. @param uiScale 사용자 UI 배율. */
+			StudioShellView(StudioShellPMPtr pm, float uiScale);
 
 		private:
+			friend struct StudioShellViewAccess;
 			enum class TemplatePickerAction
 			{
 				Select,
 				Confirm,
 				Cancel,
 				Activate
+			};
+			/// 랜딩 전용 지연 실행. 팝업 액션 큐와 별개 경로다(모달·generation 개념이 없다).
+			enum class LandingAction
+			{
+				None,
+				Activate,
+				CreateNew
 			};
 
 			pipelineui::ToolUiServicePtr resolveToolUiService();
@@ -281,6 +229,9 @@ namespace rg
 			void handleTemplatePickerPopupClosed();
 			void enqueueTemplatePickerAction(TemplatePickerAction action, const String& jobKindId = String());
 			bool processTemplatePickerActions();
+			void requestLandingAction(LandingAction action, const String& jobKindId = String());
+			bool processLandingAction();
+			void refreshLandingChooser();
 			void selectActiveInputToolForLoadedJob();
 			pipelineui::CommandSubmitResult submitActiveJobForInputImage(bool selectInputTool);
 			bool runActiveJobForInputImage(bool selectInputTool);
@@ -301,6 +252,8 @@ namespace rg
 			void cancelActiveImageSelectionRunRetry();
 			void invalidateImageSelectionGeneration(StudioJobId contextJobId);
 			void handleActiveJobRunFinished();
+			void promoteCandidateJobRunScope();
+			void cacheFullJobRunResultForReport(PipelineRunResultPtr result);
 			void requestActiveImageSourceSelection(PipelineToolNodeId nodeId);
 			void applyActiveImageSourceSelection(PipelineToolNodeId nodeId);
 			void refreshAddImageSourceLauncher();

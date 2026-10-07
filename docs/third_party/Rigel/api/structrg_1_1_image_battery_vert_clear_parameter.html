@@ -141,12 +141,45 @@ int&#160;</td><td class="memItemRight" valign="bottom"><b>PatchRadiusX</b> = 15<
 <tr class="memitem:ab4acf8361ddb853336a717617b825ad7" id="r_ab4acf8361ddb853336a717617b825ad7"><td class="memItemLeft" align="right" valign="top"><a id="ab4acf8361ddb853336a717617b825ad7" name="ab4acf8361ddb853336a717617b825ad7"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>Filterable</b> = false</td></tr>
 <tr class="memdesc:ab4acf8361ddb853336a717617b825ad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">필터를 적용할 수 있는 구조를 찾았는지 여부. false 이면 필터는 항등 통과한다. <br /></td></tr>
+<tr class="memitem:aba1aa27a694d1936809884394f3fdde6" id="r_aba1aa27a694d1936809884394f3fdde6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba1aa27a694d1936809884394f3fdde6">TiltX</a> = 0.0f</td></tr>
+<tr class="memitem:ae8da0891a8249237663c46a20c35a20a" id="r_ae8da0891a8249237663c46a20c35a20a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8da0891a8249237663c46a20c35a20a">PatchRadiusY</a> = 2</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>각형·파우치형 배터리 단면 영상에서 추정한 VertClear 필터 파라미터. </p>
 <hr  />
 <p>전극 구조의 주기와 피크-밸리 대비, 배터리 밴드의 위치를 담는다. 필터 강도(window·noise level)는 이 값들로부터 유도된다. </p>
-</div><hr/>The documentation for this struct was generated from the following file:<ul>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ae8da0891a8249237663c46a20c35a20a" name="ae8da0891a8249237663c46a20c35a20a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8da0891a8249237663c46a20c35a20a">&#9670;&#160;</a></span>PatchRadiusY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int rg::ImageBatteryVertClearParameter::PatchRadiusY = 2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>패치 Y 반경. 세로 방향 패치 높이는 2·PatchRadiusY+1 이다. 기본 2. 1 로 줄이면 커널 비용이 약 5/3 줄지만 평탄 영역의 잡음 저감이 다소 약해진다. 속도가 더 필요한 곳에서만 명시적으로 낮춘다. </p>
+
+</div>
+</div>
+<a id="aba1aa27a694d1936809884394f3fdde6" name="aba1aa27a694d1936809884394f3fdde6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba1aa27a694d1936809884394f3fdde6">&#9670;&#160;</a></span>TiltX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float rg::ImageBatteryVertClearParameter::TiltX = 0.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>전극 스트라이프의 기울기(픽셀/행). y 가 1 증가할 때 스트라이프가 x 방향으로 이동하는 양이다. 필터는 세로 탐색 창을 이 기울기만큼 시어(shear)해 기울어진 전극을 따라간다. 0 이면 수직이다. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
 <li><a class="el" href="_rg_image_battery_denoiser_8h_source.html">RgImageBatteryDenoiser.h</a></li>
 </ul>
 </div><!-- contents -->

@@ -48,6 +48,8 @@ namespace rg {
 		bool mtf50_valid = false;
 		bool mtf10_valid = false;
 		bool peak_valid = true;		// LSF 피크가 탐색 경계에 붙으면 false(저품질 측정)
+		/** 실제 분석에 사용된 정수 좌표의 clipping 완료 ROI. 성공한 분석에서만 설정된다. */
+		RgImageRegion2u roi = rgImageRegion2u(0, 0, 0, 0);
     };
 
 

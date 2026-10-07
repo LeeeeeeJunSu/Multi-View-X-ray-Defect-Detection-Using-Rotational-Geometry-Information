@@ -1,0 +1,28 @@
+var classrg_1_1_lag_analysis_result =
+[
+    [ "Pointer", "classrg_1_1_lag_analysis_result.html#a63666849aac3d5c5b4a028618517b266", null ],
+    [ "Self", "classrg_1_1_lag_analysis_result.html#a4e7368361800e44beb3020bb0b1d6566", null ],
+    [ "~LagAnalysisResult", "classrg_1_1_lag_analysis_result.html#a1e1fce5458c2d8715e613334b106c81d", null ],
+    [ "getCurve", "classrg_1_1_lag_analysis_result.html#afd299b73673efecec7157fa4c6d88956", null ],
+    [ "getLagPercent", "classrg_1_1_lag_analysis_result.html#a62d8cfb8b5a05e529c60fe70163cf61b", null ],
+    [ "getMeasurementTimeMs", "classrg_1_1_lag_analysis_result.html#a5f025b926ba127f4c86029020e6c864e", null ],
+    [ "getMethod", "classrg_1_1_lag_analysis_result.html#ab26f410a9a27f4329075feeace8adc7b", null ],
+    [ "getOffsetMean", "classrg_1_1_lag_analysis_result.html#ada3c61c0f426286c3181fa80cfb93ab3", null ],
+    [ "getPolicy", "classrg_1_1_lag_analysis_result.html#a715d00a1e2f0d8b7c2793e3523821252", null ],
+    [ "getPostMean", "classrg_1_1_lag_analysis_result.html#abce791e80a21fab6c8448b889df88101", null ],
+    [ "getPostOrdinal", "classrg_1_1_lag_analysis_result.html#a590f0ac5f664e7ebae122f944ef5d2f7", null ],
+    [ "getReason", "classrg_1_1_lag_analysis_result.html#a414c4891ba37fc0d07e0f6f335e25244", null ],
+    [ "getReferenceMean", "classrg_1_1_lag_analysis_result.html#a5e0c97c93eb468d3f55f26e4c8b4f0e4", null ],
+    [ "getRoi", "classrg_1_1_lag_analysis_result.html#a42e71db643d23beadc9f185d21b595f6", null ],
+    [ "getStandardAttemptReason", "classrg_1_1_lag_analysis_result.html#a3a81ca1e224a6f96ba943a331a9f5772", null ],
+    [ "getTransitionMean", "classrg_1_1_lag_analysis_result.html#a0af082ddf8abf4b945a952e454255bd5", null ],
+    [ "getTransitionOrdinal", "classrg_1_1_lag_analysis_result.html#acfbdaad8ad482e99cad20f3cde48ecbd", null ],
+    [ "getTransitionRatio", "classrg_1_1_lag_analysis_result.html#afd989c87072190d364cf1ff6287cb673", null ],
+    [ "getTransitionResidual", "classrg_1_1_lag_analysis_result.html#a67cc928265dad5a87e3eea1b9e2d60e3", null ],
+    [ "hasMeasurement", "classrg_1_1_lag_analysis_result.html#af49cacbd3d3e1c1af3af3b15c6466c84", null ],
+    [ "hasTransition", "classrg_1_1_lag_analysis_result.html#a9533cb758558ff078701a297a1b3f1f5", null ],
+    [ "rgClassNameMacro", "classrg_1_1_lag_analysis_result.html#a26e8365b35a9bd4943487f859aee8a0f", null ],
+    [ "rgNewMacro", "classrg_1_1_lag_analysis_result.html#a8fa33bd5248dbbbe0ef90fcd24810aa0", null ],
+    [ "laginternal::LagAnalyzer", "classrg_1_1_lag_analysis_result.html#a7a87749423c6fd74a6852f5f3e055ac8", null ],
+    [ "laginternal::LagResultBuilder", "classrg_1_1_lag_analysis_result.html#a1e71574f00fe33c890a5766d05916339", null ]
+];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['조합_20레시피_0',['Snake 조합 레시피 (',['../classrg_1_1_image_gradient_vector_flow.html#autotoc_md25',1,'']]]
+  ['시리즈_203d_20볼륨_20간편_20입출력_20함수_0',['@name DICOM 시리즈 (3D 볼륨) 간편 입출력 함수',['../group___core_function.html#autotoc_md20',1,'']]]
 ];

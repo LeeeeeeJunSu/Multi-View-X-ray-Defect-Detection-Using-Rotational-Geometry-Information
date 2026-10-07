@@ -9,6 +9,7 @@
 #include <memory>
 #include <vector>
 
+
 /**
  * @file RgD2DGridControl.h
  * @brief editable column/cell grid control을 정의한다.
@@ -16,8 +17,9 @@
 
 namespace rg
 {
-	namespace pipelineui
+		namespace pipelineui
 	{
+		class D2DTextInputTargetAdapter;
 		rgPointerDeclaration(D2DGridControl);
 
 		/**
@@ -76,6 +78,9 @@ namespace rg
 			std::vector<String> Cells;
 			/// client가 지정한 사용자 index이다.
 			size_t UserIndex = 0;
+            /// 지정한 셀만 사용하는 텍스트 색상이며 미지정은 theme을 따른다.
+            struct TextColor { bool Enabled = false; D2D1_COLOR_F Color = {}; };
+            std::vector<TextColor> TextColors;
 		};
 
 		/**
@@ -123,9 +128,24 @@ namespace rg
 			~D2DGridControl() override;
 
 			/**
+			 * @brief Grid가 소유한 visual 갱신 요청을 batch 처리하기 시작한다.
+			 * @details UI thread에서만 호출한다. 호출은 중첩할 수 있다.
+			 */
+			void beginUpdate() noexcept;
+
+			/**
+			 * @brief 가장 바깥쪽 batch를 끝내고 대기 중인 visual 갱신을 한 번 전달한다.
+			 * @details UI thread에서만 호출한다. 대응하는 beginUpdate()가 없으면 아무 작업도 하지 않는다.
+			 *          visual listener가 예외를 던지면 batch 상태를 먼저 복구한 뒤 예외를 전파한다.
+			 */
+			void endUpdate();
+
+			/**
 			 * @brief column 목록을 비운다.
 			 */
 			void clearColumns();
+            /** @param count 왼쪽 고정 열 수. 기본값 0이며 기존 좌표를 유지한다. */ void setFixedColumnCount(size_t count);
+            /** @return 요청한 고정 열 수. */ size_t getFixedColumnCount() const;
 
 			/**
 			 * @brief column을 추가한다.
@@ -246,6 +266,10 @@ namespace rg
 			 * @param y 세로 scroll offset.
 			 */
 			void setScrollOffset(float x, float y);
+			/** @brief 이 그리드의 가로·세로 스크롤바 폭을 논리 픽셀로 설정한다. @param thickness 8~32 범위로 제한할 폭. */
+			void setScrollbarThickness(float thickness);
+			/** @return 이 그리드의 스크롤바 폭. 기본값은 10 논리 픽셀이다. */
+			float getScrollbarThickness() const;
 
 			/**
 			 * @brief 가로 scroll offset을 반환한다.
@@ -479,6 +503,8 @@ namespace rg
 
 			/// 선택 row 변경 시 row index를 전달하는 signal이다.
 			RgFastSignal<void(size_t)> SelectionChangedEvent;
+            /// 크기 조절이 아닌 header click의 열 index.
+            RgFastSignal<void(size_t)> ColumnClickedEvent;
 			/// column width 변경 시 column index와 width를 전달하는 signal이다.
 			RgFastSignal<void(size_t, float)> ColumnWidthChangedEvent;
 			/// active cell 변경 시 row/column index를 전달하는 signal이다.
@@ -492,6 +518,7 @@ namespace rg
 			D2DGridControl();
 
 		private:
+			friend class D2DTextInputTargetAdapter;
 			static size_t invalidRowIndex();
 			struct Impl;
 			struct EditorInvalidationConnections
@@ -517,6 +544,9 @@ namespace rg
 			String editingText() const;
 			bool moveActiveCell(bool backward);
 			float contentWidth() const;
+            float fixedWidth() const;
+            float columnOffset(size_t index) const;
+            size_t m_fixedColumns = 0;
 			float contentHeight() const;
 			float viewportWidth() const;
 			float viewportHeight() const;
@@ -527,6 +557,7 @@ namespace rg
 			void scrollHorizontalToTrackPosition(float x);
 			void scrollVerticalToTrackPosition(float y);
 			void handleComboCellSelectionChanged();
+			void requestVisualInvalidation();
 			EditorInvalidationConnections connectEditorInvalidation(D2DControlPtr editor);
 			void disconnectEditorInvalidation(EditorInvalidationConnections& connections);
 
@@ -543,6 +574,51 @@ namespace rg
 			bool m_suppressComboCellCommit;
 			mutable IDWriteFactory* m_lastWriteFactory;
 			mutable IDWriteTextFormat* m_lastTextFormat;
+		};
+
+		/**
+		 * @brief D2DGridControl update batch의 begin/end 짝을 보장하는 scope guard이다.
+		 * @details UI thread에서만 사용한다. null Grid는 허용하며 아무 작업도 하지 않는다.
+		 *          소멸 중 visual listener 예외는 scope를 벗어나지 않도록 억제한다.
+		 */
+		class D2DGridControlUpdateGuard
+		{
+		public:
+			/**
+			 * @brief Grid update batch를 시작한다.
+			 * @param grid batch 처리할 Grid. null이면 no-op이다.
+			 */
+			explicit D2DGridControlUpdateGuard(const D2DGridControlPtr& grid) noexcept
+				: m_grid(grid)
+			{
+				if (m_grid)
+					m_grid->beginUpdate();
+			}
+
+			/**
+			 * @brief Grid update batch를 끝낸다.
+			 */
+			~D2DGridControlUpdateGuard() noexcept
+			{
+				if (nullptr == m_grid)
+					return;
+				try
+				{
+					m_grid->endUpdate();
+				}
+				catch (...)
+				{
+					// noexcept scope 종료 중 listener 계약 위반 예외만 억제한다.
+				}
+			}
+
+			D2DGridControlUpdateGuard(const D2DGridControlUpdateGuard&) = delete;
+			D2DGridControlUpdateGuard& operator=(const D2DGridControlUpdateGuard&) = delete;
+			D2DGridControlUpdateGuard(D2DGridControlUpdateGuard&&) = delete;
+			D2DGridControlUpdateGuard& operator=(D2DGridControlUpdateGuard&&) = delete;
+
+		private:
+			D2DGridControlPtr m_grid;
 		};
 	}
 }

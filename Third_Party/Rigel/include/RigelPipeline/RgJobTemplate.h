@@ -132,7 +132,6 @@ namespace rg
 	{
 		PipelineJobPtr Job;
 		JobEditorPolicy Policy;
-		String JobKindId;
 		String Message;
 		bool Succeeded;
 
@@ -166,13 +165,11 @@ namespace rg
 		bool isValid() const;
 
 		JobTemplateResult createJob(PipelineToolRegistryPtr registry) const;
-		JobTemplateResult bindLoadedJob(PipelineJobPtr job) const;
-		bool validateJob(PipelineJobPtr job) const;
-		JobEditorPolicy createEditorPolicy(PipelineJobPtr job) const;
 
 	private:
 		JobTemplateResult makeFailure(const String& message, PipelineJobPtr job = nullptr) const;
 		bool applyInputSourcePolicy(PipelineJobPtr job) const;
+		JobEditorPolicy createEditorPolicy(PipelineJobPtr job) const;
 
 	private:
 		String m_jobKindId;

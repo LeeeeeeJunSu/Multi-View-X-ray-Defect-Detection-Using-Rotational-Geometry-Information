@@ -23,6 +23,7 @@ var classrg_1_1pipelineui_1_1_d2_d_root_view =
     [ "hasActiveAnimation", "classrg_1_1pipelineui_1_1_d2_d_root_view.html#aa20353ec803edbf8c0eae8c810cf95ef", null ],
     [ "hasMouseCapture", "classrg_1_1pipelineui_1_1_d2_d_root_view.html#a2e3b61e50cb74f0f5234f040306787a3", null ],
     [ "invalidate", "classrg_1_1pipelineui_1_1_d2_d_root_view.html#a37cbf29f16453b94b068597d61602e4d", null ],
+    [ "invalidateLayout", "classrg_1_1pipelineui_1_1_d2_d_root_view.html#ad5f130cb1580dd3ee5b8c877b1ad8c55", null ],
     [ "layout", "classrg_1_1pipelineui_1_1_d2_d_root_view.html#a33d92ae884f2a60c486f83521eccc096", null ],
     [ "setBounds", "classrg_1_1pipelineui_1_1_d2_d_root_view.html#a07053b3ea36ed6503437534337388909", null ],
     [ "setRootControl", "classrg_1_1pipelineui_1_1_d2_d_root_view.html#ab9562b516b0441a1a369afa6e56f1e70", null ],

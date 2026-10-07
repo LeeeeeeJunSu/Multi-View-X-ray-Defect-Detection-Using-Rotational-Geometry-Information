@@ -119,7 +119,7 @@ Public Member Functions</h2></td></tr>
 virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~BadPixelMap</b> ()</td></tr>
 <tr class="memdesc:a6c61f15aea82a065796d4831d7116a97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
 <tr class="memitem:a655f838e7de812b598f45ed347605814" id="r_a655f838e7de812b598f45ed347605814"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a655f838e7de812b598f45ed347605814">getVersion</a> () const</td></tr>
-<tr class="memdesc:a655f838e7de812b598f45ed347605814"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the version.  <br /></td></tr>
+<tr class="memdesc:a655f838e7de812b598f45ed347605814"><td class="mdescLeft">&#160;</td><td class="mdescRight">이 map 이 읽혀 온 파일의 포맷 버전. 새로 만든 map 은 현재 포맷 버전이다. save 는 이 값과 무관하게 항상 현재 포맷 버전을 기록하므로, 구 판 파일을 읽은 뒤 저장하면 객체는 읽은 버전을, 파일은 현재 버전을 갖는다.  <br /></td></tr>
 <tr class="memitem:ae497ab58a5a0c145257eae925dd70252" id="r_ae497ab58a5a0c145257eae925dd70252"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae497ab58a5a0c145257eae925dd70252">create</a> (const <a class="el" href="group___core_typedef.html#ga1b1f30f47d4b367abec6dd785b341bf3">RgSize2u</a> &amp;size)</td></tr>
 <tr class="memdesc:ae497ab58a5a0c145257eae925dd70252"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates this object.  <br /></td></tr>
 <tr class="memitem:a41075052005692a9034e34a07a6fbd11" id="r_a41075052005692a9034e34a07a6fbd11"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41075052005692a9034e34a07a6fbd11">create</a> (uint width, uint height)</td></tr>
@@ -140,6 +140,8 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~BadPixelMap</b> (
 <tr class="memdesc:a04956973c8a90787d7489716d8333ec6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a pixel.  <br /></td></tr>
 <tr class="memitem:a0dea050f86f8755ac20e8cbdd6bb56a4" id="r_a0dea050f86f8755ac20e8cbdd6bb56a4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0dea050f86f8755ac20e8cbdd6bb56a4">clearPixel</a> (uint x, uint y)</td></tr>
 <tr class="memdesc:a0dea050f86f8755ac20e8cbdd6bb56a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clears the pixel.  <br /></td></tr>
+<tr class="memitem:aa4c5c433537e87995e12a7224bd01d02" id="r_aa4c5c433537e87995e12a7224bd01d02"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4c5c433537e87995e12a7224bd01d02">markClassification</a> (uint x, uint y, <a class="el" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a> classification)</td></tr>
+<tr class="memdesc:aa4c5c433537e87995e12a7224bd01d02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks a classification bit on an already defective pixel.  <br /></td></tr>
 <tr class="memitem:a9d2c822cbdf4757746d970c1111079d5" id="r_a9d2c822cbdf4757746d970c1111079d5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d2c822cbdf4757746d970c1111079d5">setHorzLine</a> (uint y)</td></tr>
 <tr class="memdesc:a9d2c822cbdf4757746d970c1111079d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets horizontal line.  <br /></td></tr>
 <tr class="memitem:a7174493758c37e0d373e9b951768aa20" id="r_a7174493758c37e0d373e9b951768aa20"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7174493758c37e0d373e9b951768aa20">setHorzLine</a> (uint y, uint sx, uint ey)</td></tr>
@@ -673,7 +675,8 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 <p>Gets defect type. </p>
 <hr  />
- <dl class="params"><dt>Parameters</dt><dd>
+ <p>조합된 비트를 그대로 돌려준다. 예를 들어 라인 교차점은 BadHLine | BadVLine 이고, NonUniform 으로 분류된 불량 화소는 BadPixel | NonUniform 이다.</p>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">x</td><td>An uint to process. </td></tr>
     <tr><td class="paramname">y</td><td>An uint to process.</td></tr>
@@ -762,9 +765,9 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
       </table>
 </div><div class="memdoc">
 
-<p>Gets the version. </p>
+<p>이 map 이 읽혀 온 파일의 포맷 버전. 새로 만든 map 은 현재 포맷 버전이다. save 는 이 값과 무관하게 항상 현재 포맷 버전을 기록하므로, 구 판 파일을 읽은 뒤 저장하면 객체는 읽은 버전을, 파일은 현재 버전을 갖는다. </p>
 <hr  />
- <dl class="section return"><dt>Returns</dt><dd>The version. </dd></dl>
+ <dl class="section return"><dt>Returns</dt><dd>읽어 온 포맷 버전. </dd></dl>
 
 </div>
 </div>
@@ -830,6 +833,44 @@ template&lt;typename InputArchive&gt; </div>
   <table class="params">
     <tr><td class="paramname">archive</td><td>The archive. </td></tr>
     <tr><td class="paramname">version</td><td>The version. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa4c5c433537e87995e12a7224bd01d02" name="aa4c5c433537e87995e12a7224bd01d02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4c5c433537e87995e12a7224bd01d02">&#9670;&#160;</a></span>markClassification()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::BadPixelMap::markClassification </td>
+          <td>(</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="group___i_p_enum.html#gadcdd22dc51f1be1f0b82baacfe679e14">PixelDefectType</a></td>          <td class="paramname"><span class="paramname"><em>classification</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Marks a classification bit on an already defective pixel. </p>
+<hr  />
+ <p>분류 비트(현재는 <a class="el" href="group___i_p_enum.html#ggadcdd22dc51f1be1f0b82baacfe679e14afb65648488a6035921618db14419bbfa" title="Classification only. Flat field response is non-uniform.">PixelDefectType::NonUniform</a>)만 켠다. defect 비트는 켜지 않으므로 호출 전에 setPixel / setHorzLine / setVertLine 으로 해당 화소를 불량으로 만들어야 한다. 분류 비트가 아닌 값을 넘기면 아무것도 하지 않는다.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">x</td><td>An uint to process. </td></tr>
+    <tr><td class="paramname">y</td><td>An uint to process. </td></tr>
+    <tr><td class="paramname">classification</td><td>The classification bit to set. </td></tr>
   </table>
   </dd>
 </dl>

@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['공통_20규약_0',['공통 규약',['../_rg_image_region_growing_8h.html#autotoc_md14',1,'']]],
-  ['공통_20부호_20규약_20design_20md_20참조_1',['공통 부호 규약 (design.md 참조)',['../_rg_image_level_set_segmentation_8h.html#autotoc_md8',1,'']]]
+  ['계약_0',['계약',['../rigel_render_measurement_contract.html',1,'RigelRender 기본 측정 계약'],['../rigel_render_coordinate_contract.html',1,'RigelRender 좌표 변환 계약'],['../rigel_render_camera_contract.html',1,'RigelRender camera 상태 계약'],['../rigel_render_clipping_contract.html',1,'RigelRender clipping 상태 계약'],['../rigel_render_mpr_contract.html',1,'RigelRender MPR plane·slab 상태 계약']]]
 ];

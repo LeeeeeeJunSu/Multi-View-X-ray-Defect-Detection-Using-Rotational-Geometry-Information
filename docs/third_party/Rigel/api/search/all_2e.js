@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['박스는_20파라미터가_20아니다_0',['박스는 파라미터가 아니다',['../_rg_image_grab_cut_tool_8h.html#autotoc_md5',1,'']]]
+  ['메모리_20성능_20주의_0',['메모리 성능 주의',['../_rg_image_grab_cut_8h.html#autotoc_md2',1,'메모리/성능 주의'],['../_rg_image_graph_cut_8h.html#autotoc_md7',1,'메모리/성능 주의']]]
 ];

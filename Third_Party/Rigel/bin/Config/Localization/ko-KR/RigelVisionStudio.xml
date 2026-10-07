@@ -1,0 +1,582 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog Version="1" Locale="ko-KR" Domain="RigelVisionStudio">
+  <String Key="Application.Title" Value="Rigel Vision Studio" Comment="메인 창 제목" />
+  <String Key="Application.Mode.Deploy" Value="Deploy 모드" Comment="메인 창 모드" />
+  <String Key="Application.Mode.JobEditing" Value="Job 편집 모드" Comment="메인 창 모드" />
+  <String Key="Common.OK" Value="확인" Comment="공통 버튼" />
+  <String Key="Common.Cancel" Value="취소" Comment="공통 버튼" />
+  <String Key="Common.Apply" Value="적용" Comment="공통 버튼" />
+  <String Key="Common.Close" Value="닫기" Comment="공통 버튼" />
+  <String Key="Menu.File" Value="파일(&amp;F)" Comment="상위 메뉴" />
+  <String Key="Menu.Edit" Value="편집(&amp;E)" Comment="상위 메뉴" />
+  <String Key="Menu.Job" Value="Job(&amp;J)" Comment="상위 메뉴" />
+  <String Key="Menu.Help" Value="도움말(&amp;H)" Comment="상위 메뉴" />
+  <String Key="Menu.File.New" Value="새로 만들기(&amp;N)&#9;Ctrl+N" Comment="파일 메뉴" />
+  <String Key="Menu.File.Open" Value="열기(&amp;O)...&#9;Ctrl+O" Comment="파일 메뉴" />
+  <String Key="Menu.File.Save" Value="저장(&amp;S)&#9;Ctrl+S" Comment="파일 메뉴" />
+  <String Key="Menu.File.SaveAs" Value="다른 이름으로 저장(&amp;A)..." Comment="파일 메뉴" />
+  <String Key="Menu.File.SaveRuntimeParameters" Value="Runtime Parameter 저장(&amp;R)" Comment="파일 메뉴" />
+  <String Key="Menu.File.ResetRuntimeParameters" Value="Runtime Parameter를 기본값으로 초기화(&amp;D)" Comment="파일 메뉴" />
+  <String Key="Menu.File.ExportDeploySchema" Value="Deploy 스키마 내보내기(&amp;S)..." Comment="파일 메뉴" />
+  <String Key="Menu.File.SaveDeployShortcut" Value="Deploy 바로가기 저장(&amp;H)..." Comment="파일 메뉴" />
+  <String Key="Menu.File.CreateJobReport" Value="Job 보고서 만들기(&amp;J)..." Comment="파일 메뉴" />
+  <String Key="Menu.File.CreateRecipeReport" Value="Recipe 보고서 만들기(&amp;R)..." Comment="파일 메뉴" />
+  <String Key="ReportExport.JobTitle" Value="Job 보고서 만들기" Comment="보고서 내보내기 대화상자 제목" />
+  <String Key="ReportExport.RecipeTitle" Value="Recipe 보고서 만들기" Comment="보고서 내보내기 대화상자 제목" />
+  <String Key="ReportExport.Format" Value="형식" Comment="보고서 내보내기 형식 필드" />
+  <String Key="ReportExport.Creating" Value="보고서를 만드는 중..." Comment="보고서 내보내기 진행 상태" />
+  <String Key="ReportExport.Canceling" Value="보고서 생성을 취소하는 중..." Comment="보고서 내보내기 진행 상태" />
+  <String Key="ReportExport.StatusRunning" Value="보고서 만드는 중" Comment="보고서 내보내기 실행 구간" />
+  <String Key="ReportExport.StatusWriting" Value="보고서 쓰는 중" Comment="보고서 내보내기 쓰기 구간" />
+  <String Key="ReportExport.StatusCanceling" Value="보고서 취소 중" Comment="보고서 내보내기 취소 구간" />
+  <String Key="ReportExport.StatusFailed" Value="보고서 내보내기에 실패했습니다." Comment="보고서 내보내기 실패 상태" />
+  <String Key="ReportExport.BrowseFailed" Value="보고서 출력 폴더를 선택할 수 없습니다." Comment="보고서 내보내기 진단" />
+  <String Key="ReportExport.StartFailed" Value="보고서 내보내기를 시작할 수 없습니다." Comment="보고서 내보내기 진단" />
+  <String Key="ReportExport.RecipeFailed" Value="Recipe 보고서를 만들지 못했습니다." Comment="Recipe 보고서 실패 기본 메시지" />
+  <String Key="ReportExport.RecipeOpenFailed" Value="Recipe 보고서를 열지 못했습니다." Comment="Recipe 보고서 열기 실패" />
+  <String Key="Menu.File.Configuration" Value="환경 설정(&amp;C)..." Comment="파일 메뉴" />
+  <String Key="Menu.File.JobTemplateConfiguration" Value="Job Template 설정(&amp;T)..." Comment="파일 메뉴" />
+  <String Key="Menu.File.Exit" Value="종료(&amp;X)" Comment="파일 메뉴" />
+  <String Key="RecipeQaReport.MessageTitle" Value="Recipe QA 보고서" Comment="Recipe QA 보고서 메시지 제목" />
+  <String Key="RecipeQaReport.Failed" Value="Recipe QA 보고서를 만들지 못했습니다." Comment="Recipe QA 보고서 실패 기본 메시지" />
+  <String Key="RecipeQaReport.OpenFailed" Value="Recipe QA 보고서를 열지 못했습니다." Comment="Recipe QA 보고서 열기 실패" />
+  <String Key="Menu.Edit.Undo" Value="실행 취소(&amp;U)&#9;Ctrl+Z" Comment="편집 메뉴" />
+  <String Key="Menu.Edit.Redo" Value="다시 실행(&amp;R)&#9;Ctrl+Y" Comment="편집 메뉴" />
+  <String Key="Menu.Job.Add" Value="Job 추가(&amp;A)&#9;Ctrl+J" Comment="작업 메뉴" />
+  <String Key="Menu.Job.Delete" Value="Job 삭제(&amp;D)" Comment="작업 메뉴" />
+  <String Key="Menu.Job.LoadImages" Value="영상 불러오기(&amp;L)...&#9;Ctrl+L" Comment="작업 메뉴" />
+  <String Key="Menu.Help.About" Value="소프트웨어 정보(&amp;A)..." Comment="도움말 메뉴" />
+  <String Key="About.Title" Value="소프트웨어 정보" Comment="소프트웨어 정보 대화상자 제목" />
+  <String Key="About.Description" Value="전문 X-ray 영상 워크플로 소프트웨어" Comment="제품 설명" />
+  <String Key="About.Field.SoftwareVersion" Value="소프트웨어 버전" Comment="소프트웨어 정보 필드" />
+  <String Key="About.Field.BuildNumber" Value="빌드 번호" Comment="소프트웨어 정보 필드" />
+  <String Key="About.Field.BuildDate" Value="빌드 날짜" Comment="소프트웨어 정보 필드" />
+  <String Key="About.Field.License" Value="라이선스" Comment="소프트웨어 정보 필드" />
+  <String Key="About.Field.OperatingSystem" Value="운영체제" Comment="복사 진단 필드" />
+  <String Key="About.Field.Gpu" Value="GPU" Comment="복사 진단 필드" />
+  <String Key="About.Field.Driver" Value="드라이버" Comment="복사 진단 필드" />
+  <String Key="About.Field.Plugins" Value="플러그인" Comment="복사 진단 필드" />
+  <String Key="About.License.Licensed" Value="사용 가능" Comment="라이선스 상태" />
+  <String Key="About.License.Unlicensed" Value="라이선스 없음" Comment="라이선스 상태" />
+  <String Key="About.License.Unknown" Value="확인할 수 없음" Comment="라이선스 상태" />
+  <String Key="About.Value.Unknown" Value="확인할 수 없음" Comment="확인 불가 진단 값" />
+  <String Key="About.Value.Unavailable" Value="확인할 수 없음" Comment="확인 불가 진단 값" />
+  <String Key="About.Plugins.None" Value="없음" Comment="로드된 플러그인 없음" />
+  <String Key="About.Plugins.Unavailable" Value="확인할 수 없음" Comment="플러그인 수집 실패" />
+  <String Key="About.Plugin.VersionUnavailable" Value="버전 확인 불가" Comment="플러그인 버전 리소스 없음" />
+  <String Key="About.DiagnosticCopyNote" Value="운영체제, GPU, 드라이버 및 플러그인 버전은 화면에 노출하지 않고 “정보 복사”에 포함합니다." Comment="진단 정보 복사 안내" />
+  <String Key="About.Homepage" Value="RADVIZ 홈페이지" Comment="소프트웨어 정보 링크" />
+  <String Key="About.OpenSourceLicenses" Value="오픈소스 라이선스" Comment="소프트웨어 정보 링크" />
+  <String Key="About.Copyright" Value="Copyright © RADVIZ. All rights reserved." Comment="저작권 문구" />
+  <String Key="About.Copy" Value="정보 복사" Comment="소프트웨어 정보 버튼" />
+  <String Key="About.Copy.Succeeded" Value="정보를 복사했습니다." Comment="클립보드 성공" />
+  <String Key="About.Copy.Failed" Value="정보를 클립보드에 복사할 수 없습니다." Comment="클립보드 오류" />
+  <String Key="About.Link.Failed" Value="링크를 열 수 없습니다." Comment="링크 오류" />
+  <String Key="About.Notices.Missing" Value="실행 파일 옆에서 ThirdPartyNotices.txt를 찾을 수 없습니다." Comment="고지 파일 없음 오류" />
+  <String Key="Configuration.Title" Value="환경 설정" Comment="대화상자 제목" />
+  <String Key="Configuration.Section.General" Value="일반" Comment="설정 섹션" />
+  <String Key="Configuration.Section.Devices" Value="장치" Comment="설정 섹션" />
+  <String Key="Configuration.Section.Appearance" Value="화면" Comment="설정 섹션" />
+  <String Key="Configuration.Language.Title" Value="언어" Comment="설정 그룹" />
+  <String Key="Configuration.Language.Label" Value="표시 언어" Comment="설정 필드" />
+  <String Key="Configuration.Language.RestartRequired" Value="언어 변경은 Rigel Vision Studio를 다시 시작한 후 적용됩니다." Comment="재시작 안내" />
+  <String Key="Configuration.Appearance.Title" Value="화면" Comment="화면 설정 그룹" />
+  <String Key="Configuration.Appearance.UiScale" Value="UI 배율" Comment="사용자 인터페이스 배율" />
+  <String Key="Configuration.Appearance.Theme" Value="테마" Comment="화면 테마" />
+  <String Key="Configuration.Appearance.FontFamily" Value="글꼴" Comment="기본 UI 글꼴" />
+  <String Key="Configuration.Appearance.FontPlaceholder" Value="Segoe UI" Comment="기본 글꼴 자리표시자" />
+  <String Key="Configuration.Appearance.RestartRequired" Value="글꼴 변경은 Rigel Vision Studio를 다시 시작한 후 적용됩니다." Comment="재시작 안내" />
+  <String Key="Configuration.Appearance.Theme.ModeDefault" Value="모드 기본값" Comment="테마 선택" />
+  <String Key="Configuration.Appearance.Theme.Light" Value="밝게" Comment="테마 선택" />
+  <String Key="Configuration.Appearance.Theme.CoolTealLight" Value="쿨 틸 라이트" Comment="테마 선택" />
+  <String Key="Configuration.Appearance.Theme.DarkNavy" Value="다크 네이비" Comment="테마 선택" />
+  <String Key="Configuration.Appearance.Theme.SlateDim" Value="슬레이트 딤" Comment="테마 선택" />
+  <String Key="Language.English" Value="영어" Comment="언어 이름" />
+  <String Key="Language.Korean" Value="한국어" Comment="언어 이름" />
+  <String Key="Configuration.Logging.Title" Value="로그" Comment="설정 그룹" />
+  <String Key="Configuration.Logging.Level" Value="로그 수준" Comment="설정 필드" />
+  <String Key="Configuration.Logging.Directory" Value="로그 폴더" Comment="설정 필드" />
+  <String Key="Configuration.Logging.RetentionDays" Value="보존 기간(일)" Comment="설정 필드" />
+  <String Key="Configuration.Logging.Verbose" Value="상세" Comment="로그 수준" />
+  <String Key="Configuration.Logging.Notice" Value="알림" Comment="로그 수준" />
+  <String Key="Configuration.Logging.Warning" Value="경고" Comment="로그 수준" />
+  <String Key="Configuration.Logging.Error" Value="오류" Comment="로그 수준" />
+  <String Key="Configuration.Logging.Fatal" Value="치명적 오류" Comment="로그 수준" />
+  <String Key="Configuration.Logging.Silent" Value="기록 안 함" Comment="로그 수준" />
+  <String Key="Configuration.Deploy.Title" Value="Deploy 스키마" Comment="설정 그룹" />
+  <String Key="Configuration.Deploy.OpenShortcut" Value="Deploy 스키마 내보내기가 성공하면 Deploy 바로가기 내보내기 열기" Comment="설정 옵션" />
+  <String Key="Configuration.Devices.MemoryType" Value="메모리 형식" Comment="장치 필드" />
+  <String Key="Configuration.Devices.SinglePrecision" Value="단정밀도" Comment="메모리 형식" />
+  <String Key="Configuration.Devices.HalfPrecision" Value="반정밀도" Comment="메모리 형식" />
+  <String Key="Configuration.Devices.Use" Value="사용" Comment="장치 표" />
+  <String Key="Configuration.Devices.DeviceId" Value="장치 ID" Comment="장치 표" />
+  <String Key="Configuration.Devices.CardName" Value="그래픽 카드 이름" Comment="장치 표" />
+  <String Key="Configuration.Devices.DeviceMemory" Value="장치 메모리" Comment="장치 표" />
+  <String Key="Configuration.Devices.MemoryPercentage" Value="메모리 사용률" Comment="장치 필드" />
+  <String Key="Configuration.Devices.TotalMemory" Value="전체 메모리" Comment="장치 필드" />
+  <String Key="Configuration.Devices.Gpu" Value="GPU" Comment="설정 그룹" />
+  <String Key="JobTemplateConfiguration.Title" Value="Job Template 설정" Comment="대화상자 제목" />
+  <String Key="DeployShortcut.Title" Value="Deploy 바로가기 내보내기" Comment="대화상자 제목" />
+  <String Key="RawImage.Title" Value="RAW 영상 정보" Comment="대화상자 제목" />
+  <String Key="RawVolume.Title" Value="RAW 볼륨 정보" Comment="대화상자 제목" />
+  <String Key="Shell.NewJob" Value="+ 새 Job" Comment="빈 화면" />
+  <String Key="Shell.Empty.Message" Value="시작할 Job Template을 고르거나 기존 패키지를 여십시오." Comment="빈 화면" />
+  <String Key="Shell.Landing.CreateNew" Value="새로 만들기" Comment="빈 화면" />
+  <String Key="Shell.Landing.Description" Value="설명" Comment="빈 화면 상세" />
+  <String Key="Shell.Landing.InputSource" Value="입력" Comment="빈 화면 상세" />
+  <String Key="Shell.Landing.ToolPalettes" Value="Tool" Comment="빈 화면 상세" />
+  <String Key="Shell.InputSource.Image2D" Value="단일 2D 영상" Comment="빈 화면 상세" />
+  <String Key="Shell.InputSource.Sequence" Value="2D 영상 시퀀스" Comment="빈 화면 상세" />
+  <String Key="Shell.InputSource.Image3D" Value="RAW 볼륨" Comment="빈 화면 상세" />
+  <String Key="Shell.InputSource.ToolManaged" Value="Tool 내장" Comment="빈 화면 상세" />
+  <String Key="Shell.InputSource.None" Value="없음" Comment="빈 화면 상세" />
+  <String Key="Shell.Open" Value="열기..." Comment="빈 화면" />
+  <String Key="Shell.AddJob" Value="Job 추가" Comment="도구 모음" />
+  <String Key="Shell.Job" Value="Job" Comment="도구 모음 그룹" />
+  <String Key="Shell.DeleteJob" Value="Job 삭제" Comment="도구 모음" />
+  <String Key="Shell.DeleteJob.Message" Value="선택한 Job을 삭제하시겠습니까?&#10;&#10;이 Job에 불러온 영상과 Tool 설정도 삭제됩니다." Comment="확인 메시지" />
+  <String Key="Shell.LoadImages" Value="영상 불러오기" Comment="도구 모음" />
+  <String Key="Shell.RenameJob" Value="Job 이름 변경" Comment="도구 모음" />
+  <String Key="Shell.SelectImageFolder" Value="영상 폴더 선택" Comment="도구 모음" />
+  <String Key="Shell.Tool" Value="Tool" Comment="도구 모음" />
+  <String Key="Shell.AddImageSource" Value="영상 소스 추가" Comment="도구 모음" />
+  <String Key="Shell.NoImages" Value="영상 없음" Comment="영상 브라우저" />
+  <String Key="Shell.AddImages" Value="영상 추가" Comment="영상 브라우저" />
+  <String Key="Shell.ReplaceImages" Value="영상 교체" Comment="영상 브라우저" />
+  <String Key="Shell.DeleteSelectedImage" Value="선택 영상 삭제" Comment="영상 브라우저" />
+  <String Key="Shell.DeployParameters.Title" Value="Deploy Parameter" Comment="배포 파라미터 팝업" />
+  <String Key="Shell.DeployParameters.SelectTool" Value="Deploy Parameter를 설정하려면 Tool을 선택하십시오." Comment="배포 파라미터 검증" />
+  <String Key="Shell.DeployParameters.Description" Value="Deploy 모드에서 작업자가 사용할 Parameter를 선택하십시오." Comment="배포 파라미터 안내" />
+  <String Key="Shell.DeployParameters.Bypass" Value="우회" Comment="배포 파라미터 구역" />
+  <String Key="Shell.DeployParameters.Parameters" Value="Parameter" Comment="배포 파라미터 구역" />
+  <String Key="Shell.DeployParameters.Empty" Value="이 Tool에는 Deploy 가능한 Parameter가 없습니다." Comment="배포 파라미터 빈 상태" />
+  <String Key="Shell.LayoutCreationFailed" Value="Job 레이아웃을 만들 수 없습니다." Comment="작업 레이아웃 오류" />
+  <String Key="Application.Untitled" Value="제목 없음" Comment="새 패키지 제목" />
+  <String Key="Common.Browse" Value="찾아보기..." Comment="공통 버튼" />
+  <String Key="Common.Export" Value="내보내기" Comment="공통 버튼" />
+  <String Key="Raw2D.PixelType" Value="픽셀 형식" Comment="RAW 2D 필드" />
+  <String Key="Raw2D.Width" Value="너비" Comment="RAW 2D 필드" />
+  <String Key="Raw2D.Height" Value="높이" Comment="RAW 2D 필드" />
+  <String Key="Raw2D.Spacing" Value="간격 (mm)" Comment="RAW 2D 필드" />
+  <String Key="Raw3D.Format" Value="형식" Comment="RAW 3D 필드" />
+  <String Key="Raw3D.Width" Value="너비" Comment="RAW 3D 필드" />
+  <String Key="Raw3D.Height" Value="높이" Comment="RAW 3D 필드" />
+  <String Key="Raw3D.Depth" Value="깊이" Comment="RAW 3D 필드" />
+  <String Key="Raw3D.SpacingX" Value="X 간격" Comment="RAW 3D 필드" />
+  <String Key="Raw3D.SpacingY" Value="Y 간격" Comment="RAW 3D 필드" />
+  <String Key="Raw3D.SpacingZ" Value="Z 간격" Comment="RAW 3D 필드" />
+  <String Key="DeployShortcut.Name" Value="바로가기 이름" Comment="배포 바로가기 필드" />
+  <String Key="DeployShortcut.Location" Value="저장 위치" Comment="배포 바로가기 필드" />
+  <String Key="DeployShortcut.Icon" Value="바로가기 아이콘" Comment="배포 바로가기 필드" />
+  <String Key="DeployShortcut.ChooseIcon" Value="아이콘 선택..." Comment="배포 바로가기 버튼" />
+  <String Key="DeployShortcut.UseProfileIcon" Value="Profile 아이콘 사용" Comment="배포 바로가기 버튼" />
+  <String Key="DeployShortcut.ReplaceExisting" Value="기존 바로가기를 바꾸시겠습니까?" Comment="배포 바로가기 확인" />
+  <String Key="DeployShortcut.ExportSchemaFirst" Value="Deploy 바로가기를 내보내기 전에 Deploy 스키마를 다시 내보내십시오." Comment="배포 바로가기 경고" />
+  <String Key="DeployShortcut.SchemaUnavailable" Value="마지막으로 내보낸 Deploy 스키마를 더 이상 사용할 수 없습니다:" Comment="배포 바로가기 경고" />
+  <String Key="DeployShortcut.ExportSchemaAgain" Value="Deploy 바로가기를 내보내기 전에 Deploy 스키마를 다시 내보내십시오." Comment="배포 바로가기 경고" />
+  <String Key="JobTemplateConfiguration.LoadErrorTitle" Value="Job Template 설정" Comment="불러오기 실패 제목" />
+  <String Key="JobTemplateConfiguration.ApplyAndExportTitle" Value="적용 후 Profile 바로가기 내보내기" Comment="프로필 바로가기 제목" />
+  <String Key="Message.LoadRawVolume.Title" Value="RAW 볼륨 불러오기" Comment="메시지 제목" />
+  <String Key="Message.LoadImages.Title" Value="영상 불러오기" Comment="메시지 제목" />
+  <String Key="Message.LoadImages.MixedRaw" Value="RAW 파일과 일반 영상 파일은 함께 불러올 수 없습니다." Comment="불러오기 검증" />
+  <String Key="Message.LoadImages.UnsupportedInput" Value="선택한 Job은 지원되는 2D 영상 입력 Tool을 사용하지 않습니다." Comment="불러오기 검증" />
+  <String Key="Message.LoadRawImage.Title" Value="RAW 영상 불러오기" Comment="메시지 제목" />
+  <String Key="Message.AddImages.Title" Value="영상 추가" Comment="메시지 제목" />
+  <String Key="Message.AddImages.MixedRaw" Value="RAW 파일과 일반 영상 파일은 함께 추가할 수 없습니다." Comment="추가 검증" />
+  <String Key="Message.AddRawImage.Title" Value="RAW 영상 추가" Comment="메시지 제목" />
+  <String Key="Message.Unsaved.Runtime" Value="Runtime Parameter 변경 사항을 저장하시겠습니까?" Comment="저장 확인" />
+  <String Key="Message.Unsaved.Package" Value="현재 레시피 패키지의 변경 사항을 저장하시겠습니까?" Comment="저장 확인" />
+  <String Key="JobTemplate.ActiveConfiguration" Value="활성 설정: " Comment="설정 경로 접두사" />
+  <String Key="JobTemplate.Templates" Value="Job Template" Comment="템플릿 목록" />
+  <String Key="JobTemplate.Common.Add" Value="추가" Comment="편집기 버튼" />
+  <String Key="JobTemplate.Common.Duplicate" Value="복제" Comment="편집기 버튼" />
+  <String Key="JobTemplate.Common.Delete" Value="삭제" Comment="편집기 버튼" />
+  <String Key="JobTemplate.Common.Up" Value="위로" Comment="편집기 버튼" />
+  <String Key="JobTemplate.Common.Down" Value="아래로" Comment="편집기 버튼" />
+  <String Key="JobTemplate.Common.Validate" Value="검증" Comment="편집기 버튼" />
+  <String Key="JobTemplate.TemplateDetails" Value="Job Template 상세" Comment="편집기 구역" />
+  <String Key="JobTemplate.Allow" Value="허용" Comment="편집기 체크 상자" />
+  <String Key="JobTemplate.SelectDiscoveredPolicy" Value="검색된 정책 선택..." Comment="정책 자리표시자" />
+  <String Key="JobTemplate.UnavailablePrefix" Value="(사용 불가) " Comment="사용 불가 접두사" />
+  <String Key="JobTemplate.UnavailableTerminal" Value="사용 불가" Comment="사용 불가 terminal 표시 이름" />
+  <String Key="JobTemplate.None" Value="(없음)" Comment="빈 선택" />
+  <String Key="JobTemplate.InputSourcePolicy.0" Value="팩토리 기본값" Comment="입력 정책" />
+  <String Key="JobTemplate.InputSourcePolicy.1" Value="Image2D 파일" Comment="입력 정책" />
+  <String Key="JobTemplate.InputSourcePolicy.2" Value="Image2D 폴더" Comment="입력 정책" />
+  <String Key="JobTemplate.InputSourcePolicy.3" Value="Image2D 시퀀스" Comment="입력 정책" />
+  <String Key="JobTemplate.LayoutPreset.0" Value="Tool 맞춤" Comment="레이아웃 프리셋" />
+  <String Key="JobTemplate.LayoutPreset.1" Value="2열" Comment="레이아웃 프리셋" />
+  <String Key="JobTemplate.Intensity.AbsoluteValue" Value="절대값" Comment="강도 도메인" />
+  <String Key="JobTemplate.Intensity.Delta" Value="차이값" Comment="강도 도메인" />
+  <String Key="JobTemplate.Graph.Manual" Value="수동" Comment="그래프 모드" />
+  <String Key="JobTemplate.Graph.LinearAutoConnect" Value="선형 자동 연결" Comment="그래프 모드" />
+  <String Key="JobTemplate.Field.ID" Value="ID" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.DisplayName" Value="표시 이름" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.Description" Value="설명" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.InputSource" Value="입력 소스" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.InputSourcePolicy" Value="입력 소스 정책" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.Layout" Value="레이아웃" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.AdditionalImageSources" Value="추가 영상 소스" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.IntensityDomain" Value="강도 도메인" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.Graph" Value="그래프" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.LinearConnectionPolicy" Value="선형 연결 정책" Comment="편집기 필드" />
+  <String Key="JobTemplate.Field.RawPolicy" Value="원본 정책" Comment="편집기 필드" />
+  <String Key="JobTemplate.AvailablePalettes" Value="사용 가능한 Tool Palette" Comment="전송 제목" />
+  <String Key="JobTemplate.IncludedPalettes" Value="포함된 Tool Palette" Comment="전송 제목" />
+  <String Key="JobTemplate.Tab.Properties" Value="속성" Comment="편집기 탭" />
+  <String Key="JobTemplate.Tab.Palettes" Value="Tool Palette" Comment="편집기 탭" />
+  <String Key="JobTemplate.Profiles" Value="Profile" Comment="프로필 목록" />
+  <String Key="JobTemplate.ProfileDetails" Value="Profile 상세" Comment="편집기 구역" />
+  <String Key="JobTemplate.ProfileAssignmentGuide" Value="이 Profile에 할당할 Job Template과 순서를 설정합니다." Comment="프로필 안내" />
+  <String Key="JobTemplate.Field.ProfileID" Value="Profile ID" Comment="편집기 필드" />
+  <String Key="JobTemplate.ProfileIconShortcut" Value="Profile 아이콘 및 바로가기" Comment="편집기 구역" />
+  <String Key="JobTemplate.ManagedIconPrefix" Value="관리 아이콘: " Comment="프로필 아이콘 접두사" />
+  <String Key="JobTemplate.DefaultRvsIcon" Value="기본값: 내장 Rigel Vision Studio 아이콘" Comment="프로필 아이콘 상태" />
+  <String Key="JobTemplate.ChooseIcon" Value="아이콘 선택..." Comment="프로필 아이콘 버튼" />
+  <String Key="JobTemplate.UseRvsIcon" Value="RVS 아이콘 사용" Comment="프로필 아이콘 버튼" />
+  <String Key="JobTemplate.ExportShortcut" Value="바로가기 내보내기..." Comment="프로필 바로가기 버튼" />
+  <String Key="JobTemplate.AvailableJobTemplates" Value="사용 가능한 Job Template" Comment="전송 제목" />
+  <String Key="JobTemplate.IncludedJobTemplates" Value="포함된 Job Template" Comment="전송 제목" />
+  <String Key="JobTemplate.ToolPalettes" Value="Tool Palette" Comment="팔레트 목록" />
+  <String Key="JobTemplate.ToolPaletteDetails" Value="Tool Palette 상세" Comment="편집기 구역" />
+  <String Key="JobTemplate.Field.PaletteID" Value="Tool Palette ID" Comment="편집기 필드" />
+  <String Key="JobTemplate.AvailableTools" Value="사용 가능한 Tool" Comment="전송 제목" />
+  <String Key="JobTemplate.PaletteTools" Value="Tool Palette의 Tool" Comment="전송 제목" />
+  <String Key="JobTemplate.Tab.ToolPalette" Value="Tool Palette" Comment="편집기 탭" />
+  <String Key="JobTemplate.Tab.JobTemplate" Value="Job Template" Comment="편집기 탭" />
+  <String Key="JobTemplate.Tab.Profile" Value="Profile" Comment="편집기 탭" />
+  <String Key="JobTemplate.DiscoveryWarningPrefix" Value="검색 경고: " Comment="경고 접두사" />
+  <String Key="JobTemplate.ConfigurationWarningPrefix" Value="설정 경고: " Comment="경고 접두사" />
+  <String Key="JobTemplate.RestartRequired" Value="다시 시작해야 합니다. 현재 런타임 카탈로그는 변경되지 않았습니다." Comment="재시작 알림" />
+  <String Key="JobTemplate.ReopenRequired" Value="다시 저장하기 전에 이 편집기를 다시 여십시오." Comment="다시 열기 알림" />
+  <String Key="JobTemplate.Delete.Title" Value="Job Template 삭제" Comment="삭제 확인" />
+  <String Key="JobTemplate.Delete.Prefix" Value="사용자 Job Template '" Comment="삭제 확인 접두사" />
+  <String Key="JobTemplate.LinearPolicy.NoSelection" Value="선형 연결 정책이 선택되지 않았습니다." Comment="Linear 정책 미선택" />
+  <String Key="JobTemplate.LinearPolicy.SummaryFormat" Value="출력=%s, 입력=%s, 데이터 형식=%s" Comment="Linear 정책 backend 값 요약" />
+  <String Key="JobTemplate.LinearPolicy.UnavailableWarning" Value="현재 레지스트리에서 사용할 수 없는 저장된 Linear 연결 정책입니다. 구조를 편집하기 전까지 보존됩니다." Comment="Linear 정책 가용성 경고" />
+  <String Key="Shell.DeployParameters.Tooltip" Value="Deploy Parameter 설정" Comment="Deploy Parameter 동작" />
+  <String Key="Shell.BatchImageRun.Tooltip" Value="로드한 모든 영상 실행" Comment="배치 영상 실행 동작" />
+  <String Key="Shell.BatchImageResults.Tooltip" Value="보관된 배치 결과 열기" Comment="배치 영상 결과 동작" />
+  <String Key="BatchImage.ResultsTitle" Value="배치 영상 결과" Comment="배치 결과 대화상자 제목" />
+  <String Key="BatchImage.ExportFailedTitle" Value="배치 영상 내보내기" Comment="배치 내보내기 오류 제목" />
+  <String Key="BatchImage.UnsavedPrompt" Value="아직 저장하지 않은 배치 결과가 있습니다. 지금 저장하시겠습니까?" Comment="미저장 배치 결과 확인" />
+  <String Key="BatchImage.NoResults" Value="보관된 배치 영상 결과가 없습니다." Comment="보관 결과 없음 안내" />
+  <String Key="BatchImage.CompletedPrompt" Value="배치 처리가 완료되었습니다. 보관된 결과를 지금 저장하시겠습니까?" Comment="배치 완료 저장 확인" />
+  <String Key="BatchImage.ProgressTitle" Value="배치 영상 처리" Comment="배치 진행 대화상자 제목" />
+  <String Key="BatchImage.Succeeded" Value="성공" Comment="배치 항목 성공 상태" />
+  <String Key="BatchImage.FormatInput" Value="입력 형식 (지원하지 않으면 RAW)" Comment="배치 내보내기 입력 형식 옵션" />
+  <String Key="BatchImage.Preserve" Value="정밀도 유지" Comment="배치 내보내기 정밀도 옵션" />
+  <String Key="BatchImage.Auto8Bit" Value="영상별 자동 8비트" Comment="배치 내보내기 자동 변환 옵션" />
+  <String Key="BatchImage.Fixed8Bit" Value="고정 범위 8비트" Comment="배치 내보내기 고정 변환 옵션" />
+  <String Key="BatchImage.RetainedStatus" Value="결과는 삭제하거나 앱을 종료할 때까지 세션 임시 저장소에 보관됩니다." Comment="배치 결과 보관 상태" />
+  <String Key="BatchImage.Save" Value="저장..." Comment="배치 저장 버튼" />
+  <String Key="BatchImage.Delete" Value="삭제" Comment="배치 삭제 버튼" />
+  <String Key="BatchImage.Close" Value="닫기" Comment="배치 닫기 버튼" />
+  <String Key="BatchImage.DeletePrompt" Value="보관된 배치 결과를 모두 삭제하시겠습니까?" Comment="배치 삭제 확인" />
+  <String Key="BatchImage.InvalidFixedRange" Value="유한한 숫자 범위를 입력하고 최댓값을 최솟값보다 크게 지정하십시오." Comment="배치 고정 범위 검증" />
+  <String Key="BatchImage.Exporting" Value="보관 결과를 내보내는 중입니다. 닫기 또는 Esc 키로 취소할 수 있습니다." Comment="배치 내보내기 진행" />
+  <String Key="BatchImage.Preparing" Value="배치 영상 처리를 준비하는 중입니다..." Comment="배치 실행 준비" />
+  <String Key="BatchImage.Cancel" Value="취소" Comment="배치 취소 버튼" />
+  <String Key="BatchImage.Caching" Value="보관 중" Comment="배치 보관 단계" />
+  <String Key="BatchImage.Running" Value="실행 중" Comment="배치 실행 단계" />
+  <String Key="DeployShortcut.Icon.InvalidConfigured" Value="설정된 아이콘이 올바르지 않습니다." Comment="Deploy 바로 가기 아이콘 상태" />
+  <String Key="DeployShortcut.Icon.Unavailable" Value="아이콘을 사용할 수 없습니다." Comment="Deploy 바로 가기 아이콘 상태" />
+  <String Key="DeployShortcut.Icon.Default" Value="RVS 기본 아이콘" Comment="Deploy 바로 가기 아이콘 원본" />
+  <String Key="DeployShortcut.Icon.ProfileManaged" Value="Profile 관리 아이콘" Comment="Deploy 바로 가기 아이콘 원본" />
+  <String Key="DeployShortcut.Icon.Custom" Value="일회성 사용자 지정 아이콘" Comment="Deploy 바로 가기 아이콘 원본" />
+  <String Key="DeployShortcut.LocationSelectionFailed" Value="바로 가기 위치를 선택할 수 없습니다." Comment="Deploy 바로 가기 위치 진단" />
+  <String Key="DeployShortcut.ExportBlocked" Value="Deploy 바로 가기 내보내기가 차단되었습니다. Deploy Schema를 다시 내보내세요." Comment="Deploy 바로 가기 차단 진단" />
+  <String Key="DeployShortcut.ExportFailed" Value="Deploy 바로 가기 내보내기에 실패했습니다." Comment="Deploy 바로 가기 실패 진단" />
+  <String Key="DeployShortcut.Validation.LocationRequired" Value="저장 위치가 필요합니다." Comment="Deploy 바로 가기 위치 검증" />
+  <String Key="DeployShortcut.Validation.AbsoluteLocation" Value="저장 위치는 Windows 절대 폴더 경로여야 합니다." Comment="Deploy 바로 가기 위치 검증" />
+  <String Key="DeployShortcut.Validation.ExistingLocation" Value="저장 위치는 기존 폴더여야 합니다." Comment="Deploy 바로 가기 위치 검증" />
+  <String Key="DeployShortcut.DesktopUnavailable" Value="Windows 바탕 화면 폴더를 사용할 수 없습니다. 기존 저장 위치를 선택하세요." Comment="Deploy 바로 가기 바탕 화면 진단" />
+  <String Key="DeployShortcut.BrowseUnavailable" Value="바로 가기 위치 찾아보기를 사용할 수 없습니다." Comment="Deploy 바로 가기 찾아보기 진단" />
+  <String Key="DeployShortcut.Blocker.SchemaUnavailable" Value="내보낸 Deploy Schema를 더 이상 사용할 수 없습니다. 다시 내보내세요." Comment="Deploy 바로 가기 차단 사유" />
+  <String Key="DeployShortcut.Blocker.RestartRequired" Value="Rigel Vision Studio를 다시 시작하고 Deploy Schema를 다시 내보낸 후 바로 가기를 내보내세요." Comment="Deploy 바로 가기 차단 사유" />
+  <String Key="DeployShortcut.ServiceUnavailable" Value="Deploy 바로 가기 서비스를 사용할 수 없습니다." Comment="Deploy 바로 가기 서비스 진단" />
+  <String Key="QaMonitor.Shared" Value="이 앱의 QA Monitor 도구들은 저장소 연결을 공유합니다." />
+  <String Key="QaMonitor.Package" Value="측정 패키지 경로 (선택)" />
+  <String Key="QaMonitor.Confirm" Value="참조 확인" />
+  <String Key="QaMonitor.Runs" Value="검사 기록 저장소" />
+  <String Key="QaMonitor.Baselines" Value="기준 데이터 저장소" />
+  <String Key="QaMonitor.Monitoring" Value="모니터링 저장소" />
+  <String Key="QaMonitor.Connect" Value="연결 / 재시도" />
+  <String Key="QaMonitor.Disconnect" Value="연결 해제" />
+  <String Key="QaMonitor.Query" Value="조회" />
+  <String Key="QaMonitor.Disconnected" Value="연결되지 않음" />
+  <String Key="QaMonitor.Connected" Value="연결됨" />
+  <String Key="QaMonitor.Connecting" Value="연결 중" />
+  <String Key="QaMonitor.Failed" Value="연결 실패 · 재시도하거나 연결을 해제하세요." />
+  <String Key="QaMonitor.Unsupported" Value="지원하지 않음 · 앱 저장소 서비스가 없습니다." />
+  <String Key="QaMonitor.Frozen" Value="측정 패키지 참조 설정됨" />
+  <String Key="QaMonitor.AllRuns" Value="측정 패키지 미지정 · 연결 저장소 전체 조회" />
+  <String Key="QaMonitor.RunCount" Value="저장된 검사 수: " />
+  <String Key="QaMonitor.Latest" Value="최근 검사: " />
+  <String Key="QaMonitor.QueryState" Value="조회 상태: " />
+  <String Key="QaMonitor.Title" Value="QA 모니터" />
+  <String Key="QaMonitor.AllContexts" Value="전체 판정 context" />
+  <String Key="QaMonitor.InvalidPeriod" Value="현지 시각을 YYYY-MM-DD HH:mm 형식으로 입력하세요." />
+  <String Key="QaMonitor.Close" Value="닫기" />
+  <String Key="QaMonitor.Columns" Value="열 구성 · 그룹과 항목 선택" />
+  <String Key="QaMonitor.All" Value="전체" />
+  <String Key="QaMonitor.Visible" Value="표시" />
+  <String Key="QaMonitor.Hidden" Value="숨김" />
+  <String Key="QaMonitor.Scrolling" Value="스크롤 열" />
+  <String Key="QaMonitor.Fixed" Value="고정 열" />
+  <String Key="QaMonitor.Width" Value="열 너비 (64–800)" />
+  <String Key="QaMonitor.Apply" Value="적용" />
+  <String Key="QaMonitor.Earlier" Value="앞으로" />
+  <String Key="QaMonitor.Later" Value="뒤로" />
+  <String Key="QaMonitor.WidthReset" Value="너비 초기화" />
+  <String Key="QaMonitor.Pending" Value="조회 중 · 이전 표가 표시될 수 있음" />
+  <String Key="QaMonitor.RunFiltered" Value="Run 조건 통과: " />
+  <String Key="QaMonitor.StatusExcluded" Value="판정 제외: " />
+  <String Key="QaMonitor.Displayed" Value="표시: " />
+  <String Key="QaMonitor.ConnectionReference" Value="연결·측정 참조" />
+  <String Key="QaMonitor.ColumnSetup" Value="열 구성" />
+  <String Key="QaMonitor.SaveRetry" Value="저장 재시도" />
+  <String Key="QaMonitor.ResetSettings" Value="설정 파일 초기화" />
+  <String Key="QaMonitor.Completed" Value="완료" />
+  <String Key="QaMonitor.Canceled" Value="취소" />
+  <String Key="QaMonitor.RunFailed" Value="실패" />
+  <String Key="QaMonitor.Incomplete" Value="미완료" />
+  <String Key="QaMonitor.Device" Value="장비" />
+  <String Key="QaMonitor.From" Value="시작 (현지·포함)" />
+  <String Key="QaMonitor.To" Value="종료 (현지·제외)" />
+  <String Key="QaMonitor.Execution" Value="실행 상태" />
+  <String Key="QaMonitor.Plan" Value="판정 Plan" />
+  <String Key="QaMonitor.Status" Value="종합 판정" />
+  <String Key="QaMonitor.Draft" Value="필터 변경 중 · 조회를 눌러 적용" />
+  <String Key="QaMonitor.TimeFormat" Value="YYYY-MM-DD HH:mm" />
+  <String Key="QaMonitor.SortDescending" Value="내림차순" />
+  <String Key="QaMonitor.SortAscending" Value="오름차순" />
+  <String Key="QaMonitor.Trend" Value="항목 추세" />
+  <String Key="QaMonitor.Detail" Value="검사 근거" />
+  <String Key="QaMonitor.CloseDetail" Value="상세 닫기" />
+  <String Key="QaMonitor.ElapsedSeconds" Value="첫 검사부터 경과 초" />
+  <String Key="QaMonitor.Run" Value="검사" />
+  <String Key="QaMonitor.Time" Value="UTC 밀리초" />
+  <String Key="QaMonitor.Value" Value="원본 값" />
+  <String Key="QaMonitor.Reason" Value="사유" />
+  <String Key="QaMonitor.SavedEvidence" Value="저장 근거" />
+  <String Key="QaMonitor.ComparableGroup" Value="비교 계열" />
+  <String Key="QaMonitor.Baseline" Value="기준선" />
+  <String Key="QaMonitor.BaselineNotice" Value="완료된 검사도 정상 기준으로 자동 선택되지 않습니다." />
+  <String Key="QaMonitor.CandidateToggle" Value="후보 선택/해제" />
+  <String Key="QaMonitor.CandidateClear" Value="후보 비우기" />
+  <String Key="QaMonitor.BaselineReview" Value="기준선 검토" />
+  <String Key="QaMonitor.BaselineSaved" Value="승인본" />
+  <String Key="QaMonitor.MetricToggle" Value="항목·출처" />
+  <String Key="QaMonitor.MinimumSamples" Value="최소 표본 수 (1 이상)" />
+  <String Key="QaMonitor.DefinitionConflict" Value="같은 항목·출처의 정의는 하나만 선택합니다. 승인 항목도 직접 선택해 주세요." />
+  <String Key="QaMonitor.BaselinePreview" Value="미리보기" />
+  <String Key="QaMonitor.BaselineName" Value="기준선 이름" />
+  <String Key="QaMonitor.Approver" Value="승인자" />
+  <String Key="QaMonitor.NormalReason" Value="정상 기준으로 판단한 사유" />
+  <String Key="QaMonitor.ExplicitApproval" Value="선택한 준비 항목을 불변 기준선으로 저장합니다. Rule과 Plan에는 자동 적용되지 않습니다." />
+  <String Key="QaMonitor.ApproveSelected" Value="선택 항목 승인" />
+  <String Key="QaMonitor.Candidates" Value="기준 후보: " />
+  <String Key="QaMonitor.CandidatesRemoved" Value="선택 해제: " />
+  <String Key="QaMonitor.BaselinePending" Value="처리 중" />
+  <String Key="QaMonitor.IncludeApproval" Value="승인 포함" />
+  <String Key="QaMonitor.MetricSource" Value="항목·출처" />
+  <String Key="QaMonitor.Mean" Value="평균" />
+  <String Key="QaMonitor.SampleSD" Value="표본 SD" />
+  <String Key="QaMonitor.Ready" Value="준비" />
+  <String Key="QaMonitor.BaselineEvidence" Value="표본·제외 근거" />
+  <String Key="QaMonitor.Rules" Value="규칙" />
+  <String Key="QaMonitor.RulesOpen" Value="저장본 열기" />
+  <String Key="QaMonitor.RulesNew" Value="새 규칙 묶음" />
+  <String Key="QaMonitor.RulesName" Value="이름" />
+  <String Key="QaMonitor.RulesUpper" Value="상한" />
+  <String Key="QaMonitor.RulesLower" Value="하한" />
+  <String Key="QaMonitor.RulesBoth" Value="양쪽" />
+  <String Key="QaMonitor.RulesFailLower" Value="실패 하한" />
+  <String Key="QaMonitor.RulesWarnLower" Value="주의 하한" />
+  <String Key="QaMonitor.RulesWarnUpper" Value="주의 상한" />
+  <String Key="QaMonitor.RulesFailUpper" Value="실패 상한" />
+  <String Key="QaMonitor.RulesPercentNotice" Value="기준 평균의 절댓값 대비 변화율입니다. 평균 0은 평가할 수 없습니다. 경계를 포함하며 실패가 우선합니다." />
+  <String Key="QaMonitor.RulesAbsoluteNotice" Value="측정값의 원래 단위입니다. 경계를 포함하며 실패가 우선합니다. 선택한 방향의 경계만 사용합니다." />
+  <String Key="QaMonitor.RulesInvalidBounds" Value="유한한 수를 입력하고 경계를 엄격히 증가하는 순서로 설정하세요." />
+  <String Key="QaMonitor.RulesAbsolute" Value="절대값 경계" />
+  <String Key="QaMonitor.RulesPercent" Value="기준 대비 변화율" />
+  <String Key="QaMonitor.RulesNoBaseline" Value="기준선 없음" />
+  <String Key="QaMonitor.RulesBounds" Value="경계 편집" />
+  <String Key="QaMonitor.RulesBaselineMismatch" Value="비교 축과 출처가 정확히 일치하는 승인 기준 항목을 선택하세요." />
+  <String Key="QaMonitor.RulesNoComparison" Value="저장 판정과 비교 안 함" />
+  <String Key="QaMonitor.RulesTrialNotice" Value="현재 적용 조회를 임시 평가합니다. 공식 기록은 변경하지 않습니다." />
+  <String Key="QaMonitor.RulesTrial" Value="조회 시험 평가" />
+  <String Key="QaMonitor.RulesReadonly" Value="저장본 (읽기 전용)" />
+  <String Key="QaMonitor.RulesDraft" Value="저장 전 초안" />
+  <String Key="QaMonitor.RulesSaved" Value="저장 위치: " />
+  <String Key="QaMonitor.RulesSummary" Value="통과 / 주의 / 실패 / 불완전: " />
+  <String Key="QaMonitor.RulesComparison" Value="비교 / 변경 / 비교 불가: " />
+  <String Key="QaMonitor.RulesList" Value="규칙 묶음 목록" />
+  <String Key="QaMonitor.RulesLatest" Value="최신본 편집" />
+  <String Key="QaMonitor.RulesSave" Value="새 버전 저장" />
+  <String Key="QaMonitor.RulesAdd" Value="조건 추가" />
+  <String Key="QaMonitor.RulesEdit" Value="조건 편집" />
+  <String Key="QaMonitor.RulesRemove" Value="조건 제거" />
+  <String Key="QaMonitor.RulesLinked" Value="연결된 조건" />
+  <String Key="QaMonitor.RulesNoLink" Value="이 셀에 연결된 저장 조건이 없습니다." />
+  <String Key="QaMonitor.RulesCondition" Value="조건" />
+  <String Key="QaMonitor.RulesMetric" Value="측정 항목" />
+  <String Key="QaMonitor.RulesEvaluator" Value="판정 방식" />
+  <String Key="QaMonitor.RulesSettings" Value="설정" />
+  <String Key="QaMonitor.RulesConditionRemoved" Value="선택한 조건은 최신본에서 제거되었습니다." />
+  <String Key="QaMonitor.Refresh" Value="새로 고침" />
+  <String Key="QaMonitor.PlanPreparing" Value="준비 중" />
+  <String Key="QaMonitor.PlanExecuting" Value="측정 중" />
+  <String Key="QaMonitor.PlanCompleting" Value="완료 저장 중" />
+  <String Key="QaMonitor.PlanCompletionFailed" Value="완료 저장 실패" />
+  <String Key="QaMonitor.PlanCompleted" Value="완료 저장됨" />
+  <String Key="QaMonitor.PlanFailed" Value="실행 준비 실패" />
+  <String Key="QaMonitor.PlanReady" Value="실행 대기" />
+  <String Key="QaMonitor.PlanApproval" Value="Plan 승인" />
+  <String Key="QaMonitor.PlanName" Value="Plan 이름" />
+  <String Key="QaMonitor.PlanNoBaseline" Value="기준선 없음" />
+  <String Key="QaMonitor.PlanApprove" Value="이 내용 승인" />
+  <String Key="QaMonitor.PlanApprovalExecution" Value="승인 Plan 실행" />
+  <String Key="QaMonitor.PlanNew" Value="새 Plan" />
+  <String Key="QaMonitor.PlanRevision" Value="새 revision" />
+  <String Key="QaMonitor.PlanSelect" Value="실행 선택 적용" />
+  <String Key="QaMonitor.PlanInputFile" Value="실행 입력 JSON" />
+  <String Key="QaMonitor.PlanImport" Value="입력 불러오기" />
+  <String Key="QaMonitor.PlanExecute" Value="선택 Plan 실행" />
+  <String Key="QaMonitor.PlanCancel" Value="남은 Job 취소" />
+  <String Key="QaMonitor.PlanRetry" Value="같은 완료 재시도" />
+  <String Key="QaMonitor.PlanRecover" Value="완료 복구" />
+  <String Key="QaMonitor.PlanQuery" Value="결과 재조회" />
+  <String Key="QaMonitor.PlanClearInputs" Value="담은 입력 비우기" />
+  <String Key="QaMonitor.CaptureInput" Value="현재 선택 영상을 실행 입력에 담기" />
+  <String Key="QaMonitor.CapturingInput" Value="실행 입력을 담는 중" />
+  <String Key="QaMonitor.CapturedInput" Value="실행 입력을 담았습니다" />
+  <String Key="QaMonitor.CaptureFailed" Value="입력을 담지 못했습니다" />
+  <String Key="QaMonitor.PlanClosePending" Value="QA 완료 저장을 기다린 뒤 다시 닫아 주세요" />
+  <String Key="QaMonitor.PlanCloseReady" Value="완료 저장됨. 다시 닫을 수 있습니다" />
+  <String Key="QaMonitor.PlanRetryApproval" Value="승인 재시도" />
+  <String Key="QaMonitor.Metric.dda.bpc.bad-neighbor-pixel-count" Value="불량 이웃 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.ckp-count" Value="CKP 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.cluster-count" Value="군집 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.dead-pixel-count" Value="무응답 픽셀 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.lagging-pixel-count" Value="잔상 픽셀 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.line-count" Value="불량 라인 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.noisy-pixel-count" Value="노이즈 픽셀 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.non-uniform-pixel-count" Value="비균일 픽셀 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.over-responding-pixel-count" Value="과응답 픽셀 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.single-bad-pixel-count" Value="단독 불량 픽셀 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.total-bad-pixel-count" Value="전체 불량 픽셀 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.under-responding-pixel-count" Value="저응답 픽셀 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.unique-bad-pixel-ratio" Value="중복 제외 불량 픽셀 비율" />
+  <String Key="QaMonitor.Metric.dda.bpc.relevant-cluster-count" Value="유관 군집 수" />
+  <String Key="QaMonitor.Metric.dda.bpc.irrelevant-cluster-count" Value="비유관 군집 수" />
+  <String Key="QaMonitor.Metric.dda.ffc.linearity.max-error" Value="선형성 최대 오차" />
+  <String Key="QaMonitor.Metric.dda.ffc.linearity.r-squared" Value="선형성 결정계수" />
+  <String Key="QaMonitor.Metric.dda.ffc.linearity.requires-polynomial" Value="다항식 필요 여부" />
+  <String Key="QaMonitor.Metric.dda.ffc.nu.fail-pixel-count" Value="균일도 실패 픽셀 수" />
+  <String Key="QaMonitor.Metric.dda.ffc.nu.fail-ratio" Value="균일도 실패 비율" />
+  <String Key="QaMonitor.Metric.dda.ffc.nu.max-deviation-percent" Value="균일도 최대 편차" />
+  <String Key="QaMonitor.Metric.dda.ffc.nu.passed" Value="균일도 통과 여부" />
+  <String Key="QaMonitor.Metric.dda.ffc.snr.mean" Value="평균" />
+  <String Key="QaMonitor.Metric.dda.ffc.snr.stddev" Value="표준편차" />
+  <String Key="QaMonitor.Metric.dda.ffc.snr.value" Value="SNR" />
+  <String Key="QaMonitor.Metric.dda.lag.measurement-time-ms" Value="측정 시간" />
+  <String Key="QaMonitor.Metric.dda.lag.timed-percent" Value="시간 잔상률" />
+  <String Key="QaMonitor.Metric.dda.lag.transition-percent" Value="전환 잔상률" />
+  <String Key="QaMonitor.Metric.image.gcnr.background-mean" Value="배경 평균" />
+  <String Key="QaMonitor.Metric.image.gcnr.background-pixel-count" Value="배경 픽셀 수" />
+  <String Key="QaMonitor.Metric.image.gcnr.background-stddev" Value="배경 표준편차" />
+  <String Key="QaMonitor.Metric.image.gcnr.cnr" Value="CNR" />
+  <String Key="QaMonitor.Metric.image.gcnr.foreground-mean" Value="전경 평균" />
+  <String Key="QaMonitor.Metric.image.gcnr.foreground-pixel-count" Value="전경 픽셀 수" />
+  <String Key="QaMonitor.Metric.image.gcnr.overlap-area" Value="중첩 면적" />
+  <String Key="QaMonitor.Metric.image.gcnr.value" Value="gCNR" />
+  <String Key="QaMonitor.Metric.image.mtf.detected-angle" Value="검출 각도" />
+  <String Key="QaMonitor.Metric.image.mtf.inlier-ratio" Value="인라이어 비율" />
+  <String Key="QaMonitor.Metric.image.mtf.mtf10" Value="MTF10" />
+  <String Key="QaMonitor.Metric.image.mtf.mtf50" Value="MTF50" />
+  <String Key="QaMonitor.Metric.image.mtf.nyquist-frequency" Value="나이퀴스트 주파수" />
+  <String Key="QaMonitor.Metric.image.nps.normalized.alpha" Value="정규화 NPS α" />
+  <String Key="QaMonitor.Metric.image.nps.normalized.beta" Value="정규화 NPS β" />
+  <String Key="QaMonitor.Metric.image.nps.normalized.fitting-rmse" Value="정규화 NPS 적합 RMSE" />
+  <String Key="QaMonitor.Metric.image.nps.raw.alpha" Value="원본 NPS α" />
+  <String Key="QaMonitor.Metric.image.nps.raw.beta" Value="원본 NPS β" />
+  <String Key="QaMonitor.Metric.image.nps.raw.fitting-rmse" Value="원본 NPS 적합 RMSE" />
+  <String Key="QaMonitor.Metric.image.snr.mean" Value="평균" />
+  <String Key="QaMonitor.Metric.image.snr.pixel-count" Value="픽셀 수" />
+  <String Key="QaMonitor.Metric.image.snr.stddev" Value="표준편차" />
+  <String Key="QaMonitor.Metric.image.snr.value" Value="SNR" />
+  <String Key="QaMonitor.DebugOriginal" Value="디버그: 원본 기록 보기" />
+  <String Key="QaMonitor.SelectUniqueSource" Value="측정 원본이 하나인 셀을 선택하세요." />
+  <String Key="QaMonitor.ConnectionSettingsRead" Value="공통 연결 설정을 읽지 못했습니다. 경로를 입력하고 다시 연결하세요." />
+  <String Key="QaMonitor.ConnectionSettingsSave" Value="연결되었으나 공통 경로를 저장하지 못했습니다. 연결 / 재시도로 다시 저장하세요." />
+  <String Key="QaMonitor.MetricColumns" Value="측정 열 설정" />
+  <String Key="QaMonitor.ToolColumns" Value="Tool 열 설정" />
+  <String Key="QaMonitor.SelectTool" Value="Tool 셀을 선택하세요" />
+  <String Key="QaMonitor.Item" Value="측정 항목" />
+  <String Key="QaMonitor.Unit" Value="단위" />
+  <String Key="QaMonitor.Verdict" Value="유효성 · 판정" />
+  <String Key="QaMonitor.ToolDetail" Value="상세 접기 / 열기" />
+  <String Key="QaMonitor.TableMode" Value="요약 / 전체 표" />
+  <String Key="QaMonitor.Metric.ui.ExecutionFailed" Value="실행 실패" />
+  <String Key="QaMonitor.Metric.ui.ExecutionCanceled" Value="실행 취소" />
+  <String Key="QaMonitor.Metric.ui.NoMeasurement" Value="측정 없음" />
+  <String Key="QaMonitor.Metric.ui.MeasurementError" Value="측정 오류" />
+  <String Key="QaMonitor.Metric.ui.NoEvaluation" Value="판정 없음" />
+  <String Key="QaMonitor.Metric.ui.Partial" Value="부분 판정" />
+  <String Key="QaMonitor.Metric.ui.SomeEvaluated" Value="평가 일부" />
+  <String Key="QaMonitor.Metric.ui.Unsupported" Value="미지원" />
+  <String Key="QaMonitor.Metric.ui.NotMeasured" Value="미측정" />
+  <String Key="QaMonitor.Metric.ui.Invalid" Value="유효하지 않음" />
+  <String Key="QaMonitor.Metric.ui.Multiple" Value="여러 값" />
+  <String Key="QaMonitor.Metric.ui.Rejected" Value="미채택" />
+  <String Key="QaMonitor.Metric.ui.NoRepresentative" Value="대표 미지정" />
+  <String Key="QaMonitor.Metric.ui.Conflict" Value="충돌" />
+  <String Key="QaMonitor.Metric.ui.Ambiguous" Value="모호" />
+  <String Key="QaMonitor.Metric.ui.Incomplete" Value="미완료" />
+  <String Key="QaMonitor.Metric.ui.Pass" Value="통과" />
+  <String Key="QaMonitor.Metric.ui.Warning" Value="경고" />
+  <String Key="QaMonitor.Metric.ui.Fail" Value="실패" />
+  <String Key="QaMonitor.Metric.ui.Canceled" Value="취소" />
+  <String Key="QaMonitor.Metric.ui.Completed" Value="완료" />
+  <String Key="QaMonitor.Metric.ui.Cached" Value="캐시" />
+  <String Key="QaMonitor.Metric.ui.Valid" Value="유효" />
+  <String Key="QaMonitor.Metric.ui.Incomparable" Value="비교 불가" />
+  <String Key="QaMonitor.Metric.ui.Count" Value="번호" />
+  <String Key="QaMonitor.Metric.ui.Time" Value="검사 시각" />
+  <String Key="QaMonitor.Metric.ui.Overall" Value="종합 판정" />
+  <String Key="QaMonitor.Metric.ui.Execution" Value="실행 상태" />
+  <String Key="QaMonitor.Metric.ui.Device" Value="장비" />
+  <String Key="QaMonitor.CreateBaseline" Value="기준선 만들기" />
+  <String Key="QaMonitor.SelectRun" Value="선택" />
+  <String Key="QaMonitor.SelectingBaseline" Value="기준 레코드 선택 중 · 선택: " />
+  <String Key="QaMonitor.ConfirmRecords" Value="확인" />
+  <String Key="QaMonitor.CancelBaseline" Value="취소" />
+  <String Key="QaMonitor.SelectRecordsAgain" Value="레코드 다시 선택" />
+  <String Key="QaMonitor.ApproveBaseline" Value="승인·저장" />
+  <String Key="QaMonitor.SelectedRecords" Value="선택 레코드: " />
+  <String Key="QaMonitor.AllTools" Value="전체 Tool" />
+  <String Key="QaMonitor.SearchMetric" Value="측정 항목 검색" />
+  <String Key="QaMonitor.UseBaselineItem" Value="사용" />
+  <String Key="QaMonitor.ValidSamples" Value="유효 표본" />
+  <String Key="QaMonitor.RefreshBaseline" Value="미리보기 갱신" />
+  <String Key="QaMonitor.InvalidMinimum" Value="최소 표본 수는 1 이상의 정수로 입력해 주세요." />
+  <String Key="QaMonitor.BaselineRefreshRequired" Value="최소 표본 수가 변경되었습니다. 미리보기를 갱신해 주세요." />
+  <String Key="QaMonitor.BaselineIncluded" Value="전체 저장 선택: " />
+  <String Key="QaMonitor.BaselineSaving" Value="기준선 저장 중…" />
+  <String Key="QaMonitor.BaselineStored" Value="기준선 저장 완료: " />
+  <String Key="QaMonitor.IncludedSample" Value="표본 포함" />
+  <String Key="QaMonitor.SampleRunIncomplete" Value="검사가 완료되지 않음" />
+  <String Key="QaMonitor.SampleMissing" Value="사용 가능한 측정값 없음" />
+  <String Key="QaMonitor.SampleAmbiguous" Value="같은 조건의 측정값이 여러 개임" />
+  <String Key="QaMonitor.SampleNotComparable" Value="측정 조건이 서로 비교 가능하지 않음" />
+  <String Key="QaMonitor.SampleNumeric" Value="통계에 사용할 수 없는 값" />
+  <String Key="QaMonitor.SampleConflict" Value="검사 기록 내용 충돌" />
+  <String Key="QaMonitor.SampleRecordMissing" Value="검사 기록 없음" />
+  <String Key="QaMonitor.SampleInsufficient" Value="표본 부족" />
+  <String Key="QaMonitor.SampleDefinitionConflict" Value="측정 정의 충돌" />
+  <String Key="QaMonitor.BaselineCondition" Value="조건" />
+  <String Key="QaMonitor.BaselineMinimum" Value="최소 표본 수" />
+  <String Key="QaMonitor.BaselineReason" Value="선정 사유" />
+</Catalog>

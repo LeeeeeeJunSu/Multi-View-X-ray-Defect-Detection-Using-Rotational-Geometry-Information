@@ -165,6 +165,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a37cbf29f16453b94b068597d61602e4d" id="r_a37cbf29f16453b94b068597d61602e4d"><td class="memItemLeft" align="right" valign="top"><a id="a37cbf29f16453b94b068597d61602e4d" name="a37cbf29f16453b94b068597d61602e4d"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>invalidate</b> ()</td></tr>
 <tr class="memdesc:a37cbf29f16453b94b068597d61602e4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">root view invalidation을 발생시킨다. <br /></td></tr>
+<tr class="memitem:ad5f130cb1580dd3ee5b8c877b1ad8c55" id="r_ad5f130cb1580dd3ee5b8c877b1ad8c55"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5f130cb1580dd3ee5b8c877b1ad8c55">invalidateLayout</a> (bool forceInvalidate=false)</td></tr>
+<tr class="memdesc:ad5f130cb1580dd3ee5b8c877b1ad8c55"><td class="mdescLeft">&#160;</td><td class="mdescRight">다음 <a class="el" href="#a33d92ae884f2a60c486f83521eccc096" title="root control tree를 measure/arrange한다.">layout()</a>에서 measure/arrange를 다시 수행하도록 표시한다.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classrg_1_1_object"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classrg_1_1_object')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classrg_1_1_object.html">rg::Object</a></td></tr>
 <tr class="memitem:aff371a43f9098f29cf89851ab31d253f inherit pub_methods_classrg_1_1_object" id="r_aff371a43f9098f29cf89851ab31d253f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#aff371a43f9098f29cf89851ab31d253f">rgClassNameMacro</a> (<a class="el" href="classrg_1_1_object.html">Object</a>)</td></tr>
 <tr class="memdesc:aff371a43f9098f29cf89851ab31d253f inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">class name macro  <br /></td></tr>
@@ -813,6 +815,32 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 <p>root tree 내 mouse capture 상태를 반환한다. </p>
 <dl class="section return"><dt>Returns</dt><dd>capture 중이면 true. </dd></dl>
+
+</div>
+</div>
+<a id="ad5f130cb1580dd3ee5b8c877b1ad8c55" name="ad5f130cb1580dd3ee5b8c877b1ad8c55"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5f130cb1580dd3ee5b8c877b1ad8c55">&#9670;&#160;</a></span>invalidateLayout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DRootView::invalidateLayout </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>forceInvalidate</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>다음 <a class="el" href="#a33d92ae884f2a60c486f83521eccc096" title="root control tree를 measure/arrange한다.">layout()</a>에서 measure/arrange를 다시 수행하도록 표시한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">forceInvalidate</td><td>이미 layout이 예약되어 있어도 invalidation을 다시 알리려면 true.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>control이 measure invalidation을 내지 않는 변경에도 배치를 다시 돌려야 할 때 host가 사용한다. 표시만 하며 layout을 즉시 수행하지 않는다. </p>
 
 </div>
 </div>

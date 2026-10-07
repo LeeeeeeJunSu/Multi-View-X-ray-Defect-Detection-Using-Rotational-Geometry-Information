@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['메모리_20성능_20주의_0',['메모리 성능 주의',['../_rg_image_grab_cut_8h.html#autotoc_md2',1,'메모리/성능 주의'],['../_rg_image_graph_cut_8h.html#autotoc_md7',1,'메모리/성능 주의']]]
+  ['공통_20규약_0',['공통 규약',['../_rg_image_region_growing_8h.html#autotoc_md14',1,'']]],
+  ['공통_20부호_20규약_20design_20md_20참조_1',['공통 부호 규약 (design.md 참조)',['../_rg_image_level_set_segmentation_8h.html#autotoc_md8',1,'']]]
 ];

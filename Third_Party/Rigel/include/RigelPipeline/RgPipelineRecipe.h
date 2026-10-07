@@ -1,5 +1,5 @@
 #pragma once
-#include "RgJobTemplate.h"
+#include "RgPipelineJob.h"
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -19,8 +19,6 @@ namespace rg
 		RecipeFileReadFailed,
 		MissingRegistry,
 		InvalidRecipeState,
-		UnknownJobKind,
-		JobTemplateMismatch,
 		JobSaveFailed,
 		JobLoadFailed
 	};
@@ -53,15 +51,12 @@ namespace rg
 	/// @ingroup Pipeline
 	struct RIGELPIPELINE_API PipelineRecipeJobState
 	{
-		String JobKindId;
 		PipelineJobPtr Job;
 
 		template <typename Archive>
 		void serialize(Archive& archive)
 		{
-			archive(
-				rgMakeNvp2("jobKindId", JobKindId),
-				rgMakeNvp2("job", Job));
+			archive(rgMakeNvp2("job", Job));
 		}
 	};
 
@@ -73,7 +68,7 @@ namespace rg
 		std::vector<PipelineRecipeJobState> Jobs;
 
 		PipelineRecipeState()
-			: Version(1)
+			: Version(2)
 		{
 		}
 
@@ -102,29 +97,23 @@ namespace rg
 		const String& getName() const;
 		void setName(const String& name);
 
-		using JobTemplateResolver = std::function<bool(const String&, JobTemplate&)>;
-		bool addJob(const JobTemplate& jobTemplate, PipelineJobPtr job);
+		bool addJob(PipelineJobPtr job);
 		void clearJobs();
 		size_t numberOfJobs() const;
-		const String& getJobKindId(size_t index) const;
 		PipelineJobPtr getJob(size_t index) const;
-		JobEditorPolicy getJobEditorPolicy(size_t index) const;
 
 		PipelineRecipePackageDiagnostic savePackage(const String& folder) const;
 		PipelineRecipePackageDiagnostic loadPackage(
 			const String& folder,
-			PipelineToolRegistryPtr registry,
-			const JobTemplateResolver& jobTemplateResolver);
+			PipelineToolRegistryPtr registry);
 		static PipelineRecipePackageLoadResult LoadPackage(
 			const String& folder,
-			PipelineToolRegistryPtr registry,
-			const JobTemplateResolver& jobTemplateResolver);
+			PipelineToolRegistryPtr registry);
 
 		PipelineParameterOperationResult saveSchema(const String& folder) const;
 		PipelineParameterOperationResult loadSchema(
 			const String& folder,
-			PipelineToolRegistryPtr registry,
-			const JobTemplateResolver& jobTemplateResolver);
+			PipelineToolRegistryPtr registry);
 		PipelineParameterOperationResult saveParameter(const String& fileName) const;
 		PipelineParameterOperationResult loadParameter(const String& fileName);
 
@@ -132,7 +121,6 @@ namespace rg
 		PipelineRecipe();
 
 	private:
-		bool rebindJobsToStoredTemplates();
 		struct Impl;
 		std::unique_ptr<Impl> m_impl;
 	};

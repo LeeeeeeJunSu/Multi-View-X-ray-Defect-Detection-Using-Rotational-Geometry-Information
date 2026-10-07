@@ -19,7 +19,6 @@ var namespacerg_1_1rad =
     [ "Backprojection", "classrg_1_1rad_1_1_backprojection.html", null ],
     [ "BatchFDKConebeamReconstruction", "classrg_1_1rad_1_1_batch_f_d_k_conebeam_reconstruction.html", null ],
     [ "BeamStopBasedScatterEstimator", "classrg_1_1rad_1_1_beam_stop_based_scatter_estimator.html", null ],
-    [ "BPFParameter", "structrg_1_1rad_1_1_b_p_f_parameter.html", "structrg_1_1rad_1_1_b_p_f_parameter" ],
     [ "BuildFieldOfViewMaskFilter", "classrg_1_1rad_1_1_build_field_of_view_mask_filter.html", null ],
     [ "CalibrationPhantomBallDetector", "classrg_1_1rad_1_1_calibration_phantom_ball_detector.html", null ],
     [ "CalibrationPhantomBallDetectorParameter", "classrg_1_1rad_1_1_calibration_phantom_ball_detector_parameter.html", "classrg_1_1rad_1_1_calibration_phantom_ball_detector_parameter" ],
@@ -81,9 +80,6 @@ var namespacerg_1_1rad =
     [ "HelicalWeightOptions", "structrg_1_1rad_1_1_helical_weight_options.html", "structrg_1_1rad_1_1_helical_weight_options" ],
     [ "HUVolumeSink", "classrg_1_1rad_1_1_h_u_volume_sink.html", "classrg_1_1rad_1_1_h_u_volume_sink" ],
     [ "IFDKProgressCallback", "classrg_1_1rad_1_1_i_f_d_k_progress_callback.html", "classrg_1_1rad_1_1_i_f_d_k_progress_callback" ],
-    [ "InternalBPF", "classrg_1_1rad_1_1_internal_b_p_f.html", "classrg_1_1rad_1_1_internal_b_p_f" ],
-    [ "InternalFDK", "classrg_1_1rad_1_1_internal_f_d_k.html", "classrg_1_1rad_1_1_internal_f_d_k" ],
-    [ "InternalHelicalFBP", "classrg_1_1rad_1_1_internal_helical_f_b_p.html", "classrg_1_1rad_1_1_internal_helical_f_b_p" ],
     [ "IProjectionSource", "classrg_1_1rad_1_1_i_projection_source.html", "classrg_1_1rad_1_1_i_projection_source" ],
     [ "IterativeReconstruction", "classrg_1_1rad_1_1_iterative_reconstruction.html", "classrg_1_1rad_1_1_iterative_reconstruction" ],
     [ "IVolumeSink", "classrg_1_1rad_1_1_i_volume_sink.html", "classrg_1_1rad_1_1_i_volume_sink" ],
@@ -107,6 +103,7 @@ var namespacerg_1_1rad =
     [ "RawToAttenuation", "classrg_1_1rad_1_1_raw_to_attenuation.html", null ],
     [ "Recon", "classrg_1_1rad_1_1_recon.html", "classrg_1_1rad_1_1_recon" ],
     [ "RingArtifactCorrectionMapBuilder", "classrg_1_1rad_1_1_ring_artifact_correction_map_builder.html", null ],
+    [ "RingArtifactReductionFilter", "classrg_1_1rad_1_1_ring_artifact_reduction_filter.html", "classrg_1_1rad_1_1_ring_artifact_reduction_filter" ],
     [ "SART", "classrg_1_1rad_1_1_s_a_r_t.html", "classrg_1_1rad_1_1_s_a_r_t" ],
     [ "SDUV", "structrg_1_1rad_1_1_s_d_u_v.html", "structrg_1_1rad_1_1_s_d_u_v" ],
     [ "ShortScanWeightFilter", "classrg_1_1rad_1_1_short_scan_weight_filter.html", null ],
@@ -130,6 +127,11 @@ var namespacerg_1_1rad =
     [ "OfflineGeoCalTrajectoryDetector", "namespacerg_1_1rad.html#aa8b9f08fd87f717494e4dfe3f4a46fdb", null ],
     [ "POSIR", "namespacerg_1_1rad.html#a0300ced05ed244d8706df878f7fb842b", null ],
     [ "POSIRLambdaPreview", "namespacerg_1_1rad.html#a3acf55c43bad0889a281a98fed64c664", null ],
+    [ "AutoAlignmentInvalidReason", "namespacerg_1_1rad.html#ac95baaee1c620f9891e9a5713741c387", [
+      [ "None", "namespacerg_1_1rad.html#ac95baaee1c620f9891e9a5713741c387a6adf97f83acf6453d4a6a4b1070f3754", null ],
+      [ "NoRoi", "namespacerg_1_1rad.html#ac95baaee1c620f9891e9a5713741c387aedf41d35083d1b8bc96997d3f647dd5e", null ],
+      [ "NonFiniteFocus", "namespacerg_1_1rad.html#ac95baaee1c620f9891e9a5713741c387a2bdc34def3da8d7a7c7faf813b0e46ba", null ]
+    ] ],
     [ "AutoAlignmentSearchMode", "namespacerg_1_1rad.html#af789aebeed9fc0aa5b3645b926cbf398", null ],
     [ "AutoAlignmentSeedSource", "namespacerg_1_1rad.html#abd986ef3d16a4e933d896d825a05c7e1", null ],
     [ "BackgroundSubtractAlgorithmType", "group___rad_enum.html#ga3e2c4230bbf6cd76be3e24fb360ed7fa", [
@@ -201,6 +203,11 @@ var namespacerg_1_1rad =
     ] ],
     [ "JitterDiagnosticLevel", "group___rad_enum.html#ga0db8c6835c180b10ffdda58758e2fe28", null ],
     [ "LengthUnit", "group___rad_enum.html#ga2fd83918ff52420f4b6fd632fe82a7ef", null ],
+    [ "LowFreqSeedQuality", "namespacerg_1_1rad.html#a2c4c9ae7ab5e8cca5fd455112f92529b", [
+      [ "Fast", "namespacerg_1_1rad.html#a2c4c9ae7ab5e8cca5fd455112f92529bae16b5b7f26f54214445cbe38d72c2828", null ],
+      [ "Standard", "namespacerg_1_1rad.html#a2c4c9ae7ab5e8cca5fd455112f92529baeb6d8ae6f20283755b339c0dc273988b", null ],
+      [ "Precise", "namespacerg_1_1rad.html#a2c4c9ae7ab5e8cca5fd455112f92529baa15adae4bec50f3317d666972d3b9aeb", null ]
+    ] ],
     [ "MiReprojectionInvalidReason", "namespacerg_1_1rad.html#a5bc1cd7bf898eb2dd9365c5b5d0a4228", [
       [ "NoInput", "namespacerg_1_1rad.html#a5bc1cd7bf898eb2dd9365c5b5d0a4228ac16d72b5333aafd481dce6c0fb0b8211", null ],
       [ "GpuStack", "namespacerg_1_1rad.html#a5bc1cd7bf898eb2dd9365c5b5d0a4228af744af28a5dd7a12facfa27f1ae37f14", null ],
@@ -299,6 +306,7 @@ var namespacerg_1_1rad =
     [ "createSubsetObject", "group___rad_function.html#ga42a3fddb46b7e4aef3079a189e169d7f", null ],
     [ "createTomosynthesisGeometry", "group___rad_function.html#ga2256211410adcb00de61981776611c55", null ],
     [ "generateBeamStopArrayPositions", "group___rad_function.html#ga7cba7bd2e75e9ceb2bcdf1a725dce923", null ],
+    [ "lowFreqSeedBudgetOf", "namespacerg_1_1rad.html#a3790c8cf4bd899da1f7be606a7b66f74", null ],
     [ "restoreLinearTomosynthesisMovement", "group___rad_function.html#ga604464eaa8237acb445394396bf9f928", null ],
     [ "rgPointerDeclaration", "namespacerg_1_1rad.html#aad695077aeaba5f663e1e250cf4c3e62", null ],
     [ "rgPointerDeclaration", "namespacerg_1_1rad.html#abb71d6bcb960dfd8f711dd37a34aec1f", null ],

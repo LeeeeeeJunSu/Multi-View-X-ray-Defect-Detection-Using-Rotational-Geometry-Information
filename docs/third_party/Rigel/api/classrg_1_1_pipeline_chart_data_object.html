@@ -135,6 +135,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9979111b7773492d290af486a0862804" id="r_a9979111b7773492d290af486a0862804"><td class="memItemLeft" align="right" valign="top"><a id="a9979111b7773492d290af486a0862804" name="a9979111b7773492d290af486a0862804"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clearSeries</b> ()</td></tr>
 <tr class="memdesc:a9979111b7773492d290af486a0862804"><td class="mdescLeft">&#160;</td><td class="mdescRight">모든 차트 series를 제거한다. <br /></td></tr>
+<tr class="memitem:a2e1d2c3ea313060615df86ac23b63be6" id="r_a2e1d2c3ea313060615df86ac23b63be6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e1d2c3ea313060615df86ac23b63be6">getIncludeDataTableInReport</a> () const</td></tr>
+<tr class="memdesc:a2e1d2c3ea313060615df86ac23b63be6"><td class="mdescLeft">&#160;</td><td class="mdescRight">보고서에 차트 원본 데이터 표를 포함할지 반환한다.  <br /></td></tr>
+<tr class="memitem:a26a9858093e8fb5e7c93af29f4f0600c" id="r_a26a9858093e8fb5e7c93af29f4f0600c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26a9858093e8fb5e7c93af29f4f0600c">setIncludeDataTableInReport</a> (bool include)</td></tr>
+<tr class="memdesc:a26a9858093e8fb5e7c93af29f4f0600c"><td class="mdescLeft">&#160;</td><td class="mdescRight">보고서의 차트 원본 데이터 표 포함 여부를 설정한다.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>차트 표시를 위한 제목, 축 이름, series 목록을 보관하는 데이터 객체. </p>
@@ -197,6 +201,26 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearSeries</b> ()</t
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a2e1d2c3ea313060615df86ac23b63be6" name="a2e1d2c3ea313060615df86ac23b63be6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e1d2c3ea313060615df86ac23b63be6">&#9670;&#160;</a></span>getIncludeDataTableInReport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rg::PipelineChartDataObject::getIncludeDataTableInReport </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>보고서에 차트 원본 데이터 표를 포함할지 반환한다. </p>
+<dl class="section return"><dt>Returns</dt><dd>포함하면 true. 기본값은 true 이다. </dd></dl>
 
 </div>
 </div>
@@ -277,6 +301,31 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearSeries</b> ()</t
 
 <p>Y축 이름을 반환한다. </p>
 <dl class="section return"><dt>Returns</dt><dd>Y축 label. </dd></dl>
+
+</div>
+</div>
+<a id="a26a9858093e8fb5e7c93af29f4f0600c" name="a26a9858093e8fb5e7c93af29f4f0600c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26a9858093e8fb5e7c93af29f4f0600c">&#9670;&#160;</a></span>setIncludeDataTableInReport()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::PipelineChartDataObject::setIncludeDataTableInReport </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>include</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>보고서의 차트 원본 데이터 표 포함 여부를 설정한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">include</td><td>포함 여부. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

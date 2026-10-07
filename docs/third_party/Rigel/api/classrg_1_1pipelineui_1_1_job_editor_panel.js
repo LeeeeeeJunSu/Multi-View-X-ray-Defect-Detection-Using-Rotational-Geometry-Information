@@ -42,6 +42,7 @@ var classrg_1_1pipelineui_1_1_job_editor_panel =
     [ "measure", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ae1413244af7fc38e0857466ccefb5ee4", null ],
     [ "moveSelectedTool", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a94eaf63ec14d3ba64eed2fd9db04bac5", null ],
     [ "numberOfTools", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a848e777c5f40d20f80c38acad0fbb308", null ],
+    [ "redo", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a7c9cb0e0aabdd7227f1cd39a93173879", null ],
     [ "refresh", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a5edd5b2935cd0a1fcb542cd3e5fea930", null ],
     [ "removeSelectedTool", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ae831dbb3cd9de246a4c2d7dda256f4b4", null ],
     [ "replaceSelectedToolFromRegistry", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a56dd8b61a39edcf2de5457d824f7dcc1", null ],
@@ -67,6 +68,7 @@ var classrg_1_1pipelineui_1_1_job_editor_panel =
     [ "terminalAtClientPosition", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a2d19920989ce960dbad836375adfb15f", null ],
     [ "toggleJobNameCaret", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ad23c191127c0f3e16f6ab223fa18616b", null ],
     [ "toggleToolExpansion", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ae3c7e73721c0891be70153b9f6133a39", null ],
+    [ "undo", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ad99e0dad36242c3e96864916d445299e", null ],
     [ "AddFeedbackRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a210ec4306501030e864281fdfdfa2229", null ],
     [ "ContextMenuRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a0f7635745d58c8906198abd56b5d64a4", null ],
     [ "JobNameEditFinishedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a813ac6f29e03e5843e9cc5af170e1330", null ],
@@ -77,6 +79,7 @@ var classrg_1_1pipelineui_1_1_job_editor_panel =
     [ "ToolDeleteConfirmationRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a4fb8a676c31a954f9e85d953d4f2c5ca", null ],
     [ "ToolEditRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a385a66504ca9ebe872d462b9337a82b9", null ],
     [ "ToolListRequestedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#ae214d38347ebc0e86b228ef26f88a97f", null ],
+    [ "ToolNameChangedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#aa0071bb2142582b6680abda5ecf8e5de", null ],
     [ "ToolSelectedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#a72e706a1f6811a645d577554fdfb6ca9", null ],
     [ "ViewInvalidatedEvent", "classrg_1_1pipelineui_1_1_job_editor_panel.html#af14674342baf9aa8e2f2ed00ebe28a35", null ]
 ];

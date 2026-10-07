@@ -91,6 +91,7 @@ namespace rg
 		String ImgProcConvZeroKernelSize;        ////"Convolution Kernel size must be greater than 1, %s"; // "Convolution 연산 도중 CUDA Kernel 예외 발생";
 		String ImgProcMedianEvenKnlSize;         ////"Median Kernel Size must be odd"; // "Median Filter 의 크기가 짝수로 입력된 경우";
 		String ImgProcMedianSmallKnlSize;        ////"Median Kernel Size must be greater than 3 for all dimensions"; // "Median Filter 의 크기가 짝수로 입력된 경우";
+		String ImgProcMedianLargeKnlSize3D;      ////"3D Median kernel size must be 13 or smaller for each dimension"; // "3D Median 커널이 GPU 공유메모리 한도를 넘는 경우";
 		String ImgProcNotExpectedSize;           ////"Image Size is different from the expected size (Expected : %s / Actual : %s)"; // "이미지의 크기가 기대된 크기와 다른 경우";
 		String VizSpaceNotExist;					////"Given space name (%s) does not exist."; // "";
 		String VizDeleteRootSpace;				////"You cannot remove the root space."; // "";

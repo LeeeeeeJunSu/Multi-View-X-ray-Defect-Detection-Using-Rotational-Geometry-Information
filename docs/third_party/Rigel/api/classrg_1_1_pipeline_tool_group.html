@@ -135,6 +135,10 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearTools</b> ()</td
 <tr class="memdesc:a83b0c766cc1e59e6d038bbffd748f268"><td class="mdescLeft">&#160;</td><td class="mdescRight">인덱스로 내부 Tool을 반환한다.  <br /></td></tr>
 <tr class="memitem:a2070561c341ad2f3fafaf6d03d40c30a" id="r_a2070561c341ad2f3fafaf6d03d40c30a"><td class="memItemLeft" align="right" valign="top">PipelineToolPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2070561c341ad2f3fafaf6d03d40c30a">getToolByNodeId</a> (PipelineToolNodeId nodeId) const</td></tr>
 <tr class="memdesc:a2070561c341ad2f3fafaf6d03d40c30a"><td class="mdescLeft">&#160;</td><td class="mdescRight">stable node ID로 내부 Tool을 반환한다.  <br /></td></tr>
+<tr class="memitem:a0c5c8b323fa8b79c332b0a5defdbfab3" id="r_a0c5c8b323fa8b79c332b0a5defdbfab3"><td class="memItemLeft" align="right" valign="top">PipelineToolNameValidationResult&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c5c8b323fa8b79c332b0a5defdbfab3">validateToolName</a> (const <a class="el" href="classrg_1_1_string.html">String</a> &amp;name, PipelineToolNodeId selfNodeId=InvalidPipelineToolNodeId) const</td></tr>
+<tr class="memdesc:a0c5c8b323fa8b79c332b0a5defdbfab3"><td class="mdescLeft">&#160;</td><td class="mdescRight">같은 그룹의 직접 자식 이름 정책을 검사한다.  <br /></td></tr>
+<tr class="memitem:a6b6e03512cd6b32e85a884c819786d3e" id="r_a6b6e03512cd6b32e85a884c819786d3e"><td class="memItemLeft" align="right" valign="top">PipelineToolNameValidationResult&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b6e03512cd6b32e85a884c819786d3e">renameTool</a> (PipelineToolNodeId nodeId, const <a class="el" href="classrg_1_1_string.html">String</a> &amp;newName)</td></tr>
+<tr class="memdesc:a6b6e03512cd6b32e85a884c819786d3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">직접 자식의 인스턴스 이름을 검증하여 변경한다.  <br /></td></tr>
 <tr class="memitem:a44feb8a40777798b76e3e59466e1a36d" id="r_a44feb8a40777798b76e3e59466e1a36d"><td class="memItemLeft" align="right" valign="top">PipelineToolNodeId&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44feb8a40777798b76e3e59466e1a36d">getToolNodeId</a> (size_t index) const</td></tr>
 <tr class="memdesc:a44feb8a40777798b76e3e59466e1a36d"><td class="mdescLeft">&#160;</td><td class="mdescRight">내부 Tool의 stable node ID를 반환한다.  <br /></td></tr>
 <tr class="memitem:a241d5116bf0d0f568eb55ca81c825cf5" id="r_a241d5116bf0d0f568eb55ca81c825cf5"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a241d5116bf0d0f568eb55ca81c825cf5">getToolIndexByNodeId</a> (PipelineToolNodeId nodeId) const</td></tr>
@@ -187,6 +191,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>updateInputSnapshot</
 <tr class="memdesc:a184727f07e8160cd266b1dd085fc8a69"><td class="mdescLeft">&#160;</td><td class="mdescRight">막힌 내부 Tool 들의 사유를 모아 반환한다(group 자신의 요구가 있으면 함께).  <br /></td></tr>
 <tr class="memitem:abd470cbf15fe8c06c3fd451718ab9715" id="r_abd470cbf15fe8c06c3fd451718ab9715"><td class="memItemLeft" align="right" valign="top">PipelineToolPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd470cbf15fe8c06c3fd451718ab9715">copy</a> () const override</td></tr>
 <tr class="memdesc:abd470cbf15fe8c06c3fd451718ab9715"><td class="mdescLeft">&#160;</td><td class="mdescRight">복합 Tool과 내부 Tool 목록을 복사한다.  <br /></td></tr>
+<tr class="memitem:a1bbc1a46f6afa0af484b8985c665af16" id="r_a1bbc1a46f6afa0af484b8985c665af16"><td class="memItemLeft" align="right" valign="top">ReportSectionPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bbc1a46f6afa0af484b8985c665af16">buildReportSection</a> (const PipelineRunResultPtr &amp;toolResult) const override</td></tr>
+<tr class="memdesc:a1bbc1a46f6afa0af484b8985c665af16"><td class="mdescLeft">&#160;</td><td class="mdescRight">그룹 자신의 보고서 섹션을 만든다.  <br /></td></tr>
 <tr class="memitem:a1e20f170797f005de7f7893a68bee807" id="r_a1e20f170797f005de7f7893a68bee807"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e20f170797f005de7f7893a68bee807">copyFrom</a> (const <a class="el" href="classrg_1_1_pipeline_tool.html">PipelineTool</a> *rhs) override</td></tr>
 <tr class="memdesc:a1e20f170797f005de7f7893a68bee807"><td class="mdescLeft">&#160;</td><td class="mdescRight">다른 Tool의 상태를 현재 복합 Tool에 복사한다.  <br /></td></tr>
 <tr class="memitem:a222e2bb20964fdc632372f99fe345431" id="r_a222e2bb20964fdc632372f99fe345431"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a222e2bb20964fdc632372f99fe345431">saveState</a> (PipelineSerializedToolCommonState &amp;state, const PipelineSerializationContext *context=nullptr) const override</td></tr>
@@ -205,6 +211,11 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>updateInputSnapshot</
 <tr class="memitem:a53eacd9208a27a0156b359f325a5bb65 inherit pub_methods_classrg_1_1_pipeline_tool" id="r_a53eacd9208a27a0156b359f325a5bb65"><td class="memItemLeft" align="right" valign="top">
 &#160;</td><td class="memItemRight" valign="bottom"><b>~PipelineTool</b> () override</td></tr>
 <tr class="memdesc:a53eacd9208a27a0156b359f325a5bb65 inherit pub_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">파이프라인 Tool을 소멸한다. <br /></td></tr>
+<tr class="memitem:a261d053a847e5732f3ffb6f2c56b1677 inherit pub_methods_classrg_1_1_pipeline_tool" id="r_a261d053a847e5732f3ffb6f2c56b1677"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrg_1_1_object.html#a1a088761dcba3f94fb273dc6251624c0">ModifiedTimeType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#a261d053a847e5732f3ffb6f2c56b1677">getConfigurationRevision</a> () const</td></tr>
+<tr class="memdesc:a261d053a847e5732f3ffb6f2c56b1677 inherit pub_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">구성 변경 revision을 반환한다. 실행 데이터와 결과 갱신은 제외한다.  <br /></td></tr>
+<tr class="memitem:a5656a571e5e7bca3010032476bd2b34f inherit pub_methods_classrg_1_1_pipeline_tool" id="r_a5656a571e5e7bca3010032476bd2b34f"><td class="memItemLeft" align="right" valign="top">
+void&#160;</td><td class="memItemRight" valign="bottom"><b>modified</b> () override</td></tr>
+<tr class="memdesc:a5656a571e5e7bca3010032476bd2b34f inherit pub_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">기존 수정 시각과 구성 변경 revision을 함께 갱신한다. <br /></td></tr>
 <tr class="memitem:a59fc2bf84add07d35c00659784a6d291 inherit pub_methods_classrg_1_1_pipeline_tool" id="r_a59fc2bf84add07d35c00659784a6d291"><td class="memItemLeft" align="right" valign="top">virtual bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#a59fc2bf84add07d35c00659784a6d291">hasRequiredPattern</a> () const</td></tr>
 <tr class="memdesc:a59fc2bf84add07d35c00659784a6d291 inherit pub_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">실행에 필요한 학습 패턴이 준비되었는지 알린다.  <br /></td></tr>
 <tr class="memitem:aec62b1cd766a34f8d55e87940392b8bf inherit pub_methods_classrg_1_1_pipeline_tool" id="r_aec62b1cd766a34f8d55e87940392b8bf"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#aec62b1cd766a34f8d55e87940392b8bf">equals</a> (PipelineToolPtr rhs) const</td></tr>
@@ -292,6 +303,10 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>updateInputSnapshot</
 <tr class="memdesc:aab75faf78e109957a5067432c95a6d30 inherit pub_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">이번 실행에 한해 in-place 실행 허가 여부를 설정한다.  <br /></td></tr>
 <tr class="memitem:a170245240afc2de21365ac8aeb3998ea inherit pub_methods_classrg_1_1_pipeline_tool" id="r_a170245240afc2de21365ac8aeb3998ea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#a170245240afc2de21365ac8aeb3998ea">invalidateRunCacheSnapshot</a> ()</td></tr>
 <tr class="memdesc:a170245240afc2de21365ac8aeb3998ea inherit pub_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">마지막 실행 결과와 입력/파라미터 snapshot 캐시를 무효화한다.  <br /></td></tr>
+<tr class="memitem:a2527081d8dfa49ef7e07623d62efdd77 inherit pub_methods_classrg_1_1_pipeline_tool" id="r_a2527081d8dfa49ef7e07623d62efdd77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#a2527081d8dfa49ef7e07623d62efdd77">setComputationDevices</a> (ComputationDevicesPtr devices)</td></tr>
+<tr class="memdesc:a2527081d8dfa49ef7e07623d62efdd77 inherit pub_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">이 Tool 이 계산에 사용할 디바이스 집합을 설정한다.  <br /></td></tr>
+<tr class="memitem:a691ea3612dd16812b8d9816c40e01317 inherit pub_methods_classrg_1_1_pipeline_tool" id="r_a691ea3612dd16812b8d9816c40e01317"><td class="memItemLeft" align="right" valign="top">ComputationDevicesPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#a691ea3612dd16812b8d9816c40e01317">exchangeComputationDevicesForCurrentRun</a> (ComputationDevicesPtr next)</td></tr>
+<tr class="memdesc:a691ea3612dd16812b8d9816c40e01317 inherit pub_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">이번 실행에 한해 디바이스 집합을 교체하고 이전 값을 돌려준다.  <br /></td></tr>
 <tr class="memitem:adb56f71fafaf3cd5ef912f8a1b32f8b0 inherit pub_methods_classrg_1_1_pipeline_tool" id="r_adb56f71fafaf3cd5ef912f8a1b32f8b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#adb56f71fafaf3cd5ef912f8a1b32f8b0">getSharedDisplayEnabled</a> () const</td></tr>
 <tr class="memdesc:adb56f71fafaf3cd5ef912f8a1b32f8b0 inherit pub_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool 결과를 공유 표시 영역에 표시할지 여부를 반환한다.  <br /></td></tr>
 <tr class="memitem:a35d5925245e6797217d7ac89949f4f35 inherit pub_methods_classrg_1_1_pipeline_tool" id="r_a35d5925245e6797217d7ac89949f4f35"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#a35d5925245e6797217d7ac89949f4f35">setSharedDisplayEnabled</a> (bool enabled)</td></tr>
@@ -315,9 +330,6 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~Object</b> ()</td
 <tr class="memdesc:a705b78f5e44f91e314fa13b84d463381 inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a name.  <br /></td></tr>
 <tr class="memitem:ad9808f4b50744b3d2db1feec7cd61ddd inherit pub_methods_classrg_1_1_object" id="r_ad9808f4b50744b3d2db1feec7cd61ddd"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classrg_1_1_object.html#a1a088761dcba3f94fb273dc6251624c0">ModifiedTimeType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#ad9808f4b50744b3d2db1feec7cd61ddd">getModifiedTime</a> () const</td></tr>
 <tr class="memdesc:ad9808f4b50744b3d2db1feec7cd61ddd inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets modified time.  <br /></td></tr>
-<tr class="memitem:a643dd26e5420ba752becdb4fa5659097 inherit pub_methods_classrg_1_1_object" id="r_a643dd26e5420ba752becdb4fa5659097"><td class="memItemLeft" align="right" valign="top">
-virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>modified</b> ()</td></tr>
-<tr class="memdesc:a643dd26e5420ba752becdb4fa5659097 inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates that an object has been modified. <br /></td></tr>
 <tr class="memitem:a538f64eb43ebd333603e575187af1c48 inherit pub_methods_classrg_1_1_object" id="r_a538f64eb43ebd333603e575187af1c48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#a538f64eb43ebd333603e575187af1c48">print</a> (std::wostream &amp;os, Indent indent=Indent()) const</td></tr>
 <tr class="memdesc:a538f64eb43ebd333603e575187af1c48 inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints information about an object. A class derived from <a class="el" href="classrg_1_1_object.html" title="As a base class for objects of Rigel Imaging Library, the following functions are given to all inheri...">Object</a> can print information about an object by overriding the printSelf virtual function.  <br /></td></tr>
 <tr class="memitem:a4fbe42073b2e35ed8cc6781fc70b3c24 inherit pub_methods_classrg_1_1_object" id="r_a4fbe42073b2e35ed8cc6781fc70b3c24"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#a4fbe42073b2e35ed8cc6781fc70b3c24">Object</a> (const <a class="el" href="classrg_1_1_object.html">Object</a> &amp;rhs)=delete</td></tr>
@@ -348,6 +360,12 @@ Protected Member Functions</h2></td></tr>
 <tr class="memdesc:aab7b4017a4ff9b35126e64a891505360 inherit pro_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">입력 버퍼를 재사용할 수 있는 입력/출력 터미널 쌍을 선언한다.  <br /></td></tr>
 <tr class="memitem:ab9e5cb757f9dc838f595a48fe8a56c43 inherit pro_methods_classrg_1_1_pipeline_tool" id="r_ab9e5cb757f9dc838f595a48fe8a56c43"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#ab9e5cb757f9dc838f595a48fe8a56c43">isInPlaceGrantedForCurrentRun</a> () const</td></tr>
 <tr class="memdesc:ab9e5cb757f9dc838f595a48fe8a56c43 inherit pro_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">이번 실행에서 in-place 실행이 허가되었는지 확인한다.  <br /></td></tr>
+<tr class="memitem:aecff73485ed05ef2765bd89c937be556 inherit pro_methods_classrg_1_1_pipeline_tool" id="r_aecff73485ed05ef2765bd89c937be556"><td class="memItemLeft" align="right" valign="top">ComputationDevicesPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#aecff73485ed05ef2765bd89c937be556">getComputationDevices</a> () const</td></tr>
+<tr class="memdesc:aecff73485ed05ef2765bd89c937be556 inherit pro_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">현재 설정된 계산 디바이스 집합을 그대로 반환한다.  <br /></td></tr>
+<tr class="memitem:af6e813194a0f4d20af60382394b47718 inherit pro_methods_classrg_1_1_pipeline_tool" id="r_af6e813194a0f4d20af60382394b47718"><td class="memItemLeft" align="right" valign="top">ComputationDevicesPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#af6e813194a0f4d20af60382394b47718">resolveComputationDevices</a> () const</td></tr>
+<tr class="memdesc:af6e813194a0f4d20af60382394b47718 inherit pro_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">실행에 사용할 계산 디바이스 집합을 결정한다.  <br /></td></tr>
+<tr class="memitem:a40cb2da838a79ba162a7e84c10a44c51 inherit pro_methods_classrg_1_1_pipeline_tool" id="r_a40cb2da838a79ba162a7e84c10a44c51"><td class="memItemLeft" align="right" valign="top">virtual void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#a40cb2da838a79ba162a7e84c10a44c51">onParametersRestoring</a> (const ParameterGroup &amp;loaded)</td></tr>
+<tr class="memdesc:a40cb2da838a79ba162a7e84c10a44c51 inherit pro_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">저장된 파라미터를 이 Tool 의 현재 스키마로 복사하기 직전에 부른다.  <br /></td></tr>
 <tr class="memitem:a378b2fd4813c58b6d5172c2fe8b2bd4d inherit pro_methods_classrg_1_1_pipeline_tool" id="r_a378b2fd4813c58b6d5172c2fe8b2bd4d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structrg_1_1_pipeline_shape_descriptor.html">PipelineShapeDescriptor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#a378b2fd4813c58b6d5172c2fe8b2bd4d">inputShape</a> (const <a class="el" href="classrg_1_1_string.html">String</a> &amp;terminalId) const</td></tr>
 <tr class="memdesc:a378b2fd4813c58b6d5172c2fe8b2bd4d inherit pro_methods_classrg_1_1_pipeline_tool"><td class="mdescLeft">&#160;</td><td class="mdescRight">입력 터미널의 진행률 shape를 해석한다.  <br /></td></tr>
 <tr class="memitem:a40abb7dcb408fdd35f260618fc428ab1 inherit pro_methods_classrg_1_1_pipeline_tool" id="r_a40abb7dcb408fdd35f260618fc428ab1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structrg_1_1_pipeline_shape_descriptor.html">PipelineShapeDescriptor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_pipeline_tool.html#a40abb7dcb408fdd35f260618fc428ab1">outputShape</a> (const <a class="el" href="classrg_1_1_string.html">String</a> &amp;terminalId) const</td></tr>
@@ -540,6 +558,42 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a1bbc1a46f6afa0af484b8985c665af16" name="a1bbc1a46f6afa0af484b8985c665af16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bbc1a46f6afa0af484b8985c665af16">&#9670;&#160;</a></span>buildReportSection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ReportSectionPtr rg::PipelineToolGroup::buildReportSection </td>
+          <td>(</td>
+          <td class="paramtype">const PipelineRunResultPtr &amp;</td>          <td class="paramname"><span class="paramname"><em>toolResult</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>그룹 자신의 보고서 섹션을 만든다. </p>
+<p>기본 구현과 달리 Measurements 역할 섹션을 담지 않는다. 그룹은 경계 출력 재수출로 자식의 측정 결과를 다시 내보내므로, 그대로 두면 같은 측정값이 자식 섹션과 그룹 섹션에 두 번 실린다. 측정값은 자식 섹션이 담당한다. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">toolResult</td><td>보고서로 만들 실행 결과. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>보고서 섹션. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classrg_1_1_pipeline_tool.html#a98ac88d7b1203509b63e367297c5e036">rg::PipelineTool</a>.</p>
 
 </div>
 </div>
@@ -1409,6 +1463,39 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="a6b6e03512cd6b32e85a884c819786d3e" name="a6b6e03512cd6b32e85a884c819786d3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b6e03512cd6b32e85a884c819786d3e">&#9670;&#160;</a></span>renameTool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">PipelineToolNameValidationResult rg::PipelineToolGroup::renameTool </td>
+          <td>(</td>
+          <td class="paramtype">PipelineToolNodeId</td>          <td class="paramname"><span class="paramname"><em>nodeId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classrg_1_1_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>newName</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>직접 자식의 인스턴스 이름을 검증하여 변경한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodeId</td><td>이 그룹 안에서 변경할 자식의 stable node ID. </td></tr>
+    <tr><td class="paramname">newName</td><td>새 이름. 자동 중복 suffix를 붙이지 않는다. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>정규화된 이름과 검증 결과. 실패하면 기존 이름을 보존한다.</dd></dl>
+<p>다른 그룹의 이름은 검사하지 않는다. NodeId, 연결, parameter scope와 configuration revision은 유지하며 실제 변경에만 <a class="el" href="classrg_1_1_object.html" title="As a base class for objects of Rigel Imaging Library, the following functions are given to all inheri...">Object</a> 수정 시각을 갱신한다. </p><div class="fragment"><div class="line"><span class="keyword">const</span> <span class="keyword">auto</span> result = group-&gt;renameTool(group-&gt;getToolNodeId(0), L<span class="stringliteral">&quot;검사 단계&quot;</span>);</div>
+<div class="line"><span class="comment">// result.succeeded()와 result.Message로 결과를 확인한다.</span></div>
+</div><!-- fragment --> 
+</div>
+</div>
 <a id="ad76f77c753b2a44a4352fec0b16c03fe" name="ad76f77c753b2a44a4352fec0b16c03fe"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad76f77c753b2a44a4352fec0b16c03fe">&#9670;&#160;</a></span>replaceTool()</h2>
 
@@ -1653,6 +1740,37 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a0c5c8b323fa8b79c332b0a5defdbfab3" name="a0c5c8b323fa8b79c332b0a5defdbfab3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c5c8b323fa8b79c332b0a5defdbfab3">&#9670;&#160;</a></span>validateToolName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">PipelineToolNameValidationResult rg::PipelineToolGroup::validateToolName </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classrg_1_1_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">PipelineToolNodeId</td>          <td class="paramname"><span class="paramname"><em>selfNodeId</em></span><span class="paramdefsep"> = </span><span class="paramdefval">InvalidPipelineToolNodeId</span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>같은 그룹의 직접 자식 이름 정책을 검사한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>검사할 이름. ASCII 공백을 정리한 UTF-16 128단위 이하 이름이다. </td></tr>
+    <tr><td class="paramname">selfNodeId</td><td>중복 검사에서 제외할 자식 ID. 신규 이름은 기본값을 사용한다. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>정규화된 이름과 빈 이름, 금지문자, 길이, ASCII 대소문자 무시 중복 검사 결과. </dd></dl>
 
 </div>
 </div>

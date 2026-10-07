@@ -15,6 +15,53 @@ namespace rg
 	{
 		rgPointerDeclaration(D2DWindow);
 
+		/** @brief custom client frame의 client 영역 hit-test 결과이다. */
+		enum class D2DClientFrameHitTarget
+		{
+			Client,
+			Caption,
+			SystemMenu,
+			MinimizeButton,
+			MaximizeButton,
+			CloseButton
+		};
+
+		/** @brief custom client frame provider에 전달되는 hit-test snapshot이다. */
+		struct RIGELUI_API D2DClientFrameHitTestInput
+		{
+			/// client 좌표계의 96-DPI DIP point이다.
+			D2D1_POINT_2F ClientPointDip = D2D1::Point2F();
+			/// client 영역의 96-DPI DIP 크기이다.
+			D2D1_SIZE_F ClientSizeDip = D2D1::SizeF();
+			/// 현재 OS DPI이다.
+			UINT Dpi = USER_DEFAULT_SCREEN_DPI;
+			/// 창이 최대화 상태이면 true이다.
+			bool Maximized = false;
+		};
+
+		/** @brief custom client frame의 pointer visual 상태이다. */
+		struct RIGELUI_API D2DClientFramePointerState
+		{
+			D2DClientFrameHitTarget Hovered = D2DClientFrameHitTarget::Client;
+			D2DClientFrameHitTarget Pressed = D2DClientFrameHitTarget::Client;
+			bool Active = true;
+			bool Maximized = false;
+		};
+
+		/**
+		 * @brief D2DWindow의 opt-in custom client frame 배치와 visual state를 제공한다.
+		 *
+		 * provider는 HWND나 Win32 message를 소유하지 않는다. D2DWindow가 물리 좌표와
+		 * system message를 정규화한 뒤 이 인터페이스에 전달한다.
+		 */
+		class RIGELUI_API D2DClientFrameProvider
+		{
+		public:
+			virtual ~D2DClientFrameProvider() = default;
+			virtual D2DClientFrameHitTarget hitTest(const D2DClientFrameHitTestInput& input) const = 0;
+			virtual void updatePointerState(const D2DClientFramePointerState& state) = 0;
+		};
+
 		/**
 		 * @brief D2DWindow 생성 옵션이다.
 		 */
@@ -44,6 +91,8 @@ namespace rg
 			bool Visible = true;
 			/// destroy 시 message loop 종료를 요청하면 true이다.
 			bool QuitOnDestroy = true;
+			/// top-level client 영역이 non-client frame을 그리면 true이다. 기본값은 false이다.
+			bool UseCustomClientFrame = false;
 		};
 
 		/**
@@ -164,6 +213,15 @@ namespace rg
 			 */
 			bool getUseHwndHost() const;
 
+			/** @brief 생성 전에 custom client frame provider를 설치한다. */
+			void setClientFrameProvider(std::shared_ptr<D2DClientFrameProvider> provider);
+
+			/** @brief 현재 custom client frame provider를 반환한다. */
+			std::shared_ptr<D2DClientFrameProvider> getClientFrameProvider() const;
+
+			/** @brief 현재 생성된 창이 custom client frame을 사용하는지 반환한다. */
+			bool isCustomClientFrameEnabled() const;
+
 		protected:
 			D2DWindow();
 
@@ -248,6 +306,11 @@ namespace rg
 			bool registerWindowClass(const String& className) const;
 			DWORD resolvedStyle(const D2DWindowCreateOptions& options) const;
 			bool resolvedQuitOnDestroy(const D2DWindowCreateOptions& options) const;
+			bool validateCustomClientFrameOptions(const D2DWindowCreateOptions& options) const;
+			bool handleCustomClientFrameMessage(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, LRESULT& result);
+			LRESULT hitTestCustomClientFrame(HWND hwnd, LPARAM lParam) const;
+			void updateCustomClientFramePointerState(D2DClientFrameHitTarget hovered, D2DClientFrameHitTarget pressed);
+			void resetCustomClientFramePointerState();
 
 		private:
 			HWND m_hwnd;
@@ -256,6 +319,11 @@ namespace rg
 			bool m_quitOnDestroy;
 			bool m_useHwndHost;
 			bool m_preProcessMessageHandler;
+			bool m_customClientFrame;
+			bool m_customClientFrameActive;
+			D2DClientFrameHitTarget m_customClientFrameHovered;
+			D2DClientFrameHitTarget m_customClientFramePressed;
+			std::weak_ptr<D2DClientFrameProvider> m_clientFrameProvider;
 		};
 	}
 }

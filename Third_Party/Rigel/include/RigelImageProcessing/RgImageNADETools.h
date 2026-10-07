@@ -85,7 +85,7 @@ namespace rg
 		NADEInternalBufferPtr m_scratch;
 	};
 
-// LICENSE_DECL 로 Factory 마다 라이선스 선언을 따로 받는다. 지금은 3종이 모두 RIL_PRO 지만
+// LICENSE_DECL 로 Factory 마다 라이선스 선언을 따로 받는다. 지금은 3종이 모두 RIL_XIQ 지만
 // 게이트 위치가 갈리므로(Musica / MusicaEx) 한 값으로 묶지 않는다. 값은 .cpp 에 있다.
 #define RG_DECLARE_IMAGEPROCESSING_NADE_FACTORY(ClassName, LICENSE_DECL) \
 	class RIGELIMAGEPROCESSING_API ClassName##Factory : public PipelineToolFactory \

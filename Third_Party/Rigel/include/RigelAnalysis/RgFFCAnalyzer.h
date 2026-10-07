@@ -1,4 +1,5 @@
 #pragma once
+#include "RigelCore/RgPointSet.h"
 
 namespace rg
 {
@@ -83,12 +84,26 @@ namespace rg
 		/// @brief	Non-Uniformity 최대 오차율이 기준값 미만인지 반환합니다.
 		bool isNuPassed() const;
 
-		/// @brief	Non-Uniformity fail 픽셀 좌표 목록을 반환합니다. 최대 1000개까지 저장됩니다.
+		/// @brief	Non-Uniformity fail 픽셀 좌표 전체 목록을 반환합니다.
+		/// @details
+		///		개수는 항상 getNuFailPixelCount() 와 같습니다.
 		const std::vector<RgPoint2u>& getNuFailPixelCoords() const;
+
+		/// @brief	Non-Uniformity fail 픽셀의 오차율(%) 목록을 반환합니다.
+		/// @details
+		///		getNuFailPixelCoords() 와 같은 순서이고 길이도 같습니다.
+		const std::vector<float>& getNuFailPixelDeviations() const;
+
+		/// @brief	Non-Uniformity fail 픽셀의 좌표와 오차율(%)을 함께 담은 point data set 을 반환합니다.
+		/// @details
+		///		좌표는 영상 화소 인덱스이고 값은 오차율(%)입니다. memtype 은 입력 flat 영상의
+		///		것을 그대로 두므로, 값을 읽으려면 downloadPoints() / downloadData() 로 내려받습니다.
+		///		Non-Uniformity 를 계산하지 않았으면(10%/80% flat 영상이 없으면) null 입니다.
+		const RgPointDataSet2fPtr& getNuFailPixelSet() const;
 
 		// 3. Linearity (R-Squared, Max Error)
 		/// @brief	Linearity 회귀에 사용된 노출값-평균신호 데이터 목록을 반환합니다.
-		const std::vector<float2>& getLinearityData() const;
+		const std::vector<std::pair<double, double>>& getLinearityData() const;
 
 		/// @brief	Linearity 1차 회귀의 결정계수(R-squared)를 반환합니다.
 		double getLinRSquared() const;

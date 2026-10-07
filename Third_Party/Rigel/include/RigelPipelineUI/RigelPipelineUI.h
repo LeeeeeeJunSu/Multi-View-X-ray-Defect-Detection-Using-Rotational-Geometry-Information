@@ -44,6 +44,7 @@ namespace rg
 		rgPointerDeclaration(Command);
 		rgPointerDeclaration(JobEditorPanel);
 		rgPointerDeclaration(JobEditorWindow);
+		rgPointerDeclaration(JobReportPanel);
 		rgPointerDeclaration(ImageProcessingJobEditorPanel);
 		rgPointerDeclaration(ImageProcessingJobEditorWindow);
 		rgPointerDeclaration(ToolDisplayRenderer);

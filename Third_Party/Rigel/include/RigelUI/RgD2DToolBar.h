@@ -305,6 +305,7 @@ namespace rg
 			const D2DToolBarIcon& displayIcon(const D2DToolBarItem& item) const;
 			bool hasGenericIcon(const D2DToolBarIcon& icon) const;
 			static bool isValidBitmapIcon(const D2DToolBarBitmapIcon& icon);
+			void updateResolvedGeometry(float uiScale) const;
 
 		private:
 			std::unique_ptr<Impl> m_impl;

@@ -4,6 +4,7 @@
 #include "RgToolUiService.h"
 #include "RigelCore/RgSignal.hpp"
 #include "RigelUI/RgD2DRenderContext.h"
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <vector>
@@ -12,6 +13,7 @@ namespace rg
 {
 	namespace pipelineui
 	{
+		rgPointerDeclaration(JobReportPanel);
 		rgPointerDeclaration(ToolWorkspace);
 		rgPointerDeclaration(ToolWorkspaceNativeAttachment);
 		rgPointerDeclaration(ToolWorkspaceViewParts);
@@ -73,8 +75,18 @@ namespace rg
 
 			JobEditorPanelPtr getJobEditorPanel() const;
 
+			/**
+			 * @brief Job 결과 보고서 panel 을 반환한다.
+			 * @details 처음 호출할 때 생성한다. ToolWorkspace 는 배치를 정하지 않으므로, 호스트가
+			 * 이 panel 을 자기 구성에 놓는다. Job 실행이 끝나면 workspace 가 결과를 넣어 준다.
+			 * @return 보고서 panel.
+			 */
+			JobReportPanelPtr getJobReportPanel() const;
+
 			void setToolUiService(ToolUiServicePtr service);
 			ToolUiServicePtr getToolUiService() const;
+			void setStringResolver(D2DStringResolver resolver);
+			const D2DStringResolver& getStringResolver() const;
 
 			void setPipelineJob(PipelineJobPtr job);
 			void setPipelineJob(PipelineJobPtr job, const JobEditorPolicy& policy);
@@ -98,6 +110,7 @@ namespace rg
 			CommandSubmitResult cancelJobRun();
 			bool isJobRunInProgress() const;
 			void setRunCommandPreflightCallback(RunCommandPreflightCallback callback);
+			void setCommandBusyProvider(CommandBusyProvider provider);
 			void setAutoRunImage2DProcessingGraphChangesEnabled(bool enabled);
 			bool getAutoRunImage2DProcessingGraphChangesEnabled() const;
 			void setToolDisplayRunCommandVisible(bool visible);
@@ -108,6 +121,7 @@ namespace rg
 			 * @ingroup Pipeline
 			 */
 			void setImage2DProviderBrowserVisible(bool visible);
+			void setImage2DProviderGeneration(std::uint64_t generation);
 			void setToolDisplayCommandExtensions(
 				std::vector<D2DToolBarItem> items,
 				ToolDisplayCommandCallback invokedCallback);
@@ -124,10 +138,6 @@ namespace rg
 			bool showJobEditorContextMenu(RgPoint2i screenPosition, RgPoint2i clientPosition);
 			bool showToolList(const std::vector<String>& categoryRoots, const String& title);
 			bool showToolList(const ToolListFilter& filter, const String& title);
-			bool showToolList(
-				const std::vector<String>& categoryRoots,
-				const ToolListFilter& filter,
-				const String& title);
 			bool showToolList(
 				const ToolListFilter& filter,
 				const std::vector<String>& categoryRoots,

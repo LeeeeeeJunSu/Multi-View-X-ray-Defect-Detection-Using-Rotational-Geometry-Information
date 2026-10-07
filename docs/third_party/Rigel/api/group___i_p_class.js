@@ -21,6 +21,7 @@
     [ "rg::ImageBadPixelCorrection< T >", "classrg_1_1_image_bad_pixel_correction.html", null ],
     [ "rg::ImageBilateral< T, Dim >", "classrg_1_1_image_bilateral.html", null ],
     [ "rg::ImageBinning< T >", "classrg_1_1_image_binning.html", null ],
+    [ "rg::BM3DNoiseProfile", "structrg_1_1_b_m3_d_noise_profile.html", null ],
     [ "rg::BM3DParam", "structrg_1_1_b_m3_d_param.html", null ],
     [ "rg::ImageBM3D< T, Dim >", "classrg_1_1_image_b_m3_d.html", null ],
     [ "rg::ImageBSplineDeformationField< Dim >", "classrg_1_1_image_b_spline_deformation_field.html", null ],

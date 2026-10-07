@@ -113,7 +113,7 @@ initNavTree('_rg_matrix_transform_8hpp_source.html','','');
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacerg.html">rg</a></div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>{</div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    _DEV_HOST_DEVICE_ rg::Vector&lt;T, 2&gt;  affineTransformPoint(<span class="keyword">const</span> rg::Matrix&lt;T, 2, 3&gt; &amp;mat, T x, T y)</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>    _DEV_HOST_DEVICE_ rg::Vector&lt;T, 2&gt;  affineTransformPoint(<span class="keyword">const</span> <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7af53df0293e169f562bc1d9a20e1d2589">rg::Matrix&lt;T, 2, 3&gt;</a> &amp;mat, T x, T y)</div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    {</div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>        rg::Vector&lt;T, 2&gt; ret;</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        ret[0] += mat.<a class="code hl_variable" href="structrg_1_1_matrix.html#a5349237e25530a4fedec4fb694132bb0">data_</a>[0][0] * x;</div>
@@ -127,7 +127,7 @@ initNavTree('_rg_matrix_transform_8hpp_source.html','','');
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    }</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    _DEV_HOST_DEVICE_ rg::Vector&lt;T, 3&gt;  affineTransformPoint(<span class="keyword">const</span> rg::Matrix&lt;T, 3, 4&gt; &amp;mat, T x, T y, T z)</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    _DEV_HOST_DEVICE_ rg::Vector&lt;T, 3&gt;  affineTransformPoint(<span class="keyword">const</span> <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7af53df0293e169f562bc1d9a20e1d2589">rg::Matrix&lt;T, 3, 4&gt;</a> &amp;mat, T x, T y, T z)</div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    {</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        rg::Vector&lt;T, 3&gt; ret;</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
@@ -154,7 +154,7 @@ initNavTree('_rg_matrix_transform_8hpp_source.html','','');
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    _DEV_HOST_DEVICE_ rg::Vector&lt;T, 2&gt;  perspectiveTransformPoint(<span class="keyword">const</span> rg::Matrix&lt;T, 3, 3&gt; &amp;mat, T x, T y)</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    _DEV_HOST_DEVICE_ rg::Vector&lt;T, 2&gt;  perspectiveTransformPoint(<span class="keyword">const</span> <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7af53df0293e169f562bc1d9a20e1d2589">rg::Matrix&lt;T, 3, 3&gt;</a> &amp;mat, T x, T y)</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    {</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordtype">float</span> z = 1.0f / ((mat.<a class="code hl_variable" href="structrg_1_1_matrix.html#a5349237e25530a4fedec4fb694132bb0">data_</a>[2][0] * x) + (mat.<a class="code hl_variable" href="structrg_1_1_matrix.html#a5349237e25530a4fedec4fb694132bb0">data_</a>[2][1] * y) + (mat.<a class="code hl_variable" href="structrg_1_1_matrix.html#a5349237e25530a4fedec4fb694132bb0">data_</a>[2][2]));</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>        rg::Vector&lt;T, 2&gt; ret;</div>
@@ -164,7 +164,7 @@ initNavTree('_rg_matrix_transform_8hpp_source.html','','');
 <div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
 <div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span> </div>
 <div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    _DEV_HOST_DEVICE_ rg::Vector&lt;T, 3&gt;  perspectiveTransformPoint(<span class="keyword">const</span> rg::Matrix&lt;T, 4, 4&gt; &amp;mat, T x, T y, T z)</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    _DEV_HOST_DEVICE_ rg::Vector&lt;T, 3&gt;  perspectiveTransformPoint(<span class="keyword">const</span> <a class="code hl_enumvalue" href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7af53df0293e169f562bc1d9a20e1d2589">rg::Matrix&lt;T, 4, 4&gt;</a> &amp;mat, T x, T y, T z)</div>
 <div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    {</div>
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordtype">float</span> w = 1.0f / ((mat.<a class="code hl_variable" href="structrg_1_1_matrix.html#a5349237e25530a4fedec4fb694132bb0">data_</a>[2][0] * x) + (mat.<a class="code hl_variable" href="structrg_1_1_matrix.html#a5349237e25530a4fedec4fb694132bb0">data_</a>[2][1] * y) + (mat.<a class="code hl_variable" href="structrg_1_1_matrix.html#a5349237e25530a4fedec4fb694132bb0">data_</a>[2][2] * z) + (mat.<a class="code hl_variable" href="structrg_1_1_matrix.html#a5349237e25530a4fedec4fb694132bb0">data_</a>[2][3]));</div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        rg::Vector&lt;T, 3&gt; ret;</div>
@@ -178,7 +178,8 @@ initNavTree('_rg_matrix_transform_8hpp_source.html','','');
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:167</div></div>
+<div class="ttc" id="agroup___pipeline_html_ggadbe3f832140d2316b47070d81976b1a7af53df0293e169f562bc1d9a20e1d2589"><div class="ttname"><a href="group___pipeline.html#ggadbe3f832140d2316b47070d81976b1a7af53df0293e169f562bc1d9a20e1d2589">rg::ReportNodeKind::Matrix</a></div><div class="ttdeci">@ Matrix</div><div class="ttdoc">feature matrix 참조이다.</div><div class="ttdef"><b>Definition</b> RgReportNode.h:29</div></div>
+<div class="ttc" id="anamespacerg_html"><div class="ttname"><a href="namespacerg.html">rg</a></div><div class="ttdoc">namespace for rg.</div><div class="ttdef"><b>Definition</b> 0.0_doc_mainpage.dox:196</div></div>
 <div class="ttc" id="astructrg_1_1_matrix_html_a5349237e25530a4fedec4fb694132bb0"><div class="ttname"><a href="structrg_1_1_matrix.html#a5349237e25530a4fedec4fb694132bb0">rg::Matrix::data_</a></div><div class="ttdeci">T data_[num_rows][num_cols]</div><div class="ttdoc">The data [num rows][num cols].</div><div class="ttdef"><b>Definition</b> RgMatrix.hpp:21</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

@@ -13,13 +13,42 @@ namespace rg
 {
 	/// @ingroup IPEnum
 	/// @brief PixelDefectType
-	enum class PixelDefectType 
+	///
+	/// @details
+	/// 	0x01 ~ 0x04 는 보정 방법을 정하는 defect 비트이고 서로 조합될 수 있다
+	/// 	(예: 가로 라인과 세로 라인의 교차점은 BadHLine | BadVLine 이다).
+	/// 	0x08 은 defect 의 종류만 알려 주는 분류 비트이며 보정 방법을 바꾸지 않는다.
+	///
+	/// 	불변식: NonUniform 은 분류 비트이며 항상 defect 비트(BadPixel / BadHLine /
+	/// 	BadVLine) 중 하나 이상과 함께 켜진다. 단독으로 켜지지 않는다.
+	enum class PixelDefectType
 	{
-		Normal	 = 0x00,	///< Not defective pixel
-		BadPixel = 0x01,	///< Bad pixel
-		BadHLine = 0x02,	///< Horizontal bad line
-		BadVLine = 0x04		///< Vertical bad line
+		Normal	 	= 0x00,	///< Not defective pixel
+		BadPixel 	= 0x01,	///< Bad pixel
+		BadHLine 	= 0x02,	///< Horizontal bad line
+		BadVLine 	= 0x04,	///< Vertical bad line
+		NonUniform	= 0x08	///< Classification only. Flat field response is non-uniform.
 	};
+
+	/// @ingroup IPFunction
+	/// @brief	두 PixelDefectType 의 비트를 합친다.
+	/// @param	lhs	왼쪽 값.
+	/// @param	rhs	오른쪽 값.
+	/// @return	두 값의 비트합.
+	constexpr PixelDefectType operator|(PixelDefectType lhs, PixelDefectType rhs)
+	{
+		return static_cast<PixelDefectType>(static_cast<int>(lhs) | static_cast<int>(rhs));
+	}
+
+	/// @ingroup IPFunction
+	/// @brief	두 PixelDefectType 의 공통 비트를 남긴다.
+	/// @param	lhs	왼쪽 값.
+	/// @param	rhs	오른쪽 값.
+	/// @return	두 값의 비트곱.
+	constexpr PixelDefectType operator&(PixelDefectType lhs, PixelDefectType rhs)
+	{
+		return static_cast<PixelDefectType>(static_cast<int>(lhs) & static_cast<int>(rhs));
+	}
 
 
 	rgPointerDeclaration(BadPixelMap);
@@ -75,9 +104,11 @@ namespace rg
 	public:
 
 		///-------------------------------------------------------------------------------------------------
-		/// @brief	Gets the version
+		/// @brief	이 map 이 읽혀 온 파일의 포맷 버전. 새로 만든 map 은 현재 포맷 버전이다.
+		///		save 는 이 값과 무관하게 항상 현재 포맷 버전을 기록하므로, 구 판 파일을 읽은 뒤 저장하면
+		///		객체는 읽은 버전을, 파일은 현재 버전을 갖는다.
 		///
-		/// @return	The version.
+		/// @return	읽어 온 포맷 버전.
 
 		int getVersion() const;
 
@@ -157,6 +188,20 @@ namespace rg
 		void clearPixel(uint x, uint y);
 
 		///-------------------------------------------------------------------------------------------------
+		/// @brief	Marks a classification bit on an already defective pixel
+		///
+		/// @details
+		/// 	분류 비트(현재는 PixelDefectType::NonUniform)만 켠다. defect 비트는 켜지 않으므로
+		/// 	호출 전에 setPixel / setHorzLine / setVertLine 으로 해당 화소를 불량으로 만들어야
+		/// 	한다. 분류 비트가 아닌 값을 넘기면 아무것도 하지 않는다.
+		///
+		/// @param	x			 	An uint to process.
+		/// @param	y			 	An uint to process.
+		/// @param	classification	The classification bit to set.
+
+		void markClassification(uint x, uint y, PixelDefectType classification);
+
+		///-------------------------------------------------------------------------------------------------
 		/// @brief	Sets horizontal line
 		///
 		/// @param	y	An uint to process.
@@ -220,6 +265,11 @@ namespace rg
 
 		///-------------------------------------------------------------------------------------------------
 		/// @brief	Gets defect type
+		///
+		/// @details
+		/// 	조합된 비트를 그대로 돌려준다. 예를 들어 라인 교차점은
+		/// 	BadHLine | BadVLine 이고, NonUniform 으로 분류된 불량 화소는
+		/// 	BadPixel | NonUniform 이다.
 		///
 		/// @param	x	An uint to process.
 		/// @param	y	An uint to process.

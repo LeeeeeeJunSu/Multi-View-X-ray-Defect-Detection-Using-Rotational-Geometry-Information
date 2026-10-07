@@ -165,9 +165,10 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>releaseMouseCapture</
 <tr class="memdesc:a7da2fab6a94bbb088469234f0ef39555"><td class="mdescLeft">&#160;</td><td class="mdescRight">layout 전/paint 전 callback을 실행한 뒤 paint한다.  <br /></td></tr>
 <tr class="memitem:a5cafd4688071a66c34baed65e004faf7" id="r_a5cafd4688071a66c34baed65e004faf7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cafd4688071a66c34baed65e004faf7">resize</a> (UINT width, UINT height)</td></tr>
 <tr class="memdesc:a5cafd4688071a66c34baed65e004faf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">render target 크기를 변경하고 root bounds를 갱신한다.  <br /></td></tr>
-<tr class="memitem:a21f0d09207b4c8109831214657b36d63" id="r_a21f0d09207b4c8109831214657b36d63"><td class="memItemLeft" align="right" valign="top"><a id="a21f0d09207b4c8109831214657b36d63" name="a21f0d09207b4c8109831214657b36d63"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>invalidate</b> ()</td></tr>
-<tr class="memdesc:a21f0d09207b4c8109831214657b36d63"><td class="mdescLeft">&#160;</td><td class="mdescRight">연결 HWND를 invalidation한다. <br /></td></tr>
+<tr class="memitem:a21f0d09207b4c8109831214657b36d63" id="r_a21f0d09207b4c8109831214657b36d63"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21f0d09207b4c8109831214657b36d63">invalidate</a> ()</td></tr>
+<tr class="memdesc:a21f0d09207b4c8109831214657b36d63"><td class="mdescLeft">&#160;</td><td class="mdescRight">연결 HWND를 invalidation한다.  <br /></td></tr>
+<tr class="memitem:a1df3c3a80a58fe3874f24b053e0a7ba4" id="r_a1df3c3a80a58fe3874f24b053e0a7ba4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1df3c3a80a58fe3874f24b053e0a7ba4">invalidateLayout</a> ()</td></tr>
+<tr class="memdesc:a1df3c3a80a58fe3874f24b053e0a7ba4"><td class="mdescLeft">&#160;</td><td class="mdescRight">root layout을 무조건 다시 계산하고 다시 그리도록 요청한다.  <br /></td></tr>
 <tr class="memitem:a065b62089f2ee88ca9841fbd487fb4e2" id="r_a065b62089f2ee88ca9841fbd487fb4e2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a065b62089f2ee88ca9841fbd487fb4e2">ensureD2DResources</a> ()</td></tr>
 <tr class="memdesc:a065b62089f2ee88ca9841fbd487fb4e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct2D/DWrite 리소스를 준비한다.  <br /></td></tr>
 <tr class="memitem:aee02e17eea3ce0a101025c38d76ceee3" id="r_aee02e17eea3ce0a101025c38d76ceee3"><td class="memItemLeft" align="right" valign="top"><a id="aee02e17eea3ce0a101025c38d76ceee3" name="aee02e17eea3ce0a101025c38d76ceee3"></a>
@@ -175,10 +176,16 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>discardD2DResources</
 <tr class="memdesc:aee02e17eea3ce0a101025c38d76ceee3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Direct2D/DWrite 리소스를 해제한다. <br /></td></tr>
 <tr class="memitem:a12747506d2d8124a01091e82e6627d04" id="r_a12747506d2d8124a01091e82e6627d04"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structrg_1_1pipelineui_1_1_d2_d_render_context.html">D2DRenderContext</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12747506d2d8124a01091e82e6627d04">getRenderContext</a> () const</td></tr>
 <tr class="memdesc:a12747506d2d8124a01091e82e6627d04"><td class="mdescLeft">&#160;</td><td class="mdescRight">현재 render context를 반환한다.  <br /></td></tr>
+<tr class="memitem:a62158731fef898e97dbdc95246db0475" id="r_a62158731fef898e97dbdc95246db0475"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62158731fef898e97dbdc95246db0475">setUiScale</a> (float uiScale)</td></tr>
+<tr class="memdesc:a62158731fef898e97dbdc95246db0475"><td class="mdescLeft">&#160;</td><td class="mdescRight">사용자 UI scale을 설정하고 변경 시 root를 즉시 다시 배치한다.  <br /></td></tr>
+<tr class="memitem:a0b37e56ebf1da74e5803ab4fcdd29c6b" id="r_a0b37e56ebf1da74e5803ab4fcdd29c6b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b37e56ebf1da74e5803ab4fcdd29c6b">getUiScale</a> () const</td></tr>
+<tr class="memdesc:a0b37e56ebf1da74e5803ab4fcdd29c6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">현재 정규화된 사용자 UI scale을 반환한다.  <br /></td></tr>
 <tr class="memitem:abc339362b8f162431a2a286a5d3186c8" id="r_abc339362b8f162431a2a286a5d3186c8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc339362b8f162431a2a286a5d3186c8">setBaseTheme</a> (const <a class="el" href="structrg_1_1pipelineui_1_1_d2_d_theme.html">D2DTheme</a> &amp;theme)</td></tr>
 <tr class="memdesc:abc339362b8f162431a2a286a5d3186c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">host 전체에 적용할 base theme을 설정한다.  <br /></td></tr>
 <tr class="memitem:a23531504572cfa560cb416ac83e57ae0" id="r_a23531504572cfa560cb416ac83e57ae0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23531504572cfa560cb416ac83e57ae0">setBaseThemePreset</a> (D2DThemePreset preset)</td></tr>
 <tr class="memdesc:a23531504572cfa560cb416ac83e57ae0"><td class="mdescLeft">&#160;</td><td class="mdescRight">host 전체에 적용할 base theme preset을 설정한다.  <br /></td></tr>
+<tr class="memitem:aaf8fc252b3c9ac6731fb4be96db41298" id="r_aaf8fc252b3c9ac6731fb4be96db41298"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf8fc252b3c9ac6731fb4be96db41298">setBaseThemeColors</a> (const <a class="el" href="structrg_1_1pipelineui_1_1_d2_d_theme_colors.html">D2DThemeColors</a> &amp;colors)</td></tr>
+<tr class="memdesc:aaf8fc252b3c9ac6731fb4be96db41298"><td class="mdescLeft">&#160;</td><td class="mdescRight">render target과 무관한 색상 묶음을 base theme으로 설정한다.  <br /></td></tr>
 <tr class="memitem:a0be8f2724515f7de89982867a49267bc" id="r_a0be8f2724515f7de89982867a49267bc"><td class="memItemLeft" align="right" valign="top"><a id="a0be8f2724515f7de89982867a49267bc" name="a0be8f2724515f7de89982867a49267bc"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>clearBaseTheme</b> ()</td></tr>
 <tr class="memdesc:a0be8f2724515f7de89982867a49267bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">base theme override를 제거한다. <br /></td></tr>
@@ -186,6 +193,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearBaseTheme</b> ()
 <tr class="memdesc:a5a208c07173d941ded704781588c4e80"><td class="mdescLeft">&#160;</td><td class="mdescRight">base theme override 존재 여부를 반환한다.  <br /></td></tr>
 <tr class="memitem:a9c3848b2fa0d1143d94efaacb5a25a6f" id="r_a9c3848b2fa0d1143d94efaacb5a25a6f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structrg_1_1pipelineui_1_1_d2_d_theme.html">D2DTheme</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c3848b2fa0d1143d94efaacb5a25a6f">getBaseTheme</a> () const</td></tr>
 <tr class="memdesc:a9c3848b2fa0d1143d94efaacb5a25a6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">현재 base theme override를 반환한다.  <br /></td></tr>
+<tr class="memitem:a2e7e9d9dad837813267aa63c886db554" id="r_a2e7e9d9dad837813267aa63c886db554"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e7e9d9dad837813267aa63c886db554">getBaseThemeColors</a> (<a class="el" href="structrg_1_1pipelineui_1_1_d2_d_theme_colors.html">D2DThemeColors</a> &amp;colors) const</td></tr>
+<tr class="memdesc:a2e7e9d9dad837813267aa63c886db554"><td class="mdescLeft">&#160;</td><td class="mdescRight">render target과 무관한 현재 base theme 색상 스냅샷을 반환한다.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classrg_1_1_object"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classrg_1_1_object')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classrg_1_1_object.html">rg::Object</a></td></tr>
 <tr class="memitem:aff371a43f9098f29cf89851ab31d253f inherit pub_methods_classrg_1_1_object" id="r_aff371a43f9098f29cf89851ab31d253f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#aff371a43f9098f29cf89851ab31d253f">rgClassNameMacro</a> (<a class="el" href="classrg_1_1_object.html">Object</a>)</td></tr>
 <tr class="memdesc:aff371a43f9098f29cf89851ab31d253f inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">class name macro  <br /></td></tr>
@@ -215,6 +224,10 @@ virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>modified</b> 
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
+<tr class="memitem:aa964c02956ba0803c764a40d875368d4" id="r_aa964c02956ba0803c764a40d875368d4"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa964c02956ba0803c764a40d875368d4">setProcessDefaultFontFamily</a> (const <a class="el" href="classrg_1_1_string.html">String</a> &amp;fontFamily)</td></tr>
+<tr class="memdesc:aa964c02956ba0803c764a40d875368d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">이후 생성할 DirectWrite 기본 형식의 프로세스 글꼴을 설정한다.  <br /></td></tr>
+<tr class="memitem:a514a7beb27f0364d6ebe068e083ca75a" id="r_a514a7beb27f0364d6ebe068e083ca75a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classrg_1_1_string.html">String</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a514a7beb27f0364d6ebe068e083ca75a">getProcessDefaultFontFamily</a> ()</td></tr>
+<tr class="memdesc:a514a7beb27f0364d6ebe068e083ca75a"><td class="mdescLeft">&#160;</td><td class="mdescRight">프로세스 기본 글꼴 이름을 반환한다.  <br /></td></tr>
 <tr class="memitem:adf7e992706bf60f62c83675a31e5398c" id="r_adf7e992706bf60f62c83675a31e5398c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf7e992706bf60f62c83675a31e5398c">beginNativeChildWindowShowDefer</a> (HWND parentHwnd)</td></tr>
 <tr class="memdesc:adf7e992706bf60f62c83675a31e5398c"><td class="mdescLeft">&#160;</td><td class="mdescRight">지정 parent HWND에서 native child show defer를 시작한다.  <br /></td></tr>
 <tr class="memitem:a6defae2841bbc40790111d4fe36d3efd" id="r_a6defae2841bbc40790111d4fe36d3efd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6defae2841bbc40790111d4fe36d3efd">endNativeChildWindowShowDefer</a> (HWND parentHwnd)</td></tr>
@@ -383,6 +396,32 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="a2e7e9d9dad837813267aa63c886db554" name="a2e7e9d9dad837813267aa63c886db554"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e7e9d9dad837813267aa63c886db554">&#9670;&#160;</a></span>getBaseThemeColors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool rg::pipelineui::D2DHwndHost::getBaseThemeColors </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structrg_1_1pipelineui_1_1_d2_d_theme_colors.html">D2DThemeColors</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>colors</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>render target과 무관한 현재 base theme 색상 스냅샷을 반환한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">colors</td><td>색상 스냅샷을 받을 객체. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>base theme override가 있으면 true. </dd></dl>
+
+</div>
+</div>
 <a id="ac2e57fd38f61df52b1f1b1e586a02120" name="ac2e57fd38f61df52b1f1b1e586a02120"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac2e57fd38f61df52b1f1b1e586a02120">&#9670;&#160;</a></span>getHwnd()</h2>
 
@@ -420,6 +459,34 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 <p>popup service를 반환한다. </p>
 <dl class="section return"><dt>Returns</dt><dd>popup service 포인터. host lifetime 동안 유효하다. </dd></dl>
+
+</div>
+</div>
+<a id="a514a7beb27f0364d6ebe068e083ca75a" name="a514a7beb27f0364d6ebe068e083ca75a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a514a7beb27f0364d6ebe068e083ca75a">&#9670;&#160;</a></span>getProcessDefaultFontFamily()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classrg_1_1_string.html">String</a> rg::pipelineui::D2DHwndHost::getProcessDefaultFontFamily </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>프로세스 기본 글꼴 이름을 반환한다. </p>
+<dl class="section return"><dt>Returns</dt><dd>정규화된 글꼴 이름. </dd></dl>
 
 </div>
 </div>
@@ -480,6 +547,26 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 <p>root view 객체를 반환한다. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="classrg_1_1pipelineui_1_1_d2_d_root_view.html" title="하나의 D2DControl tree를 host bounds 안에서 배치하고 입력을 라우팅하는 root view이다.">D2DRootView</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a0b37e56ebf1da74e5803ab4fcdd29c6b" name="a0b37e56ebf1da74e5803ab4fcdd29c6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b37e56ebf1da74e5803ab4fcdd29c6b">&#9670;&#160;</a></span>getUiScale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float rg::pipelineui::D2DHwndHost::getUiScale </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>현재 정규화된 사용자 UI scale을 반환한다. </p>
+<dl class="section return"><dt>Returns</dt><dd>사용자 UI scale. </dd></dl>
 
 </div>
 </div>
@@ -569,6 +656,46 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 <p>mouse capture 보유 여부를 반환한다. </p>
 <dl class="section return"><dt>Returns</dt><dd>capture 중이면 true. </dd></dl>
+
+</div>
+</div>
+<a id="a21f0d09207b4c8109831214657b36d63" name="a21f0d09207b4c8109831214657b36d63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21f0d09207b4c8109831214657b36d63">&#9670;&#160;</a></span>invalidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DHwndHost::invalidate </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>연결 HWND를 invalidation한다. </p>
+<p>다시 그리기만 요청한다. layout은 다시 돌지 않는다. WM_PAINT 처리 경로가 layout이 필요하다고 표시된 경우에만 measure/arrange를 다시 수행하므로, control이 measure invalidation을 내지 않는 변경에는 <a class="el" href="#a1df3c3a80a58fe3874f24b053e0a7ba4" title="root layout을 무조건 다시 계산하고 다시 그리도록 요청한다.">invalidateLayout()</a>을 사용한다. </p>
+
+</div>
+</div>
+<a id="a1df3c3a80a58fe3874f24b053e0a7ba4" name="a1df3c3a80a58fe3874f24b053e0a7ba4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1df3c3a80a58fe3874f24b053e0a7ba4">&#9670;&#160;</a></span>invalidateLayout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DHwndHost::invalidateLayout </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>root layout을 무조건 다시 계산하고 다시 그리도록 요청한다. </p>
+<p>데이터 변경으로 크기 계산이 달라져야 하는데 control이 measure invalidation을 내지 않거나, paint를 기다리지 않고 즉시 배치 결과가 필요할 때 사용한다. render target이 아직 없으면 layout 요청만 남기고 다음 paint에서 수행한다. 크기 변경 없이 <a class="el" href="#a5cafd4688071a66c34baed65e004faf7" title="render target 크기를 변경하고 root bounds를 갱신한다.">resize()</a>를 호출하는 우회를 대체한다. </p>
 
 </div>
 </div>
@@ -897,6 +1024,31 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="aaf8fc252b3c9ac6731fb4be96db41298" name="aaf8fc252b3c9ac6731fb4be96db41298"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf8fc252b3c9ac6731fb4be96db41298">&#9670;&#160;</a></span>setBaseThemeColors()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DHwndHost::setBaseThemeColors </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structrg_1_1pipelineui_1_1_d2_d_theme_colors.html">D2DThemeColors</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>colors</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>render target과 무관한 색상 묶음을 base theme으로 설정한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">colors</td><td>적용할 색상 스냅샷. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a23531504572cfa560cb416ac83e57ae0" name="a23531504572cfa560cb416ac83e57ae0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a23531504572cfa560cb416ac83e57ae0">&#9670;&#160;</a></span>setBaseThemePreset()</h2>
 
@@ -923,6 +1075,39 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="aa964c02956ba0803c764a40d875368d4" name="aa964c02956ba0803c764a40d875368d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa964c02956ba0803c764a40d875368d4">&#9670;&#160;</a></span>setProcessDefaultFontFamily()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DHwndHost::setProcessDefaultFontFamily </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classrg_1_1_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>fontFamily</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>이후 생성할 DirectWrite 기본 형식의 프로세스 글꼴을 설정한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fontFamily</td><td>글꼴 이름. 빈 값 또는 공백만 있으면 Segoe UI를 사용한다. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a3c490ba0f8eaa2d11f857c53accf988d" name="a3c490ba0f8eaa2d11f857c53accf988d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3c490ba0f8eaa2d11f857c53accf988d">&#9670;&#160;</a></span>setRootControl()</h2>
 
@@ -942,6 +1127,31 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">control</td><td>표시할 root control. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a62158731fef898e97dbdc95246db0475" name="a62158731fef898e97dbdc95246db0475"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62158731fef898e97dbdc95246db0475">&#9670;&#160;</a></span>setUiScale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::pipelineui::D2DHwndHost::setUiScale </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>uiScale</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>사용자 UI scale을 설정하고 변경 시 root를 즉시 다시 배치한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">uiScale</td><td>적용할 scale. 공통 0.5~3.0 범위로 정규화한다. </td></tr>
   </table>
   </dd>
 </dl>

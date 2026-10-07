@@ -1,0 +1,582 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Catalog Version="1" Locale="en-US" Domain="RigelVisionStudio">
+  <String Key="Application.Title" Value="Rigel Vision Studio" Comment="Main window title" />
+  <String Key="Application.Mode.Deploy" Value="Deploy Mode" Comment="Main window mode" />
+  <String Key="Application.Mode.JobEditing" Value="Job Editing Mode" Comment="Main window mode" />
+  <String Key="Common.OK" Value="OK" Comment="Common button" />
+  <String Key="Common.Cancel" Value="Cancel" Comment="Common button" />
+  <String Key="Common.Apply" Value="Apply" Comment="Common button" />
+  <String Key="Common.Close" Value="Close" Comment="Common button" />
+  <String Key="Menu.File" Value="&amp;File" Comment="Top-level menu" />
+  <String Key="Menu.Edit" Value="&amp;Edit" Comment="Top-level menu" />
+  <String Key="Menu.Job" Value="&amp;Job" Comment="Top-level menu" />
+  <String Key="Menu.Help" Value="&amp;Help" Comment="Top-level menu" />
+  <String Key="Menu.File.New" Value="&amp;New&#9;Ctrl+N" Comment="File menu" />
+  <String Key="Menu.File.Open" Value="&amp;Open...&#9;Ctrl+O" Comment="File menu" />
+  <String Key="Menu.File.Save" Value="&amp;Save&#9;Ctrl+S" Comment="File menu" />
+  <String Key="Menu.File.SaveAs" Value="Save &amp;As..." Comment="File menu" />
+  <String Key="Menu.File.SaveRuntimeParameters" Value="Save &amp;Runtime Parameters" Comment="File menu" />
+  <String Key="Menu.File.ResetRuntimeParameters" Value="Reset Runtime Parameters to &amp;Defaults" Comment="File menu" />
+  <String Key="Menu.File.ExportDeploySchema" Value="Export Deploy &amp;Schema..." Comment="File menu" />
+  <String Key="Menu.File.SaveDeployShortcut" Value="Save Deploy S&amp;hortcut..." Comment="File menu" />
+  <String Key="Menu.File.CreateJobReport" Value="Create &amp;Job Report..." Comment="File menu" />
+  <String Key="Menu.File.CreateRecipeReport" Value="Create &amp;Recipe Report..." Comment="File menu" />
+  <String Key="ReportExport.JobTitle" Value="Create Job Report" Comment="Report export dialog title" />
+  <String Key="ReportExport.RecipeTitle" Value="Create Recipe Report" Comment="Report export dialog title" />
+  <String Key="ReportExport.Format" Value="Format" Comment="Report export format field" />
+  <String Key="ReportExport.Creating" Value="Creating report..." Comment="Report export progress" />
+  <String Key="ReportExport.Canceling" Value="Canceling report..." Comment="Report export progress" />
+  <String Key="ReportExport.StatusRunning" Value="Creating report" Comment="Report export running phase" />
+  <String Key="ReportExport.StatusWriting" Value="Writing report" Comment="Report export writing phase" />
+  <String Key="ReportExport.StatusCanceling" Value="Canceling report" Comment="Report export canceling phase" />
+  <String Key="ReportExport.StatusFailed" Value="Report export failed." Comment="Report export failed phase" />
+  <String Key="ReportExport.BrowseFailed" Value="Report output folder could not be selected." Comment="Report export diagnostic" />
+  <String Key="ReportExport.StartFailed" Value="Report export could not be started." Comment="Report export diagnostic" />
+  <String Key="ReportExport.RecipeFailed" Value="Recipe report creation failed." Comment="Recipe report failure fallback" />
+  <String Key="ReportExport.RecipeOpenFailed" Value="The Recipe report could not be opened." Comment="Recipe report open failure" />
+  <String Key="Menu.File.Configuration" Value="&amp;Configuration..." Comment="File menu" />
+  <String Key="Menu.File.JobTemplateConfiguration" Value="Job &amp;Template Configuration..." Comment="File menu" />
+  <String Key="Menu.File.Exit" Value="E&amp;xit" Comment="File menu" />
+  <String Key="RecipeQaReport.MessageTitle" Value="Recipe QA Report" Comment="Recipe QA report message title" />
+  <String Key="RecipeQaReport.Failed" Value="Recipe QA report creation failed." Comment="Recipe QA report failure fallback" />
+  <String Key="RecipeQaReport.OpenFailed" Value="The Recipe QA report could not be opened." Comment="Recipe QA report open failure" />
+  <String Key="Menu.Edit.Undo" Value="&amp;Undo&#9;Ctrl+Z" Comment="Edit menu" />
+  <String Key="Menu.Edit.Redo" Value="&amp;Redo&#9;Ctrl+Y" Comment="Edit menu" />
+  <String Key="Menu.Job.Add" Value="&amp;Add Job&#9;Ctrl+J" Comment="Job menu" />
+  <String Key="Menu.Job.Delete" Value="&amp;Delete Job" Comment="Job menu" />
+  <String Key="Menu.Job.LoadImages" Value="&amp;Load Images...&#9;Ctrl+L" Comment="Job menu" />
+  <String Key="Menu.Help.About" Value="&amp;About..." Comment="Help menu" />
+  <String Key="About.Title" Value="About" Comment="About dialog title" />
+  <String Key="About.Description" Value="Professional X-ray imaging workflow software" Comment="Product description" />
+  <String Key="About.Field.SoftwareVersion" Value="Software version" Comment="About field" />
+  <String Key="About.Field.BuildNumber" Value="Build number" Comment="About field" />
+  <String Key="About.Field.BuildDate" Value="Build date" Comment="About field" />
+  <String Key="About.Field.License" Value="License" Comment="About field" />
+  <String Key="About.Field.OperatingSystem" Value="Operating system" Comment="Copied diagnostic field" />
+  <String Key="About.Field.Gpu" Value="GPU" Comment="Copied diagnostic field" />
+  <String Key="About.Field.Driver" Value="Driver" Comment="Copied diagnostic field" />
+  <String Key="About.Field.Plugins" Value="Plugins" Comment="Copied diagnostic field" />
+  <String Key="About.License.Licensed" Value="Licensed" Comment="License state" />
+  <String Key="About.License.Unlicensed" Value="Not licensed" Comment="License state" />
+  <String Key="About.License.Unknown" Value="Unknown" Comment="License state" />
+  <String Key="About.Value.Unknown" Value="Unknown" Comment="Unavailable diagnostic value" />
+  <String Key="About.Value.Unavailable" Value="Unavailable" Comment="Unavailable diagnostic value" />
+  <String Key="About.Plugins.None" Value="None" Comment="No loaded plugins" />
+  <String Key="About.Plugins.Unavailable" Value="Unavailable" Comment="Plugin collection failed" />
+  <String Key="About.Plugin.VersionUnavailable" Value="Version unavailable" Comment="Plugin version resource missing" />
+  <String Key="About.DiagnosticCopyNote" Value="Operating system, GPU, driver and plugin versions are included in Copy information." Comment="About diagnostic copy note" />
+  <String Key="About.Homepage" Value="RADVIZ Website" Comment="About link" />
+  <String Key="About.OpenSourceLicenses" Value="Open-source licenses" Comment="About link" />
+  <String Key="About.Copyright" Value="Copyright © RADVIZ. All rights reserved." Comment="Copyright notice" />
+  <String Key="About.Copy" Value="Copy information" Comment="About button" />
+  <String Key="About.Copy.Succeeded" Value="Information copied." Comment="Clipboard success" />
+  <String Key="About.Copy.Failed" Value="The information could not be copied to the clipboard." Comment="Clipboard error" />
+  <String Key="About.Link.Failed" Value="The link could not be opened." Comment="Link error" />
+  <String Key="About.Notices.Missing" Value="ThirdPartyNotices.txt was not found beside the application executable." Comment="Notices missing error" />
+  <String Key="Configuration.Title" Value="Configuration" Comment="Dialog title" />
+  <String Key="Configuration.Section.General" Value="General" Comment="Configuration section" />
+  <String Key="Configuration.Section.Devices" Value="Devices" Comment="Configuration section" />
+  <String Key="Configuration.Section.Appearance" Value="Appearance" Comment="Configuration section" />
+  <String Key="Configuration.Language.Title" Value="Language" Comment="Configuration group" />
+  <String Key="Configuration.Language.Label" Value="Language" Comment="Configuration field" />
+  <String Key="Configuration.Language.RestartRequired" Value="The language change is applied after restarting Rigel Vision Studio." Comment="Restart notice" />
+  <String Key="Configuration.Appearance.Title" Value="Appearance" Comment="Appearance settings group" />
+  <String Key="Configuration.Appearance.UiScale" Value="UI Scale" Comment="User interface scale" />
+  <String Key="Configuration.Appearance.Theme" Value="Theme" Comment="Appearance theme" />
+  <String Key="Configuration.Appearance.FontFamily" Value="Font Family" Comment="Default UI font" />
+  <String Key="Configuration.Appearance.FontPlaceholder" Value="Segoe UI" Comment="Default font placeholder" />
+  <String Key="Configuration.Appearance.RestartRequired" Value="The font change is applied after restarting Rigel Vision Studio." Comment="Restart notice" />
+  <String Key="Configuration.Appearance.Theme.ModeDefault" Value="Mode Default" Comment="Theme option" />
+  <String Key="Configuration.Appearance.Theme.Light" Value="Light" Comment="Theme option" />
+  <String Key="Configuration.Appearance.Theme.CoolTealLight" Value="Cool Teal Light" Comment="Theme option" />
+  <String Key="Configuration.Appearance.Theme.DarkNavy" Value="Dark Navy" Comment="Theme option" />
+  <String Key="Configuration.Appearance.Theme.SlateDim" Value="Slate Dim" Comment="Theme option" />
+  <String Key="Language.English" Value="English" Comment="Language name" />
+  <String Key="Language.Korean" Value="Korean" Comment="Language name" />
+  <String Key="Configuration.Logging.Title" Value="Logging" Comment="Configuration group" />
+  <String Key="Configuration.Logging.Level" Value="Log Level" Comment="Configuration field" />
+  <String Key="Configuration.Logging.Directory" Value="Log Directory" Comment="Configuration field" />
+  <String Key="Configuration.Logging.RetentionDays" Value="Retention Days" Comment="Configuration field" />
+  <String Key="Configuration.Logging.Verbose" Value="Verbose" Comment="Log level" />
+  <String Key="Configuration.Logging.Notice" Value="Notice" Comment="Log level" />
+  <String Key="Configuration.Logging.Warning" Value="Warning" Comment="Log level" />
+  <String Key="Configuration.Logging.Error" Value="Error" Comment="Log level" />
+  <String Key="Configuration.Logging.Fatal" Value="Fatal" Comment="Log level" />
+  <String Key="Configuration.Logging.Silent" Value="Silent" Comment="Log level" />
+  <String Key="Configuration.Deploy.Title" Value="Deploy Schema" Comment="Configuration group" />
+  <String Key="Configuration.Deploy.OpenShortcut" Value="Open Deploy Shortcut Export after a successful schema export" Comment="Configuration option" />
+  <String Key="Configuration.Devices.MemoryType" Value="Memory Type" Comment="Device field" />
+  <String Key="Configuration.Devices.SinglePrecision" Value="Single Precision" Comment="Memory type" />
+  <String Key="Configuration.Devices.HalfPrecision" Value="Half Precision" Comment="Memory type" />
+  <String Key="Configuration.Devices.Use" Value="Use" Comment="Device table" />
+  <String Key="Configuration.Devices.DeviceId" Value="Device ID" Comment="Device table" />
+  <String Key="Configuration.Devices.CardName" Value="GraphicCard Name" Comment="Device table" />
+  <String Key="Configuration.Devices.DeviceMemory" Value="Device Memory" Comment="Device table" />
+  <String Key="Configuration.Devices.MemoryPercentage" Value="Memory Percentage" Comment="Device field" />
+  <String Key="Configuration.Devices.TotalMemory" Value="Total Memory" Comment="Device field" />
+  <String Key="Configuration.Devices.Gpu" Value="GPU" Comment="Configuration group" />
+  <String Key="JobTemplateConfiguration.Title" Value="Job Template Configuration" Comment="Dialog title" />
+  <String Key="DeployShortcut.Title" Value="Export Deploy Shortcut" Comment="Dialog title" />
+  <String Key="RawImage.Title" Value="RAW Image Information" Comment="Dialog title" />
+  <String Key="RawVolume.Title" Value="RAW Volume Information" Comment="Dialog title" />
+  <String Key="Shell.NewJob" Value="+ New Job" Comment="Empty state" />
+  <String Key="Shell.Empty.Message" Value="Select a Job template to start, or open an existing package." Comment="Empty state" />
+  <String Key="Shell.Landing.CreateNew" Value="Create New" Comment="Landing" />
+  <String Key="Shell.Landing.Description" Value="Description" Comment="Landing detail" />
+  <String Key="Shell.Landing.InputSource" Value="Input" Comment="Landing detail" />
+  <String Key="Shell.Landing.ToolPalettes" Value="Tools" Comment="Landing detail" />
+  <String Key="Shell.InputSource.Image2D" Value="Single 2D image" Comment="Landing detail" />
+  <String Key="Shell.InputSource.Sequence" Value="2D image sequence" Comment="Landing detail" />
+  <String Key="Shell.InputSource.Image3D" Value="RAW volume" Comment="Landing detail" />
+  <String Key="Shell.InputSource.ToolManaged" Value="Built into tool" Comment="Landing detail" />
+  <String Key="Shell.InputSource.None" Value="None" Comment="Landing detail" />
+  <String Key="Shell.Open" Value="Open..." Comment="Empty state" />
+  <String Key="Shell.AddJob" Value="Add Job" Comment="Toolbar" />
+  <String Key="Shell.Job" Value="Job" Comment="Toolbar group" />
+  <String Key="Shell.DeleteJob" Value="Delete Job" Comment="Toolbar" />
+  <String Key="Shell.DeleteJob.Message" Value="Delete the selected Job?&#10;&#10;The loaded images and Tool configuration for this Job will be removed." Comment="Confirmation" />
+  <String Key="Shell.LoadImages" Value="Load Images" Comment="Toolbar" />
+  <String Key="Shell.RenameJob" Value="Rename Job" Comment="Toolbar" />
+  <String Key="Shell.SelectImageFolder" Value="Select Image Folder" Comment="Toolbar" />
+  <String Key="Shell.Tool" Value="Tool" Comment="Toolbar" />
+  <String Key="Shell.AddImageSource" Value="Add Image Source" Comment="Toolbar" />
+  <String Key="Shell.NoImages" Value="No images" Comment="Image browser" />
+  <String Key="Shell.AddImages" Value="Add Images" Comment="Image browser" />
+  <String Key="Shell.ReplaceImages" Value="Replace Images" Comment="Image browser" />
+  <String Key="Shell.DeleteSelectedImage" Value="Delete Selected Image" Comment="Image browser" />
+  <String Key="Shell.DeployParameters.Title" Value="Deploy Parameters" Comment="Deploy parameters popup" />
+  <String Key="Shell.DeployParameters.SelectTool" Value="Select a Tool before configuring Deploy parameters." Comment="Deploy parameters validation" />
+  <String Key="Shell.DeployParameters.Description" Value="Select the parameters available to operators in Deploy Mode." Comment="Deploy parameters guide" />
+  <String Key="Shell.DeployParameters.Bypass" Value="Bypass" Comment="Deploy parameters section" />
+  <String Key="Shell.DeployParameters.Parameters" Value="Parameters" Comment="Deploy parameters section" />
+  <String Key="Shell.DeployParameters.Empty" Value="This Tool has no deployable parameters." Comment="Deploy parameters empty state" />
+  <String Key="Shell.LayoutCreationFailed" Value="Unable to create job layout." Comment="Job layout error" />
+  <String Key="Application.Untitled" Value="Untitled" Comment="New package title" />
+  <String Key="Common.Browse" Value="Browse..." Comment="Common button" />
+  <String Key="Common.Export" Value="Export" Comment="Common button" />
+  <String Key="Raw2D.PixelType" Value="Pixel Type" Comment="RAW 2D field" />
+  <String Key="Raw2D.Width" Value="Width" Comment="RAW 2D field" />
+  <String Key="Raw2D.Height" Value="Height" Comment="RAW 2D field" />
+  <String Key="Raw2D.Spacing" Value="Spacing(mm)" Comment="RAW 2D field" />
+  <String Key="Raw3D.Format" Value="Format" Comment="RAW 3D field" />
+  <String Key="Raw3D.Width" Value="Width" Comment="RAW 3D field" />
+  <String Key="Raw3D.Height" Value="Height" Comment="RAW 3D field" />
+  <String Key="Raw3D.Depth" Value="Depth" Comment="RAW 3D field" />
+  <String Key="Raw3D.SpacingX" Value="Spacing X" Comment="RAW 3D field" />
+  <String Key="Raw3D.SpacingY" Value="Spacing Y" Comment="RAW 3D field" />
+  <String Key="Raw3D.SpacingZ" Value="Spacing Z" Comment="RAW 3D field" />
+  <String Key="DeployShortcut.Name" Value="Shortcut Name" Comment="Deploy shortcut field" />
+  <String Key="DeployShortcut.Location" Value="Save Location" Comment="Deploy shortcut field" />
+  <String Key="DeployShortcut.Icon" Value="Shortcut Icon" Comment="Deploy shortcut field" />
+  <String Key="DeployShortcut.ChooseIcon" Value="Choose Icon..." Comment="Deploy shortcut button" />
+  <String Key="DeployShortcut.UseProfileIcon" Value="Use Profile Icon" Comment="Deploy shortcut button" />
+  <String Key="DeployShortcut.ReplaceExisting" Value="Replace the existing shortcut?" Comment="Deploy shortcut confirmation" />
+  <String Key="DeployShortcut.ExportSchemaFirst" Value="Export Deploy Schema again before exporting a Deploy shortcut." Comment="Deploy shortcut warning" />
+  <String Key="DeployShortcut.SchemaUnavailable" Value="The last exported Deploy Schema is no longer available:" Comment="Deploy shortcut warning" />
+  <String Key="DeployShortcut.ExportSchemaAgain" Value="Export Deploy Schema again before exporting a shortcut." Comment="Deploy shortcut warning" />
+  <String Key="JobTemplateConfiguration.LoadErrorTitle" Value="Job Template Configuration" Comment="Load failure title" />
+  <String Key="JobTemplateConfiguration.ApplyAndExportTitle" Value="Apply and Export Profile Shortcut" Comment="Profile shortcut title" />
+  <String Key="Message.LoadRawVolume.Title" Value="Load RAW Volume" Comment="Message title" />
+  <String Key="Message.LoadImages.Title" Value="Load Images" Comment="Message title" />
+  <String Key="Message.LoadImages.MixedRaw" Value="RAW and standard image files cannot be loaded together." Comment="Load validation" />
+  <String Key="Message.LoadImages.UnsupportedInput" Value="Selected Job does not use a supported 2D image input Tool." Comment="Load validation" />
+  <String Key="Message.LoadRawImage.Title" Value="Load RAW Image" Comment="Message title" />
+  <String Key="Message.AddImages.Title" Value="Add Images" Comment="Message title" />
+  <String Key="Message.AddImages.MixedRaw" Value="RAW and standard image files cannot be added together." Comment="Add validation" />
+  <String Key="Message.AddRawImage.Title" Value="Add RAW Image" Comment="Message title" />
+  <String Key="Message.Unsaved.Runtime" Value="Save runtime parameter changes?" Comment="Unsaved prompt" />
+  <String Key="Message.Unsaved.Package" Value="Save changes to the current recipe package?" Comment="Unsaved prompt" />
+  <String Key="JobTemplate.ActiveConfiguration" Value="Active configuration: " Comment="Configuration path prefix" />
+  <String Key="JobTemplate.Templates" Value="Templates" Comment="Template list" />
+  <String Key="JobTemplate.Common.Add" Value="Add" Comment="Editor button" />
+  <String Key="JobTemplate.Common.Duplicate" Value="Duplicate" Comment="Editor button" />
+  <String Key="JobTemplate.Common.Delete" Value="Delete" Comment="Editor button" />
+  <String Key="JobTemplate.Common.Up" Value="Up" Comment="Editor button" />
+  <String Key="JobTemplate.Common.Down" Value="Down" Comment="Editor button" />
+  <String Key="JobTemplate.Common.Validate" Value="Validate" Comment="Editor button" />
+  <String Key="JobTemplate.TemplateDetails" Value="Template Details" Comment="Editor section" />
+  <String Key="JobTemplate.Allow" Value="Allow" Comment="Editor checkbox" />
+  <String Key="JobTemplate.SelectDiscoveredPolicy" Value="Select a discovered policy..." Comment="Policy placeholder" />
+  <String Key="JobTemplate.UnavailablePrefix" Value="(Unavailable) " Comment="Unavailable prefix" />
+  <String Key="JobTemplate.UnavailableTerminal" Value="Unavailable" Comment="Unavailable terminal display name" />
+  <String Key="JobTemplate.None" Value="(None)" Comment="Empty choice" />
+  <String Key="JobTemplate.InputSourcePolicy.0" Value="Factory Default" Comment="Input policy" />
+  <String Key="JobTemplate.InputSourcePolicy.1" Value="Image2D File" Comment="Input policy" />
+  <String Key="JobTemplate.InputSourcePolicy.2" Value="Image2D Folder" Comment="Input policy" />
+  <String Key="JobTemplate.InputSourcePolicy.3" Value="Image2D Sequence" Comment="Input policy" />
+  <String Key="JobTemplate.LayoutPreset.0" Value="Tool Aware" Comment="Layout preset" />
+  <String Key="JobTemplate.LayoutPreset.1" Value="Two Column" Comment="Layout preset" />
+  <String Key="JobTemplate.Intensity.AbsoluteValue" Value="Absolute Value" Comment="Intensity domain" />
+  <String Key="JobTemplate.Intensity.Delta" Value="Delta" Comment="Intensity domain" />
+  <String Key="JobTemplate.Graph.Manual" Value="Manual" Comment="Graph mode" />
+  <String Key="JobTemplate.Graph.LinearAutoConnect" Value="Linear Auto Connect" Comment="Graph mode" />
+  <String Key="JobTemplate.Field.ID" Value="ID" Comment="Editor field" />
+  <String Key="JobTemplate.Field.DisplayName" Value="Display Name" Comment="Editor field" />
+  <String Key="JobTemplate.Field.Description" Value="Description" Comment="Editor field" />
+  <String Key="JobTemplate.Field.InputSource" Value="Input Source" Comment="Editor field" />
+  <String Key="JobTemplate.Field.InputSourcePolicy" Value="Input Source Policy" Comment="Editor field" />
+  <String Key="JobTemplate.Field.Layout" Value="Layout" Comment="Editor field" />
+  <String Key="JobTemplate.Field.AdditionalImageSources" Value="Additional Image Sources" Comment="Editor field" />
+  <String Key="JobTemplate.Field.IntensityDomain" Value="Intensity Domain" Comment="Editor field" />
+  <String Key="JobTemplate.Field.Graph" Value="Graph" Comment="Editor field" />
+  <String Key="JobTemplate.Field.LinearConnectionPolicy" Value="Linear Connection Policy" Comment="Editor field" />
+  <String Key="JobTemplate.Field.RawPolicy" Value="Raw Policy" Comment="Editor field" />
+  <String Key="JobTemplate.AvailablePalettes" Value="Available Palettes" Comment="Transfer title" />
+  <String Key="JobTemplate.IncludedPalettes" Value="Included Palettes" Comment="Transfer title" />
+  <String Key="JobTemplate.Tab.Properties" Value="Properties" Comment="Editor tab" />
+  <String Key="JobTemplate.Tab.Palettes" Value="Palettes" Comment="Editor tab" />
+  <String Key="JobTemplate.Profiles" Value="Profiles" Comment="Profile list" />
+  <String Key="JobTemplate.ProfileDetails" Value="Profile Details" Comment="Editor section" />
+  <String Key="JobTemplate.ProfileAssignmentGuide" Value="Configure ordered JobTemplates assigned to this Profile." Comment="Profile guide" />
+  <String Key="JobTemplate.Field.ProfileID" Value="Profile ID" Comment="Editor field" />
+  <String Key="JobTemplate.ProfileIconShortcut" Value="Profile Icon &amp; Shortcut" Comment="Editor section" />
+  <String Key="JobTemplate.ManagedIconPrefix" Value="Managed icon: " Comment="Profile icon prefix" />
+  <String Key="JobTemplate.DefaultRvsIcon" Value="Default: embedded Rigel Vision Studio icon" Comment="Profile icon state" />
+  <String Key="JobTemplate.ChooseIcon" Value="Choose Icon..." Comment="Profile icon button" />
+  <String Key="JobTemplate.UseRvsIcon" Value="Use RVS Icon" Comment="Profile icon button" />
+  <String Key="JobTemplate.ExportShortcut" Value="Export Shortcut..." Comment="Profile shortcut button" />
+  <String Key="JobTemplate.AvailableJobTemplates" Value="Available JobTemplates" Comment="Transfer title" />
+  <String Key="JobTemplate.IncludedJobTemplates" Value="Included JobTemplates" Comment="Transfer title" />
+  <String Key="JobTemplate.ToolPalettes" Value="Tool Palettes" Comment="Palette list" />
+  <String Key="JobTemplate.ToolPaletteDetails" Value="Tool Palette Details" Comment="Editor section" />
+  <String Key="JobTemplate.Field.PaletteID" Value="Palette ID" Comment="Editor field" />
+  <String Key="JobTemplate.AvailableTools" Value="Available Tools" Comment="Transfer title" />
+  <String Key="JobTemplate.PaletteTools" Value="Palette Tools" Comment="Transfer title" />
+  <String Key="JobTemplate.Tab.ToolPalette" Value="Tool Palette" Comment="Editor tab" />
+  <String Key="JobTemplate.Tab.JobTemplate" Value="Job Template" Comment="Editor tab" />
+  <String Key="JobTemplate.Tab.Profile" Value="Profile" Comment="Editor tab" />
+  <String Key="JobTemplate.DiscoveryWarningPrefix" Value="Discovery warning: " Comment="Warning prefix" />
+  <String Key="JobTemplate.ConfigurationWarningPrefix" Value="Configuration warning: " Comment="Warning prefix" />
+  <String Key="JobTemplate.RestartRequired" Value="Restart required; the current runtime catalog is unchanged." Comment="Restart notice" />
+  <String Key="JobTemplate.ReopenRequired" Value="Re-open this editor before saving again." Comment="Reopen notice" />
+  <String Key="JobTemplate.Delete.Title" Value="Delete Job Template" Comment="Delete confirmation" />
+  <String Key="JobTemplate.Delete.Prefix" Value="Delete custom JobTemplate '" Comment="Delete confirmation prefix" />
+  <String Key="JobTemplate.LinearPolicy.NoSelection" Value="No linear connection policy selected." Comment="Linear policy empty selection" />
+  <String Key="JobTemplate.LinearPolicy.SummaryFormat" Value="output=%s, input=%s, dataType=%s" Comment="Linear policy backend value summary" />
+  <String Key="JobTemplate.LinearPolicy.UnavailableWarning" Value="This saved Linear connection policy is unavailable in the current registry. It is preserved until structural editing." Comment="Linear policy availability warning" />
+  <String Key="Shell.DeployParameters.Tooltip" Value="Configure Deploy parameters" Comment="Deploy parameter action" />
+  <String Key="Shell.BatchImageRun.Tooltip" Value="Run all loaded images" Comment="Batch image run action" />
+  <String Key="Shell.BatchImageResults.Tooltip" Value="Open retained batch results" Comment="Batch image results action" />
+  <String Key="BatchImage.ResultsTitle" Value="Batch image results" Comment="Batch results dialog title" />
+  <String Key="BatchImage.ExportFailedTitle" Value="Batch image export" Comment="Batch export error title" />
+  <String Key="BatchImage.UnsavedPrompt" Value="Some retained batch results have not been saved. Save them now?" Comment="Unsaved retained results prompt" />
+  <String Key="BatchImage.NoResults" Value="No retained batch image results are available." Comment="No retained batch results message" />
+  <String Key="BatchImage.CompletedPrompt" Value="Batch processing completed. Save the retained results now?" Comment="Batch completion save prompt" />
+  <String Key="BatchImage.ProgressTitle" Value="Batch image processing" Comment="Batch progress dialog title" />
+  <String Key="BatchImage.Succeeded" Value="Succeeded" Comment="Batch item success status" />
+  <String Key="BatchImage.FormatInput" Value="Input format (unsupported becomes RAW)" Comment="Batch export input format option" />
+  <String Key="BatchImage.Preserve" Value="Preserve precision" Comment="Batch export precision option" />
+  <String Key="BatchImage.Auto8Bit" Value="Auto 8-bit per image" Comment="Batch export automatic conversion option" />
+  <String Key="BatchImage.Fixed8Bit" Value="Fixed 8-bit range" Comment="Batch export fixed conversion option" />
+  <String Key="BatchImage.RetainedStatus" Value="Results are retained in session temporary storage until deleted or the app exits." Comment="Batch retention status" />
+  <String Key="BatchImage.Save" Value="Save..." Comment="Batch save button" />
+  <String Key="BatchImage.Delete" Value="Delete" Comment="Batch delete button" />
+  <String Key="BatchImage.Close" Value="Close" Comment="Batch close button" />
+  <String Key="BatchImage.DeletePrompt" Value="Delete all retained batch results?" Comment="Batch delete confirmation" />
+  <String Key="BatchImage.InvalidFixedRange" Value="Enter finite numeric bounds with maximum greater than minimum." Comment="Batch fixed range validation" />
+  <String Key="BatchImage.Exporting" Value="Exporting retained results... Close or Esc cancels the export." Comment="Batch export progress" />
+  <String Key="BatchImage.Preparing" Value="Preparing batch image processing..." Comment="Batch run preparation" />
+  <String Key="BatchImage.Cancel" Value="Cancel" Comment="Batch cancel button" />
+  <String Key="BatchImage.Caching" Value="Caching" Comment="Batch cache phase" />
+  <String Key="BatchImage.Running" Value="Running" Comment="Batch run phase" />
+  <String Key="DeployShortcut.Icon.InvalidConfigured" Value="Invalid configured icon" Comment="Deploy shortcut icon status" />
+  <String Key="DeployShortcut.Icon.Unavailable" Value="Icon unavailable" Comment="Deploy shortcut icon status" />
+  <String Key="DeployShortcut.Icon.Default" Value="RVS default icon" Comment="Deploy shortcut icon source" />
+  <String Key="DeployShortcut.Icon.ProfileManaged" Value="Profile managed icon" Comment="Deploy shortcut icon source" />
+  <String Key="DeployShortcut.Icon.Custom" Value="One-off custom icon" Comment="Deploy shortcut icon source" />
+  <String Key="DeployShortcut.LocationSelectionFailed" Value="Shortcut location could not be selected." Comment="Deploy shortcut location diagnostic" />
+  <String Key="DeployShortcut.ExportBlocked" Value="Deploy shortcut export is blocked. Export Deploy Schema again." Comment="Deploy shortcut blocked diagnostic" />
+  <String Key="DeployShortcut.ExportFailed" Value="Deploy shortcut export failed." Comment="Deploy shortcut failure diagnostic" />
+  <String Key="DeployShortcut.Validation.LocationRequired" Value="Save Location is required." Comment="Deploy shortcut location validation" />
+  <String Key="DeployShortcut.Validation.AbsoluteLocation" Value="Save Location must be an absolute Windows folder path." Comment="Deploy shortcut location validation" />
+  <String Key="DeployShortcut.Validation.ExistingLocation" Value="Save Location must be an existing folder." Comment="Deploy shortcut location validation" />
+  <String Key="DeployShortcut.DesktopUnavailable" Value="The Windows Desktop folder is unavailable. Choose an existing Save Location." Comment="Deploy shortcut desktop diagnostic" />
+  <String Key="DeployShortcut.BrowseUnavailable" Value="Shortcut location browser is unavailable." Comment="Deploy shortcut browser diagnostic" />
+  <String Key="DeployShortcut.Blocker.SchemaUnavailable" Value="The exported Deploy Schema is no longer available. Export it again." Comment="Deploy shortcut blocker" />
+  <String Key="DeployShortcut.Blocker.RestartRequired" Value="Restart Rigel Vision Studio and export Deploy Schema again before exporting its shortcut." Comment="Deploy shortcut blocker" />
+  <String Key="DeployShortcut.ServiceUnavailable" Value="Deploy shortcut service is unavailable." Comment="Deploy shortcut service diagnostic" />
+  <String Key="QaMonitor.Shared" Value="This application&apos;s QA Monitor editors share one storage connection." />
+  <String Key="QaMonitor.Package" Value="Measurement package (optional)" />
+  <String Key="QaMonitor.Confirm" Value="Confirm reference" />
+  <String Key="QaMonitor.Runs" Value="Run repository" />
+  <String Key="QaMonitor.Baselines" Value="Baseline repository" />
+  <String Key="QaMonitor.Monitoring" Value="Monitoring repository" />
+  <String Key="QaMonitor.Connect" Value="Connect / retry" />
+  <String Key="QaMonitor.Disconnect" Value="Disconnect" />
+  <String Key="QaMonitor.Query" Value="Query" />
+  <String Key="QaMonitor.Disconnected" Value="Disconnected" />
+  <String Key="QaMonitor.Connected" Value="Connected" />
+  <String Key="QaMonitor.Connecting" Value="Connecting" />
+  <String Key="QaMonitor.Failed" Value="Connection failed. Retry or disconnect." />
+  <String Key="QaMonitor.Unsupported" Value="Unsupported: application storage service is unavailable." />
+  <String Key="QaMonitor.Frozen" Value="Measurement package reference configured" />
+  <String Key="QaMonitor.AllRuns" Value="No measurement package: query all connected runs" />
+  <String Key="QaMonitor.RunCount" Value="Stored runs: " />
+  <String Key="QaMonitor.Latest" Value="Latest run: " />
+  <String Key="QaMonitor.QueryState" Value="Query status: " />
+  <String Key="QaMonitor.Title" Value="QA Monitor" />
+  <String Key="QaMonitor.AllContexts" Value="All contexts" />
+  <String Key="QaMonitor.InvalidPeriod" Value="Enter local time as YYYY-MM-DD HH:mm." />
+  <String Key="QaMonitor.Close" Value="Close" />
+  <String Key="QaMonitor.Columns" Value="Columns: select a group and column" />
+  <String Key="QaMonitor.All" Value="All" />
+  <String Key="QaMonitor.Visible" Value="Visible" />
+  <String Key="QaMonitor.Hidden" Value="Hidden" />
+  <String Key="QaMonitor.Scrolling" Value="Scrolling" />
+  <String Key="QaMonitor.Fixed" Value="Fixed" />
+  <String Key="QaMonitor.Width" Value="Width (64–800)" />
+  <String Key="QaMonitor.Apply" Value="Apply" />
+  <String Key="QaMonitor.Earlier" Value="Move earlier" />
+  <String Key="QaMonitor.Later" Value="Move later" />
+  <String Key="QaMonitor.WidthReset" Value="Reset width" />
+  <String Key="QaMonitor.Pending" Value="Query pending; previous table may be shown" />
+  <String Key="QaMonitor.RunFiltered" Value="Run filter: " />
+  <String Key="QaMonitor.StatusExcluded" Value="Status excluded: " />
+  <String Key="QaMonitor.Displayed" Value="Displayed: " />
+  <String Key="QaMonitor.ConnectionReference" Value="Connection" />
+  <String Key="QaMonitor.ColumnSetup" Value="Columns" />
+  <String Key="QaMonitor.SaveRetry" Value="Retry save" />
+  <String Key="QaMonitor.ResetSettings" Value="Reset settings file" />
+  <String Key="QaMonitor.Completed" Value="Completed" />
+  <String Key="QaMonitor.Canceled" Value="Canceled" />
+  <String Key="QaMonitor.RunFailed" Value="Failed" />
+  <String Key="QaMonitor.Incomplete" Value="Incomplete" />
+  <String Key="QaMonitor.Device" Value="Device" />
+  <String Key="QaMonitor.From" Value="From (local, inclusive)" />
+  <String Key="QaMonitor.To" Value="To (local, exclusive)" />
+  <String Key="QaMonitor.Execution" Value="Execution" />
+  <String Key="QaMonitor.Plan" Value="Plan" />
+  <String Key="QaMonitor.Status" Value="Run status" />
+  <String Key="QaMonitor.Draft" Value="Filters changed; select Query to apply" />
+  <String Key="QaMonitor.TimeFormat" Value="YYYY-MM-DD HH:mm" />
+  <String Key="QaMonitor.SortDescending" Value="Descending" />
+  <String Key="QaMonitor.SortAscending" Value="Ascending" />
+  <String Key="QaMonitor.Trend" Value="Trend" />
+  <String Key="QaMonitor.Detail" Value="Inspection evidence" />
+  <String Key="QaMonitor.CloseDetail" Value="Close detail" />
+  <String Key="QaMonitor.ElapsedSeconds" Value="Seconds from first Run" />
+  <String Key="QaMonitor.Run" Value="Run" />
+  <String Key="QaMonitor.Time" Value="UTC ms" />
+  <String Key="QaMonitor.Value" Value="Original value" />
+  <String Key="QaMonitor.Reason" Value="Reason" />
+  <String Key="QaMonitor.SavedEvidence" Value="Saved evidence" />
+  <String Key="QaMonitor.ComparableGroup" Value="Comparable group" />
+  <String Key="QaMonitor.Baseline" Value="Baseline" />
+  <String Key="QaMonitor.BaselineNotice" Value="Completed does not automatically mean a normal reference." />
+  <String Key="QaMonitor.CandidateToggle" Value="Toggle candidate" />
+  <String Key="QaMonitor.CandidateClear" Value="Clear candidates" />
+  <String Key="QaMonitor.BaselineReview" Value="Review baseline" />
+  <String Key="QaMonitor.BaselineSaved" Value="Saved baselines" />
+  <String Key="QaMonitor.MetricToggle" Value="Metric/source" />
+  <String Key="QaMonitor.MinimumSamples" Value="Minimum samples (1 or more)" />
+  <String Key="QaMonitor.DefinitionConflict" Value="Select one definition per metric/source. Select approval items explicitly." />
+  <String Key="QaMonitor.BaselinePreview" Value="Preview" />
+  <String Key="QaMonitor.BaselineName" Value="Baseline name" />
+  <String Key="QaMonitor.Approver" Value="Approved by" />
+  <String Key="QaMonitor.NormalReason" Value="Reason these samples represent normal operation" />
+  <String Key="QaMonitor.ExplicitApproval" Value="Save selected ready items as an immutable baseline. Rules and Plans remain as configured." />
+  <String Key="QaMonitor.ApproveSelected" Value="Approve selected" />
+  <String Key="QaMonitor.Candidates" Value="Candidates: " />
+  <String Key="QaMonitor.CandidatesRemoved" Value="Removed: " />
+  <String Key="QaMonitor.BaselinePending" Value="Processing" />
+  <String Key="QaMonitor.IncludeApproval" Value="Include" />
+  <String Key="QaMonitor.MetricSource" Value="Metric / source" />
+  <String Key="QaMonitor.Mean" Value="Mean" />
+  <String Key="QaMonitor.SampleSD" Value="Sample SD" />
+  <String Key="QaMonitor.Ready" Value="Ready" />
+  <String Key="QaMonitor.BaselineEvidence" Value="Evidence" />
+  <String Key="QaMonitor.Rules" Value="Rules" />
+  <String Key="QaMonitor.RulesOpen" Value="Open revision" />
+  <String Key="QaMonitor.RulesNew" Value="New RuleSet" />
+  <String Key="QaMonitor.RulesName" Value="Name" />
+  <String Key="QaMonitor.RulesUpper" Value="Upper" />
+  <String Key="QaMonitor.RulesLower" Value="Lower" />
+  <String Key="QaMonitor.RulesBoth" Value="Both" />
+  <String Key="QaMonitor.RulesFailLower" Value="Fail lower" />
+  <String Key="QaMonitor.RulesWarnLower" Value="Warning lower" />
+  <String Key="QaMonitor.RulesWarnUpper" Value="Warning upper" />
+  <String Key="QaMonitor.RulesFailUpper" Value="Fail upper" />
+  <String Key="QaMonitor.RulesPercentNotice" Value="Percent change from absolute baseline mean. Zero mean cannot be evaluated. Inclusive Fail wins." />
+  <String Key="QaMonitor.RulesAbsoluteNotice" Value="Original metric unit. Inclusive Fail wins. Only selected direction bounds are used." />
+  <String Key="QaMonitor.RulesInvalidBounds" Value="Enter finite, strictly increasing bounds." />
+  <String Key="QaMonitor.RulesAbsolute" Value="Absolute limit" />
+  <String Key="QaMonitor.RulesPercent" Value="Baseline percent delta" />
+  <String Key="QaMonitor.RulesNoBaseline" Value="No baseline" />
+  <String Key="QaMonitor.RulesBounds" Value="Edit bounds" />
+  <String Key="QaMonitor.RulesBaselineMismatch" Value="Select an approved baseline item with the exact key and source." />
+  <String Key="QaMonitor.RulesNoComparison" Value="No stored comparison" />
+  <String Key="QaMonitor.RulesTrialNotice" Value="Temporary evaluation of the applied query. Official records remain unchanged." />
+  <String Key="QaMonitor.RulesTrial" Value="Trial query" />
+  <String Key="QaMonitor.RulesReadonly" Value="Saved revision (read only)" />
+  <String Key="QaMonitor.RulesDraft" Value="Unsaved draft" />
+  <String Key="QaMonitor.RulesSaved" Value="Saved to " />
+  <String Key="QaMonitor.RulesSummary" Value="Pass / Warning / Fail / Incomplete: " />
+  <String Key="QaMonitor.RulesComparison" Value="Compared / changed / unavailable: " />
+  <String Key="QaMonitor.RulesList" Value="RuleSets" />
+  <String Key="QaMonitor.RulesLatest" Value="Edit latest" />
+  <String Key="QaMonitor.RulesSave" Value="Save revision" />
+  <String Key="QaMonitor.RulesAdd" Value="Add condition" />
+  <String Key="QaMonitor.RulesEdit" Value="Edit condition" />
+  <String Key="QaMonitor.RulesRemove" Value="Remove" />
+  <String Key="QaMonitor.RulesLinked" Value="Linked conditions" />
+  <String Key="QaMonitor.RulesNoLink" Value="No saved condition links this cell." />
+  <String Key="QaMonitor.RulesCondition" Value="Condition" />
+  <String Key="QaMonitor.RulesMetric" Value="Metric" />
+  <String Key="QaMonitor.RulesEvaluator" Value="Evaluator" />
+  <String Key="QaMonitor.RulesSettings" Value="Settings" />
+  <String Key="QaMonitor.RulesConditionRemoved" Value="The selected condition was removed in the latest revision." />
+  <String Key="QaMonitor.Refresh" Value="Refresh" />
+  <String Key="QaMonitor.PlanPreparing" Value="Preparing" />
+  <String Key="QaMonitor.PlanExecuting" Value="Measuring" />
+  <String Key="QaMonitor.PlanCompleting" Value="Saving completion" />
+  <String Key="QaMonitor.PlanCompletionFailed" Value="Completion save failed" />
+  <String Key="QaMonitor.PlanCompleted" Value="Completion saved" />
+  <String Key="QaMonitor.PlanFailed" Value="Preparation failed" />
+  <String Key="QaMonitor.PlanReady" Value="Ready" />
+  <String Key="QaMonitor.PlanApproval" Value="Approve Plan" />
+  <String Key="QaMonitor.PlanName" Value="Plan name" />
+  <String Key="QaMonitor.PlanNoBaseline" Value="No baseline" />
+  <String Key="QaMonitor.PlanApprove" Value="Approve" />
+  <String Key="QaMonitor.PlanApprovalExecution" Value="Approved Plan execution" />
+  <String Key="QaMonitor.PlanNew" Value="New Plan" />
+  <String Key="QaMonitor.PlanRevision" Value="New revision" />
+  <String Key="QaMonitor.PlanSelect" Value="Use this Plan" />
+  <String Key="QaMonitor.PlanInputFile" Value="Run input JSON" />
+  <String Key="QaMonitor.PlanImport" Value="Load input" />
+  <String Key="QaMonitor.PlanExecute" Value="Run Plan" />
+  <String Key="QaMonitor.PlanCancel" Value="Cancel next Jobs" />
+  <String Key="QaMonitor.PlanRetry" Value="Retry completion" />
+  <String Key="QaMonitor.PlanRecover" Value="Recover saved" />
+  <String Key="QaMonitor.PlanQuery" Value="Query results" />
+  <String Key="QaMonitor.PlanClearInputs" Value="Clear inputs" />
+  <String Key="QaMonitor.CaptureInput" Value="Capture selected image for Plan input" />
+  <String Key="QaMonitor.CapturingInput" Value="Capturing input" />
+  <String Key="QaMonitor.CapturedInput" Value="Input captured" />
+  <String Key="QaMonitor.CaptureFailed" Value="Input capture failed" />
+  <String Key="QaMonitor.PlanClosePending" Value="Wait for QA completion, then close again" />
+  <String Key="QaMonitor.PlanCloseReady" Value="Completion saved. You can close again" />
+  <String Key="QaMonitor.PlanRetryApproval" Value="Retry approval" />
+  <String Key="QaMonitor.Metric.dda.bpc.bad-neighbor-pixel-count" Value="Bad neighbor pixel count" />
+  <String Key="QaMonitor.Metric.dda.bpc.ckp-count" Value="CKP count" />
+  <String Key="QaMonitor.Metric.dda.bpc.cluster-count" Value="Cluster count" />
+  <String Key="QaMonitor.Metric.dda.bpc.dead-pixel-count" Value="Dead pixel count" />
+  <String Key="QaMonitor.Metric.dda.bpc.lagging-pixel-count" Value="Lagging pixel count" />
+  <String Key="QaMonitor.Metric.dda.bpc.line-count" Value="Line count" />
+  <String Key="QaMonitor.Metric.dda.bpc.noisy-pixel-count" Value="Noisy pixel count" />
+  <String Key="QaMonitor.Metric.dda.bpc.non-uniform-pixel-count" Value="Non-uniform pixel count" />
+  <String Key="QaMonitor.Metric.dda.bpc.over-responding-pixel-count" Value="Over-responding pixel count" />
+  <String Key="QaMonitor.Metric.dda.bpc.single-bad-pixel-count" Value="Single bad pixel count" />
+  <String Key="QaMonitor.Metric.dda.bpc.total-bad-pixel-count" Value="Total bad pixel count" />
+  <String Key="QaMonitor.Metric.dda.bpc.under-responding-pixel-count" Value="Under-responding pixel count" />
+  <String Key="QaMonitor.Metric.dda.bpc.unique-bad-pixel-ratio" Value="Unique bad pixel ratio" />
+  <String Key="QaMonitor.Metric.dda.bpc.relevant-cluster-count" Value="Relevant cluster count" />
+  <String Key="QaMonitor.Metric.dda.bpc.irrelevant-cluster-count" Value="Irrelevant cluster count" />
+  <String Key="QaMonitor.Metric.dda.ffc.linearity.max-error" Value="Linearity maximum error" />
+  <String Key="QaMonitor.Metric.dda.ffc.linearity.r-squared" Value="Linearity R squared" />
+  <String Key="QaMonitor.Metric.dda.ffc.linearity.requires-polynomial" Value="Polynomial required" />
+  <String Key="QaMonitor.Metric.dda.ffc.nu.fail-pixel-count" Value="Uniformity failed pixel count" />
+  <String Key="QaMonitor.Metric.dda.ffc.nu.fail-ratio" Value="Uniformity failure ratio" />
+  <String Key="QaMonitor.Metric.dda.ffc.nu.max-deviation-percent" Value="Uniformity maximum deviation" />
+  <String Key="QaMonitor.Metric.dda.ffc.nu.passed" Value="Uniformity passed" />
+  <String Key="QaMonitor.Metric.dda.ffc.snr.mean" Value="Mean" />
+  <String Key="QaMonitor.Metric.dda.ffc.snr.stddev" Value="Standard deviation" />
+  <String Key="QaMonitor.Metric.dda.ffc.snr.value" Value="SNR" />
+  <String Key="QaMonitor.Metric.dda.lag.measurement-time-ms" Value="Measurement time" />
+  <String Key="QaMonitor.Metric.dda.lag.timed-percent" Value="Timed lag" />
+  <String Key="QaMonitor.Metric.dda.lag.transition-percent" Value="Transition lag" />
+  <String Key="QaMonitor.Metric.image.gcnr.background-mean" Value="Background mean" />
+  <String Key="QaMonitor.Metric.image.gcnr.background-pixel-count" Value="Background pixel count" />
+  <String Key="QaMonitor.Metric.image.gcnr.background-stddev" Value="Background standard deviation" />
+  <String Key="QaMonitor.Metric.image.gcnr.cnr" Value="CNR" />
+  <String Key="QaMonitor.Metric.image.gcnr.foreground-mean" Value="Foreground mean" />
+  <String Key="QaMonitor.Metric.image.gcnr.foreground-pixel-count" Value="Foreground pixel count" />
+  <String Key="QaMonitor.Metric.image.gcnr.overlap-area" Value="Overlap area" />
+  <String Key="QaMonitor.Metric.image.gcnr.value" Value="gCNR" />
+  <String Key="QaMonitor.Metric.image.mtf.detected-angle" Value="Detected angle" />
+  <String Key="QaMonitor.Metric.image.mtf.inlier-ratio" Value="Inlier ratio" />
+  <String Key="QaMonitor.Metric.image.mtf.mtf10" Value="MTF10" />
+  <String Key="QaMonitor.Metric.image.mtf.mtf50" Value="MTF50" />
+  <String Key="QaMonitor.Metric.image.mtf.nyquist-frequency" Value="Nyquist frequency" />
+  <String Key="QaMonitor.Metric.image.nps.normalized.alpha" Value="Normalized NPS alpha" />
+  <String Key="QaMonitor.Metric.image.nps.normalized.beta" Value="Normalized NPS beta" />
+  <String Key="QaMonitor.Metric.image.nps.normalized.fitting-rmse" Value="Normalized NPS fitting RMSE" />
+  <String Key="QaMonitor.Metric.image.nps.raw.alpha" Value="Raw NPS alpha" />
+  <String Key="QaMonitor.Metric.image.nps.raw.beta" Value="Raw NPS beta" />
+  <String Key="QaMonitor.Metric.image.nps.raw.fitting-rmse" Value="Raw NPS fitting RMSE" />
+  <String Key="QaMonitor.Metric.image.snr.mean" Value="Mean" />
+  <String Key="QaMonitor.Metric.image.snr.pixel-count" Value="Pixel count" />
+  <String Key="QaMonitor.Metric.image.snr.stddev" Value="Standard deviation" />
+  <String Key="QaMonitor.Metric.image.snr.value" Value="SNR" />
+  <String Key="QaMonitor.DebugOriginal" Value="Debug: original record" />
+  <String Key="QaMonitor.SelectUniqueSource" Value="Select a cell with exactly one measurement source." />
+  <String Key="QaMonitor.ConnectionSettingsRead" Value="Could not load shared connection settings. Enter the paths and connect again." />
+  <String Key="QaMonitor.ConnectionSettingsSave" Value="Connected, but shared paths could not be saved. Select Connect / retry to save again." />
+  <String Key="QaMonitor.MetricColumns" Value="Measurement columns" />
+  <String Key="QaMonitor.ToolColumns" Value="Tool columns" />
+  <String Key="QaMonitor.SelectTool" Value="Select a Tool cell" />
+  <String Key="QaMonitor.Item" Value="Item" />
+  <String Key="QaMonitor.Unit" Value="Unit" />
+  <String Key="QaMonitor.Verdict" Value="Validity / verdict" />
+  <String Key="QaMonitor.ToolDetail" Value="Toggle Tool detail" />
+  <String Key="QaMonitor.TableMode" Value="Summary / metrics" />
+  <String Key="QaMonitor.Metric.ui.ExecutionFailed" Value="Execution failed" />
+  <String Key="QaMonitor.Metric.ui.ExecutionCanceled" Value="Execution canceled" />
+  <String Key="QaMonitor.Metric.ui.NoMeasurement" Value="No measurement" />
+  <String Key="QaMonitor.Metric.ui.MeasurementError" Value="Measurement error" />
+  <String Key="QaMonitor.Metric.ui.NoEvaluation" Value="Not evaluated" />
+  <String Key="QaMonitor.Metric.ui.Partial" Value="Partial" />
+  <String Key="QaMonitor.Metric.ui.SomeEvaluated" Value="Partially evaluated" />
+  <String Key="QaMonitor.Metric.ui.Unsupported" Value="Unsupported" />
+  <String Key="QaMonitor.Metric.ui.NotMeasured" Value="Not measured" />
+  <String Key="QaMonitor.Metric.ui.Invalid" Value="Invalid" />
+  <String Key="QaMonitor.Metric.ui.Multiple" Value="Multiple values" />
+  <String Key="QaMonitor.Metric.ui.Rejected" Value="Not accepted" />
+  <String Key="QaMonitor.Metric.ui.NoRepresentative" Value="All measurements" />
+  <String Key="QaMonitor.Metric.ui.Conflict" Value="Conflict" />
+  <String Key="QaMonitor.Metric.ui.Ambiguous" Value="Ambiguous" />
+  <String Key="QaMonitor.Metric.ui.Incomplete" Value="Incomplete" />
+  <String Key="QaMonitor.Metric.ui.Pass" Value="Pass" />
+  <String Key="QaMonitor.Metric.ui.Warning" Value="Warning" />
+  <String Key="QaMonitor.Metric.ui.Fail" Value="Fail" />
+  <String Key="QaMonitor.Metric.ui.Canceled" Value="Canceled" />
+  <String Key="QaMonitor.Metric.ui.Completed" Value="Completed" />
+  <String Key="QaMonitor.Metric.ui.Cached" Value="Cached" />
+  <String Key="QaMonitor.Metric.ui.Valid" Value="Valid" />
+  <String Key="QaMonitor.Metric.ui.Incomparable" Value="Not comparable" />
+  <String Key="QaMonitor.Metric.ui.Count" Value="No." />
+  <String Key="QaMonitor.Metric.ui.Time" Value="Inspection time" />
+  <String Key="QaMonitor.Metric.ui.Overall" Value="Overall verdict" />
+  <String Key="QaMonitor.Metric.ui.Execution" Value="Execution" />
+  <String Key="QaMonitor.Metric.ui.Device" Value="Equipment" />
+  <String Key="QaMonitor.CreateBaseline" Value="Create baseline" />
+  <String Key="QaMonitor.SelectRun" Value="Select" />
+  <String Key="QaMonitor.SelectingBaseline" Value="Selecting reference records: " />
+  <String Key="QaMonitor.ConfirmRecords" Value="Confirm records" />
+  <String Key="QaMonitor.CancelBaseline" Value="Cancel" />
+  <String Key="QaMonitor.SelectRecordsAgain" Value="Select records again" />
+  <String Key="QaMonitor.ApproveBaseline" Value="Approve and save" />
+  <String Key="QaMonitor.SelectedRecords" Value="Selected records: " />
+  <String Key="QaMonitor.AllTools" Value="All tools" />
+  <String Key="QaMonitor.SearchMetric" Value="Search measurements" />
+  <String Key="QaMonitor.UseBaselineItem" Value="Use" />
+  <String Key="QaMonitor.ValidSamples" Value="Valid samples" />
+  <String Key="QaMonitor.RefreshBaseline" Value="Refresh preview" />
+  <String Key="QaMonitor.InvalidMinimum" Value="Enter a positive whole number." />
+  <String Key="QaMonitor.BaselineRefreshRequired" Value="Refresh preview after changing the minimum." />
+  <String Key="QaMonitor.BaselineIncluded" Value="Selected for saving: " />
+  <String Key="QaMonitor.BaselineSaving" Value="Saving baseline..." />
+  <String Key="QaMonitor.BaselineStored" Value="Baseline saved: " />
+  <String Key="QaMonitor.IncludedSample" Value="Included" />
+  <String Key="QaMonitor.SampleRunIncomplete" Value="Run did not complete" />
+  <String Key="QaMonitor.SampleMissing" Value="No usable measurement" />
+  <String Key="QaMonitor.SampleAmbiguous" Value="Multiple values for the same condition" />
+  <String Key="QaMonitor.SampleNotComparable" Value="Measurement conditions are not comparable" />
+  <String Key="QaMonitor.SampleNumeric" Value="Value cannot be used in statistics" />
+  <String Key="QaMonitor.SampleConflict" Value="Record content conflict" />
+  <String Key="QaMonitor.SampleRecordMissing" Value="Record not found" />
+  <String Key="QaMonitor.SampleInsufficient" Value="Insufficient samples" />
+  <String Key="QaMonitor.SampleDefinitionConflict" Value="Definition conflict" />
+  <String Key="QaMonitor.BaselineCondition" Value="Condition" />
+  <String Key="QaMonitor.BaselineMinimum" Value="Minimum samples" />
+  <String Key="QaMonitor.BaselineReason" Value="Reason" />
+</Catalog>

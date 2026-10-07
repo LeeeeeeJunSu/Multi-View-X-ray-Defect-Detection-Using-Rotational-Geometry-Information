@@ -1,6 +1,7 @@
 #pragma once
 #include "RgToolEditorPanelCollection.h"
 #include "RgToolUiService.h"
+#include "RigelUI/RgD2DStringResolver.h"
 #include "RigelCore/RgParameterGroup.h"
 #include "RigelPipeline/RgPipelineRunResult.h"
 #include "RigelPipeline/RgPipelineTool.h"
@@ -48,6 +49,8 @@ namespace rg
 			bool showMessageBox(
 				const ToolMessageBoxRequest& request,
 				ToolMessageBoxResult& result) const;
+			String resolveString(const String& key, const String& englishFallback) const;
+			D2DStringResolver getStringResolver() const;
 
 		private:
 			friend struct ToolEditorContributionContextAccess;

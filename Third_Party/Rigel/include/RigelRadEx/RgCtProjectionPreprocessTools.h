@@ -6,8 +6,12 @@
 
 namespace rg
 {
-	rgPointerDeclaration(ProjectionToTransmittanceTool);
-	rgPointerDeclaration(ProjectionToTransmittanceToolFactory);
+	rgPointerDeclaration(RawToTransmittanceTool);
+	rgPointerDeclaration(RawToTransmittanceToolFactory);
+	rgPointerDeclaration(PhotonStarvationCorrectionTool);
+	rgPointerDeclaration(PhotonStarvationCorrectionToolFactory);
+	rgPointerDeclaration(ProjectionBadPixelCorrectionTool);
+	rgPointerDeclaration(ProjectionBadPixelCorrectionToolFactory);
 	rgPointerDeclaration(ScatterCorrectionTool);
 	rgPointerDeclaration(ScatterCorrectionToolFactory);
 	rgPointerDeclaration(ProjectionRingReductionTool);
@@ -54,22 +58,24 @@ namespace rg
 	 * @brief raw CT 투영 시퀀스를 ushort 투과율(transmittance) 시퀀스로 변환한다.
 	 *
 	 * offset/air 는 터미널로 연결된 2D 영상이 있으면 그것을 우선 사용하고, 없으면 상수 파라미터를
-	 * 사용한다. 광자 결핍 보정(PSC)은 filterIntensity 가 0이 아닐 때만 수행한다.
-	 * 출력 시퀀스에는 Transmittance 도메인과 65535 양자화 스케일을 설정한다.
+	 * 사용한다. 출력 시퀀스에는 Transmittance 도메인과 65535 양자화 스케일을 설정한다.
 	 * @note 변환 커널은 RIL_CT 기본 라이선스를 전제로 한다.
+	 * @note 광자 결핍 보정은 이 Tool 에서 분리되어 PhotonStarvationCorrectionTool 이 되었다.
+	 * 옛 저장물의 psc 값은 RawToAttenuationToolGroup 이 PhotonStarvationCorrectionTool 로
+	 * 이관한다(#887).
 	 * @ingroup RadEx
 	 */
-	class RIGELRADEX_API ProjectionToTransmittanceTool : public PipelineTool
+	class RIGELRADEX_API RawToTransmittanceTool : public PipelineTool
 	{
 	public:
-		using Self = ProjectionToTransmittanceTool;
-		using Pointer = ProjectionToTransmittanceToolPtr;
+		using Self = RawToTransmittanceTool;
+		using Pointer = RawToTransmittanceToolPtr;
 
 		rgNewMacro(Self);
-		rgClassNameMacro(ProjectionToTransmittanceTool);
+		rgClassNameMacro(RawToTransmittanceTool);
 
 	public:
-		~ProjectionToTransmittanceTool() override;
+		~RawToTransmittanceTool() override;
 
 		PipelineRunResultPtr run(Win32Event& stopEvent) override;
 		PipelineToolPtr copy() const override;
@@ -80,39 +86,176 @@ namespace rg
 		void setAirValue(float value);
 		float getAirValue() const;
 
+		/**
+		 * @brief 옛 저장물에서 잡아 둔 광자 결핍 보정 값을 1회 꺼낸다.
+		 * @details 값이 있으면 인자에 담고 내부 보관값을 비운다. 그룹 마이그레이션이 이 값을
+		 * PhotonStarvationCorrectionTool 자식으로 옮기는 데 쓴다. 소비되지 않은 채 실행에
+		 * 도달하면 run() 이 경고를 남기고 버린다.
+		 * @param filterIntensity 잡아 둔 filterIntensity 를 받는다.
+		 * @param airLevel 잡아 둔 airLevel 을 받는다.
+		 * @return 잡아 둔 값이 있었으면 true 이다.
+		 */
+		bool takeLegacyPhotonStarvation(float& filterIntensity, float& airLevel);
+
+		rgPipelineToolDefaultSerialization(RawToTransmittanceTool);
+
+	protected:
+		RawToTransmittanceTool();
+
+		void onParametersRestoring(const ParameterGroup& loaded) override;
+
+	private:
+		/// 옛 스키마(psc/*)의 값을 잠시 담는 자리다. 현재 스키마에 없으므로 파라미터로 복원되지 않는다.
+		struct LegacyPhotonStarvation
+		{
+			bool Present = false;
+			float FilterIntensity = 0.0f;
+			float AirLevel = 65535.0f;
+		};
+
+		LegacyPhotonStarvation m_legacyPhotonStarvation;
+	};
+
+	/// @ingroup RadEx
+	class RIGELRADEX_API RawToTransmittanceToolFactory : public PipelineToolFactory
+	{
+	public:
+		using Self = RawToTransmittanceToolFactory;
+		using Pointer = RawToTransmittanceToolFactoryPtr;
+
+		rgNewMacro(Self);
+		rgClassNameMacro(RawToTransmittanceToolFactory);
+
+		/// 요구 Feature 는 값이므로 cpp 의 rgToolRequiresFeaturesImpl 에 둔다.
+		rgToolRequiresFeatures();
+
+	public:
+		~RawToTransmittanceToolFactory() override;
+		String getToolTypeId() const override;
+		PipelineToolPtr create() const override;
+		bool isVisibleInToolList() const override;
+
+	protected:
+		RawToTransmittanceToolFactory();
+	};
+
+	/**
+	 * @brief 투과율(transmittance) 투영 시퀀스의 광자 결핍(photon starvation)을 보정한다.
+	 *
+	 * 저계수 화소만 골라 끌어올리는 보정이라 입력은 투과율 도메인이어야 한다. filterIntensity 가
+	 * 0이면 항등이다. 보정 프리미티브가 in-place 안전성을 보장하지 않아 out-of-place 로만 실행한다.
+	 * @note airLevel 이 0 이하이면 실행 전에 실패로 끝낸다.
+	 * @ingroup RadEx
+	 */
+	class RIGELRADEX_API PhotonStarvationCorrectionTool : public PipelineTool
+	{
+	public:
+		using Self = PhotonStarvationCorrectionTool;
+		using Pointer = PhotonStarvationCorrectionToolPtr;
+
+		rgNewMacro(Self);
+		rgClassNameMacro(PhotonStarvationCorrectionTool);
+
+	public:
+		~PhotonStarvationCorrectionTool() override;
+
+		PipelineRunResultPtr run(Win32Event& stopEvent) override;
+		PipelineToolPtr copy() const override;
+
 		void setPhotonStarvationFilterIntensity(float value);
 		float getPhotonStarvationFilterIntensity() const;
 
 		void setPhotonStarvationAirLevel(float value);
 		float getPhotonStarvationAirLevel() const;
 
-		rgPipelineToolDefaultSerialization(ProjectionToTransmittanceTool);
+		rgPipelineToolDefaultSerialization(PhotonStarvationCorrectionTool);
 
 	protected:
-		ProjectionToTransmittanceTool();
+		PhotonStarvationCorrectionTool();
 	};
 
 	/// @ingroup RadEx
-	class RIGELRADEX_API ProjectionToTransmittanceToolFactory : public PipelineToolFactory
+	class RIGELRADEX_API PhotonStarvationCorrectionToolFactory : public PipelineToolFactory
 	{
 	public:
-		using Self = ProjectionToTransmittanceToolFactory;
-		using Pointer = ProjectionToTransmittanceToolFactoryPtr;
+		using Self = PhotonStarvationCorrectionToolFactory;
+		using Pointer = PhotonStarvationCorrectionToolFactoryPtr;
 
 		rgNewMacro(Self);
-		rgClassNameMacro(ProjectionToTransmittanceToolFactory);
+		rgClassNameMacro(PhotonStarvationCorrectionToolFactory);
 
+		/// 보정 프리미티브가 RIL_CT 를 검사하므로 같은 값을 선언한다.
 		/// 요구 Feature 는 값이므로 cpp 의 rgToolRequiresFeaturesImpl 에 둔다.
 		rgToolRequiresFeatures();
 
 	public:
-		~ProjectionToTransmittanceToolFactory() override;
+		~PhotonStarvationCorrectionToolFactory() override;
 		String getToolTypeId() const override;
 		PipelineToolPtr create() const override;
 		bool isVisibleInToolList() const override;
 
 	protected:
-		ProjectionToTransmittanceToolFactory();
+		PhotonStarvationCorrectionToolFactory();
+	};
+
+	/**
+	 * @brief 투과율(transmittance) 투영 시퀀스의 불량 화소를 bad pixel map 으로 보정한다.
+	 *
+	 * 맵은 직렬화된 맵 파일(*.bpm)에서 읽는다. 맵 크기와 결함 위치는 파일이 갖고, 최대 결함
+	 * 클러스터 크기는 이 Tool 의 파라미터가 정한다(파일에 저장된 값을 덮어쓴다). 맵 파일이
+	 * 비어 있으면 시퀀스를 그대로 통과시킨다.
+	 * @note 맵 크기가 투영 프레임 크기와 다르거나 파일을 읽지 못하면 실행 전에 실패로 끝낸다.
+	 * @note 보정 프리미티브가 in-place 안전성을 보장하지 않아 out-of-place 로만 실행한다.
+	 * @ingroup RadEx
+	 */
+	class RIGELRADEX_API ProjectionBadPixelCorrectionTool : public PipelineTool
+	{
+	public:
+		using Self = ProjectionBadPixelCorrectionTool;
+		using Pointer = ProjectionBadPixelCorrectionToolPtr;
+
+		rgNewMacro(Self);
+		rgClassNameMacro(ProjectionBadPixelCorrectionTool);
+
+	public:
+		~ProjectionBadPixelCorrectionTool() override;
+
+		PipelineRunResultPtr run(Win32Event& stopEvent) override;
+		PipelineToolPtr copy() const override;
+
+		void setBadPixelMapFile(const String& value);
+		const String& getBadPixelMapFile() const;
+
+		void setMaxDefectClusterSize(int value);
+		int getMaxDefectClusterSize() const;
+
+		rgPipelineToolDefaultSerialization(ProjectionBadPixelCorrectionTool);
+
+	protected:
+		ProjectionBadPixelCorrectionTool();
+	};
+
+	/// @ingroup RadEx
+	class RIGELRADEX_API ProjectionBadPixelCorrectionToolFactory : public PipelineToolFactory
+	{
+	public:
+		using Self = ProjectionBadPixelCorrectionToolFactory;
+		using Pointer = ProjectionBadPixelCorrectionToolFactoryPtr;
+
+		rgNewMacro(Self);
+		rgClassNameMacro(ProjectionBadPixelCorrectionToolFactory);
+
+		/// 라이선스 요구가 없다 — 보정 프리미티브와 2D BPC Tool 도 게이트가 없다.
+		bool isAvailableUnderCurrentLicense() const override { return true; }
+
+	public:
+		~ProjectionBadPixelCorrectionToolFactory() override;
+		String getToolTypeId() const override;
+		PipelineToolPtr create() const override;
+		bool isVisibleInToolList() const override;
+
+	protected:
+		ProjectionBadPixelCorrectionToolFactory();
 	};
 
 	/**
@@ -481,7 +624,9 @@ namespace rg
 	};
 }
 
-rgRegisterSerializableClass(rg::ProjectionToTransmittanceTool, rg::PipelineTool, 0);
+rgRegisterSerializableClass(rg::RawToTransmittanceTool, rg::PipelineTool, 0);
+rgRegisterSerializableClass(rg::PhotonStarvationCorrectionTool, rg::PipelineTool, 0);
+rgRegisterSerializableClass(rg::ProjectionBadPixelCorrectionTool, rg::PipelineTool, 0);
 rgRegisterSerializableClass(rg::ScatterCorrectionTool, rg::PipelineTool, 0);
 rgRegisterSerializableClass(rg::ProjectionRingReductionTool, rg::PipelineTool, 0);
 rgRegisterSerializableClass(rg::DenoisingTool, rg::PipelineTool, 0);

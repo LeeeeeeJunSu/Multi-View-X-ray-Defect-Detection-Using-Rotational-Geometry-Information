@@ -270,6 +270,13 @@ namespace rg
 			bool handleKeyDown(WPARAM key) override;
 
 			/**
+			 * @brief numeric 규칙에 맞는 문자 입력만 base TextBox에 전달한다.
+			 * @param ch 입력 문자.
+			 * @return 입력을 처리했으면 true.
+			 */
+			bool handleChar(wchar_t ch) override;
+
+			/**
 			 * @brief 현재 theme으로 numeric edit를 렌더링한다.
 			 * @param context 렌더링 context.
 			 */

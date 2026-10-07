@@ -100,6 +100,7 @@ namespace rg
 			 * @brief 내부 panel의 status message를 반환한다.
 			 */
 			String getStatusMessage() const;
+			void setStringResolver(D2DStringResolver resolver);
 
 		protected:
 			ImageProcessingJobEditorWindow();
@@ -116,6 +117,7 @@ namespace rg
 		private:
 			ImageProcessingJobEditorPanelPtr m_panel;
 			std::shared_ptr<ImageProcessingJobEditorWindowState> m_state;
+			D2DStringResolver m_strings;
 		};
 	}
 }

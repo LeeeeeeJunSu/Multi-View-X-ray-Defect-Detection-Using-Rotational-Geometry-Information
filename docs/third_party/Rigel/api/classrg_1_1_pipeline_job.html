@@ -114,6 +114,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ace25cf1cd97019b61eaf3cf5de337815" id="r_ace25cf1cd97019b61eaf3cf5de337815"><td class="memItemLeft" align="right" valign="top"><a id="ace25cf1cd97019b61eaf3cf5de337815" name="ace25cf1cd97019b61eaf3cf5de337815"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>~PipelineJob</b> () override</td></tr>
 <tr class="memdesc:ace25cf1cd97019b61eaf3cf5de337815"><td class="mdescLeft">&#160;</td><td class="mdescRight">PipelineJob을 소멸한다. <br /></td></tr>
+<tr class="memitem:a2f82e16392297624aac8e61dc6a90288" id="r_a2f82e16392297624aac8e61dc6a90288"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classrg_1_1_object.html#a1a088761dcba3f94fb273dc6251624c0">ModifiedTimeType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f82e16392297624aac8e61dc6a90288">getConfigurationRevision</a> () const</td></tr>
+<tr class="memdesc:a2f82e16392297624aac8e61dc6a90288"><td class="mdescLeft">&#160;</td><td class="mdescRight">구성 변경 revision을 반환한다. 실행 데이터와 결과 갱신은 제외한다.  <br /></td></tr>
+<tr class="memitem:a6f92a00c614ff2bd8c5e8f49f09bcd93" id="r_a6f92a00c614ff2bd8c5e8f49f09bcd93"><td class="memItemLeft" align="right" valign="top"><a id="a6f92a00c614ff2bd8c5e8f49f09bcd93" name="a6f92a00c614ff2bd8c5e8f49f09bcd93"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>modified</b> () override</td></tr>
+<tr class="memdesc:a6f92a00c614ff2bd8c5e8f49f09bcd93"><td class="mdescLeft">&#160;</td><td class="mdescRight">기존 수정 시각과 구성 변경 revision을 함께 갱신한다. <br /></td></tr>
 <tr class="memitem:a2da1993e4cb89941736bdcf24c38bb3b" id="r_a2da1993e4cb89941736bdcf24c38bb3b"><td class="memItemLeft" align="right" valign="top">PipelineJobPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2da1993e4cb89941736bdcf24c38bb3b">copy</a> () const</td></tr>
 <tr class="memdesc:a2da1993e4cb89941736bdcf24c38bb3b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Job의 Tool, 연결, 설정을 복사한 새 Job을 생성한다.  <br /></td></tr>
 <tr class="memitem:a6ead34ccc66720b9d647ea48d845d9e0" id="r_a6ead34ccc66720b9d647ea48d845d9e0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6ead34ccc66720b9d647ea48d845d9e0">copyFrom</a> (const <a class="el" href="classrg_1_1_pipeline_job.html">PipelineJob</a> *rhs)</td></tr>
@@ -163,6 +168,8 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>clearTools</b> ()</td
 <tr class="memdesc:a4820c61e91d4891a8096ca43e9cb61c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool 노드 ID로 Tool 인덱스를 반환한다.  <br /></td></tr>
 <tr class="memitem:a858465b5141459a38b5b82ad1123cba3" id="r_a858465b5141459a38b5b82ad1123cba3"><td class="memItemLeft" align="right" valign="top">PipelineToolPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a858465b5141459a38b5b82ad1123cba3">getToolByNodeId</a> (PipelineToolNodeId nodeId) const</td></tr>
 <tr class="memdesc:a858465b5141459a38b5b82ad1123cba3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool 노드 ID로 Tool을 반환한다.  <br /></td></tr>
+<tr class="memitem:a554d5723c7efe11ab3b49749648a1e6f" id="r_a554d5723c7efe11ab3b49749648a1e6f"><td class="memItemLeft" align="right" valign="top">PipelineToolNameValidationResult&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a554d5723c7efe11ab3b49749648a1e6f">renameTool</a> (PipelineToolNodeId nodeId, const <a class="el" href="classrg_1_1_string.html">String</a> &amp;newName)</td></tr>
+<tr class="memdesc:a554d5723c7efe11ab3b49749648a1e6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">직접 소유 Tool의 사용자 이름을 검증하여 변경한다.  <br /></td></tr>
 <tr class="memitem:ac87a6077663f8cc100543c473f75db20" id="r_ac87a6077663f8cc100543c473f75db20"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac87a6077663f8cc100543c473f75db20">getToolProgressWeight</a> (size_t index) const</td></tr>
 <tr class="memdesc:ac87a6077663f8cc100543c473f75db20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool 진행률 가중치를 반환한다.  <br /></td></tr>
 <tr class="memitem:a2fb5d495aeae1660a2aecedb33ba2b8d" id="r_a2fb5d495aeae1660a2aecedb33ba2b8d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fb5d495aeae1660a2aecedb33ba2b8d">setToolProgressWeight</a> (size_t index, float progressWeight)</td></tr>
@@ -196,6 +203,10 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>invalidateRunCache</b
 <tr class="memdesc:acc7b7159978b74ef7df25beb0abd557e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool의 in-place 실행 허가 정책을 설정한다.  <br /></td></tr>
 <tr class="memitem:a5599dd54f9d41ddaf15ec2c5061d4417" id="r_a5599dd54f9d41ddaf15ec2c5061d4417"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5599dd54f9d41ddaf15ec2c5061d4417">isInPlaceExecutionEnabled</a> () const</td></tr>
 <tr class="memdesc:a5599dd54f9d41ddaf15ec2c5061d4417"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tool의 in-place 실행 허가 정책을 반환한다.  <br /></td></tr>
+<tr class="memitem:a8a9e546fe2256f11b4d2bc9bdd73b178" id="r_a8a9e546fe2256f11b4d2bc9bdd73b178"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a9e546fe2256f11b4d2bc9bdd73b178">setComputationDevices</a> (ComputationDevicesPtr devices)</td></tr>
+<tr class="memdesc:a8a9e546fe2256f11b4d2bc9bdd73b178"><td class="mdescLeft">&#160;</td><td class="mdescRight">이 Job 이 실행할 Tool 들에 지시할 계산 디바이스 집합을 설정한다.  <br /></td></tr>
+<tr class="memitem:a4701788f6df21201642f4c8dd725bd16" id="r_a4701788f6df21201642f4c8dd725bd16"><td class="memItemLeft" align="right" valign="top">ComputationDevicesPtr&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4701788f6df21201642f4c8dd725bd16">getComputationDevices</a> () const</td></tr>
+<tr class="memdesc:a4701788f6df21201642f4c8dd725bd16"><td class="mdescLeft">&#160;</td><td class="mdescRight">이 Job 에 설정된 계산 디바이스 집합을 반환한다.  <br /></td></tr>
 <tr class="memitem:abfd418bc4da138f0fd27aede184656e2" id="r_abfd418bc4da138f0fd27aede184656e2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfd418bc4da138f0fd27aede184656e2">startRunAsync</a> ()</td></tr>
 <tr class="memdesc:abfd418bc4da138f0fd27aede184656e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Job 전체를 worker thread에서 비동기 실행한다.  <br /></td></tr>
 <tr class="memitem:add3f2fdc596de1bf6f8def40cf123b47" id="r_add3f2fdc596de1bf6f8def40cf123b47"><td class="memItemLeft" align="right" valign="top"><a id="add3f2fdc596de1bf6f8def40cf123b47" name="add3f2fdc596de1bf6f8def40cf123b47"></a>
@@ -242,9 +253,6 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~Object</b> ()</td
 <tr class="memdesc:a705b78f5e44f91e314fa13b84d463381 inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets a name.  <br /></td></tr>
 <tr class="memitem:ad9808f4b50744b3d2db1feec7cd61ddd inherit pub_methods_classrg_1_1_object" id="r_ad9808f4b50744b3d2db1feec7cd61ddd"><td class="memItemLeft" align="right" valign="top">virtual <a class="el" href="classrg_1_1_object.html#a1a088761dcba3f94fb273dc6251624c0">ModifiedTimeType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#ad9808f4b50744b3d2db1feec7cd61ddd">getModifiedTime</a> () const</td></tr>
 <tr class="memdesc:ad9808f4b50744b3d2db1feec7cd61ddd inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets modified time.  <br /></td></tr>
-<tr class="memitem:a643dd26e5420ba752becdb4fa5659097 inherit pub_methods_classrg_1_1_object" id="r_a643dd26e5420ba752becdb4fa5659097"><td class="memItemLeft" align="right" valign="top">
-virtual void&#160;</td><td class="memItemRight" valign="bottom"><b>modified</b> ()</td></tr>
-<tr class="memdesc:a643dd26e5420ba752becdb4fa5659097 inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indicates that an object has been modified. <br /></td></tr>
 <tr class="memitem:a538f64eb43ebd333603e575187af1c48 inherit pub_methods_classrg_1_1_object" id="r_a538f64eb43ebd333603e575187af1c48"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#a538f64eb43ebd333603e575187af1c48">print</a> (std::wostream &amp;os, Indent indent=Indent()) const</td></tr>
 <tr class="memdesc:a538f64eb43ebd333603e575187af1c48 inherit pub_methods_classrg_1_1_object"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prints information about an object. A class derived from <a class="el" href="classrg_1_1_object.html" title="As a base class for objects of Rigel Imaging Library, the following functions are given to all inheri...">Object</a> can print information about an object by overriding the printSelf virtual function.  <br /></td></tr>
 <tr class="memitem:a4fbe42073b2e35ed8cc6781fc70b3c24 inherit pub_methods_classrg_1_1_object" id="r_a4fbe42073b2e35ed8cc6781fc70b3c24"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classrg_1_1_object.html#a4fbe42073b2e35ed8cc6781fc70b3c24">Object</a> (const <a class="el" href="classrg_1_1_object.html">Object</a> &amp;rhs)=delete</td></tr>
@@ -682,6 +690,46 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>동등하면 true이다. </dd></dl>
+
+</div>
+</div>
+<a id="a4701788f6df21201642f4c8dd725bd16" name="a4701788f6df21201642f4c8dd725bd16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4701788f6df21201642f4c8dd725bd16">&#9670;&#160;</a></span>getComputationDevices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ComputationDevicesPtr rg::PipelineJob::getComputationDevices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>이 Job 에 설정된 계산 디바이스 집합을 반환한다. </p>
+<dl class="section return"><dt>Returns</dt><dd>설정된 디바이스 집합. 지정이 없으면 nullptr 이다. </dd></dl>
+
+</div>
+</div>
+<a id="a2f82e16392297624aac8e61dc6a90288" name="a2f82e16392297624aac8e61dc6a90288"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f82e16392297624aac8e61dc6a90288">&#9670;&#160;</a></span>getConfigurationRevision()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classrg_1_1_object.html#a1a088761dcba3f94fb273dc6251624c0">ModifiedTimeType</a> rg::PipelineJob::getConfigurationRevision </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>구성 변경 revision을 반환한다. 실행 데이터와 결과 갱신은 제외한다. </p>
+<p>저장되지 않는 값이며, 파라미터 직접 편집과 별도 메타데이터의 값 비교를 대체하지 않는다. </p>
 
 </div>
 </div>
@@ -1397,6 +1445,38 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
 
 </div>
 </div>
+<a id="a554d5723c7efe11ab3b49749648a1e6f" name="a554d5723c7efe11ab3b49749648a1e6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a554d5723c7efe11ab3b49749648a1e6f">&#9670;&#160;</a></span>renameTool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">PipelineToolNameValidationResult rg::PipelineJob::renameTool </td>
+          <td>(</td>
+          <td class="paramtype">PipelineToolNodeId</td>          <td class="paramname"><span class="paramname"><em>nodeId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classrg_1_1_string.html">String</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>newName</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>직접 소유 Tool의 사용자 이름을 검증하여 변경한다. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodeId</td><td>이 Job에서 변경할 stable node ID. </td></tr>
+    <tr><td class="paramname">newName</td><td>ASCII 공백을 정리할 새 이름. UTF-16 128단위 제한과 형제 이름의 ASCII 대소문자 무시 중복 검사를 적용하며 자동 suffix는 붙이지 않는다. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>정규화된 이름과 검증 결과. 실패하면 기존 이름을 보존한다.</dd></dl>
+<p>실제 변경에만 <a class="el" href="classrg_1_1_object.html" title="As a base class for objects of Rigel Imaging Library, the following functions are given to all inheri...">Object</a> 수정 시각을 갱신한다. 이름은 metadata이므로 configuration revision, NodeId, parameter scope, 연결과 실행 cache는 유지한다. </p>
+
+</div>
+</div>
 <a id="a2850b20f8903f5cf119f2c7cfcf84532" name="a2850b20f8903f5cf119f2c7cfcf84532"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2850b20f8903f5cf119f2c7cfcf84532">&#9670;&#160;</a></span>replaceTool()</h2>
 
@@ -1590,6 +1670,37 @@ using&#160;</td><td class="memItemRight" valign="bottom"><b>ModifiedTimeType</b>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>저장에 성공하면 true이다. </dd></dl>
+
+</div>
+</div>
+<a id="a8a9e546fe2256f11b4d2bc9bdd73b178" name="a8a9e546fe2256f11b4d2bc9bdd73b178"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a9e546fe2256f11b4d2bc9bdd73b178">&#9670;&#160;</a></span>setComputationDevices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void rg::PipelineJob::setComputationDevices </td>
+          <td>(</td>
+          <td class="paramtype">ComputationDevicesPtr</td>          <td class="paramname"><span class="paramname"><em>devices</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>이 Job 이 실행할 Tool 들에 지시할 계산 디바이스 집합을 설정한다. </p>
+<p>앱이 소유하는 실행 환경 값이다. Job 은 실행 직전에 각 Tool 에 주입하고 실행이 끝나면(예외 경로 포함) 원래 값을 되돌리며, ToolGroup 이 자식에 이어서 전파한다. 지정하지 않으면 Tool 이 시스템의 모든 디바이스로 폴백한다.</p>
+<p>세 함수가 이 값을 다르게 다루는 근거는 각자가 답하는 질문이 다르기 때문이다.</p><ul>
+<li><a class="el" href="#a2da1993e4cb89941736bdcf24c38bb3b" title="Job의 Tool, 연결, 설정을 복사한 새 Job을 생성한다.">copy()</a> = "같은 Job 인가" → <b>옮긴다.</b></li>
+<li><a class="el" href="#a655b11f842bf7c0a81a3ea67db580d43" title="다른 Job과 Tool 구성, 연결, 설정이 같은지 비교한다.">equals()</a> = "같은 내용인가" → <b>보지 않는다.</b> GPU 가 다른 장비의 같은 Job 은 같은 Job 이다.</li>
+<li>saveState() = "저장할 문서인가" → <b>넣지 않는다.</b> device id 는 장비마다 다르다. <dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">devices</td><td>사용할 디바이스 집합. nullptr 은 "지정 없음"이다. </td></tr>
+  </table>
+  </dd>
+</dl>
+</li>
+</ul>
 
 </div>
 </div>

@@ -18,6 +18,7 @@ var classrg_1_1pipelineui_1_1_d2_d_numeric_edit =
     [ "getUnitText", "classrg_1_1pipelineui_1_1_d2_d_numeric_edit.html#a538807e99f7bb106133ff35f159a345e", null ],
     [ "getValue", "classrg_1_1pipelineui_1_1_d2_d_numeric_edit.html#ab7c021ae9d03b934203e6caba2fd6ac8", null ],
     [ "getValueType", "classrg_1_1pipelineui_1_1_d2_d_numeric_edit.html#a6594d9664d50ba63987d74ff332efb64", null ],
+    [ "handleChar", "classrg_1_1pipelineui_1_1_d2_d_numeric_edit.html#ae1f02ea706ce07dca13fb7c201412328", null ],
     [ "handleKeyDown", "classrg_1_1pipelineui_1_1_d2_d_numeric_edit.html#a23ec40ef5ce75b5a35a1d7cdaa0264bd", null ],
     [ "handleMouseDown", "classrg_1_1pipelineui_1_1_d2_d_numeric_edit.html#aa05b75d84b425479e3711754778c35d4", null ],
     [ "handleMouseMove", "classrg_1_1pipelineui_1_1_d2_d_numeric_edit.html#ad0d8f0120a024a428dd0bef3996b4d24", null ],

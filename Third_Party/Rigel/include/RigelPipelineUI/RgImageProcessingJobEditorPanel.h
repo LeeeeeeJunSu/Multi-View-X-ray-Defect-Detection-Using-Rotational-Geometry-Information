@@ -1,5 +1,6 @@
 #pragma once
 #include "RigelUI/RgD2DLayout.h"
+#include "RigelUI/RgD2DStringResolver.h"
 #include <functional>
 #include <memory>
 
@@ -144,6 +145,7 @@ namespace rg
 			 * @brief 현재 status message를 반환한다.
 			 */
 			String getStatusMessage() const;
+			void setStringResolver(D2DStringResolver resolver);
 
 			/**
 			 * @brief panel 표시 상태를 다시 계산하고 redraw를 요청한다.

@@ -1,10 +1,12 @@
 #pragma once
+#include "RigelUI/RgD2DStringResolver.h"
 #include "RigelPipeline/RgPipelineGraph.h"
 #include "RigelPipeline/RgPipelineImageDataObject.h"
 #include "RigelPipeline/RgPipelineRunResult.h"
 #include "RigelPipeline/RgPipelineTool.h"
 #include "RigelUI/RgD2DLayout.h"
 #include "RigelUI/RgD2DToolBar.h"
+#include <cstdint>
 #include <functional>
 #include <memory>
 #include <vector>
@@ -24,6 +26,13 @@ namespace rg
 		rgPointerDeclaration(ToolDisplayRenderer);
 
 		using ToolDisplayRendererFactory = std::function<ToolDisplayRendererPtr()>;
+
+		enum class ToolDisplayItemOrigin
+		{
+			Unknown,
+			Output,
+			Input
+		};
 
 		/**
 		 * @brief display item을 다시 표시할 때 복원할 지속 view 상태이다.
@@ -79,6 +88,10 @@ namespace rg
 			std::vector<ToolDisplayItem> DisplayItems;
 			/// 선택된 display item id이다.
 			String SelectedDisplayItemId;
+			/// 선택된 display item의 최초 병합 출처이다.
+			ToolDisplayItemOrigin SelectedDisplayItemOrigin = ToolDisplayItemOrigin::Unknown;
+			/// RVS Image2D provider 집합의 generation이다. 0이면 공유 Window 기능을 사용하지 않는다.
+			std::uint64_t Image2DProviderGeneration = 0;
 			/// Preview frame index for sequence payloads.
 			size_t PreviewImageIndex = 0;
 			/// renderer에 전달할 초기 표시 상태이다.
@@ -168,7 +181,18 @@ namespace rg
 			 * @brief Updates renderer-specific enabled/active state on the shared toolbar.
 			 */
 			virtual void updateToolBarState(D2DToolBar& toolBar) const;
+			void setStringResolver(D2DStringResolver resolver);
+
+		protected:
+			const D2DStringResolver& getStringResolver() const;
+			virtual void onStringResolverChanged();
+
+		private:
+			D2DStringResolver m_strings;
 		};
+
+		/** @brief 독립된 Image2D snapshot 표시용 기본 renderer를 생성한다. */
+		RIGELPIPELINEUI_API ToolDisplayRendererPtr CreateImage2DDisplayRenderer();
 
 		/**
 		 * @brief ToolWorkspace display renderer factory를 등록하는 전역 registry이다.

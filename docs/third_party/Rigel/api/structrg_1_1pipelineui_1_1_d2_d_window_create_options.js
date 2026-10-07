@@ -8,6 +8,7 @@ var structrg_1_1pipelineui_1_1_d2_d_window_create_options =
     [ "QuitOnDestroy", "structrg_1_1pipelineui_1_1_d2_d_window_create_options.html#afe7fde8099760dc9802c3eab9219c77f", null ],
     [ "Style", "structrg_1_1pipelineui_1_1_d2_d_window_create_options.html#ac1e967f21d904481c19adb4cac33b09e", null ],
     [ "Title", "structrg_1_1pipelineui_1_1_d2_d_window_create_options.html#a6a900d77f01ca39d1ddbeb05202b2305", null ],
+    [ "UseCustomClientFrame", "structrg_1_1pipelineui_1_1_d2_d_window_create_options.html#a3a419510f67d83bc61699805775fb240", null ],
     [ "Visible", "structrg_1_1pipelineui_1_1_d2_d_window_create_options.html#a79368c69d744c30231b96bfde25277e1", null ],
     [ "Width", "structrg_1_1pipelineui_1_1_d2_d_window_create_options.html#a82be1afad43315297124d6223d183063", null ],
     [ "X", "structrg_1_1pipelineui_1_1_d2_d_window_create_options.html#a87504caac61798b57e344618fd41718e", null ],

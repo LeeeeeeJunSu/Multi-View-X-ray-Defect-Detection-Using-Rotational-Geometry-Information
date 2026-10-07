@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['verticalalign_0',['VerticalAlign',['../group___viz_enum.html#ga6b688d4ded153b8d1ae2d6fe0127e3d5',1,'rg::viz']]]
+  ['uidprefixtype_0',['UIDPrefixType',['../classrg_1_1_dicom_dataset.html#a5c3e8c9fde8bef2ddbf1d4be73db5d61',1,'rg::DicomDataset']]]
 ];

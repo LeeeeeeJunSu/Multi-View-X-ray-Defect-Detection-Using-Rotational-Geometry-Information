@@ -28,7 +28,8 @@ namespace rg
 			Failed,
 			Blocked,
 			Canceled,
-			Superseded
+			Superseded,
+			Busy
 		};
 
 		/// Result produced when a command actually completes.
@@ -44,12 +45,14 @@ namespace rg
 			bool Changed = false;
 			/// True when the completed command may be pushed to the undo stack.
 			bool Undoable = false;
-			/// Detailed completion status for success, failure, block, cancel, or supersede.
+			/// Detailed completion status for success, failure, block, cancel, supersede, or busy.
 			CommandResultStatus Status = CommandResultStatus::Failed;
-			/// Human-readable reason for blocked, failed, canceled, or superseded results.
+			/// Human-readable reason for blocked, failed, canceled, superseded, or busy results.
 			String BlockedReason;
 			/// Primary affected graph node used by PM post-processing, when available.
 			PipelineToolNodeId AffectedNodeId = InvalidPipelineToolNodeId;
+			/// 이름만 변경한 대상. Undo/Redo에서 선택과 편집 중인 파라미터를 유지한다.
+			PipelineToolPtr NameChangedTool;
 
 			static CommandResult accepted(bool changed);
 			static CommandResult changed(bool undoable);
@@ -57,34 +60,37 @@ namespace rg
 			static CommandResult failed(const String& reason);
 			static CommandResult canceled(const String& reason);
 			static CommandResult superseded(const String& reason);
+			static CommandResult busy(const String& reason);
 		};
 
 		enum class CommandSubmitStatus
 		{
 			Rejected,
 			Started,
-			Queued
+			Queued,
+			Busy
 		};
 
 		/// Result of submitting a command request to CommandManager.
 		///
-		/// This only reports whether the request was rejected, started, or queued.
+		/// This only reports whether the request was rejected, started, queued, or blocked by busy state.
 		/// It does not report the command's actual execution result.
 		/// @ingroup Pipeline
 		struct RIGELPIPELINEUI_API CommandSubmitResult
 		{
 			/// True when the request was started immediately or accepted into the queue.
 			bool Accepted = false;
-			/// Submit-level status: rejected, started, or queued.
+			/// Submit-level status: rejected, started, queued, or busy.
 			CommandSubmitStatus Status = CommandSubmitStatus::Rejected;
 			/// True when this submit superseded an older queued command with the same coalescing key.
 			bool ReplacedQueuedCommand = false;
-			/// Human-readable reason when the submit request was rejected.
+			/// Human-readable reason when the submit request was rejected or blocked by busy state.
 			String BlockedReason;
 
 			static CommandSubmitResult accepted();
 			static CommandSubmitResult queued(bool replacedQueuedCommand);
 			static CommandSubmitResult rejected(const String& reason);
+			static CommandSubmitResult busy(const String& reason);
 		};
 
 

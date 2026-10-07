@@ -105,6 +105,29 @@ namespace rg
 		PipelineToolPtr getToolByNodeId(PipelineToolNodeId nodeId) const;
 
 		/**
+		 * @brief 같은 그룹의 직접 자식 이름 정책을 검사한다.
+		 * @param name 검사할 이름. ASCII 공백을 정리한 UTF-16 128단위 이하 이름이다.
+		 * @param selfNodeId 중복 검사에서 제외할 자식 ID. 신규 이름은 기본값을 사용한다.
+		 * @return 정규화된 이름과 빈 이름, 금지문자, 길이, ASCII 대소문자 무시 중복 검사 결과.
+		 */
+		PipelineToolNameValidationResult validateToolName(const String& name,
+			PipelineToolNodeId selfNodeId = InvalidPipelineToolNodeId) const;
+
+		/**
+		 * @brief 직접 자식의 인스턴스 이름을 검증하여 변경한다.
+		 * @param nodeId 이 그룹 안에서 변경할 자식의 stable node ID.
+		 * @param newName 새 이름. 자동 중복 suffix를 붙이지 않는다.
+		 * @return 정규화된 이름과 검증 결과. 실패하면 기존 이름을 보존한다.
+		 * @details 다른 그룹의 이름은 검사하지 않는다. NodeId, 연결, parameter scope와
+		 * configuration revision은 유지하며 실제 변경에만 Object 수정 시각을 갱신한다.
+		 * @code{.cpp}
+		 * const auto result = group->renameTool(group->getToolNodeId(0), L"검사 단계");
+		 * // result.succeeded()와 result.Message로 결과를 확인한다.
+		 * @endcode
+		 */
+		PipelineToolNameValidationResult renameTool(PipelineToolNodeId nodeId, const String& newName);
+
+		/**
 		 * @brief 내부 Tool의 stable node ID를 반환한다.
 		 * @param index 내부 Tool index.
 		 * @return Tool node ID. 범위를 벗어나면 InvalidPipelineToolNodeId.
@@ -267,6 +290,16 @@ namespace rg
 		 * @return 복사된 Tool.
 		 */
 		PipelineToolPtr copy() const override;
+
+		/**
+		 * @brief 그룹 자신의 보고서 섹션을 만든다.
+		 * @details 기본 구현과 달리 Measurements 역할 섹션을 담지 않는다. 그룹은 경계 출력 재수출로
+		 * 자식의 측정 결과를 다시 내보내므로, 그대로 두면 같은 측정값이 자식 섹션과 그룹 섹션에
+		 * 두 번 실린다. 측정값은 자식 섹션이 담당한다.
+		 * @param toolResult 보고서로 만들 실행 결과.
+		 * @return 보고서 섹션.
+		 */
+		ReportSectionPtr buildReportSection(const PipelineRunResultPtr& toolResult) const override;
 
 		/**
 		 * @brief 다른 Tool의 상태를 현재 복합 Tool에 복사한다.

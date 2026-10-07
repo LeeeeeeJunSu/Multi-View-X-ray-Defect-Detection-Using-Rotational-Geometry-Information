@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['반복과_20에너지_0',['반복과 에너지',['../_rg_image_grab_cut_8h.html#autotoc_md1',1,'']]],
-  ['반복_20재초기화_20밴드_20규약_1',['반복/재초기화/밴드 규약',['../_rg_image_level_set_segmentation_8h.html#autotoc_md9',1,'']]]
+  ['권장_20—_20itk_20비교_20테스트가_20이_20레시피_20그대로_20사용_0',['&lt;code&gt;g&lt;/code&gt; 생성 레시피 (권장 — ITK 비교 테스트가 이 레시피 그대로 사용)',['../classrg_1_1_image_geodesic_active_contour_level_set.html#autotoc_md12',1,'']]],
+  ['권장_20사항_1',['에지맵 권장 사항',['../classrg_1_1_image_gradient_vector_flow.html#autotoc_md24',1,'']]]
 ];

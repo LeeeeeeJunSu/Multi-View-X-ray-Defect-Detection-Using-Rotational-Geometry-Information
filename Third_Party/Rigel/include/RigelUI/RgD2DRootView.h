@@ -216,6 +216,14 @@ namespace rg
 			 */
 			void invalidate();
 
+			/**
+			 * @brief 다음 layout()에서 measure/arrange를 다시 수행하도록 표시한다.
+			 * @param forceInvalidate 이미 layout이 예약되어 있어도 invalidation을 다시 알리려면 true.
+			 * @details control이 measure invalidation을 내지 않는 변경에도 배치를 다시
+			 * 돌려야 할 때 host가 사용한다. 표시만 하며 layout을 즉시 수행하지 않는다.
+			 */
+			void invalidateLayout(bool forceInvalidate = false);
+
 			/// root view redraw가 필요할 때 발생하는 signal이다.
 			RgFastSignal<void()> InvalidatedEvent;
 
@@ -225,7 +233,6 @@ namespace rg
 		private:
 			void disconnectRootInvalidation();
 			void connectRootInvalidation();
-			void invalidateLayout(bool forceInvalidate = false);
 
 		private:
 			struct alignas(void*) D2DRootViewInputPMStorage

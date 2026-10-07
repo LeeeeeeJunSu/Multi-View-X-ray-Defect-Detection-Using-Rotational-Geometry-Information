@@ -9,7 +9,8 @@
         "rvs.palette.image2dIo",
         "rvs.palette.xrayImageProcessing",
         "rvs.palette.imageAnalysis",
-        "rvs.palette.automaticXrayInspection"
+        "rvs.palette.automaticXrayInspection",
+        "rvs.palette.qa"
       ],
       "intensityDomain": "Delta",
       "inputToolTypeId": "rigel.pipeline.image2dSource",
@@ -31,14 +32,20 @@
         "rvs.palette.image2dIo",
         "rvs.palette.xrayImageProcessing",
         "rvs.palette.imageAnalysis",
-        "rvs.palette.automaticXrayInspection"
+        "rvs.palette.automaticXrayInspection",
+        "rvs.palette.qa"
       ],
       "intensityDomain": "Delta",
       "inputToolTypeId": "rigel.pipeline.image2dSource",
       "inputSourcePolicy": "Image2DFile",
       "layoutPreset": "ToolAware",
       "allowAdditionalImageSources": true,
-      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+      "graphPolicy": {
+        "mode": "Manual",
+        "inputTerminalId": "",
+        "outputTerminalId": "",
+        "dataType": ""
+      }
     },
     {
       "id": "rigel.job.imageSequenceAnalysis",
@@ -48,14 +55,20 @@
         "rvs.palette.image2dIo",
         "rvs.palette.xrayImageProcessing",
         "rvs.palette.imageAnalysis",
-        "rvs.palette.automaticXrayInspection"
+        "rvs.palette.automaticXrayInspection",
+        "rvs.palette.qa"
       ],
       "intensityDomain": "Delta",
       "inputToolTypeId": "rigel.pipeline.image2dSource",
       "inputSourcePolicy": "Image2DSequence",
       "layoutPreset": "ToolAware",
       "allowAdditionalImageSources": false,
-      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+      "graphPolicy": {
+        "mode": "Manual",
+        "inputTerminalId": "",
+        "outputTerminalId": "",
+        "dataType": ""
+      }
     },
     {
       "id": "rigel.job.imageFileListProcessing",
@@ -65,26 +78,39 @@
         "rvs.palette.image2dIo",
         "rvs.palette.xrayImageProcessing",
         "rvs.palette.imageAnalysis",
-        "rvs.palette.automaticXrayInspection"
+        "rvs.palette.automaticXrayInspection",
+        "rvs.palette.qa"
       ],
       "intensityDomain": "Delta",
       "inputToolTypeId": "rigel.pipeline.image2dSource",
       "inputSourcePolicy": "Image2DFolder",
       "layoutPreset": "TwoColumn",
       "allowAdditionalImageSources": false,
-      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+      "graphPolicy": {
+        "mode": "Manual",
+        "inputTerminalId": "",
+        "outputTerminalId": "",
+        "dataType": ""
+      }
     },
     {
       "id": "rigel.job.ctProjectionReconstruction",
       "displayName": "CT Projection Reconstruction",
       "description": "CT projection sequence reconstruction pipeline with tool-managed input.",
-      "toolPaletteIds": ["rvs.palette.ctReconstruction"],
+      "toolPaletteIds": [
+        "rvs.palette.ctReconstruction"
+      ],
       "intensityDomain": "AbsoluteValue",
       "inputToolTypeId": "rigel.radex.inputCtProjectionSequence",
       "inputSourcePolicy": "FactoryDefault",
       "layoutPreset": "ToolAware",
       "allowAdditionalImageSources": false,
-      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+      "graphPolicy": {
+        "mode": "Manual",
+        "inputTerminalId": "",
+        "outputTerminalId": "",
+        "dataType": ""
+      }
     },
     {
       "id": "rigel.job.image3DAnalysis",
@@ -99,7 +125,12 @@
       "inputSourcePolicy": "FactoryDefault",
       "layoutPreset": "ToolAware",
       "allowAdditionalImageSources": false,
-      "graphPolicy": { "mode": "Manual", "inputTerminalId": "", "outputTerminalId": "", "dataType": "" }
+      "graphPolicy": {
+        "mode": "Manual",
+        "inputTerminalId": "",
+        "outputTerminalId": "",
+        "dataType": ""
+      }
     }
   ],
   "toolPalettes": [
@@ -109,7 +140,7 @@
       "toolTypeIds": [
         "rigel.radex.inputCtProjectionSequence",
         "rigel.radex.inputCtGeometry",
-        "rigel.radex.projectionToTransmittance",
+        "rigel.radex.rawToTransmittance",
         "rigel.radex.projectionRingReduction",
         "rigel.radex.projectionToAttenuation",
         "rigel.radex.fdkReconGroup",
@@ -142,7 +173,30 @@
         "rigel.pipeline.image2dCLAHE",
         "rigel.pipeline.image2dContrastStretch",
         "rigel.pipeline.image2dEqualize",
-        "rigel.pipeline.image2dUnsharpMask"
+        "rigel.pipeline.image2dUnsharpMask",
+        "rigel.pipeline.image2dMorphology",
+        "rigel.pipeline.image2dBadPixelCorrection",
+        "rigel.pipeline.image2dFlatFieldCorrection",
+        "rigel.pipeline.image2dAnisotropicDiffusion",
+        "rigel.pipeline.image2dBM3D",
+        "rigel.pipeline.image2dBatteryAxiClear",
+        "rigel.pipeline.image2dBatteryVertClear",
+        "rigel.pipeline.image2dBilateral",
+        "rigel.pipeline.image2dGaussianBlur",
+        "rigel.pipeline.image2dGuidedFilter",
+        "rigel.pipeline.image2dMedian",
+        "rigel.pipeline.image2dNLMDenoising",
+        "rigel.pipeline.image2dTVDenoising",
+        "rigel.pipeline.image2dBackgroundSubtraction",
+        "rigel.pipeline.image2dHistogramMatching",
+        "rigel.pipeline.toneMappingNADE",
+        "rigel.pipeline.toneMappingNADEEx",
+        "rigel.pipeline.toneMappingNADEExFull",
+        "rigel.pipeline.image2dFFTFilter",
+        "rigel.pipeline.image2dCrop",
+        "rigel.pipeline.image2dFlipAndRotate",
+        "rigel.pipeline.image2dRigidTransform",
+        "rigel.pipeline.image2dTypeCast"
       ]
     },
     {
@@ -152,9 +206,7 @@
         "rigel.pipeline.image2dSnr",
         "rigel.pipeline.image2dMtf",
         "rigel.pipeline.image2dNps",
-        "rigel.pipeline.image2dBlob",
-        "rigel.pipeline.image2dGeometricMatching",
-        "rigel.pipeline.image2dThresholdSegmentation"
+        "rigel.pipeline.image2dBlob"
       ]
     },
     {
@@ -164,9 +216,20 @@
         "rigel.pipeline.image2dFeaturePipeline",
         "rigel.pipeline.image2dBlob",
         "rigel.pipeline.image2dGeometricMatching",
-        "rigel.pipeline.image2dEnhancementInference"
+        "rigel.pipeline.image2dEnhancementInference",
+        "rigel.pipeline.image2dAdaptiveThresholdSegmentation",
+        "rigel.pipeline.image2dFillHoles",
+        "rigel.pipeline.image2dGrabCut",
+        "rigel.pipeline.image2dGraphCut",
+        "rigel.pipeline.image2dLevelSetSegmentation",
+        "rigel.pipeline.image2dRandomWalker",
+        "rigel.pipeline.image2dRegionGrowing",
+        "rigel.pipeline.image2dSnake",
+        "rigel.pipeline.image2dThresholdSegmentation",
+        "rigel.pipeline.image2dWatershedSegmentation"
       ]
-    }
+    },
+    { "id": "rvs.palette.qa", "displayName": "QA", "toolTypeIds": ["rigel.rvs.qaMonitor"] }
   ],
   "profiles": [
     {
@@ -184,7 +247,9 @@
       "id": "ctReconstruction",
       "displayName": "CT Reconstruction",
       "iconFileName": "icon-429aebe3d621d53f699ba8f8677b25aa6d237d359d51c1fadd090eaad0e5f3b5.ico",
-      "templateIds": ["rigel.job.ctProjectionReconstruction"]
+      "templateIds": [
+        "rigel.job.ctProjectionReconstruction"
+      ]
     },
     {
       "id": "imageAnalysis",
