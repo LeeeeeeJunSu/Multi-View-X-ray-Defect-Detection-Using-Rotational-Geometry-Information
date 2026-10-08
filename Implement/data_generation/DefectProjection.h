@@ -7,7 +7,8 @@ namespace xray::generation
 {
 // Canonical RigelSim GGEMS scene: source (0,-SOD,0), detector
 // (0,SDD-SOD,0), normal (0,-1,0), up (0,0,1). Angles are those
-// supplied to XrayImageSimulation::run. Pixel centers have integer indices.
+// supplied to XrayImageSimulation::run. The current adapter uses volume Z as the
+// rotation axis. Pixel centers have integer indices in the SDK detector frame.
 struct ProjectionGeometry
 {
     double sodMm = 0;
@@ -17,6 +18,7 @@ struct ProjectionGeometry
     // SDD locates the detector solid center. GGEMS entrance-plane scoring is
     // at SDD - thickness/2. Zero selects an ideal infinitesimally thin plane.
     double detectorThicknessMm = 1;
+    rg::String rotationAxis = L"z";
 };
 
 struct ProjectedDefect
@@ -28,7 +30,7 @@ struct ProjectedDefect
     std::array<double, 3> axisDiametersMm{};
     std::array<double, 3> rotationDeg{};
     // Detector coordinates follow the saved TIFF: columns increase along
-    // gantry-local +X and rows along +Z (the SDK does not flip its rows).
+    // gantry-local +X and rows along gantry-local +Z.
     std::array<double, 2> centerDetectorMm{};
     std::array<double, 2> centerPixels{};
     // [min column, min row, max column, max row], continuous pixel coordinates.

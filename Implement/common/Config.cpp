@@ -222,6 +222,10 @@ VolumeSeries readVolume(const Config& base, const rg::JsonNode& entry, const rg:
                 L"Archived volume must be centered at the GGEMS rotation origin with consistent physical size.");
     }
     const auto acquisition = settings.child(L"acquisition");
+    config.rotationAxis = acquisition.value(L"rotation_axis", L"z");
+    require((config.rotationAxis == L"x" || config.rotationAxis == L"z") &&
+                dataset.value(L"rotation_axis", L"z") == config.rotationAxis,
+            L"Dataset rotation axis is invalid or differs from the archived configuration.");
     series.viewCount = count(acquisition, L"view_count");
     require(series.viewCount <= std::numeric_limits<unsigned int>::max() &&
                 series.viewCount == count(entry, L"view_count"),
@@ -264,6 +268,8 @@ void checkAcquisitionFile(const rg::String& path, const Config& config, const Vi
             L"Projection job/result disagrees with its dataset provenance.");
     require(annotationAvailability(root) == view.hasDefectAnnotations,
             L"Projection job/result annotation availability disagrees with its volume.");
+    require(root.value(L"rotation_axis", L"z") == config.rotationAxis,
+            L"Projection job/result rotation axis differs from its archived configuration.");
     if (view.hasDefectAnnotations)
         require(samePath(pathFrom(root, L"defects_2d", parent), view.annotationsPath),
                 L"Projection job/result defect annotation paths disagree.");
@@ -364,6 +370,8 @@ std::vector<Config> loadDatasetConfigs(const rg::String& path)
         View view;
         view.viewIndex = static_cast<unsigned int>(viewIndex);
         view.gantryAngleScalarDeg = finiteNumber(image, L"gantry_angle_deg");
+        require(image.value(L"rotation_axis", L"z") == volume.config.rotationAxis,
+                L"Projection rotation axis differs from its volume configuration.");
         const float expectedAngle =
             volume.startAngle + volume.angleSpan * static_cast<float>(viewIndex) / static_cast<float>(volume.viewCount);
         require(close(view.gantryAngleScalarDeg, expectedAngle),
@@ -411,6 +419,7 @@ std::vector<Config> loadDatasetConfigs(const rg::String& path)
 
 void validateConfig(const Config& config, Method method)
 {
+    require(config.rotationAxis == L"x" || config.rotationAxis == L"z", L"Invalid acquisition rotation axis.");
     require(config.executionMode == L"infer" || config.executionMode == L"validate",
             L"execution_mode must be infer or validate.");
     require(config.width > 0 && config.height > 0, L"Detector dimensions must be positive.");

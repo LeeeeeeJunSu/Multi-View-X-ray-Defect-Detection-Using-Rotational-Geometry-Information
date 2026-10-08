@@ -44,6 +44,7 @@ struct Settings : VolumeInput
     unsigned int viewCount = 36;
     float startAngleDeg = 0;
     float angleSpanDeg = 360;
+    rg::String rotationAxis = L"z";
     long baseSeed = 1729;
     std::array<unsigned int, 2> detectorSize{512, 512};
     std::array<float, 2> detectorPitchMm{0.4f, 0.4f};

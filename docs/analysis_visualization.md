@@ -20,7 +20,7 @@
 
 ## GT와 좌표
 
-2D GT는 기록된 구·회전 타원체와 이상적 점 광원의 광선 교차를 각 검출기 픽셀 중심에서 계산한다. 데이터 생성의 검출기 입사면 `SDD - thickness / 2`, column +gantry-local X, row +Z convention을 사용한다. 3D GT는 보관된 볼륨 격자의 복셀 중심이 결함 형상 안에 있는지 계산한다. 3D 결과의 크기·간격·origin·direction과 2D 크기가 원본 데이터 생성 격자와 일치해야 한다.
+2D GT는 기록된 구·회전 타원체와 이상적 점 광원의 광선 교차를 각 검출기 픽셀 중심에서 계산한다. 데이터 생성에 보관된 회전축(`x` 또는 `z`), 검출기 입사면 `SDD - thickness / 2`, column +gantry-local X, row +gantry-local Z convention을 사용한다. 3D GT는 보관된 볼륨 격자의 복셀 중심이 결함 형상 안에 있는지 계산한다. 3D 결과의 크기·간격·origin·direction과 2D 크기가 원본 데이터 생성 격자와 일치해야 한다.
 
 `defects: []`가 명시된 입력만 결함 없는 GT로 인정한다. 결함 정보가 알려지지 않은 입력은 정확도 평가에 사용할 수 없다. 중심점·bbox는 실루엣 Mask가 아니므로 평가 GT로 사용하지 않는다. 이 GT는 형상 기하 기준이며 Monte Carlo noise·scatter·유한 초점·detector blur의 실제 신호 영역을 의미하지 않는다.
 

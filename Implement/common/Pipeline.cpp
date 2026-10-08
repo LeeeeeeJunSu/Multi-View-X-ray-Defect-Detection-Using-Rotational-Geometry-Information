@@ -215,6 +215,7 @@ int run(int argc, wchar_t** argv, Method method)
             root.set(L"status", L"running");
             root.set(L"method", methodName);
             root.set(L"volume_id", config.volumeId);
+            root.set(L"rotation_axis", config.rotationAxis);
             root.set(L"photons", static_cast<INT64>(config.photons));
             root.set(L"source_data_generation_directory", config.dataGenerationDirectory);
             root.set(L"model_path", config.modelPath);
@@ -235,6 +236,7 @@ int run(int argc, wchar_t** argv, Method method)
                 entry.set(L"view_index", static_cast<INT32>(view.viewIndex));
                 entry.set(L"image", view.imagePath);
                 entry.set(L"gantry_angle_deg", view.gantryAngleScalarDeg);
+                entry.set(L"rotation_axis", config.rotationAxis);
                 entry.set(L"has_defect_annotations", view.hasDefectAnnotations);
                 if (view.hasDefectAnnotations)
                     entry.set(L"defects_path", view.annotationsPath);

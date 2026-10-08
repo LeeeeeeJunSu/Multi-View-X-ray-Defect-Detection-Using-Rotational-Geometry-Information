@@ -256,6 +256,7 @@ Settings loadSettings(const rg::String& configPath)
     settings.viewCount = integer<unsigned int>(acquisition.child(L"view_count"), 100000);
     settings.startAngleDeg = static_cast<float>(number(acquisition.child(L"start_angle_deg")));
     settings.angleSpanDeg = static_cast<float>(number(acquisition.child(L"angle_span_deg")));
+    settings.rotationAxis = acquisition.value(L"rotation_axis", L"z");
     settings.baseSeed = integer<long>(acquisition.child(L"random_seed"));
     requireArray(acquisition.child(L"photon_counts"));
     settings.photonCounts.clear();

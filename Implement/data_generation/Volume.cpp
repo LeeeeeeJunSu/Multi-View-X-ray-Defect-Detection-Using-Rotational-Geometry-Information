@@ -183,9 +183,13 @@ void validateSettings(const Settings& settings)
     require(std::isfinite(settings.sodMm) && std::isfinite(settings.sddMm) && settings.sodMm > 0 &&
                 settings.sddMm > settings.sodMm,
             L"Require 0 < SOD < SDD (mm).");
-    const double halfX = settings.volumeSize[0] * static_cast<double>(settings.voxelSpacingMm[0]) / 2;
+    require(settings.rotationAxis == L"z",
+            L"Bundled GGEMS requires acquisition.rotation_axis = z. Align the cylinder axis with z.");
+    const size_t transverseAxis = 0;
+    const double halfTransverse =
+        settings.volumeSize[transverseAxis] * static_cast<double>(settings.voxelSpacingMm[transverseAxis]) / 2;
     const double halfY = settings.volumeSize[1] * static_cast<double>(settings.voxelSpacingMm[1]) / 2;
-    require(std::hypot(halfX, halfY) < std::min(settings.sodMm, settings.sddMm - settings.sodMm),
+    require(std::hypot(halfTransverse, halfY) < std::min(settings.sodMm, settings.sddMm - settings.sodMm),
             L"The rotating volume must stay between the source and detector.");
     for (int axis = 0; axis < 2; ++axis)
         require(settings.detectorSize[axis] > 0 && settings.detectorSize[axis] <= 65536 &&
@@ -201,7 +205,7 @@ void validateSettings(const Settings& settings)
     require(!settings.detectorMaterial.empty() && std::isfinite(settings.detectorThicknessMm) &&
                 settings.detectorThicknessMm > 0,
             L"Detector material and positive finite thickness are required.");
-    require(settings.sddMm - settings.sodMm - settings.detectorThicknessMm / 2 > std::hypot(halfX, halfY),
+    require(settings.sddMm - settings.sodMm - settings.detectorThicknessMm / 2 > std::hypot(halfTransverse, halfY),
             L"The rotating volume must stay in front of the detector entrance surface.");
     require(settings.detectorBlurModel == L"none" || settings.detectorBlurModel == L"gaussian" ||
                 settings.detectorBlurModel == L"mtf_curve",

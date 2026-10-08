@@ -2,6 +2,7 @@
 #include "DataGeneration.h"
 #include "DefectProjection.h"
 #include "DatasetPaths.h"
+#include "AcquisitionGeometry.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -289,6 +290,8 @@ Source readSource(const Settings& settings)
         require(source.volumes.count(id) == 1, L"A projection references an unknown source volume.");
         const auto photons = integer(entry.child(L"photons")), view = integer(entry.child(L"view_index"));
         const auto& selected = source.volumes.at(id).settings;
+        require(entry.value(L"rotation_axis", L"z") == selected.rotationAxis,
+                L"Source projection rotation axis differs from its acquisition configuration.");
         require(photons > 0 &&
                     std::find(selected.photonCounts.begin(), selected.photonCounts.end(), photons) !=
                         selected.photonCounts.end() &&
@@ -303,6 +306,8 @@ Source readSource(const Settings& settings)
         loadImage(item.image, selected.detectorSize);
         loadImage(item.normalizedImage, selected.detectorSize);
         auto annotations = loadJson(item.defectsPath);
+        require(annotations.root().value(L"rotation_axis", L"z") == selected.rotationAxis,
+                L"Source annotation rotation axis differs from its acquisition configuration.");
         require(annotations.root().child(L"defects").isArray() &&
                     annotations.root().child(L"defects").numChildren() == selected.defects.size(),
                 L"Source projection annotations are absent or inconsistent with 3D defects.");
@@ -443,8 +448,12 @@ std::vector<MethodAnalysis> inspect(const Settings& settings, const rg::String& 
                         pathKey(resolve(directory, group.value(L"source_defects", L""))) ==
                             pathKey(selected.defectsPath),
                     L"Method group ground-truth metadata/defect paths do not match its source volume.");
-            const generation::ProjectionGeometry geometry{selected.sodMm, selected.sddMm, selected.detectorSize,
-                                                          selected.detectorPitchMm, selected.detectorThicknessMm};
+            const generation::ProjectionGeometry geometry{selected.sodMm,
+                                                          selected.sddMm,
+                                                          selected.detectorSize,
+                                                          selected.detectorPitchMm,
+                                                          selected.detectorThicknessMm,
+                                                          selected.rotationAxis};
             const auto reportPath = resolve(directory, group.value(L"run_report", L""));
             const auto reportParent = rg::FilePath::getEnclosingDirectory(reportPath);
             auto report = loadJson(reportPath);
@@ -731,9 +740,7 @@ std::vector<unsigned char> projectedGroundTruth(const std::vector<Defect>& defec
     const auto projected = generation::projectDefects(defects, geometry, angleDeg);
     const size_t count = static_cast<size_t>(geometry.detectorSize[0]) * geometry.detectorSize[1];
     std::vector<unsigned char> mask(count, 0);
-    constexpr double radians = 0.017453292519943295769;
-    const double angle = std::remainder(angleDeg, 360.0) * radians, cosine = std::cos(angle), sine = std::sin(angle);
-    const DefectMatrix3 camera{{{cosine, sine, 0}, {-sine, cosine, 0}, {0, 0, 1}}};
+    const auto camera = acquisitionRotation(geometry.rotationAxis, -angleDeg);
     const double sdd = geometry.sddMm - geometry.detectorThicknessMm / 2;
     for (size_t index = 0; index < defects.size(); ++index)
     {
@@ -750,9 +757,8 @@ std::vector<unsigned char> projectedGroundTruth(const std::vector<Defect>& defec
                     for (int right = 0; right < 3; ++right)
                         inverse[row][column] +=
                             camera[row][left] * ellipsoid.inverse[left][right] * camera[column][right];
-        const std::array<double, 3> center{cosine * ellipsoid.center[0] + sine * ellipsoid.center[1],
-                                           geometry.sodMm - sine * ellipsoid.center[0] + cosine * ellipsoid.center[1],
-                                           ellipsoid.center[2]};
+        auto center = rotateAcquisitionPoint(camera, ellipsoid.center);
+        center[1] += geometry.sodMm;
         std::array<double, 3> bc{};
         double constant = -1;
         for (int row = 0; row < 3; ++row)

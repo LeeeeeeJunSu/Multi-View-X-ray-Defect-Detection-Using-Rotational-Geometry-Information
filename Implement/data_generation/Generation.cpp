@@ -42,6 +42,7 @@ void writeSettings(const Settings& settings, const rg::String& path)
     acquisition.set(L"view_count", static_cast<INT32>(settings.viewCount));
     acquisition.set(L"start_angle_deg", settings.startAngleDeg);
     acquisition.set(L"angle_span_deg", settings.angleSpanDeg);
+    acquisition.set(L"rotation_axis", settings.rotationAxis);
     acquisition.set(L"random_seed", static_cast<INT32>(settings.baseSeed));
     acquisition.removeChild(L"photon_counts");
     for (auto count : settings.photonCounts)
@@ -232,7 +233,10 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
     root.set(L"acquisitions_expected", static_cast<INT64>(acquisitionCount(inputSettings)));
     root.set(L"acquisitions_completed", static_cast<INT64>(0));
     root.set(L"projections_manifest", projectionsPath);
-    root.set(L"geometry_convention", L"RigelSim canonical world-Y beam; gantry angles passed directly to GGEMS");
+    root.set(L"geometry_convention", L"world-Y beam; SDK rotates phantom about volume Z by -gantry angle");
+    root.set(L"motion_model", L"fixed_source_detector_rotating_phantom");
+    root.set(L"rotation_axis", inputSettings.rotationAxis);
+    root.set(L"simulation_coordinate_mapping", L"engine XYZ = volume XYZ; no application-side permutation");
     writeArray(root.touch(L"rotation_center_mm"), std::array<double, 3>{0, 0, 0});
     writeArray(root.touch(L"initial_source_position_mm"), std::array<double, 3>{0, -inputSettings.sodMm, 0});
     writeArray(root.touch(L"initial_detector_position_mm"),
@@ -241,6 +245,7 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
     writeArray(root.touch(L"initial_detector_up"), std::array<double, 3>{0, 0, 1});
     rg::JsonDocument projections;
     projections.parse(L"{\"status\":\"preparing\",\"projections\":[]}");
+    projections.root().set(L"rotation_axis", inputSettings.rotationAxis);
     manifest.save(manifestPath);
     projections.save(projectionsPath);
     int activeAcquisition = -1;
@@ -318,8 +323,12 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
             if (settings.hasDefectAnnotations)
                 volumeEntry.set(L"defects_path", settings.defectsPath);
             size_t localIndex = 0;
-            const ProjectionGeometry geometry{settings.sodMm, settings.sddMm, settings.detectorSize,
-                                              settings.detectorPitchMm, settings.detectorThicknessMm};
+            const ProjectionGeometry geometry{settings.sodMm,
+                                              settings.sddMm,
+                                              settings.detectorSize,
+                                              settings.detectorPitchMm,
+                                              settings.detectorThicknessMm,
+                                              settings.rotationAxis};
             for (auto photons : settings.photonCounts)
                 for (unsigned int view = 0; view < settings.viewCount; ++view, ++localIndex, ++globalIndex)
                 {
@@ -337,6 +346,7 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
                     entry.set(L"dataset_acquisition_index", static_cast<INT64>(globalIndex));
                     entry.set(L"view_index", static_cast<INT32>(view));
                     entry.set(L"gantry_angle_deg", angle);
+                    entry.set(L"rotation_axis", settings.rotationAxis);
                     entry.set(L"photons", static_cast<INT64>(photons));
                     entry.set(L"random_seed", static_cast<INT32>(acquisitionSeed(settings, localIndex)));
                     entry.set(L"has_defect_annotations", settings.hasDefectAnnotations);
@@ -358,6 +368,7 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
                     projection.set(L"volume_index", static_cast<INT64>(volumeIndex));
                     projection.set(L"view_index", static_cast<INT32>(view));
                     projection.set(L"gantry_angle_deg", angle);
+                    projection.set(L"rotation_axis", settings.rotationAxis);
                     projection.set(L"photons", static_cast<INT64>(photons));
                     projection.set(L"random_seed", static_cast<INT32>(acquisitionSeed(settings, localIndex)));
                     projection.set(L"job", jobPath);
@@ -461,6 +472,8 @@ int runWorker(const Settings& inputSettings, const rg::String& jobPath)
             throw rg::Exception(L"An acquisition worker requires exactly one volume.");
         const auto settings = selectVolume(inputSettings, 0);
         validateSettings(settings);
+        if (root.value(L"rotation_axis", L"z") != settings.rotationAxis)
+            throw rg::Exception(L"Acquisition job rotation axis differs from its archived configuration.");
         const auto photons = root.value(L"photons", static_cast<INT64>(0));
         const auto seed = root.value(L"random_seed", static_cast<INT32>(0));
         const auto angle = root.value(L"gantry_angle_deg", std::numeric_limits<float>::quiet_NaN());
@@ -486,7 +499,7 @@ int runWorker(const Settings& inputSettings, const rg::String& jobPath)
             const auto annotationsPath = rg::FilePath::join(outputDirectory, L"defects_2d.json");
             writeDefectProjection(annotationsPath, settings.defects,
                                   {settings.sodMm, settings.sddMm, settings.detectorSize, settings.detectorPitchMm,
-                                   settings.detectorThicknessMm},
+                                   settings.detectorThicknessMm, settings.rotationAxis},
                                   angle);
             root.set(L"defects_2d", annotationsPath);
         }

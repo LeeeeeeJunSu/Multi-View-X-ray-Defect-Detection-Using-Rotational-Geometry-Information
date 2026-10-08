@@ -1,6 +1,6 @@
 # 볼륨·3D 결함 위치 생성
 
-`volume_generation.exe`는 피사체 형상·재질, 결함 수·크기·축비·XYZ 회전 범위, 전체 물리 FOV와 복셀 수를 받아 결함이 포함된 재질 볼륨 목록을 만든다. 기본 피사체는 원점 중심의 X축 원통이며 결함은 구 또는 타원체다. `data_generation`은 이 출력 목록을 읽어 RigelSim GGEMS GPU Monte Carlo 촬영과 2D 결함 위치 생성을 수행한다.
+`volume_generation.exe`는 피사체 형상·재질, 결함 수·크기·축비·XYZ 회전 범위, 전체 물리 FOV와 복셀 수를 받아 결함이 포함된 재질 볼륨 목록을 만든다. 기본 피사체는 원점 중심의 Z축으로 세운 원통이며 결함은 구 또는 타원체다. `data_generation`은 이 출력 목록을 읽어 RigelSim GGEMS GPU Monte Carlo 촬영과 2D 결함 위치 생성을 수행한다.
 
 ```text
 VolumeGeneration: 생성 조건 → RAW 볼륨 목록 + 볼륨 정보 + 3D 결함 위치
@@ -39,7 +39,7 @@ DataGeneration: 볼륨 목록 + 촬영 조건 → 프로젝션 목록 + 프로�
 
 `config.json`에서 `object`와 `defect_shape`를 명시한다. 원통 내부는 host 재질, 원통 밖은 background 재질로 채운 뒤 원통 내부의 결함 영역을 defect 재질로 치환한다. 원통 전체가 FOV 안에 들어가야 한다. `object.shape: "box"`이면 전체 FOV를 host 재질로 채운다. RAW 입력이나 임의 피사체 형상은 이 단계의 현재 입력에 포함하지 않는다.
 
-기본값은 64×64×64 mm FOV에 길이 56 mm·직경 40 mm의 가로 X축 원통이다. 아래 설정은 알루미늄 원통과 진공 배경·공동을 만든다. `axis`를 `y` 또는 `z`로 바꾸면 원통의 길이 방향을 바꿀 수 있다.
+기본값은 볼륨 10개이며, 각 64×64×64 mm FOV에 길이 64 mm·직경 40 mm의 Z축으로 세운 원통을 생성한다. 원통 길이가 Z축 FOV와 같아 상하 끝면까지 채운다. 기존 SDK의 갠트리 회전축과 원통 길이축이 같아 길이축 회전으로 촬영된다. 아래 설정은 알루미늄 원통과 진공 배경·공동을 만든다. `axis`를 `x` 또는 `y`로 바꾸면 원통의 길이 방향을 바꿀 수 있다.
 
 ```json
 {
@@ -47,8 +47,8 @@ DataGeneration: 볼륨 목록 + 촬영 조건 → 프로젝션 목록 + 프로�
   "volume_size": [256, 256, 256],
   "object": {
     "shape": "cylinder",
-    "axis": "x",
-    "length_mm": 56,
+    "axis": "z",
+    "length_mm": 64,
     "diameter_mm": 40
   },
   "materials": ["Galactic", "Al"],

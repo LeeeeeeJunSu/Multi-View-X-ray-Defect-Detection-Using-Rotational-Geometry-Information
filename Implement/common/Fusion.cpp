@@ -1,4 +1,5 @@
 #include "Fusion.h"
+#include "AcquisitionGeometry.h"
 #include <cmath>
 #include <RigelImageProcessing/RigelImageProcessing.h>
 #include <RigelImageProcessing/RgImageMath.hpp>
@@ -30,14 +31,17 @@ Fusion::Fusion(const Config& config) : m_config(config)
     m_geometry = rg::rad::ConebeamGeometryISO::New();
     for (const auto& view : config.views)
     {
-        const double angle = view.gantryAngleScalarDeg * 3.14159265358979323846 / 180;
-        const float cosine = static_cast<float>(std::cos(angle));
-        const float sine = static_cast<float>(std::sin(angle));
+        const auto rotation = acquisitionRotation(config.rotationAxis, view.gantryAngleScalarDeg);
         // GGEMS integrates at the entrance face of the finite-thickness detector.
         const float detectorDistance = config.sddMm - config.detectorThicknessMm / 2 - config.sodMm;
-        const rg::rad::SDUV pose(rgPoint3f(config.sodMm * sine, -config.sodMm * cosine, 0),
-                                 rgPoint3f(-detectorDistance * sine, detectorDistance * cosine, 0),
-                                 rgVec3f(cosine, sine, 0), rgVec3f(0, 0, 1));
+        const auto source = rotateAcquisitionPoint(rotation, {0, -config.sodMm, 0});
+        const auto detector = rotateAcquisitionPoint(rotation, {0, detectorDistance, 0});
+        const auto u = rotateAcquisitionPoint(rotation, {1, 0, 0});
+        const auto v = rotateAcquisitionPoint(rotation, {0, 0, 1});
+        const auto vector = [](const std::array<double, 3>& value) {
+            return rgVec3f(static_cast<float>(value[0]), static_cast<float>(value[1]), static_cast<float>(value[2]));
+        };
+        const rg::rad::SDUV pose(vector(source), vector(detector), vector(u), vector(v));
         if (!m_geometry->addProjection(pose))
             throw rg::Exception(L"Cannot represent the GGEMS source/detector pose in Rigel reconstruction geometry.");
     }

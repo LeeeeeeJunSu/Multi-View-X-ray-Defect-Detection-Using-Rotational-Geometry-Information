@@ -51,6 +51,7 @@ struct Config
     float sodMm = 0;
     float sddMm = 0;
     float detectorThicknessMm = 1;
+    rg::String rotationAxis = L"z";
     float inputMin = 0;
     float inputMax = 65535;
     int inputChannels = 3;

@@ -1,4 +1,5 @@
 #include "DefectProjection.h"
+#include "AcquisitionGeometry.h"
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -14,6 +15,7 @@ namespace
 {
 void validateGeometry(const ProjectionGeometry& geometry, double angleDeg)
 {
+    acquisitionRotation(geometry.rotationAxis, angleDeg);
     if (!std::isfinite(angleDeg) || !std::isfinite(geometry.sodMm) || !std::isfinite(geometry.sddMm) ||
         geometry.sodMm <= 0 || geometry.sddMm <= geometry.sodMm)
         throw rg::Exception(L"Projection geometry requires finite angles and 0 < SOD < SDD.");
@@ -142,17 +144,12 @@ ProjectedDefect projectDefect(const Defect& defect, const ProjectionGeometry& ge
     result.shape = defect.shape;
     result.axisDiametersMm = defectAxisDiameters(defect);
     result.rotationDeg = defect.rotationDeg;
-    constexpr double radiansPerDegree = 0.017453292519943295769;
-    const double angle = std::remainder(angleDeg, 360.0) * radiansPerDegree;
-    const double sine = std::sin(angle);
-    const double cosine = std::cos(angle);
-    const DefectMatrix3 cameraRotation = {{{cosine, sine, 0}, {-sine, cosine, 0}, {0, 0, 1}}};
+    const auto cameraRotation = acquisitionRotation(geometry.rotationAxis, -angleDeg);
     const auto shape = transformShape(defectShapeMatrix(defect), cameraRotation);
-    // The bundled engine rotates the phantom by -angle. In its world axes
-    // (Rigel Y,Z,X), this is GGEMS R_y(-angle), with a stationary detector.
-    const double horizontal = cosine * defect.centerMm[0] + sine * defect.centerMm[1];
-    const double depth = geometry.sodMm - sine * defect.centerMm[0] + cosine * defect.centerMm[1];
-    const double vertical = defect.centerMm[2];
+    const auto center = rotateAcquisitionPoint(cameraRotation, defect.centerMm);
+    const double horizontal = center[0];
+    const double depth = geometry.sodMm + center[1];
+    const double vertical = center[2];
     const double projectionSdd = geometry.sddMm - geometry.detectorThicknessMm / 2.0;
     const double depthHalfExtent = std::sqrt(shape[1][1]);
     if (!std::isfinite(horizontal) || !std::isfinite(depth))
@@ -230,14 +227,17 @@ void writeDefectProjection(const rg::String& path, const std::vector<Defect>& de
     document.parse(L"{\"defects\":[]}");
     auto root = document.root();
     root.set(L"gantry_angle_deg", angleDeg);
+    root.set(L"rotation_axis", geometry.rotationAxis);
     root.set(L"annotation_model", L"nominal sphere and rotated ellipsoid geometry with ideal point source");
     root.set(
         L"transport_model",
         L"GGEMS GPU Monte Carlo image; annotations exclude transport noise, scatter, focal spot and detector blur");
     root.set(L"coordinate_convention",
-             L"saved TIFF pixel centers: column +gantry-local X, row +Z; first pixel center = (0,0)");
+             L"saved TIFF pixel centers: column +gantry-local X, row +gantry-local Z; first pixel center = (0,0)");
     root.set(L"rotation_convention",
-             L"source/detector gantry Rz(+angle); equivalent stationary-beam object Rz(-angle)");
+             geometry.rotationAxis == L"x"
+                 ? L"source/detector gantry Rx(+angle); equivalent stationary-beam object Rx(-angle)"
+                 : L"SDK phantom Rz(-angle); equivalent source/detector gantry Rz(+angle)");
     root.set(L"bounding_box_convention", L"[min_column,min_row,max_column,max_row]; exact nominal rotated ellipsoid "
                                          L"tangent bounds, continuous and unclipped");
     root.set(L"detector_aperture_convention", L"[-0.5,width-0.5) x [-0.5,height-0.5) in pixel-center coordinates");

@@ -2,7 +2,7 @@
 
 ## 볼륨 생성과 촬영
 
-`volume_generation`은 원통 피사체·재질, 결함 수·최대 주축 직경 범위(mm), 구/타원체 형상·최소 축비·XYZ 회전 범위, 전체 FOV·복셀 수 및 시드로 RAW 볼륨 목록을 생성한다. 필수 `object`와 `defect_shape`로 피사체·결함 형상을 지정한다. 제공 Config의 `object`는 원점 중심·X축·길이 56 mm·직경 40 mm 원통이고, `physical_size_mm`의 64³ mm는 피사체 치수와 별개인 볼륨 외곽이다. 원통은 `host_material_index`, 외부는 `background_material_index`, 내부 결함은 `defect_material_index` 재질이다. `object.shape: "box"`는 전체 FOV를 host 재질로 채운다.
+`volume_generation`은 원통 피사체·재질, 결함 수·최대 주축 직경 범위(mm), 구/타원체 형상·최소 축비·XYZ 회전 범위, 전체 FOV·복셀 수 및 시드로 RAW 볼륨 목록을 생성한다. 필수 `object`와 `defect_shape`로 피사체·결함 형상을 지정한다. 제공 Config의 `object`는 원점 중심·Z축·길이 64 mm·직경 40 mm의 세운 원통이고, `physical_size_mm`의 64³ mm는 피사체 치수와 별개인 볼륨 외곽이다. 원통 길이가 Z축 FOV와 같아 상하 끝면까지 채운다. 원통은 `host_material_index`, 외부는 `background_material_index`, 내부 결함은 `defect_material_index` 재질이다. `object.shape: "box"`는 전체 FOV를 host 재질로 채운다.
 
 각 볼륨의 `volume.json`에는 크기·복셀 간격·FOV·origin·피사체·배경 재질을, `defects.json`에는 결함의 중심·회전 전 주축 길이·XYZ 회전·치환 복셀 수를 기록한다. 회전 convention은 `extrinsic_xyz_RzRyRx`이며 고정 X → Y → Z 순서다. 회전한 결함 전체가 원통의 끝면과 옆면 안에 있는 배치만 사용하며, 외부를 잘라 저장하거나 실패 시 요청 개수를 줄이지 않는다. 전체 생성이 성공하면 `Data/output/volume_generation/latest.json`에 볼륨 목록을 발행한다.
 
@@ -69,7 +69,7 @@ Config 기본값은 `Data/input/volume_generation/config.json`과 `Data/input/da
 4. 원본 데이터 생성의 촬영 기하로 시점별 점수를 3D 격자에 통합한다. 시점별 coverage로 정규화하며 관측되지 않은 복셀은 0으로 처리한다.
 5. `volume_threshold`로 3D Mask를 만들고 동일 촬영 기하로 각 시점의 2D 검출 Mask를 생성한다.
 
-GGEMS의 world-Y 광선, gantry `Rz(+angle)`, TIFF column +gantry-local X·row +Z 및 검출기 입사면 `SDD - thickness / 2`를 함께 사용한다. 공개 `ConebeamGeometryISO::addProjection(SDUV)`에 광원·검출기 중심과 U·V 방향을 직접 지정한다. 수동 Gantry 각도나 다른 기하 convention을 입력 Config에서 다시 지정하지 않는다.
+world-Y 광선, 보관된 `acquisition.rotation_axis: "z"`, TIFF column +gantry-local X·row +gantry-local Z 및 검출기 입사면 `SDD - thickness / 2`를 함께 사용한다. 제공 Config는 Z축으로 세운 원통의 길이축 회전이다. SDK는 고정 소스·디텍터에서 팬텀을 `Rz(-angle)`로 회전하며, 역투영은 동등한 gantry `Rz(+angle)` 기하를 사용한다. 공개 `ConebeamGeometryISO::addProjection(SDUV)`에 해당 기하의 광원·검출기 중심과 U·V 방향을 직접 지정한다. 수동 Gantry 각도나 다른 기하 convention을 입력 Config에서 다시 지정하지 않는다.
 
 메소드 1의 색상 CAM은 보정된 픽셀 결함 확률이 아니다. 모델의 CAM palette·이상 점수 범위와 전처리 조건을 맞춰야 한다. 모델을 준비하지 않은 검증 실행에서 검출 결과나 정확도를 생성하지 않는다.
 

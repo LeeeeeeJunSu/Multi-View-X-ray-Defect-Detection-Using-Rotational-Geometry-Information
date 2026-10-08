@@ -1,6 +1,6 @@
 {
   "execution_mode": "generate",
-  "volume_count": 3,
+  "volume_count": 1,
   "defect_count_range": [
     1,
     5
@@ -37,8 +37,8 @@
   ],
   "object": {
     "shape": "cylinder",
-    "axis": "x",
-    "length_mm": 56.0,
+    "axis": "z",
+    "length_mm": 64.0,
     "diameter_mm": 40.0
   },
   "materials": [

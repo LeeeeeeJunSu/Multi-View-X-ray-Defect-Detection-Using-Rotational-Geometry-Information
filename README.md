@@ -45,8 +45,8 @@ VS Code의 실행 및 디버그에서 `VolumeGeneration Debug`, `DataGeneration 
 
 | 프로젝트 | 고정 Config | 예제 기본 동작 |
 | --- | --- | --- |
-| VolumeGeneration | `Data/input/volume_generation/config.json` | 64 mm FOV·256³, X축 길이56·직경40 mm 원통 3개, 원통당 타원체 결함 1~5개 |
-| DataGeneration | `Data/input/data_generation/config.json` | 각 볼륨 0°/90°·1,000,000 광자, 128²·1.5 mm 검출기로 총 6회 GGEMS 촬영 |
+| VolumeGeneration | `Data/input/volume_generation/config.json` | 64 mm FOV·256³, Z축 길이64·직경40 mm의 세운 원통 10개, 원통당 타원체 결함 1~5개 |
+| DataGeneration | `Data/input/data_generation/config.json` | 세운 원통의 Z축 길이축 회전, 0°~350°·10° 간격의 36시점·1,000,000,000 광자, 512²·0.2 mm 검출기로 총 360회 GGEMS 촬영 |
 | Method1 | `Data/input/method_1/config.json` | 완료된 데이터 생성 촬영·기하 검증; 모델 추론 없음 |
 | Method2 | `Data/input/method_2/config.json` | 완료된 데이터 생성 촬영·기하 검증; 모델 추론 없음 |
 | AnalysisVisualization | `Data/input/analysis_visualization/config.json` | 완료된 촬영·메소드 결과의 GT 지표·대시보드 생성 |
@@ -68,7 +68,7 @@ VS Code의 실행 및 디버그에서 `VolumeGeneration Debug`, `DataGeneration 
 
 ## 볼륨 생성
 
-`volume_generation.exe`는 `volume_count`, `defect_count_range`, `defect_diameter_mm_range`, `physical_size_mm`, `volume_size`를 입력받아 결함이 포함된 재질 볼륨을 생성한다. 필수 `object`에서 피사체 형상을 지정하며 제공 Config는 원점 중심의 X축, 길이 56 mm·직경 40 mm 원통이다. 전체 볼륨 FOV인 `physical_size_mm`와 피사체 치수는 별개다. 원통은 host 재질, 원통 밖은 background 재질, 내부 결함은 defect 재질이다. `object.shape: "box"`는 전체 FOV를 host 재질로 채운다.
+`volume_generation.exe`는 `volume_count`, `defect_count_range`, `defect_diameter_mm_range`, `physical_size_mm`, `volume_size`를 입력받아 결함이 포함된 재질 볼륨을 생성한다. 필수 `object`에서 피사체 형상을 지정하며 제공 Config는 원점 중심의 Z축, 길이 64 mm·직경 40 mm의 세운 원통이다. 전체 볼륨 FOV인 `physical_size_mm`와 피사체 치수는 별개이며 기본 원통은 Z축 상하 끝면까지 채운다. 원통은 host 재질, 원통 밖은 background 재질, 내부 결함은 defect 재질이다. `object.shape: "box"`는 전체 FOV를 host 재질로 채운다.
 
 결함 크기는 mm 단위의 가장 긴 주축 직경이다. `defect_shape`로 구/타원체를 선택하고 `defect_min_axis_ratio`로 길쭉함을 제한하며 `defect_rotation_deg_ranges`로 X·Y·Z 회전 범위를 지정한다. 기본 타원체의 최소 축비 0.5는 최대·최소 축 차이를 2:1 이내로 제한한다. 회전한 결함 전체가 피사체 안에 있는 배치만 저장하며 밖으로 잘라내지 않는다. 복셀 간격은 FOV 물리 크기 / 복셀 수로 계산한다. 재질 목록과 host/background/defect 재질 번호, 난수 시드도 Config에서 지정한다.
 

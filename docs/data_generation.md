@@ -6,7 +6,7 @@
 
 기본 Config는 `Data/input/data_generation/config.json`이며 `volumes_manifest`로 볼륨 생성의 최신 성공 목록을 읽는다. 이 입력 폴더에는 `config.json`만 두며 RAW·GT를 복사하지 않는다. 먼저 볼륨을 생성한 뒤 촬영한다. VS Code에서는 `VolumeGeneration Debug` 후 `DataGeneration Debug`를 선택해 F5로 각각 실행한다. Args 입력은 필요 없다.
 
-기본 촬영 조건은 볼륨당 0°/90° 두 시점·시점당 1,000,000 광자, SDO 500 mm·SDD 1000 mm, 단색 80 keV, 128×128 검출기·1.5 mm pitch다. 볼륨 생성 기본값인 볼륨 3개를 생성하면 총 6회 촬영한다.
+제공 Config의 촬영 조건은 Z축 회전으로 볼륨당 0°부터 350°까지 10° 간격의 36시점·시점당 1,000,000,000 광자, SDO 900 mm·SDD 1000 mm, 단색 150 keV, 512×512 검출기·0.2 mm pitch다. 볼륨 생성 기본값인 볼륨 10개를 생성하면 총 360회 촬영한다. Z축으로 세운 원통은 길이축을 중심으로 회전하며 영상에서 세로 방향을 유지한다.
 
 ```powershell
 .\Tools\run-release.ps1 -App VolumeGeneration
@@ -69,7 +69,7 @@ RAW는 헤더 없이 X → Y → Z 순서(X가 가장 빠르게 변화)이며 �
 
 현재 GGEMS 입력은 +X/+Y/+Z 축의 원점 중심 격자다. 첫 복셀 중심의 `origin_mm`은 축별 `-(size-1) × spacing / 2`, `direction_vectors`는 identity다. 다른 origin·direction을 선언한 입력은 거부한다.
 
-볼륨 생성의 기본 RAW에는 64³ mm FOV 안에 길이 56 mm·직경 40 mm X축 원통이 들어 있다. 원통 내부는 Al, 외부와 공동은 Galactic이며 데이터 생성은 이 재질 배치를 그대로 촬영한다. 볼륨 정보의 `object` 및 host/background/defect 재질 번호는 촬영 단계의 볼륨 정보·설정에도 보존한다. 전체 FOV 크기와 원통 치수는 서로 다른 값이다.
+볼륨 생성의 기본 RAW에는 64³ mm FOV 안에 길이 64 mm·직경 40 mm의 Z축으로 세운 원통이 들어 있으며 원통은 Z축 상하 끝면까지 채운다. 원통 내부는 Al, 외부와 공동은 Galactic이며 데이터 생성은 이 재질 배치를 그대로 촬영한다. 볼륨 정보의 `object` 및 host/background/defect 재질 번호는 촬영 단계의 볼륨 정보·설정에도 보존한다. 전체 FOV 크기와 원통 치수는 서로 다른 값이다.
 
 ## 촬영 설정과 확장
 
@@ -77,6 +77,7 @@ RAW는 헤더 없이 X → Y → Z 순서(X가 가장 빠르게 변화)이며 �
 | --- | --- |
 | `geometry.sdo_mm`, `sdd_mm` | 광원–회전 중심 및 광원–검출기 거리, mm; `0 < SDO < SDD` |
 | `acquisition.view_count` | 공통 볼륨당 각도 수 |
+| `acquisition.rotation_axis` | 현재 SDK 촬영은 볼륨 좌표의 `z`만 지원; 제공 Config와 생략 시 값 모두 `z` |
 | `acquisition.start_angle_deg`, `angle_span_deg` | 시작각과 범위; 종료각 제외 |
 | `acquisition.photon_counts` | 각 각도에서 촬영할 광자 수 목록 |
 | `acquisition.random_seed` | 양의 기본 시드; 촬영마다 전체 촬영 인덱스를 더함 |
@@ -102,7 +103,9 @@ RAW는 헤더 없이 X → Y → Z 순서(X가 가장 빠르게 변화)이며 �
 
 SDD는 검출기 solid의 **중심**까지의 거리다. 실제 GGEMS 에너지 scoring과 2D 결함 투영은 입사면 `SDD - detector.thickness_mm / 2`에서 계산한다. `defects_2d.json`의 `geometry.detector_thickness_mm`, `geometry.projection_plane_sdd_mm`과 `projection_plane_convention`에 이 정보를 기록한다.
 
-`run(photons,angleDeg)`의 회전각은 직접 전달한다. 현재 2D 기하는 source/detector gantry `Rz(+angle)`, 고정 광원에서 물체를 `Rz(-angle)` 회전시키는 것과 동등하다. 메소드 1·2는 데이터 생성에 기록된 광원·검출기 pose를 사용하며 Gantry 각도를 입력 Config에서 다시 지정하지 않는다.
+`rotation_axis: "z"`로 SDK의 기존 갠트리 각도를 사용한다. 앱은 생성된 재질 볼륨을 축 재배열 없이 `setVolumeData(volume, materials)`에 전달하고 `run(photons,angleDeg)`에 각도를 직접 전달한다. 원통은 처음부터 Z축으로 세워서 생성하며 검출기 크기·pitch·초점 U/V와 저장 영상도 교환하거나 회전하지 않는다.
+
+번들 GGEMS는 소스·디텍터를 고정하고 내부에서 팬텀을 `Rz(-angle)`로 회전한다. 2D 결함 위치와 역투영은 이와 동등한 gantry `Rz(+angle)` 기하를 사용한다. SDK의 world-Y 제한은 광선 방향이며, 프로젝트 볼륨 좌표의 회전축은 Z다. 출력 `motion_model`은 `fixed_source_detector_rotating_phantom`으로 실제 촬영 방식을 기록한다. 원통을 X축에서 Z축으로 세우는 변경은 새 볼륨 생성과 새 촬영이 필요하다.
 
 ## 결과와 결함 위치
 
@@ -132,11 +135,11 @@ Data/output/data_generation/run_.../
 
 볼륨 한 개를 입력해도 위처럼 볼륨별 폴더를 사용한다. 알려진 결함 정보가 있을 때만 `defects.json`과 `defects_2d.json`을 만든다.
 
-`projections.json`의 `projections` 배열은 `volume_id`, `volume_index`, `view_index`, `gantry_angle_deg`, `photons`, `random_seed`, `job`, `result`, `image_path`, `normalized_image_path`, `has_defect_annotations`, 선택적 `defects_path`, `status`를 제공한다. 영상·작업·결함 파일 경로는 절대 경로다. `has_defect_annotations: false`는 GT가 알려지지 않은 입력이다. `prepare` 결과의 영상 경로는 예정 경로이며 파일은 `generate`가 완료된 뒤 존재한다. `dataset.json`과 `result.json`의 상태를 함께 확인한다.
+`projections.json`의 `projections` 배열은 `volume_id`, `volume_index`, `view_index`, `gantry_angle_deg`, `rotation_axis`, `photons`, `random_seed`, `job`, `result`, `image_path`, `normalized_image_path`, `has_defect_annotations`, 선택적 `defects_path`, `status`를 제공한다. 영상·작업·결함 파일 경로는 절대 경로다. `has_defect_annotations: false`는 GT가 알려지지 않은 입력이다. `prepare` 결과의 영상 경로는 예정 경로이며 파일은 `generate`가 완료된 뒤 존재한다. `dataset.json`과 `result.json`의 상태를 함께 확인한다.
 
 `defects_2d.json`의 `defects` 항목에는 `id`, `shape`, `axis_diameters_mm`, `rotation_deg`, `rotation_convention`, `center_volume_mm`, `diameter_mm`, `center_detector_mm`, `center_pixels`, `bounding_box_pixels`, `projectable`, `center_inside_detector`, `visible`, `clipped`, `status`를 기록한다. 각 결함의 `rotation_convention`은 `extrinsic_xyz_RzRyRx`이며 최상위의 같은 이름 필드는 촬영 gantry의 회전 convention을 설명한다.
 
-`center_pixels`는 **3D 결함 중심을 투영한 위치**다. 원근 투영한 타원체 실루엣의 타원 중심과 다를 수 있다. 저장 TIFF의 column은 gantry-local +X, row는 +Z 방향으로 증가한다. 첫 픽셀 중심은 `(0,0)`이고 검출기 영역은 `[-0.5,width-0.5) × [-0.5,height-0.5)`다. bbox는 `[최소 column,최소 row,최대 column,최대 row]` 연속 픽셀 좌표이며 구 또는 회전 타원체의 **정확한 접선 범위를 검출기 경계로 자르지 않고** 저장한다. 검출기 밖 결함도 목록에서 삭제하지 않는다. 기하 투영이 불가능하면 좌표는 null이고 원인을 `status`에 기록한다.
+`center_pixels`는 **3D 결함 중심을 투영한 위치**다. 원근 투영한 타원체 실루엣의 타원 중심과 다를 수 있다. 저장 TIFF의 column은 gantry-local +X, row는 gantry-local +Z 방향으로 증가한다. 0°에서는 볼륨의 +X/+Z와 같다. 첫 픽셀 중심은 `(0,0)`이고 검출기 영역은 `[-0.5,width-0.5) × [-0.5,height-0.5)`다. bbox는 `[최소 column,최소 row,최대 column,최대 row]` 연속 픽셀 좌표이며 구 또는 회전 타원체의 **정확한 접선 범위를 검출기 경계로 자르지 않고** 저장한다. 검출기 밖 결함도 목록에서 삭제하지 않는다. 기하 투영이 불가능하면 좌표는 null이고 원인을 `status`에 기록한다.
 
 위치 표시는 기록된 구·회전 타원체 기하와 이상적 점 광원 기준이다. 결함 자체의 방향에 데이터 생성의 촬영 회전을 적용한 뒤 검출기 입사면으로 투영한다. `visible`은 투영 기하가 검출기 영역과 겹치는지 나타내며 실제 광자 신호의 검출 가능성을 판정하지 않는다. RAW의 복셀 샘플링, Monte Carlo noise·scatter, 유한 초점 크기와 검출기 blur를 포함한 영상의 픽셀 segmentation GT는 아니다. 중심점이나 bbox에서 segmentation mask를 생성하지 않는다.
 
