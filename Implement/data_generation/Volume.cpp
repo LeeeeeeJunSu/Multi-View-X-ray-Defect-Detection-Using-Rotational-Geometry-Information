@@ -93,7 +93,7 @@ size_t acquisitionCount(const Settings& settings)
         return total;
     }
     size_t count = 1;
-    for (size_t factor : {settings.photonCounts.size(), static_cast<size_t>(settings.viewCount)})
+    for (size_t factor : {settings.photonCounts.size(), static_cast<size_t>(projectionViewCount(settings))})
     {
         require(factor > 0 && count <= static_cast<size_t>(std::numeric_limits<int>::max()) / factor,
                 L"Acquisition count must fit the JSON array index range.");
@@ -207,6 +207,8 @@ void validateSettings(const Settings& settings)
             L"Detector material and positive finite thickness are required.");
     require(settings.sddMm - settings.sodMm - settings.detectorThicknessMm / 2 > std::hypot(halfTransverse, halfY),
             L"The rotating volume must stay in front of the detector entrance surface.");
+    require(settings.backgroundMaterialIndex < settings.materials.size(), L"Invalid background material index.");
+    scanZPositions(settings);
     require(settings.detectorBlurModel == L"none" || settings.detectorBlurModel == L"gaussian" ||
                 settings.detectorBlurModel == L"mtf_curve",
             L"Detector blur model must be none, gaussian, or mtf_curve.");
@@ -267,9 +269,127 @@ RgImage3bPtr loadMaterialVolume(const Settings& settings, const rg::String& path
 
 float viewAngle(const Settings& settings, unsigned int viewIndex)
 {
-    require(viewIndex < settings.viewCount, L"Invalid view index.");
+    require(viewIndex < projectionViewCount(settings), L"Invalid view index.");
     // Half-open interval avoids duplicating the 0/360-degree view.
-    return settings.startAngleDeg + settings.angleSpanDeg * static_cast<float>(viewIndex) / settings.viewCount;
+    return settings.startAngleDeg +
+           settings.angleSpanDeg * static_cast<float>(viewIndex % settings.viewCount) / settings.viewCount;
+}
+
+std::vector<double> scanZPositions(const Settings& settings)
+{
+    require(settings.viewCount > 0, L"Angles per Z position must be positive.");
+    require(std::isfinite(settings.airMarginMm) && settings.airMarginMm >= 0,
+            L"Air margin must be finite and nonnegative.");
+    const double spacing = settings.voxelSpacingMm[2];
+    require(std::isfinite(spacing) && spacing > 0, L"Z voxel spacing must be positive.");
+    const double entranceSdd = settings.sddMm - settings.detectorThicknessMm / 2;
+    double limit = 0;
+    if (settings.avoidBackgroundAir || settings.automaticZPositionCount)
+    {
+        require(settings.rotationAxis == L"z" && std::isfinite(settings.objectRadiusMm) &&
+                    settings.objectRadiusMm > 0 && std::isfinite(settings.objectHalfLengthMm) &&
+                    settings.objectHalfLengthMm > 0 && settings.sodMm > settings.objectRadiusMm &&
+                    entranceSdd > settings.sodMm,
+                L"Air-free Z scans require centered Z-cylinder metadata and valid geometry.");
+        const double halfWidth = settings.detectorSize[0] * static_cast<double>(settings.detectorPitchMm[0]) / 2;
+        const double halfHeight = settings.detectorSize[1] * static_cast<double>(settings.detectorPitchMm[1]) / 2;
+        // Conservative complete cone footprint over the object's full +/- radius depth.
+        require(halfWidth * (settings.sodMm + settings.objectRadiusMm) / entranceSdd + settings.airMarginMm <
+                    settings.objectRadiusMm,
+                L"Detector cone is too wide to exclude object-exterior background Air.");
+        limit = settings.objectHalfLengthMm - settings.airMarginMm -
+                halfHeight * (settings.sodMm + settings.objectRadiusMm) / entranceSdd;
+        require(limit >= 0, L"Detector cone is too tall to exclude the cylinder end background Air.");
+        limit = std::floor(limit / spacing) * spacing;
+    }
+    auto positions = settings.zPositionsMm;
+    if (settings.automaticZPositionCount)
+    {
+        positions.clear();
+        for (unsigned int index = 0; index < settings.automaticZPositionCount; ++index)
+        {
+            const double z = settings.automaticZPositionCount == 1
+                                 ? 0
+                                 : -limit + 2 * limit * index / (settings.automaticZPositionCount - 1);
+            positions.push_back(std::round(z / spacing) * spacing);
+        }
+    }
+    require(!positions.empty() && positions.size() <= 10000, L"Z scan requires 1..10000 positions.");
+    std::set<double> unique;
+    for (double z : positions)
+    {
+        require(std::isfinite(z) && unique.insert(z).second, L"Z positions must be finite and distinct.");
+        require(std::abs(z / spacing - std::round(z / spacing)) <= 1e-6,
+                L"Z positions must align with the input voxel spacing (translation without resampling).");
+        require(std::abs(z / spacing) < std::numeric_limits<int>::max() / 2,
+                L"Z position exceeds the supported voxel offset range.");
+        if (settings.avoidBackgroundAir || settings.automaticZPositionCount)
+            require(std::abs(z) <= limit, L"Z position would expose object-exterior background Air; move it inward.");
+    }
+    return positions;
+}
+
+unsigned int projectionViewCount(const Settings& settings)
+{
+    const size_t count = scanZPositions(settings).size() * static_cast<size_t>(settings.viewCount);
+    require(count <= static_cast<size_t>(std::numeric_limits<int>::max()), L"Too many Z/angle combinations.");
+    return static_cast<unsigned int>(count);
+}
+
+double viewZPosition(const Settings& settings, unsigned int viewIndex)
+{
+    const auto positions = scanZPositions(settings);
+    require(viewIndex < positions.size() * static_cast<size_t>(settings.viewCount), L"Invalid Z/angle index.");
+    return positions[viewIndex / settings.viewCount];
+}
+
+RgImage3bPtr positionMaterialVolume(const Settings& settings, RgImage3bPtr volume, double zMm)
+{
+    const auto shift = static_cast<int>(std::llround(zMm / settings.voxelSpacingMm[2]));
+    require(std::abs(zMm - shift * static_cast<double>(settings.voxelSpacingMm[2])) < 1e-6,
+            L"Z translation must align with the voxel grid.");
+    auto size = settings.volumeSize;
+    require(std::isfinite(settings.axialContextMarginMm) && settings.axialContextMarginMm >= 0,
+            L"Axial context margin must be finite and nonnegative.");
+    const double radius =
+        std::hypot(size[0] * settings.voxelSpacingMm[0] / 2.0, size[1] * settings.voxelSpacingMm[1] / 2.0);
+    const double entranceSdd = settings.sddMm - settings.detectorThicknessMm / 2;
+    require(entranceSdd > 0 && settings.sodMm > radius, L"Invalid axial window geometry.");
+    const double focalV =
+        settings.pencilBeam ? 0 : (settings.hasFocalSpotUv ? settings.focalSpotUvMm[1] : settings.focalSpotMm);
+    const double coneHalfHeight =
+        settings.detectorSize[1] * settings.detectorPitchMm[1] / 2.0 * (settings.sodMm + radius) / entranceSdd + focalV;
+    const double halfPlanes = std::ceil((coneHalfHeight + settings.axialContextMarginMm) / settings.voxelSpacingMm[2]);
+    require(halfPlanes >= 1 && halfPlanes < 32768, L"Axial simulation window is too large.");
+    size[2] = static_cast<unsigned int>(2 * halfPlanes) + settings.volumeSize[2] % 2;
+    const size_t plane = static_cast<size_t>(size[0]) * size[1];
+    require(plane * size[2] <= static_cast<size_t>(std::numeric_limits<int>::max()),
+            L"Axial window exceeds the conservative GGEMS voxel limit; reduce axial_context_margin_mm or voxel "
+            L"resolution.");
+    const auto info = rg::rad::createVolumeInfo(
+        rgSize3u(size[0], size[1], size[2]),
+        rgVec3f(settings.voxelSpacingMm[0], settings.voxelSpacingMm[1], settings.voxelSpacingMm[2]), rgVec3f(0, 0, 0));
+    auto translated = RgImage3b::New(RgMemHost, info);
+    for (int axis = 0; axis < 3; ++axis)
+        translated->setDirectionVector(
+            axis, rgVec3f(axis == 0 ? 1.0f : 0.0f, axis == 1 ? 1.0f : 0.0f, axis == 2 ? 1.0f : 0.0f));
+    translated->setOrigin(rgPoint3f(-(size[0] - 1.0f) * settings.voxelSpacingMm[0] / 2,
+                                    -(size[1] - 1.0f) * settings.voxelSpacingMm[1] / 2,
+                                    -(size[2] - 1.0f) * settings.voxelSpacingMm[2] / 2));
+    std::vector<unsigned char> pixels(plane * size[2], static_cast<unsigned char>(settings.backgroundMaterialIndex));
+    const auto original = volume->download();
+    // Preserve grid phase and all direct-ray paths, retaining finite axial scatter
+    // context. Size is independent of scan Z. Distant scattered paths are omitted.
+    const long long firstPlane = (static_cast<long long>(settings.volumeSize[2]) - size[2]) / 2 + shift;
+    for (unsigned int targetZ = 0; targetZ < size[2]; ++targetZ)
+    {
+        const long long sourceZ = firstPlane + targetZ;
+        if (sourceZ >= 0 && sourceZ < settings.volumeSize[2])
+            std::copy_n(original.begin() + static_cast<size_t>(sourceZ) * plane, plane,
+                        pixels.begin() + static_cast<size_t>(targetZ) * plane);
+    }
+    translated->upload(pixels.data());
+    return translated;
 }
 
 long acquisitionSeed(const Settings& settings, size_t acquisitionIndex)

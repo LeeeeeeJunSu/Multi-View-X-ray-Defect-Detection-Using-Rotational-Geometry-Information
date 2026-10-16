@@ -43,6 +43,8 @@ target_link_libraries(method2 PRIVATE xray_pipeline)
 add_library(xray_volume_generation STATIC
     Implement/volume_generation/Config.cpp
     Implement/volume_generation/Generation.cpp
+    Implement/volume_generation/LayeredGeneration.cpp
+    Implement/volume_generation/CentralVoidGeometry.cpp
 )
 target_include_directories(xray_volume_generation PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/Implement/volume_generation" "${CMAKE_CURRENT_SOURCE_DIR}/Implement/common")
@@ -63,7 +65,7 @@ add_library(xray_generation STATIC
 )
 target_include_directories(xray_generation PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/Implement/data_generation" "${CMAKE_CURRENT_SOURCE_DIR}/Implement/common")
-target_link_libraries(xray_generation PUBLIC Rigel::Core Rigel::Rad Rigel::Sim xray_dataset_paths)
+target_link_libraries(xray_generation PUBLIC Rigel::Core Rigel::Rad Rigel::Sim Rigel::ImageProcessing xray_dataset_paths)
 target_link_directories(xray_generation PUBLIC "${RIGEL_ROOT}/lib")
 target_compile_definitions(xray_generation PUBLIC NOMINMAX WIN32_LEAN_AND_MEAN XRAY_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 target_compile_options(xray_generation PUBLIC /utf-8 /W4 /permissive- /external:anglebrackets /external:W0)

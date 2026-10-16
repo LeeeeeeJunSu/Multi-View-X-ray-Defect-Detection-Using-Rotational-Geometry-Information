@@ -4,6 +4,7 @@
 #include <cmath>
 #include <numeric>
 #include <random>
+#include <iostream>
 #include <Windows.h>
 #include <RigelCore/RgDirectory.h>
 #include <RigelCore/RgFile.h>
@@ -27,11 +28,51 @@ void writeObject(rg::JsonNode root, const Settings& settings, bool metadata)
     root.set(L"background_material_index", static_cast<INT32>(settings.backgroundMaterialIndex));
     auto object = root.touch(L"object");
     object.set(L"shape", settings.objectShape);
-    if (settings.objectShape == L"cylinder")
+    if (settings.objectShape == L"cylinder" || settings.objectShape == L"layered_cylinder")
     {
         object.set(L"axis", settings.objectAxis);
         object.set(L"length_mm", settings.objectLengthMm);
         object.set(L"diameter_mm", settings.objectDiameterMm);
+    }
+    if (settings.objectShape == L"layered_cylinder")
+    {
+        double radius = settings.objectDiameterMm / 2;
+        for (const auto& layer : settings.layers)
+        {
+            auto node = object.touch(L"layers").append();
+            node.set(L"name", layer.name);
+            node.set(L"thickness_mm", layer.thicknessMm);
+            node.set(L"material_index", static_cast<INT32>(layer.materialIndex));
+            if (metadata)
+            {
+                node.set(L"material", settings.materials[layer.materialIndex]);
+                node.set(L"density_g_cm3", settings.materialDensitiesGcm3[layer.materialIndex]);
+                node.set(L"outer_radius_mm", radius);
+                node.set(L"inner_radius_mm", radius - layer.thicknessMm);
+            }
+            radius -= layer.thicknessMm;
+        }
+        auto bore = object.touch(L"central_void");
+        bore.set(L"shape", settings.centralVoidShape);
+        bore.set(L"diameter_mm", settings.centralVoidDiameterMm);
+        bore.set(L"length_mm", settings.centralVoidLengthMm);
+        if (settings.centralVoidShape == L"star")
+        {
+            bore.set(L"inner_diameter_mm", settings.centralVoidInnerDiameterMm);
+            bore.set(L"point_count", static_cast<INT32>(settings.centralVoidPointCount));
+            bore.set(L"rotation_deg", settings.centralVoidRotationDeg);
+            if (metadata)
+                bore.set(L"geometry_model",
+                         L"alternating tip/valley vertices joined by straight edges and extruded along Z");
+        }
+        if (metadata)
+        {
+            bore.set(L"material_index", static_cast<INT32>(settings.backgroundMaterialIndex));
+            writeArray(bore.touch(L"center_mm"), std::array<double, 3>{0, 0, 0});
+            object.set(L"filler_radius_mm", radius);
+            object.set(L"layer_geometry",
+                       L"concentric radial shells spanning the full object length; no shell endcaps");
+        }
     }
     if (metadata)
     {
@@ -39,13 +80,56 @@ void writeObject(rg::JsonNode root, const Settings& settings, bool metadata)
         object.set(L"material_index", static_cast<INT32>(settings.hostMaterialIndex));
         object.set(L"material", settings.materials[settings.hostMaterialIndex]);
         writeArray(object.touch(L"center_mm"), std::array<double, 3>{0, 0, 0});
-        if (settings.objectShape == L"cylinder")
+        if (settings.objectShape == L"layered_cylinder")
+            object.set(L"defect_containment_model",
+                       L"filler-only ellipsoids excluding finite bore; annular sectors on specified interfaces");
+        else if (settings.objectShape == L"cylinder")
             object.set(L"defect_containment_model",
                        L"exact axial endcaps; conservative transverse ellipse spectral radius plus center radial norm");
         else
         {
             writeArray(object.touch(L"physical_size_mm"), settings.physicalSizeMm);
             object.set(L"defect_containment_model", L"oriented defect half-extents within the centered physical box");
+        }
+    }
+}
+
+void writeLayeredSettings(rg::JsonNode root, const Settings& settings)
+{
+    if (settings.objectShape != L"layered_cylinder")
+        return;
+    root.set(L"normal_sample_ratio", settings.normalSampleRatio);
+    root.set(L"minimum_feature_mm", settings.minimumFeatureMm);
+    root.set(L"slab_depth", static_cast<INT32>(settings.slabDepth));
+    root.set(L"allow_boundary_contact", true);
+    root.set(L"allow_defect_overlap", false);
+    std::array<double, 3> spacing{};
+    for (size_t axis = 0; axis < 3; ++axis)
+        spacing[axis] = settings.physicalSizeMm[axis] / settings.volumeSize[axis];
+    writeArray(root.touch(L"voxel_spacing_mm"), spacing);
+    for (double density : settings.materialDensitiesGcm3)
+    {
+        auto node = root.touch(L"material_densities_g_cm3").append();
+        if (density > 0)
+            node.assign(density);
+    }
+    for (const auto& rule : settings.defectRules)
+    {
+        auto node = root.touch(L"defects").append();
+        node.set(L"type", rule.type);
+        node.set(L"material_index", static_cast<INT32>(rule.materialIndex));
+        writeArray(node.touch(L"count_range"), rule.countRange);
+        if (rule.type == L"void" || rule.type == L"inclusion")
+            writeArray(node.touch(L"diameter_mm_range"), rule.diameterMmRange);
+        else
+        {
+            writeArray(node.touch(rule.type == L"crack" ? L"width_mm_range" : L"thickness_mm_range"),
+                       rule.thicknessMmRange);
+            writeArray(node.touch(L"length_mm_range"), rule.lengthMmRange);
+            node.set(rule.type == L"crack" ? L"in_plane_aspect_ratio" : L"arc_to_length_ratio", rule.aspectRatio);
+            if (rule.type == L"debonding")
+                for (const auto& name : rule.interfaces)
+                    node.touch(L"interfaces").append().assign(name);
         }
     }
 }
@@ -189,12 +273,16 @@ void writeSettings(const Settings& settings, const rg::String& path)
     root.set(L"host_material_index", static_cast<INT32>(settings.hostMaterialIndex));
     root.set(L"defect_material_index", static_cast<INT32>(settings.defectMaterialIndex));
     writeObject(root, settings, false);
-    writeArray(root.touch(L"defect_count_range"), settings.defectCountRange);
-    writeArray(root.touch(L"defect_diameter_mm_range"), settings.defectDiameterMmRange);
-    root.set(L"defect_shape", settings.defectShape);
-    root.set(L"defect_min_axis_ratio", settings.defectMinAxisRatio);
-    for (const auto& range : settings.defectRotationDegRanges)
-        writeArray(root.touch(L"defect_rotation_deg_ranges").append(), range);
+    writeLayeredSettings(root, settings);
+    if (settings.objectShape != L"layered_cylinder")
+    {
+        writeArray(root.touch(L"defect_count_range"), settings.defectCountRange);
+        writeArray(root.touch(L"defect_diameter_mm_range"), settings.defectDiameterMmRange);
+        root.set(L"defect_shape", settings.defectShape);
+        root.set(L"defect_min_axis_ratio", settings.defectMinAxisRatio);
+        for (const auto& range : settings.defectRotationDegRanges)
+            writeArray(root.touch(L"defect_rotation_deg_ranges").append(), range);
+    }
     writeArray(root.touch(L"physical_size_mm"), settings.physicalSizeMm);
     writeArray(root.touch(L"volume_size"), settings.volumeSize);
     for (const auto& material : settings.materials)
@@ -215,7 +303,22 @@ void writeVolumeMetadata(const GeneratedVolume& volume, const Settings& settings
     root.set(L"random_seed", static_cast<INT64>(settings.randomSeed + index));
     root.set(L"host_material_index", static_cast<INT32>(settings.hostMaterialIndex));
     root.set(L"defect_material_index", static_cast<INT32>(settings.defectMaterialIndex));
+    root.set(L"sample_class", volume.defects.empty() ? L"normal" : L"defective");
+    root.set(L"defect_count", static_cast<INT32>(volume.defects.size()));
     writeObject(root, settings, true);
+    if (settings.objectShape == L"layered_cylinder")
+    {
+        root.set(L"minimum_feature_mm", settings.minimumFeatureMm);
+        root.set(L"voxelization_model", L"voxel-center sampling; empty defects are relocated, never enlarged");
+        root.set(L"material_physics_status",
+                 L"density metadata only; RigelSim resolves composition/density by material name");
+        for (double density : settings.materialDensitiesGcm3)
+        {
+            auto node = root.touch(L"material_densities_g_cm3").append();
+            if (density > 0)
+                node.assign(density);
+        }
+    }
     writeArray(root.touch(L"size"), volume.size);
     writeArray(root.touch(L"spacing_mm"), volume.spacingMm);
     writeArray(root.touch(L"physical_size_mm"), settings.physicalSizeMm);
@@ -236,13 +339,32 @@ void writeDefects(const GeneratedVolume& volume, const rg::String& path)
     rg::JsonDocument document;
     document.parse(L"{\"coordinate_system\":\"volume_centered_mm\",\"defects\":[]}");
     document.root().set(L"rotation_convention", L"extrinsic_xyz_RzRyRx");
-    document.root().set(L"nonoverlap_model", L"conservative bounding spheres with radius longest_axis_diameter / 2");
+    document.root().set(
+        L"nonoverlap_model",
+        L"conservative spheres: ellipsoid longest axis / 2; sector symmetric AABB diagonal / 2; distinct voxel masks");
     auto entries = document.root().child(L"defects");
     for (const auto& defect : volume.defects)
     {
         auto entry = entries.append();
         entry.set(L"id", defect.id);
         entry.set(L"shape", defect.shape);
+        if (!defect.type.empty())
+        {
+            entry.set(L"type", defect.type);
+            entry.set(L"material_index", static_cast<INT32>(defect.materialIndex));
+        }
+        if (defect.shape == L"cylindrical_sector")
+        {
+            entry.set(L"interface", defect.interfaceName);
+            entry.set(L"interface_radius_mm", defect.interfaceRadiusMm);
+            entry.set(L"inner_radius_mm", defect.innerRadiusMm);
+            entry.set(L"outer_radius_mm", defect.outerRadiusMm);
+            entry.set(L"angle_deg", defect.angleDeg);
+            entry.set(L"angular_span_deg", defect.angularSpanDeg);
+            entry.set(L"length_mm", defect.lengthMm);
+            entry.set(L"arc_length_mm", defect.arcLengthMm);
+            entry.set(L"thickness_mm", defect.outerRadiusMm - defect.innerRadiusMm);
+        }
         entry.set(L"diameter_mm", defect.diameterMm);
         entry.set(L"voxel_count", static_cast<INT64>(defect.voxelCount));
         writeArray(entry.touch(L"center_mm"), defect.centerMm);
@@ -256,13 +378,16 @@ void writeDefects(const GeneratedVolume& volume, const rg::String& path)
     document.save(path);
 }
 
-void addManifestEntry(rg::JsonNode list, const rg::String& id, const rg::String& prefix)
+void addManifestEntry(rg::JsonNode list, const rg::String& id, const rg::String& prefix,
+                      const rg::String& sampleClass = L"")
 {
     auto entry = list.append();
     entry.set(L"id", id);
     entry.set(L"volume_path", prefix + id + L"/volume.raw");
     entry.set(L"metadata_path", prefix + id + L"/volume.json");
     entry.set(L"defects_path", prefix + id + L"/defects.json");
+    if (!sampleClass.empty())
+        entry.set(L"sample_class", sampleClass);
 }
 } // namespace
 
@@ -271,6 +396,8 @@ GeneratedVolume generateVolume(const Settings& settings, unsigned int volumeInde
     validateSettings(settings);
     if (volumeIndex >= settings.volumeCount)
         throw rg::Exception(L"Volume index is outside volume_count.");
+    if (settings.objectShape == L"layered_cylinder")
+        return generateLayeredVolume(settings, volumeIndex);
     GeneratedVolume volume;
     volume.size = settings.volumeSize;
     size_t count = 1;
@@ -403,24 +530,32 @@ rg::String generateDataset(const Settings& settings)
     root.set(L"volumes_expected", static_cast<INT32>(settings.volumeCount));
     root.set(L"volumes_completed", 0);
     root.set(L"configuration_path", L"configuration.json");
+    if (settings.objectShape == L"layered_cylinder")
+    {
+        root.set(L"normal_samples_expected", static_cast<INT32>(normalSampleCount(settings)));
+        root.set(L"defective_samples_expected", static_cast<INT32>(settings.volumeCount - normalSampleCount(settings)));
+    }
     manifest.save(manifestPath);
     try
     {
         writeSettings(settings, rg::FilePath::join(directory, L"configuration.json"));
         for (unsigned int index = 0; index < settings.volumeCount; ++index)
         {
-            auto volume = generateVolume(settings, index);
             const auto id = rg::format(L"volume_%04u", index);
             const auto volumeDirectory = rg::FilePath::join(directory, id);
             if (!rg::Directory::ensureExists(volumeDirectory))
                 throw rg::Exception(L"Cannot create a generated volume directory.");
             const auto rawPath = rg::FilePath::join(volumeDirectory, L"volume.raw");
-            if (rg::File::write(rawPath, volume.pixels.data(), volume.pixels.size()) != volume.pixels.size() ||
-                rg::File::sizeOf(rawPath) != volume.pixels.size())
+            std::wcout << L"Generating " << id.c_str() << L" (" << index + 1 << L"/" << settings.volumeCount << L")\n";
+            auto volume = settings.objectShape == L"layered_cylinder" ? generateLayeredVolume(settings, index, rawPath)
+                                                                      : generateVolume(settings, index);
+            if (settings.objectShape != L"layered_cylinder" &&
+                (rg::File::write(rawPath, volume.pixels.data(), volume.pixels.size()) != volume.pixels.size() ||
+                 rg::File::sizeOf(rawPath) != volume.pixels.size()))
                 throw rg::Exception(L"Cannot save the complete generated RAW volume.");
             writeVolumeMetadata(volume, settings, index, rg::FilePath::join(volumeDirectory, L"volume.json"));
             writeDefects(volume, rg::FilePath::join(volumeDirectory, L"defects.json"));
-            addManifestEntry(root.child(L"volumes"), id, L"");
+            addManifestEntry(root.child(L"volumes"), id, L"", volume.defects.empty() ? L"normal" : L"defective");
             root.set(L"volumes_completed", static_cast<INT32>(index + 1));
             manifest.save(manifestPath);
         }
@@ -430,8 +565,17 @@ rg::String generateDataset(const Settings& settings)
         latest.parse(L"{\"status\":\"complete\",\"volumes\":[]}");
         const auto runName = rg::FilePath::getFileName(directory);
         latest.root().set(L"dataset_path", runName + L"/dataset.json");
+        if (settings.objectShape == L"layered_cylinder")
+        {
+            latest.root().set(L"normal_samples_expected", static_cast<INT32>(normalSampleCount(settings)));
+            latest.root().set(L"defective_samples_expected",
+                              static_cast<INT32>(settings.volumeCount - normalSampleCount(settings)));
+        }
         for (unsigned int index = 0; index < settings.volumeCount; ++index)
-            addManifestEntry(latest.root().child(L"volumes"), rg::format(L"volume_%04u", index), runName + L"/");
+            addManifestEntry(latest.root().child(L"volumes"), rg::format(L"volume_%04u", index), runName + L"/",
+                             settings.objectShape == L"layered_cylinder"
+                                 ? (isNormalSample(settings, index) ? L"normal" : L"defective")
+                                 : L"");
         const auto temporaryPath = rg::FilePath::join(settings.outputRoot, runName + L".latest.tmp");
         latest.save(temporaryPath);
         // Rigel does not expose an atomic replace operation; publish the fully written pointer with Windows.

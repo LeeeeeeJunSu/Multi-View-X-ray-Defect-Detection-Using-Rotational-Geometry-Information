@@ -19,6 +19,7 @@ struct ProjectionGeometry
     // at SDD - thickness/2. Zero selects an ideal infinitesimally thin plane.
     double detectorThicknessMm = 1;
     rg::String rotationAxis = L"z";
+    double scanZMm = 0;
 };
 
 struct ProjectedDefect
@@ -42,6 +43,7 @@ struct ProjectedDefect
     bool visible = false;
     bool clipped = false;
     rg::String status;
+    rg::String boundingBoxModel = L"exact_ellipsoid_tangents";
 };
 
 ProjectedDefect projectDefect(const Defect& defect, const ProjectionGeometry& geometry, double angleDeg);

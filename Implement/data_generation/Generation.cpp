@@ -5,6 +5,7 @@
 #include <cmath>
 #include <iostream>
 #include <limits>
+#include <set>
 #include <string>
 #include <Windows.h>
 #include <RigelCore/RgDirectory.h>
@@ -12,7 +13,10 @@
 #include <RigelCore/RgFilePath.h>
 #include <RigelCore/RgImageIO.h>
 #include <RigelCore/RgJson.h>
+#include <RigelImageProcessing/RigelImageProcessing.h>
+#include <RigelImageProcessing/RgImageGaussianBlur.h>
 #include <RigelSim/RigelSim.h>
+#include <RigelSim/GgemsMaterialBridge.h>
 
 namespace xray::generation
 {
@@ -44,6 +48,14 @@ void writeSettings(const Settings& settings, const rg::String& path)
     acquisition.set(L"angle_span_deg", settings.angleSpanDeg);
     acquisition.set(L"rotation_axis", settings.rotationAxis);
     acquisition.set(L"random_seed", static_cast<INT32>(settings.baseSeed));
+    acquisition.removeChild(L"z_scan");
+    auto scan = acquisition.touch(L"z_scan");
+    scan.set(L"mode", L"manual");
+    scan.set(L"avoid_background_air", settings.avoidBackgroundAir || settings.automaticZPositionCount > 0);
+    scan.set(L"air_margin_mm", settings.airMarginMm);
+    scan.set(L"axial_context_margin_mm", settings.axialContextMarginMm);
+    for (auto z : scanZPositions(settings))
+        scan.touch(L"positions_mm").append().assign(z);
     acquisition.removeChild(L"photon_counts");
     for (auto count : settings.photonCounts)
         acquisition.touch(L"photon_counts").append().assign(static_cast<INT64>(count));
@@ -142,9 +154,10 @@ void configureSimulation(XrayImageSimulation& simulation, const Settings& settin
     detector.setPixelPitch_mm(rg::double2(settings.detectorPitchMm[0], settings.detectorPitchMm[1]));
     detector.setMaterial(settings.detectorMaterial);
     detector.setThickness_mm(settings.detectorThicknessMm);
-    detector.setBlurModel(settings.detectorBlurModel == L"gaussian"    ? DetectorBlurModel::Gaussian
-                          : settings.detectorBlurModel == L"mtf_curve" ? DetectorBlurModel::MtfCurve
-                                                                       : DetectorBlurModel::None);
+    // Gaussian is applied once with a normalized spatial kernel below. The SDK's
+    // frequency filter produces negative sparse-channel energies at subpixel sigma.
+    detector.setBlurModel(settings.detectorBlurModel == L"mtf_curve" ? DetectorBlurModel::MtfCurve
+                                                                     : DetectorBlurModel::None);
     detector.setGaussianSigma_mm(settings.detectorGaussianSigmaMm);
     detector.setMtfCurve(settings.detectorMtfFrequencyLpMm, settings.detectorMtfValues);
     detector.setMtfIncludesPixelAperture(settings.detectorMtfIncludesPixelAperture,
@@ -213,13 +226,70 @@ int spawnWorker(const rg::String& jobPath)
     DWORD code = 1;
     if (!GetExitCodeProcess(handles.process.hProcess, &code))
         throw rg::Exception(L"Cannot read the acquisition worker exit code.");
+    if (code != 0)
+    {
+        rg::JsonDocument result;
+        const auto path = rg::FilePath::join(rg::FilePath::getEnclosingDirectory(jobPath), L"result.json");
+        if (result.load(path))
+        {
+            result.root().set(L"worker_exit_code", static_cast<INT64>(code));
+            if (result.root().value(L"status", L"") == L"running")
+            {
+                result.root().set(L"status", L"failed");
+                result.root().set(L"error", L"Worker terminated before reporting completion; inspect its crash dump.");
+            }
+            result.save(path);
+        }
+    }
     return code == 0 ? 0 : 1;
 }
 
 } // namespace
 
+RgImage2fPtr applyDetectorBlur(RgImage2fPtr image, const Settings& settings)
+{
+    if (settings.detectorBlurModel != L"gaussian" || settings.detectorGaussianSigmaMm == 0)
+        return image;
+    if (!image || settings.detectorMaterial != L"Galactic")
+        throw rg::Exception(L"Spatial Gaussian detector response requires an ideal energy image.");
+    rg::Vector<float, 2> sigma;
+    for (unsigned int axis = 0; axis < 2; ++axis)
+        sigma[axis] = static_cast<float>(settings.detectorGaussianSigmaMm / settings.detectorPitchMm[axis]);
+    return rgImageGaussianBlur<float, 2>(image.get(), sigma);
+}
+
+void validateSimulationMaterials(const Settings& settings)
+{
+    rgInitSim();
+    std::set<std::wstring> checked;
+    std::wstring failures;
+    for (size_t index = 0; index < volumeCount(settings); ++index)
+    {
+        for (const auto& material : selectVolume(settings, index).materials)
+        {
+            if (!checked.insert(material.c_str()).second)
+                continue;
+            try
+            {
+                buildGgemsMaterialsText({material});
+            }
+            catch (const rg::Exception& error)
+            {
+                failures += L"\n  " + std::wstring(material.c_str()) + L": " + error.getDescription().c_str();
+            }
+        }
+    }
+    if (!failures.empty())
+        throw rg::Exception(rg::String((L"Simulation material lookup failed. No acquisitions were started. "
+                                        L"Use supported material names or define the intended composition/density." +
+                                        failures)
+                                           .c_str()));
+}
+
 rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
 {
+    if (!prepareOnly)
+        validateSimulationMaterials(inputSettings);
     validateInputs(inputSettings);
     const auto directory = xray::createRunDirectory(inputSettings.outputRoot);
     const auto manifestPath = rg::FilePath::join(directory, L"dataset.json");
@@ -236,7 +306,8 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
     root.set(L"geometry_convention", L"world-Y beam; SDK rotates phantom about volume Z by -gantry angle");
     root.set(L"motion_model", L"fixed_source_detector_rotating_phantom");
     root.set(L"rotation_axis", inputSettings.rotationAxis);
-    root.set(L"simulation_coordinate_mapping", L"engine XYZ = volume XYZ; no application-side permutation");
+    root.set(L"simulation_coordinate_mapping", L"engine XYZ = volume XYZ - (0,0,scan_z_mm); fixed axial cone window "
+                                               L"plus scatter context; distant scatter omitted");
     writeArray(root.touch(L"rotation_center_mm"), std::array<double, 3>{0, 0, 0});
     writeArray(root.touch(L"initial_source_position_mm"), std::array<double, 3>{0, -inputSettings.sodMm, 0});
     writeArray(root.touch(L"initial_detector_position_mm"),
@@ -273,7 +344,10 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
             volumeEntry.set(L"source_volume", settings.volumePath);
             volumeEntry.set(L"source_metadata", settings.metadataPath);
             volumeEntry.set(L"source_defects", settings.defectsPath);
-            volumeEntry.set(L"view_count", static_cast<INT32>(settings.viewCount));
+            volumeEntry.set(L"view_count", static_cast<INT32>(projectionViewCount(settings)));
+            volumeEntry.set(L"angles_per_z_position", static_cast<INT32>(settings.viewCount));
+            for (auto z : scanZPositions(settings))
+                volumeEntry.touch(L"z_positions_mm").append().assign(z);
             volumeEntry.set(L"has_defect_annotations", settings.hasDefectAnnotations);
             const auto inputArchive = rg::FilePath::join(volumeDirectory, L"input_volume.raw");
             if (!rg::File::copy(settings.volumePath, inputArchive, false, false))
@@ -304,6 +378,22 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
                         auto node = defects.root().child(L"defects").append();
                         node.set(L"id", defect.id);
                         node.set(L"shape", defect.shape);
+                        if (!defect.type.empty())
+                        {
+                            node.set(L"type", defect.type);
+                            node.set(L"material_index", static_cast<INT32>(defect.materialIndex));
+                        }
+                        if (defect.shape == L"cylindrical_sector")
+                        {
+                            node.set(L"interface", defect.interfaceName);
+                            node.set(L"interface_radius_mm", defect.interfaceRadiusMm);
+                            node.set(L"inner_radius_mm", defect.innerRadiusMm);
+                            node.set(L"outer_radius_mm", defect.outerRadiusMm);
+                            node.set(L"angle_deg", defect.angleDeg);
+                            node.set(L"angular_span_deg", defect.angularSpanDeg);
+                            node.set(L"length_mm", defect.lengthMm);
+                            node.set(L"arc_length_mm", defect.arcLengthMm);
+                        }
                         writeArray(node.touch(L"center_mm"), defect.centerMm);
                         node.set(L"diameter_mm", defect.diameterMm);
                         writeArray(node.touch(L"axis_diameters_mm"), xray::defectAxisDiameters(defect));
@@ -323,15 +413,16 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
             if (settings.hasDefectAnnotations)
                 volumeEntry.set(L"defects_path", settings.defectsPath);
             size_t localIndex = 0;
-            const ProjectionGeometry geometry{settings.sodMm,
-                                              settings.sddMm,
-                                              settings.detectorSize,
-                                              settings.detectorPitchMm,
-                                              settings.detectorThicknessMm,
-                                              settings.rotationAxis};
+            ProjectionGeometry geometry{settings.sodMm,
+                                        settings.sddMm,
+                                        settings.detectorSize,
+                                        settings.detectorPitchMm,
+                                        settings.detectorThicknessMm,
+                                        settings.rotationAxis};
             for (auto photons : settings.photonCounts)
-                for (unsigned int view = 0; view < settings.viewCount; ++view, ++localIndex, ++globalIndex)
+                for (unsigned int view = 0; view < projectionViewCount(settings); ++view, ++localIndex, ++globalIndex)
                 {
+                    geometry.scanZMm = viewZPosition(settings, view);
                     const auto outputDirectory =
                         rg::FilePath::join(volumeDirectory, rg::format(L"photons_%zu/view_%04u", photons, view));
                     const auto angle = viewAngle(settings, view);
@@ -345,6 +436,9 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
                     entry.set(L"acquisition_index", static_cast<INT64>(localIndex));
                     entry.set(L"dataset_acquisition_index", static_cast<INT64>(globalIndex));
                     entry.set(L"view_index", static_cast<INT32>(view));
+                    entry.set(L"angle_index", static_cast<INT32>(view % settings.viewCount));
+                    entry.set(L"z_position_index", static_cast<INT32>(view / settings.viewCount));
+                    entry.set(L"scan_z_mm", geometry.scanZMm);
                     entry.set(L"gantry_angle_deg", angle);
                     entry.set(L"rotation_axis", settings.rotationAxis);
                     entry.set(L"photons", static_cast<INT64>(photons));
@@ -367,6 +461,9 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
                     projection.set(L"volume_id", settings.id);
                     projection.set(L"volume_index", static_cast<INT64>(volumeIndex));
                     projection.set(L"view_index", static_cast<INT32>(view));
+                    projection.set(L"angle_index", static_cast<INT32>(view % settings.viewCount));
+                    projection.set(L"z_position_index", static_cast<INT32>(view / settings.viewCount));
+                    projection.set(L"scan_z_mm", geometry.scanZMm);
                     projection.set(L"gantry_angle_deg", angle);
                     projection.set(L"rotation_axis", settings.rotationAxis);
                     projection.set(L"photons", static_cast<INT64>(photons));
@@ -483,39 +580,53 @@ int runWorker(const Settings& inputSettings, const rg::String& jobPath)
             std::find(settings.photonCounts.begin(), settings.photonCounts.end(), static_cast<size_t>(photons)) ==
                 settings.photonCounts.end() ||
             acquisitionIndex < 0 || static_cast<size_t>(acquisitionIndex) >= acquisitionCount(settings) || view < 0 ||
-            static_cast<unsigned int>(view) >= settings.viewCount || !std::isfinite(angle) ||
+            static_cast<unsigned int>(view) >= projectionViewCount(settings) || !std::isfinite(angle) ||
             angle != viewAngle(settings, static_cast<unsigned int>(view)) ||
             seed != acquisitionSeed(settings, static_cast<size_t>(acquisitionIndex)))
             throw rg::Exception(L"Invalid acquisition job parameters.");
         const auto localIndex = static_cast<size_t>(acquisitionIndex);
-        if (static_cast<unsigned int>(view) != localIndex % settings.viewCount ||
-            static_cast<size_t>(photons) != settings.photonCounts[localIndex / settings.viewCount] ||
+        if (static_cast<unsigned int>(view) != localIndex % projectionViewCount(settings) ||
+            static_cast<size_t>(photons) != settings.photonCounts[localIndex / projectionViewCount(settings)] ||
             rg::FilePath::getAbsolutePath(root.value(L"volume", L"")) !=
                 rg::FilePath::getAbsolutePath(settings.volumePath))
             throw rg::Exception(L"Acquisition job does not match its archived volume and view schedule.");
+        const double scanZ = viewZPosition(settings, static_cast<unsigned int>(view));
+        if (root.value(L"scan_z_mm", 0.0) != scanZ)
+            throw rg::Exception(L"Acquisition job Z position differs from its archived schedule.");
         const auto volume = loadMaterialVolume(settings, root.value(L"volume", L""));
         if (settings.hasDefectAnnotations)
         {
             const auto annotationsPath = rg::FilePath::join(outputDirectory, L"defects_2d.json");
             writeDefectProjection(annotationsPath, settings.defects,
                                   {settings.sodMm, settings.sddMm, settings.detectorSize, settings.detectorPitchMm,
-                                   settings.detectorThicknessMm, settings.rotationAxis},
+                                   settings.detectorThicknessMm, settings.rotationAxis, scanZ},
                                   angle);
             root.set(L"defects_2d", annotationsPath);
         }
         rgInitSim();
         XrayImageSimulation simulation;
-        configureSimulation(simulation, settings, volume, seed);
+        const auto simulationVolume = positionMaterialVolume(settings, volume, scanZ);
+        writeArray(root.touch(L"simulation_volume_size"),
+                   std::array<unsigned int, 3>{simulationVolume->Size[0], simulationVolume->Size[1],
+                                               simulationVolume->Size[2]});
+        root.set(L"axial_context_margin_mm", settings.axialContextMarginMm);
+        root.set(L"distant_axial_scatter_omitted", true);
+        job.save(resultPath);
+        configureSimulation(simulation, settings, simulationVolume, seed);
         simulation.initialize();
         const auto result = simulation.run(static_cast<size_t>(photons), angle);
         if (!result || result->getNumOfPhotons() != static_cast<size_t>(photons))
             throw rg::Exception(L"RigelSim did not finish the requested photon acquisition.");
-        saveChannel(outputDirectory, L"primary.tiff", result->getPrimaryImage(), settings);
-        saveChannel(outputDirectory, L"compton.tiff", result->getComptonScatteredImage(), settings);
-        saveChannel(outputDirectory, L"rayleigh.tiff", result->getRayleighScatteredImage(), settings);
-        saveChannel(outputDirectory, L"pair_production.tiff", result->getPairProductionImage(), settings);
-        saveChannel(outputDirectory, L"secondary_emission.tiff", result->getSecondaryEmissionImage(), settings);
-        auto total = result->getEnergyIntegrationImage();
+        saveChannel(outputDirectory, L"primary.tiff", applyDetectorBlur(result->getPrimaryImage(), settings), settings);
+        saveChannel(outputDirectory, L"compton.tiff", applyDetectorBlur(result->getComptonScatteredImage(), settings),
+                    settings);
+        saveChannel(outputDirectory, L"rayleigh.tiff", applyDetectorBlur(result->getRayleighScatteredImage(), settings),
+                    settings);
+        saveChannel(outputDirectory, L"pair_production.tiff",
+                    applyDetectorBlur(result->getPairProductionImage(), settings), settings);
+        saveChannel(outputDirectory, L"secondary_emission.tiff",
+                    applyDetectorBlur(result->getSecondaryEmissionImage(), settings), settings);
+        auto total = applyDetectorBlur(result->getEnergyIntegrationImage(), settings);
         saveChannel(outputDirectory, L"energy_integration.tiff", total, settings);
         auto normalized = total->createNew();
         auto pixels = total->download();
@@ -528,6 +639,11 @@ int runWorker(const Settings& inputSettings, const rg::String& jobPath)
         root.set(L"energy_image", rg::FilePath::join(outputDirectory, L"energy_integration.tiff"));
         root.set(L"normalized_image", rg::FilePath::join(outputDirectory, L"energy_per_photon.tiff"));
         root.set(L"pixel_type", L"float32");
+        root.set(L"detector_response_model", settings.detectorBlurModel == L"gaussian"
+                                                 ? L"ideal_energy_scoring_with_normalized_spatial_gaussian"
+                                                 : settings.detectorBlurModel.c_str());
+        root.set(L"detector_gaussian_sigma_mm", settings.detectorGaussianSigmaMm);
+        root.set(L"detector_adc_quantization_applied", false);
         root.set(L"energy_unit", L"keV per detector pixel; normalized image = keV per emitted photon per pixel");
         root.set(L"normalization", L"divide by photon count; no per-image contrast stretching or added noise");
         writeArray(root.touch(L"detector_size"), settings.detectorSize);

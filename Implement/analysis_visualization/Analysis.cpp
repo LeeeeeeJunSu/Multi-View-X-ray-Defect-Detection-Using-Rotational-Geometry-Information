@@ -295,11 +295,13 @@ Source readSource(const Settings& settings)
         require(photons > 0 &&
                     std::find(selected.photonCounts.begin(), selected.photonCounts.end(), photons) !=
                         selected.photonCounts.end() &&
-                    view < selected.viewCount,
+                    view < generation::projectionViewCount(selected),
                 L"Source projection pairing does not match its acquisition configuration.");
         const double angle = number(entry.child(L"gantry_angle_deg"));
         require(std::abs(angle - generation::viewAngle(selected, static_cast<unsigned int>(view))) < 1e-5,
                 L"Source projection angle differs from its acquisition configuration.");
+        const auto scanZ = generation::viewZPosition(selected, static_cast<unsigned int>(view));
+        require(std::abs(entry.value(L"scan_z_mm", 0.0) - scanZ) < 1e-6, L"Source projection has the wrong scan Z.");
         SourceView item{resolve(projectionsParent, entry.value(L"image_path", L"")),
                         resolve(projectionsParent, entry.value(L"normalized_image_path", L"")),
                         resolve(projectionsParent, entry.value(L"defects_path", L"")), angle};
@@ -308,6 +310,8 @@ Source readSource(const Settings& settings)
         auto annotations = loadJson(item.defectsPath);
         require(annotations.root().value(L"rotation_axis", L"z") == selected.rotationAxis,
                 L"Source annotation rotation axis differs from its acquisition configuration.");
+        require(std::abs(annotations.root().value(L"scan_z_mm", 0.0) - scanZ) < 1e-6,
+                L"Source annotation has the wrong scan Z.");
         require(annotations.root().child(L"defects").isArray() &&
                     annotations.root().child(L"defects").numChildren() == selected.defects.size(),
                 L"Source projection annotations are absent or inconsistent with 3D defects.");
@@ -328,7 +332,8 @@ Source readSource(const Settings& settings)
         for (const auto photons : volume.second.settings.photonCounts)
         {
             const auto group = source.groups.find({volume.first, photons});
-            require(group != source.groups.end() && group->second.size() == volume.second.settings.viewCount,
+            require(group != source.groups.end() &&
+                        group->second.size() == generation::projectionViewCount(volume.second.settings),
                     L"Source dataset is missing requested volume/photon/view combinations.");
         }
     require(integer(manifest.root().child(L"acquisitions_expected")) == source.views.size() &&
@@ -448,12 +453,12 @@ std::vector<MethodAnalysis> inspect(const Settings& settings, const rg::String& 
                         pathKey(resolve(directory, group.value(L"source_defects", L""))) ==
                             pathKey(selected.defectsPath),
                     L"Method group ground-truth metadata/defect paths do not match its source volume.");
-            const generation::ProjectionGeometry geometry{selected.sodMm,
-                                                          selected.sddMm,
-                                                          selected.detectorSize,
-                                                          selected.detectorPitchMm,
-                                                          selected.detectorThicknessMm,
-                                                          selected.rotationAxis};
+            generation::ProjectionGeometry geometry{selected.sodMm,
+                                                    selected.sddMm,
+                                                    selected.detectorSize,
+                                                    selected.detectorPitchMm,
+                                                    selected.detectorThicknessMm,
+                                                    selected.rotationAxis};
             const auto reportPath = resolve(directory, group.value(L"run_report", L""));
             const auto reportParent = rg::FilePath::getEnclosingDirectory(reportPath);
             auto report = loadJson(reportPath);
@@ -517,6 +522,7 @@ std::vector<MethodAnalysis> inspect(const Settings& settings, const rg::String& 
                 const auto index = integer(view.child(L"view_index"));
                 require(source.groups.at(key).count(index) == 1 && seenViews.insert(index).second,
                         L"Method view pairing is unknown or duplicated.");
+                geometry.scanZMm = generation::viewZPosition(selected, static_cast<unsigned int>(index));
                 const auto& original = source.views.at({key.first, photons, index});
                 const auto& sourceImage = projectionField == L"image_path" ? original.image : original.normalizedImage;
                 const double angle = number(view.child(L"gantry_angle_deg"));
@@ -757,7 +763,9 @@ std::vector<unsigned char> projectedGroundTruth(const std::vector<Defect>& defec
                     for (int right = 0; right < 3; ++right)
                         inverse[row][column] +=
                             camera[row][left] * ellipsoid.inverse[left][right] * camera[column][right];
-        auto center = rotateAcquisitionPoint(camera, ellipsoid.center);
+        auto scanCenter = ellipsoid.center;
+        scanCenter[2] -= geometry.scanZMm;
+        auto center = rotateAcquisitionPoint(camera, scanCenter);
         center[1] += geometry.sodMm;
         std::array<double, 3> bc{};
         double constant = -1;

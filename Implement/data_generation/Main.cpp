@@ -65,6 +65,7 @@ int wmain(int argc, wchar_t** argv)
                    << L"\n";
         if (settings.executionMode == L"validate")
         {
+            xray::generation::validateSimulationMaterials(settings);
             xray::generation::validateInputs(settings);
             std::wcout << L"RAW layout, materials and source settings are valid.\n"
                           L"GGEMS availability has not been checked.\n";

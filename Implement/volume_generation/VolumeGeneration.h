@@ -8,6 +8,26 @@
 
 namespace xray::volume_generation
 {
+struct Layer
+{
+    rg::String name;
+    double thicknessMm = 0;
+    unsigned int materialIndex = 0;
+};
+
+struct DefectRule
+{
+    rg::String type;
+    std::array<unsigned int, 2> countRange{};
+    std::array<double, 2> diameterMmRange{};
+    std::array<double, 2> thicknessMmRange{};
+    std::array<double, 2> lengthMmRange{};
+    // Debonding: circumferential arc / axial length; Crack: second in-plane axis / length.
+    double aspectRatio = 1;
+    std::vector<rg::String> interfaces;
+    unsigned int materialIndex = 0;
+};
+
 struct Settings
 {
     rg::String executionMode = L"generate";
@@ -30,6 +50,19 @@ struct Settings
     unsigned int defectMaterialIndex = 0;
     unsigned int backgroundMaterialIndex = 0;
     std::uint64_t randomSeed = 1729;
+    // layered_cylinder uses radial shells, a finite axial bore, and typed defect rules.
+    std::vector<Layer> layers;
+    rg::String centralVoidShape = L"cylinder";
+    double centralVoidDiameterMm = 0;
+    double centralVoidLengthMm = 0;
+    double centralVoidInnerDiameterMm = 0;
+    unsigned int centralVoidPointCount = 6;
+    double centralVoidRotationDeg = 0;
+    double normalSampleRatio = 0;
+    double minimumFeatureMm = 2;
+    unsigned int slabDepth = 16;
+    std::vector<double> materialDensitiesGcm3;
+    std::vector<DefectRule> defectRules;
 };
 
 struct GeneratedVolume
@@ -40,12 +73,22 @@ struct GeneratedVolume
     std::array<double, 3> spacingMm{};
     std::array<double, 3> originMm{};
     std::vector<xray::Defect> defects;
+    bool normalSample = false;
 };
 
 rg::String defaultConfigPath();
 Settings loadSettings(const rg::String& configPath);
 void validateSettings(const Settings& settings);
 GeneratedVolume generateVolume(const Settings& settings, unsigned int volumeIndex);
+unsigned int normalSampleCount(const Settings& settings);
+bool isNormalSample(const Settings& settings, unsigned int volumeIndex);
+// With rawPath empty, creates a dense volume for callers; otherwise streams bounded slabs to RAW.
+GeneratedVolume generateLayeredVolume(const Settings& settings, unsigned int volumeIndex,
+                                      const rg::String& rawPath = L"");
+unsigned char layeredMaterialAt(const Settings& settings, const std::array<double, 3>& point);
+bool centralVoidContainsPoint(const Settings& settings, const std::array<double, 3>& point);
+// Conservative transverse enclosing disk against the actual finite core shape.
+bool centralVoidIntersectsDefect(const Settings& settings, const xray::Defect& defect);
 // Returns the new run directory; latest.json is updated only after every volume succeeds.
 rg::String generateDataset(const Settings& settings);
 } // namespace xray::volume_generation

@@ -21,6 +21,7 @@ struct View
     rg::String imagePath;
     unsigned int viewIndex = 0;
     float gantryAngleScalarDeg = 0;
+    double scanZMm = 0;
     rg::String annotationsPath;
     bool hasDefectAnnotations = false;
 };

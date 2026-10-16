@@ -1,53 +1,171 @@
 {
   "execution_mode": "generate",
   "volume_count": 1,
-  "defect_count_range": [
-    1,
-    5
-  ],
-  "defect_diameter_mm_range": [
-    1.0,
-    3.0
-  ],
-  "defect_shape": "ellipsoid",
-  "defect_min_axis_ratio": 0.5,
-  "defect_rotation_deg_ranges": [
-    [
-      0.0,
-      360.0
-    ],
-    [
-      0.0,
-      360.0
-    ],
-    [
-      0.0,
-      360.0
-    ]
-  ],
+  "normal_sample_ratio": 0.3,
+  "minimum_feature_mm": 1.0,
   "physical_size_mm": [
-    64.0,
-    64.0,
-    64.0
+    1100.0,
+    1100.0,
+    3600.0
+  ],
+  "voxel_spacing_mm": [
+    1.0,
+    1.0,
+    1.0
   ],
   "volume_size": [
-    256,
-    256,
-    256
+    1100,
+    1100,
+    3600
   ],
+  "slab_depth": 16,
   "object": {
-    "shape": "cylinder",
+    "shape": "layered_cylinder",
     "axis": "z",
-    "length_mm": 64.0,
-    "diameter_mm": 40.0
+    "diameter_mm": 1000.0,
+    "length_mm": 3500.0,
+    "layers": [
+      {
+        "name": "case",
+        "thickness_mm": 6.0,
+        "material_index": 1
+      },
+      {
+        "name": "insulation",
+        "thickness_mm": 4.0,
+        "material_index": 2
+      },
+      {
+        "name": "liner",
+        "thickness_mm": 1.5,
+        "material_index": 3
+      }
+    ],
+    "central_void": {
+      "shape": "star",
+      "point_count": 6,
+      "diameter_mm": 300.0,
+      "inner_diameter_mm": 150.0,
+      "length_mm": 3400.0,
+      "rotation_deg": 0.0
+    }
   },
   "materials": [
-    "Galactic",
-    "Al"
+    "G4_AIR",
+    "G4_Fe",
+    "G4_NEOPRENE",
+    "G4_PLEXIGLASS",
+    "G4_GLASS_PLATE"
   ],
-  "host_material_index": 1,
+  "material_densities_g_cm3": [
+    0.00120479,
+    7.874,
+    1.23,
+    1.19,
+    2.4
+  ],
+  "host_material_index": 4,
   "defect_material_index": 0,
   "background_material_index": 0,
+  "allow_boundary_contact": true,
+  "allow_defect_overlap": false,
+  "defects": [
+    {
+      "type": "void",
+      "count_range": [
+        0,
+        8
+      ],
+      "diameter_mm_range": [
+        5.0,
+        40.0
+      ],
+      "material_index": 0
+    },
+    {
+      "type": "debonding",
+      "count_range": [
+        0,
+        4
+      ],
+      "thickness_mm_range": [
+        1.0,
+        5.0
+      ],
+      "length_mm_range": [
+        25.0,
+        250.0
+      ],
+      "arc_to_length_ratio": 1.0,
+      "interfaces": [
+        "case-insulation",
+        "insulation-liner",
+        "liner-filler"
+      ],
+      "material_index": 0
+    },
+    {
+      "type": "crack",
+      "count_range": [
+        0,
+        6
+      ],
+      "width_mm_range": [
+        0.5,
+        2.5
+      ],
+      "length_mm_range": [
+        15.0,
+        150.0
+      ],
+      "in_plane_aspect_ratio": 1.0,
+      "material_index": 0
+    },
+    {
+      "type": "inclusion",
+      "count_range": [
+        0,
+        5
+      ],
+      "diameter_mm_range": [
+        2.5,
+        15.0
+      ],
+      "material_index": 0
+    }
+  ],
   "random_seed": 1729,
-  "output_directory": "../../output/volume_generation"
+  "output_directory": "../../output/volume_generation",
+  "material_approximation": {
+    "status": "user_authorized_standard_material_surrogates",
+    "original_materials": [
+      "Air",
+      "Steel",
+      "Neoprene",
+      "Polyurethane",
+      "G10"
+    ],
+    "original_densities_g_cm3": [
+      null,
+      7.85,
+      1.23,
+      1.15,
+      1.85
+    ],
+    "simulation_materials": [
+      "G4_AIR",
+      "G4_Fe",
+      "G4_NEOPRENE",
+      "G4_PLEXIGLASS",
+      "G4_GLASS_PLATE"
+    ],
+    "simulation_densities_g_cm3": [
+      0.00120479,
+      7.874,
+      1.23,
+      1.19,
+      2.4
+    ],
+    "note": "Steel approximated by elemental iron; polyurethane by PMMA; G10 by plate glass. G10 surrogate density is 2.4 instead of 1.85 g/cm3."
+  }
 }

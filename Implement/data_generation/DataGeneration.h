@@ -30,6 +30,9 @@ struct VolumeInput
     bool hasDefectAnnotations = false;
     // Zero uses acquisition.view_count; nonzero overrides it for this volume.
     unsigned int viewCountOverride = 0;
+    double objectRadiusMm = 0;
+    double objectHalfLengthMm = 0;
+    unsigned int backgroundMaterialIndex = 0;
 };
 
 struct Settings : VolumeInput
@@ -44,6 +47,12 @@ struct Settings : VolumeInput
     unsigned int viewCount = 36;
     float startAngleDeg = 0;
     float angleSpanDeg = 360;
+    // viewCount is angles per Z position; view_index flattens Z then angle.
+    std::vector<double> zPositionsMm{0};
+    unsigned int automaticZPositionCount = 0;
+    bool avoidBackgroundAir = false;
+    double airMarginMm = 5;
+    double axialContextMarginMm = 100;
     rg::String rotationAxis = L"z";
     long baseSeed = 1729;
     std::array<unsigned int, 2> detectorSize{512, 512};
@@ -75,9 +84,15 @@ size_t acquisitionCount(const Settings& settings);
 size_t volumeCount(const Settings& settings);
 Settings selectVolume(const Settings& settings, size_t volumeIndex);
 float viewAngle(const Settings& settings, unsigned int viewIndex);
+std::vector<double> scanZPositions(const Settings& settings);
+unsigned int projectionViewCount(const Settings& settings);
+double viewZPosition(const Settings& settings, unsigned int viewIndex);
+RgImage3bPtr positionMaterialVolume(const Settings& settings, RgImage3bPtr volume, double zMm);
+RgImage2fPtr applyDetectorBlur(RgImage2fPtr image, const Settings& settings);
 long acquisitionSeed(const Settings& settings, size_t acquisitionIndex);
 // Validation does not initialize RigelSim or produce files.
 void validateInputs(const Settings& settings);
+void validateSimulationMaterials(const Settings& settings);
 rg::String generateDataset(const Settings& settings, bool prepareOnly);
 int runWorker(const Settings& settings, const rg::String& jobPath);
 } // namespace xray::generation

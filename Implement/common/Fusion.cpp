@@ -34,8 +34,8 @@ Fusion::Fusion(const Config& config) : m_config(config)
         const auto rotation = acquisitionRotation(config.rotationAxis, view.gantryAngleScalarDeg);
         // GGEMS integrates at the entrance face of the finite-thickness detector.
         const float detectorDistance = config.sddMm - config.detectorThicknessMm / 2 - config.sodMm;
-        const auto source = rotateAcquisitionPoint(rotation, {0, -config.sodMm, 0});
-        const auto detector = rotateAcquisitionPoint(rotation, {0, detectorDistance, 0});
+        const auto source = rotateAcquisitionPoint(rotation, {0, -config.sodMm, view.scanZMm});
+        const auto detector = rotateAcquisitionPoint(rotation, {0, detectorDistance, view.scanZMm});
         const auto u = rotateAcquisitionPoint(rotation, {1, 0, 0});
         const auto v = rotateAcquisitionPoint(rotation, {0, 0, 1});
         const auto vector = [](const std::array<double, 3>& value) {

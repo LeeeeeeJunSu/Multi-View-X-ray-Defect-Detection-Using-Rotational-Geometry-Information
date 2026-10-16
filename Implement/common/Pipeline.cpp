@@ -236,6 +236,7 @@ int run(int argc, wchar_t** argv, Method method)
                 entry.set(L"view_index", static_cast<INT32>(view.viewIndex));
                 entry.set(L"image", view.imagePath);
                 entry.set(L"gantry_angle_deg", view.gantryAngleScalarDeg);
+                entry.set(L"scan_z_mm", view.scanZMm);
                 entry.set(L"rotation_axis", config.rotationAxis);
                 entry.set(L"has_defect_annotations", view.hasDefectAnnotations);
                 if (view.hasDefectAnnotations)
@@ -294,6 +295,7 @@ int run(int argc, wchar_t** argv, Method method)
                 auto entry = group.touch(L"views").append();
                 entry.set(L"view_index", view.value(L"view_index", 0));
                 entry.set(L"gantry_angle_deg", view.value(L"gantry_angle_deg", 0.0f));
+                entry.set(L"scan_z_mm", view.value(L"scan_z_mm", 0.0));
                 entry.set(L"image", view.value(L"image", L""));
                 entry.set(L"has_defect_annotations", view.value(L"has_defect_annotations", false));
                 for (const auto* key : {L"score_image", L"detection_mask", L"defects_path"})

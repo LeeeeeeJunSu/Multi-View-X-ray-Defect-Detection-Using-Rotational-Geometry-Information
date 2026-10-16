@@ -56,6 +56,22 @@ rg::String resolve(const rg::String& parent, const rg::String& path)
 
 void readVolumeSpec(VolumeInput& input, const rg::JsonNode& node)
 {
+    if (node.has(L"background_material_index"))
+        input.backgroundMaterialIndex = integer<unsigned int>(node.child(L"background_material_index"), 255);
+    if (node.has(L"object"))
+    {
+        const auto object = node.child(L"object");
+        const auto shape = object.value(L"shape", L"");
+        if ((shape == L"cylinder" || shape == L"layered_cylinder") && object.value(L"axis", L"") == L"z")
+        {
+            input.objectRadiusMm = number(object.child(L"diameter_mm")) / 2;
+            input.objectHalfLengthMm = number(object.child(L"length_mm")) / 2;
+            if (object.has(L"center_mm"))
+                for (auto value : array<double, 3>(object.child(L"center_mm")))
+                    if (value != 0)
+                        throw rg::Exception(L"Z scans require an object centered on the volume origin.");
+        }
+    }
     input.volumeSize = array<unsigned int, 3>(node.child(L"size"));
     const auto spacing = array<double, 3>(node.child(L"spacing_mm"));
     for (int axis = 0; axis < 3; ++axis)
@@ -117,8 +133,11 @@ void readDefects(VolumeInput& input, const rg::JsonNode& nodes)
         xray::Defect defect;
         defect.shape = node.value(L"shape", L"");
         defect.id = node.value(L"id", L"");
+        defect.type = node.value(L"type", L"");
+        if (node.has(L"material_index"))
+            defect.materialIndex = integer<unsigned int>(node.child(L"material_index"), 255);
         defect.centerMm = array<double, 3>(node.child(L"center_mm"));
-        if (defect.shape == L"ellipsoid")
+        if (defect.shape == L"ellipsoid" || defect.shape == L"cylindrical_sector")
         {
             defect.axisDiametersMm = array<double, 3>(node.child(L"axis_diameters_mm"));
             defect.diameterMm = node.has(L"diameter_mm")
@@ -138,6 +157,17 @@ void readDefects(VolumeInput& input, const rg::JsonNode& nodes)
         }
         if (node.has(L"rotation_deg"))
             defect.rotationDeg = array<double, 3>(node.child(L"rotation_deg"));
+        if (defect.shape == L"cylindrical_sector")
+        {
+            defect.interfaceName = node.value(L"interface", L"");
+            defect.interfaceRadiusMm = number(node.child(L"interface_radius_mm"));
+            defect.innerRadiusMm = number(node.child(L"inner_radius_mm"));
+            defect.outerRadiusMm = number(node.child(L"outer_radius_mm"));
+            defect.angleDeg = number(node.child(L"angle_deg"));
+            defect.angularSpanDeg = number(node.child(L"angular_span_deg"));
+            defect.lengthMm = number(node.child(L"length_mm"));
+            defect.arcLengthMm = number(node.child(L"arc_length_mm"));
+        }
         if (node.has(L"rotation_convention") && node.value(L"rotation_convention", L"") != L"extrinsic_xyz_RzRyRx")
             throw rg::Exception(L"Defect rotation_convention must be extrinsic_xyz_RzRyRx.");
         xray::validateDefectGeometry(defect);
@@ -258,6 +288,32 @@ Settings loadSettings(const rg::String& configPath)
     settings.angleSpanDeg = static_cast<float>(number(acquisition.child(L"angle_span_deg")));
     settings.rotationAxis = acquisition.value(L"rotation_axis", L"z");
     settings.baseSeed = integer<long>(acquisition.child(L"random_seed"));
+    if (acquisition.has(L"z_scan"))
+    {
+        const auto scan = acquisition.child(L"z_scan");
+        if (scan.has(L"axial_context_margin_mm"))
+            settings.axialContextMarginMm = number(scan.child(L"axial_context_margin_mm"));
+        const auto mode = scan.value(L"mode", L"manual");
+        if (mode == L"auto")
+        {
+            settings.automaticZPositionCount = integer<unsigned int>(scan.child(L"position_count"), 10000);
+            if (settings.automaticZPositionCount == 0)
+                throw rg::Exception(L"Automatic Z position_count must be positive.");
+        }
+        else if (mode == L"manual")
+        {
+            requireArray(scan.child(L"positions_mm"));
+            settings.zPositionsMm.clear();
+            for (const auto& position : scan.child(L"positions_mm").children())
+                settings.zPositionsMm.push_back(number(position));
+        }
+        else
+            throw rg::Exception(L"z_scan.mode must be auto or manual.");
+        if (scan.has(L"avoid_background_air"))
+            settings.avoidBackgroundAir = boolean(scan.child(L"avoid_background_air"));
+        if (scan.has(L"air_margin_mm"))
+            settings.airMarginMm = number(scan.child(L"air_margin_mm"));
+    }
     requireArray(acquisition.child(L"photon_counts"));
     settings.photonCounts.clear();
     for (const auto& node : acquisition.child(L"photon_counts").children())

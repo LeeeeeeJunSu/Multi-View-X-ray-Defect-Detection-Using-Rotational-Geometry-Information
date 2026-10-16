@@ -4,7 +4,7 @@
 
 융합시스템심화종합설계 7조의 프로젝트로, 여러 회전각에서 촬영한 X-ray 영상과 촬영 기하정보를 함께 활용해 결함 검출 성능을 높이는 것을 목표로 한다. 단일 영상에서 구분하기 어려운 저대비·미세 결함과 노이즈를 다중 시점의 기하학적 일관성을 이용해 구분하고, 오탐 감소 효과를 비교한다.
 
-`volume_generation`은 원통 피사체·재질, 결함 수·최대 주축 직경·축비·XYZ 회전 범위, 전체 FOV와 복셀 수를 입력받아 RAW 볼륨 목록, 3D 결함 위치와 볼륨 정보를 생성한다. `data_generation`은 이 목록과 촬영 조건으로 RigelSim GGEMS GPU Monte Carlo 촬영을 수행한다. 메소드 1·2는 촬영 결과를 직접 읽어 사용자 학습 `.nrpd`로 검출하고, `analysis_visualization`은 완료된 추론 결과를 형상 GT와 비교해 지표·대시보드를 만든다. Rigel 5.0이 영상 처리와 기하·3D 통합을, 뉴로클 NeuroR 5.0이 모델 추론을 담당한다.
+`volume_generation`은 다층 원통·별형 중앙 빈 공간과 Void·Debonding·Crack·Inclusion을 입력받아 재질 번호 RAW, 3D 결함 위치와 볼륨 정보를 생성한다. 전체 요청 사양은 외경 2,000 mm·길이 7,000 mm, 2 mm 복셀, 총 200개(정상 60개·결함 140개)이며 [전체 모델 사양](Docs/volume_generation_spec.md)에서 수치·생성 규칙을 관리한다. 시험 생성 수는 Config의 `volume_count`로 조절한다. 기존 단일 재질 원통·구·타원체 모드도 지원한다. `data_generation`은 이 목록과 촬영 조건으로 RigelSim GGEMS GPU Monte Carlo 촬영을 수행한다. 메소드 1·2는 촬영 결과를 직접 읽어 사용자 학습 `.nrpd`로 검출하고, `analysis_visualization`은 완료된 추론 결과를 형상 GT와 비교해 지표·대시보드를 만든다. Rigel 5.0이 영상 처리와 기하·3D 통합을, 뉴로클 NeuroR 5.0이 모델 추론을 담당한다.
 
 ## 프로젝트 구조
 
@@ -45,8 +45,8 @@ VS Code의 실행 및 디버그에서 `VolumeGeneration Debug`, `DataGeneration 
 
 | 프로젝트 | 고정 Config | 예제 기본 동작 |
 | --- | --- | --- |
-| VolumeGeneration | `Data/input/volume_generation/config.json` | 64 mm FOV·256³, Z축 길이64·직경40 mm의 세운 원통 10개, 원통당 타원체 결함 1~5개 |
-| DataGeneration | `Data/input/data_generation/config.json` | 세운 원통의 Z축 길이축 회전, 0°~350°·10° 간격의 36시점·1,000,000,000 광자, 512²·0.2 mm 검출기로 총 360회 GGEMS 촬영 |
+| VolumeGeneration | `Data/input/volume_generation/config.json` | 반지름 500 mm·길이 3,500 mm의 Z축 다층 원통·별형 공동, 모든 길이 0.5배·1 mm 복셀; 현재 시험용 1개 |
+| DataGeneration | `Data/input/data_generation/config.json` | 자동 안전 Z 11곳에서 각각 18각도(0°~340°·20° 간격), 1,000,000,000 광자, 2048²·0.2 mm 검출기, SOD 4,000 mm·ODD 779 mm; 볼륨당 198회 |
 | Method1 | `Data/input/method_1/config.json` | 완료된 데이터 생성 촬영·기하 검증; 모델 추론 없음 |
 | Method2 | `Data/input/method_2/config.json` | 완료된 데이터 생성 촬영·기하 검증; 모델 추론 없음 |
 | AnalysisVisualization | `Data/input/analysis_visualization/config.json` | 완료된 촬영·메소드 결과의 GT 지표·대시보드 생성 |
@@ -68,9 +68,9 @@ VS Code의 실행 및 디버그에서 `VolumeGeneration Debug`, `DataGeneration 
 
 ## 볼륨 생성
 
-`volume_generation.exe`는 `volume_count`, `defect_count_range`, `defect_diameter_mm_range`, `physical_size_mm`, `volume_size`를 입력받아 결함이 포함된 재질 볼륨을 생성한다. 필수 `object`에서 피사체 형상을 지정하며 제공 Config는 원점 중심의 Z축, 길이 64 mm·직경 40 mm의 세운 원통이다. 전체 볼륨 FOV인 `physical_size_mm`와 피사체 치수는 별개이며 기본 원통은 Z축 상하 끝면까지 채운다. 원통은 host 재질, 원통 밖은 background 재질, 내부 결함은 defect 재질이다. `object.shape: "box"`는 전체 FOV를 host 재질로 채운다.
+`volume_generation.exe`는 `volume_count`, `normal_sample_ratio`, `physical_size_mm`, `volume_size`, `object`, 종류별 `defects`를 입력받아 재질 볼륨을 생성한다. 제공 Config는 원점 중심 Z축의 다층 원통이다. 케이스 6 mm·단열층 4 mm·라이너 1.5 mm와 충전재를 구분하며, 촬영에는 G4_Fe·G4_NEOPRENE·G4_PLEXIGLASS·G4_GLASS_PLATE 표준 근사 재질을 사용한다. 중앙에는 별 끝 외접 직경 300 mm·골 직경 150 mm·길이 3,400 mm의 6개 꼭짓점 별형 G4_AIR 공간을 둔다. 원통 반지름은 500 mm, 길이는 3,500 mm다. FOV는 1,100×1,100×3,600 mm, RAW 크기는 1,100×1,100×3,600 voxels다.
 
-결함 크기는 mm 단위의 가장 긴 주축 직경이다. `defect_shape`로 구/타원체를 선택하고 `defect_min_axis_ratio`로 길쭉함을 제한하며 `defect_rotation_deg_ranges`로 X·Y·Z 회전 범위를 지정한다. 기본 타원체의 최소 축비 0.5는 최대·최소 축 차이를 2:1 이내로 제한한다. 회전한 결함 전체가 피사체 안에 있는 배치만 저장하며 밖으로 잘라내지 않는다. 복셀 간격은 FOV 물리 크기 / 복셀 수로 계산한다. 재질 목록과 host/background/defect 재질 번호, 난수 시드도 Config에서 지정한다.
+Void·Inclusion은 충전재 내부 구, Crack은 얇은 회전 타원체, Debonding은 지정 계면을 따르는 환형 부채꼴로 생성하며 모든 결함 재질은 Air다. 정상 샘플 수는 `volume_count × normal_sample_ratio`를 반올림하고 결함 샘플은 최소 한 개 결함을 포함한다. 기존 `object.shape: "cylinder"`·`"box"`와 `defect_shape`를 쓰는 단일 재질 구·타원체 모드도 유지한다. 복셀 간격은 FOV 물리 크기 / 복셀 수로 계산한다.
 
 출력은 볼륨별 `volume.raw`, 공간·피사체·재질 정보 `volume.json`, 중심·주축 길이·XYZ 회전·복셀 수가 포함된 `defects.json`과 전체 `dataset.json`이다. 성공한 실행의 볼륨 목록은 `Data/output/volume_generation/latest.json`으로도 기록하며 데이터 생성이 직접 읽는다. Config를 바꾸면 볼륨 생성을 다시 실행한 뒤 데이터 생성을 실행해야 새 조건을 적용한다. 설정·좌표 계약은 [볼륨 생성 가이드](Docs/volume_generation.md)를 참고한다.
 

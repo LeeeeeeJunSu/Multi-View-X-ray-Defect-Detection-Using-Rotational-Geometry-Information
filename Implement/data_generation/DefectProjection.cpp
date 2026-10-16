@@ -16,6 +16,8 @@ namespace
 void validateGeometry(const ProjectionGeometry& geometry, double angleDeg)
 {
     acquisitionRotation(geometry.rotationAxis, angleDeg);
+    if (!std::isfinite(geometry.scanZMm) || (geometry.scanZMm != 0 && geometry.rotationAxis != L"z"))
+        throw rg::Exception(L"Axial scan position requires finite Z and Z-axis rotation.");
     if (!std::isfinite(angleDeg) || !std::isfinite(geometry.sodMm) || !std::isfinite(geometry.sddMm) ||
         geometry.sodMm <= 0 || geometry.sddMm <= geometry.sodMm)
         throw rg::Exception(L"Projection geometry requires finite angles and 0 < SOD < SDD.");
@@ -137,6 +139,22 @@ ProjectedDefect projectDefect(const Defect& defect, const ProjectionGeometry& ge
     validateDefectGeometry(defect);
     if (defect.id.empty())
         throw rg::Exception(L"A projected defect requires an ID.");
+    if (defect.shape == L"cylindrical_sector")
+    {
+        // Bound the curved patch by a sphere enclosing its symmetric world-axis box.
+        // Ellipsoid tangent equations remain exact for the proxy, while patch bounds are conservative.
+        auto proxy = defect;
+        const auto extent = defectHalfExtents(defect);
+        proxy.shape = L"sphere";
+        proxy.diameterMm = 2 * std::hypot(extent[0], extent[1], extent[2]);
+        proxy.axisDiametersMm = {proxy.diameterMm, proxy.diameterMm, proxy.diameterMm};
+        auto result = projectDefect(proxy, geometry, angleDeg);
+        result.shape = defect.shape;
+        result.diameterMm = defect.diameterMm;
+        result.axisDiametersMm = defect.axisDiametersMm;
+        result.boundingBoxModel = L"conservative_sector_bounding_sphere";
+        return result;
+    }
     ProjectedDefect result;
     result.id = defect.id;
     result.centerMm = defect.centerMm;
@@ -146,7 +164,9 @@ ProjectedDefect projectDefect(const Defect& defect, const ProjectionGeometry& ge
     result.rotationDeg = defect.rotationDeg;
     const auto cameraRotation = acquisitionRotation(geometry.rotationAxis, -angleDeg);
     const auto shape = transformShape(defectShapeMatrix(defect), cameraRotation);
-    const auto center = rotateAcquisitionPoint(cameraRotation, defect.centerMm);
+    auto scanCenter = defect.centerMm;
+    scanCenter[2] -= geometry.scanZMm;
+    const auto center = rotateAcquisitionPoint(cameraRotation, scanCenter);
     const double horizontal = center[0];
     const double depth = geometry.sodMm + center[1];
     const double vertical = center[2];
@@ -228,7 +248,9 @@ void writeDefectProjection(const rg::String& path, const std::vector<Defect>& de
     auto root = document.root();
     root.set(L"gantry_angle_deg", angleDeg);
     root.set(L"rotation_axis", geometry.rotationAxis);
-    root.set(L"annotation_model", L"nominal sphere and rotated ellipsoid geometry with ideal point source");
+    root.set(L"scan_z_mm", geometry.scanZMm);
+    root.set(L"annotation_model",
+             L"ideal point source; exact sphere/ellipsoid bounds; conservative sector bounding-sphere bounds");
     root.set(
         L"transport_model",
         L"GGEMS GPU Monte Carlo image; annotations exclude transport noise, scatter, focal spot and detector blur");
@@ -238,24 +260,35 @@ void writeDefectProjection(const rg::String& path, const std::vector<Defect>& de
              geometry.rotationAxis == L"x"
                  ? L"source/detector gantry Rx(+angle); equivalent stationary-beam object Rx(-angle)"
                  : L"SDK phantom Rz(-angle); equivalent source/detector gantry Rz(+angle)");
-    root.set(L"bounding_box_convention", L"[min_column,min_row,max_column,max_row]; exact nominal rotated ellipsoid "
-                                         L"tangent bounds, continuous and unclipped");
+    root.set(L"bounding_box_convention",
+             L"[min_column,min_row,max_column,max_row]; continuous and unclipped; see per-defect bounding_box_model");
     root.set(L"detector_aperture_convention", L"[-0.5,width-0.5) x [-0.5,height-0.5) in pixel-center coordinates");
     auto configuration = root.touch(L"geometry");
     configuration.set(L"sod_mm", geometry.sodMm);
     configuration.set(L"sdd_mm", geometry.sddMm);
+    configuration.set(L"scan_z_mm", geometry.scanZMm);
     configuration.set(L"detector_thickness_mm", geometry.detectorThicknessMm);
     configuration.set(L"projection_plane_sdd_mm", geometry.sddMm - geometry.detectorThicknessMm / 2.0);
     root.set(L"projection_plane_convention",
              L"GGEMS detector solid entrance plane: nominal SDD - detector thickness / 2");
     writeArray(configuration.touch(L"detector_size"), geometry.detectorSize);
     writeArray(configuration.touch(L"detector_pitch_mm"), geometry.detectorPitchMm);
-    for (const auto& defect : projected)
+    for (size_t index = 0; index < projected.size(); ++index)
     {
+        const auto& defect = projected[index];
+        const auto& nominal = defects[index];
         auto node = root.child(L"defects").append();
         node.set(L"id", defect.id);
         node.set(L"diameter_mm", defect.diameterMm);
         node.set(L"shape", defect.shape);
+        if (!nominal.type.empty())
+        {
+            node.set(L"type", nominal.type);
+            node.set(L"material_index", static_cast<INT32>(nominal.materialIndex));
+        }
+        if (!nominal.interfaceName.empty())
+            node.set(L"interface", nominal.interfaceName);
+        node.set(L"bounding_box_model", defect.boundingBoxModel);
         writeArray(node.touch(L"axis_diameters_mm"), defect.axisDiametersMm);
         writeArray(node.touch(L"rotation_deg"), defect.rotationDeg);
         node.set(L"rotation_convention", L"extrinsic_xyz_RzRyRx");

@@ -145,6 +145,8 @@ struct VolumeSeries
 {
     Config config;
     std::size_t viewCount = 0;
+    std::size_t anglesPerPosition = 0;
+    std::vector<double> zPositions{0};
     std::vector<std::size_t> photonCounts;
     float startAngle = 0;
     float angleSpan = 0;
@@ -226,7 +228,23 @@ VolumeSeries readVolume(const Config& base, const rg::JsonNode& entry, const rg:
     require((config.rotationAxis == L"x" || config.rotationAxis == L"z") &&
                 dataset.value(L"rotation_axis", L"z") == config.rotationAxis,
             L"Dataset rotation axis is invalid or differs from the archived configuration.");
-    series.viewCount = count(acquisition, L"view_count");
+    series.anglesPerPosition = count(acquisition, L"view_count");
+    if (acquisition.has(L"z_scan"))
+    {
+        const auto scan = acquisition.child(L"z_scan");
+        require(scan.value(L"mode", L"") == L"manual" && scan.child(L"positions_mm").isArray(),
+                L"Archived Z scan must contain resolved manual positions.");
+        series.zPositions.clear();
+        std::set<double> unique;
+        for (const auto& position : scan.child(L"positions_mm").children())
+        {
+            const double z = position.as(std::numeric_limits<double>::quiet_NaN());
+            require(std::isfinite(z) && unique.insert(z).second, L"Invalid archived Z positions.");
+            series.zPositions.push_back(z);
+        }
+        require(!series.zPositions.empty(), L"Archived Z scan is empty.");
+    }
+    series.viewCount = series.anglesPerPosition * series.zPositions.size();
     require(series.viewCount <= std::numeric_limits<unsigned int>::max() &&
                 series.viewCount == count(entry, L"view_count"),
             L"Volume view counts disagree.");
@@ -266,6 +284,7 @@ void checkAcquisitionFile(const rg::String& path, const Config& config, const Vi
                 samePath(pathFrom(root, L"configuration", parent), config.sourceConfigurationPath) &&
                 samePath(pathFrom(root, L"volume", parent), config.volumePath),
             L"Projection job/result disagrees with its dataset provenance.");
+    require(close(root.value(L"scan_z_mm", 0.0), view.scanZMm), L"Projection job/result has the wrong scan Z.");
     require(annotationAvailability(root) == view.hasDefectAnnotations,
             L"Projection job/result annotation availability disagrees with its volume.");
     require(root.value(L"rotation_axis", L"z") == config.rotationAxis,
@@ -372,10 +391,13 @@ std::vector<Config> loadDatasetConfigs(const rg::String& path)
         view.gantryAngleScalarDeg = finiteNumber(image, L"gantry_angle_deg");
         require(image.value(L"rotation_axis", L"z") == volume.config.rotationAxis,
                 L"Projection rotation axis differs from its volume configuration.");
-        const float expectedAngle =
-            volume.startAngle + volume.angleSpan * static_cast<float>(viewIndex) / static_cast<float>(volume.viewCount);
+        const float expectedAngle = volume.startAngle + volume.angleSpan *
+                                                            static_cast<float>(viewIndex % volume.anglesPerPosition) /
+                                                            static_cast<float>(volume.anglesPerPosition);
         require(close(view.gantryAngleScalarDeg, expectedAngle),
                 L"Projection angle differs from its volume view schedule.");
+        view.scanZMm = volume.zPositions[viewIndex / volume.anglesPerPosition];
+        require(close(image.value(L"scan_z_mm", 0.0), view.scanZMm), L"Projection Z differs from its volume schedule.");
         view.imagePath = pathFrom(image, base.projectionImage.c_str(), projectionsParent);
         const auto jobPath = pathFrom(image, L"job", projectionsParent);
         const auto resultPath = pathFrom(image, L"result", projectionsParent);

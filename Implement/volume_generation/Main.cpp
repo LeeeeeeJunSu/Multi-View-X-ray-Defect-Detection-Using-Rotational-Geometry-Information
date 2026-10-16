@@ -27,7 +27,7 @@ int wmain(int argc, wchar_t** argv)
     {
         std::wcout << L"Usage: volume_generation [config.json] [--validate]\n"
                       L"No arguments: Data/input/volume_generation/config.json and its execution_mode.\n"
-                      L"Generate centered material-index RAW blocks with sphere/rotated ellipsoid defects.\n"
+                      L"Generate material-index RAW: box/cylinder or layered Z-cylinder with typed defects.\n"
                       L"Defect sizes are longest principal-axis diameters in millimetres.\n";
         return 0;
     }
@@ -54,6 +54,17 @@ int wmain(int argc, wchar_t** argv)
         {
             xray::volume_generation::validateSettings(settings);
             std::wcout << L"Volume configuration is valid. Random packing is checked during generation.\n";
+            if (settings.objectShape == L"layered_cylinder")
+            {
+                const auto bytes = static_cast<std::uint64_t>(settings.volumeSize[0]) * settings.volumeSize[1] *
+                                   settings.volumeSize[2];
+                std::wcout << L"Normal samples: " << xray::volume_generation::normalSampleCount(settings)
+                           << L", defective samples: "
+                           << settings.volumeCount - xray::volume_generation::normalSampleCount(settings)
+                           << L". RAW bytes per volume: " << bytes << L", total: " << bytes * settings.volumeCount
+                           << L".\n"
+                              L"Material densities are metadata; RigelSim resolves material physics by name.\n";
+            }
             return 0;
         }
         const auto output = xray::volume_generation::generateDataset(settings);
