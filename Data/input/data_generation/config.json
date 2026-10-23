@@ -15,7 +15,7 @@
       "axial_context_margin_mm": 25
     },
     "photon_counts": [
-      10000000000
+      1000000000
     ],
     "random_seed": 1729
   },
