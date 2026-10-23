@@ -172,7 +172,20 @@ std::vector<float> loadRaw(const rg::String& path, const VolumeGrid& grid)
 std::vector<float> loadImage(const rg::String& path, const std::array<unsigned int, 2>& size)
 {
     require(rg::File::exists(path), L"A method/source projection image is missing.");
-    const auto image = rgLoadImageT<float>(path);
+    const auto loaded = rgLoadImage(path, RgMemHost);
+    require(loaded != nullptr, L"Cannot read a method/source projection image.");
+    switch (loaded->getImageFormat())
+    {
+    case rg::ImageFormat::UnsignedChar:
+    case rg::ImageFormat::UnsignedShort:
+    case rg::ImageFormat::Short:
+    case rg::ImageFormat::Float:
+        break;
+    default:
+        throw rg::Exception(L"Analysis requires scalar uint8, uint16, int16, or float32 images.");
+    }
+    const auto image = RgImage2f::New(RgMemHost, loaded->getImageInfo());
+    image->castFrom(loaded.get());
     require(image->Size == rgSize2u(size[0], size[1]), L"A projection result has the wrong detector dimensions.");
     auto values = image->download();
     for (const auto value : values)
@@ -366,6 +379,7 @@ struct MethodAnalysis
 {
     MethodResult method;
     rg::String implementation;
+    rg::String evaluationScope;
     std::vector<GroupResult> groups;
 };
 std::pair<uint64_t, bool> overlap(const std::vector<unsigned char>& truth, const std::vector<unsigned char>& prediction)
@@ -434,7 +448,10 @@ std::vector<MethodAnalysis> inspect(const Settings& settings, const rg::String& 
         require(integer(root.child(L"groups_expected")) == source.groups.size() &&
                     integer(root.child(L"groups_completed")) == source.groups.size(),
                 L"Method completion totals are inconsistent.");
-        MethodAnalysis result{{method.name, directory}, root.value(L"method", L""), {}};
+        MethodAnalysis result{{method.name, directory},
+                              root.value(L"method", L""),
+                              root.value(L"evaluation_scope", L"training overlap is unspecified for this model"),
+                              {}};
         require(result.implementation == L"method1_anomaly" || result.implementation == L"method2_segmentation",
                 L"Method result implementation identifier is unsupported.");
         std::set<GroupKey> seen;
@@ -872,8 +889,11 @@ rg::String analyzeDataset(const Settings& settings)
             L"analysis</h1>"
             L"<p>Primary metrics evaluate the final method masks. Ground truth uses nominal rotated ellipsoid "
             L"geometry. Undefined values are shown as —.</p>"
-            L"<p><a href='metrics.json'>Metrics JSON</a> · <a href='metrics.csv'>Metrics CSV</a></p><h2>Volume and "
-            L"photon series</h2>"
+            L"<p><a href='metrics.json'>Metrics JSON</a> · <a href='metrics.csv'>Metrics CSV</a></p>";
+    for (const auto& method : methods)
+        html << L"<p><strong>" << escape(method.method.name, true) << L" evaluation:</strong> "
+             << escape(method.evaluationScope, true) << L".</p>";
+    html << L"<h2>Volume and photon series</h2>"
             L"<table><tr><th>Method</th><th>Volume</th><th>Photons</th><th>2D Dice</th><th>2D IoU</th><th>3D "
             L"Dice</th><th>3D IoU</th></tr>";
     std::wostringstream previews;
@@ -883,6 +903,7 @@ rg::String analyzeDataset(const Settings& settings)
         node.set(L"name", method.method.name);
         node.set(L"directory", method.method.directory);
         node.set(L"implementation", method.implementation);
+        node.set(L"evaluation_scope", method.evaluationScope);
         ConfusionCounts total2D, total3D, scoreTotal2D, scoreTotal3D;
         std::vector<ConfusionCounts> rows2D, rows3D;
         for (const auto& group : method.groups)

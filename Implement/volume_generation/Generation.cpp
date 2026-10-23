@@ -1,4 +1,5 @@
 #include "VolumeGeneration.h"
+#include "FieldOfView.h"
 #include "DatasetPaths.h"
 #include <algorithm>
 #include <cmath>
@@ -42,6 +43,7 @@ void writeObject(rg::JsonNode root, const Settings& settings, bool metadata)
             auto node = object.touch(L"layers").append();
             node.set(L"name", layer.name);
             node.set(L"thickness_mm", layer.thicknessMm);
+            node.set(L"requested_thickness_mm", layer.requestedThicknessMm);
             node.set(L"material_index", static_cast<INT32>(layer.materialIndex));
             if (metadata)
             {
@@ -272,8 +274,11 @@ void writeSettings(const Settings& settings, const rg::String& path)
     root.set(L"random_seed", static_cast<INT64>(settings.randomSeed));
     root.set(L"host_material_index", static_cast<INT32>(settings.hostMaterialIndex));
     root.set(L"defect_material_index", static_cast<INT32>(settings.defectMaterialIndex));
+    root.set(L"feature_size_rounding",
+             L"ceil to voxel spacing, minimum one voxel; sampled dimensions are rounded after ratios");
     writeObject(root, settings, false);
     writeLayeredSettings(root, settings);
+    writeDefectPlacement(root, settings);
     if (settings.objectShape != L"layered_cylinder")
     {
         writeArray(root.touch(L"defect_count_range"), settings.defectCountRange);
@@ -305,11 +310,15 @@ void writeVolumeMetadata(const GeneratedVolume& volume, const Settings& settings
     root.set(L"defect_material_index", static_cast<INT32>(settings.defectMaterialIndex));
     root.set(L"sample_class", volume.defects.empty() ? L"normal" : L"defective");
     root.set(L"defect_count", static_cast<INT32>(volume.defects.size()));
+    root.set(L"feature_size_rounding",
+             L"ceil to voxel spacing, minimum one voxel; sampled dimensions are rounded after ratios");
     writeObject(root, settings, true);
+    writeDefectPlacement(root, settings);
     if (settings.objectShape == L"layered_cylinder")
     {
         root.set(L"minimum_feature_mm", settings.minimumFeatureMm);
-        root.set(L"voxelization_model", L"voxel-center sampling; empty defects are relocated, never enlarged");
+        root.set(L"voxelization_model", L"voxel-center sampling; layers and sampled defect dimensions ceil to spacing, "
+                                        L"minimum one voxel; empty masks are relocated");
         root.set(L"material_physics_status",
                  L"density metadata only; RigelSim resolves composition/density by material name");
         for (double density : settings.materialDensitiesGcm3)
@@ -359,6 +368,7 @@ void writeDefects(const GeneratedVolume& volume, const rg::String& path)
             entry.set(L"interface_radius_mm", defect.interfaceRadiusMm);
             entry.set(L"inner_radius_mm", defect.innerRadiusMm);
             entry.set(L"outer_radius_mm", defect.outerRadiusMm);
+            entry.set(L"radial_boundary_model", L"inner_radius_mm < r <= outer_radius_mm");
             entry.set(L"angle_deg", defect.angleDeg);
             entry.set(L"angular_span_deg", defect.angularSpanDeg);
             entry.set(L"length_mm", defect.lengthMm);
@@ -391,8 +401,9 @@ void addManifestEntry(rg::JsonNode list, const rg::String& id, const rg::String&
 }
 } // namespace
 
-GeneratedVolume generateVolume(const Settings& settings, unsigned int volumeIndex)
+GeneratedVolume generateVolume(const Settings& requested, unsigned int volumeIndex)
 {
+    const auto settings = voxelizedSettings(requested);
     validateSettings(settings);
     if (volumeIndex >= settings.volumeCount)
         throw rg::Exception(L"Volume index is outside volume_count.");
@@ -434,6 +445,10 @@ GeneratedVolume generateVolume(const Settings& settings, unsigned int volumeInde
                 defect.rotationDeg[axis] = std::uniform_real_distribution<double>(range[0], range[1])(random);
             }
         }
+        const double pitch = *std::max_element(volume.spacingMm.begin(), volume.spacingMm.end());
+        for (auto& diameter : defect.axisDiametersMm)
+            diameter = ceilVoxelLength(diameter, pitch);
+        defect.diameterMm = *std::max_element(defect.axisDiametersMm.begin(), defect.axisDiametersMm.end());
         xray::validateDefectGeometry(defect);
     }
     std::vector<unsigned int> order(defectCount);
@@ -519,8 +534,9 @@ GeneratedVolume generateVolume(const Settings& settings, unsigned int volumeInde
     return volume;
 }
 
-rg::String generateDataset(const Settings& settings)
+rg::String generateDataset(const Settings& requested)
 {
+    const auto settings = voxelizedSettings(requested);
     validateSettings(settings);
     const auto directory = xray::createRunDirectory(settings.outputRoot);
     const auto manifestPath = rg::FilePath::join(directory, L"dataset.json");

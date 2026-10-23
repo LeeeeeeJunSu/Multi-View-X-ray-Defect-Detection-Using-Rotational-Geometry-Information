@@ -1,4 +1,5 @@
 #include "VolumeGeneration.h"
+#include "FieldOfView.h"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -156,13 +157,18 @@ bool masksOverlap(const std::vector<size_t>& candidate, const std::vector<std::v
 
 xray::Defect sampleGeometry(const Settings& settings, const DefectRule& rule, std::mt19937_64& random)
 {
+    const double radialPitch = std::max(settings.physicalSizeMm[0] / settings.volumeSize[0],
+                                        settings.physicalSizeMm[1] / settings.volumeSize[1]);
+    const double axialPitch = settings.physicalSizeMm[2] / settings.volumeSize[2];
+    // Principal axes can rotate into any grid direction; use the coarsest spacing conservatively.
+    const double rotatedPitch = std::max(radialPitch, axialPitch);
     xray::Defect defect;
     defect.type = rule.type;
     defect.materialIndex = rule.materialIndex;
     if (rule.type == L"void" || rule.type == L"inclusion")
     {
         defect.shape = L"sphere";
-        defect.diameterMm = sample(random, rule.diameterMmRange);
+        defect.diameterMm = ceilVoxelLength(sample(random, rule.diameterMmRange), rotatedPitch);
         defect.axisDiametersMm = {defect.diameterMm, defect.diameterMm, defect.diameterMm};
     }
     else if (rule.type == L"crack")
@@ -170,6 +176,8 @@ xray::Defect sampleGeometry(const Settings& settings, const DefectRule& rule, st
         defect.shape = L"ellipsoid";
         const double length = sample(random, rule.lengthMmRange);
         defect.axisDiametersMm = {sample(random, rule.thicknessMmRange), length, length * rule.aspectRatio};
+        for (auto& diameter : defect.axisDiametersMm)
+            diameter = ceilVoxelLength(diameter, rotatedPitch);
         defect.diameterMm = *std::max_element(defect.axisDiametersMm.begin(), defect.axisDiametersMm.end());
         for (auto& angle : defect.rotationDeg)
             angle = sample(random, {0, 360});
@@ -180,14 +188,17 @@ xray::Defect sampleGeometry(const Settings& settings, const DefectRule& rule, st
         defect.interfaceName =
             rule.interfaces[std::uniform_int_distribution<size_t>(0, rule.interfaces.size() - 1)(random)];
         const auto interface = interfaceGeometry(settings, defect.interfaceName);
-        const double thickness = sample(random, rule.thicknessMmRange);
-        // Keep the full requested thickness within the two adjacent materials, including a 3 mm liner.
+        const double thickness = ceilVoxelLength(sample(random, rule.thicknessMmRange), radialPitch);
+        if (thickness > interface.upper - interface.lower)
+            throw rg::Exception(L"Rounded debonding thickness does not fit its adjacent layers.");
+        // Keep the rounded thickness within the two adjacent effective material layers.
         defect.innerRadiusMm =
             std::clamp(interface.radius - thickness / 2, interface.lower, interface.upper - thickness);
         defect.outerRadiusMm = defect.innerRadiusMm + thickness;
         defect.interfaceRadiusMm = interface.radius;
-        defect.lengthMm = sample(random, rule.lengthMmRange);
-        defect.arcLengthMm = defect.lengthMm * rule.aspectRatio;
+        const double length = sample(random, rule.lengthMmRange);
+        defect.lengthMm = ceilVoxelLength(length, axialPitch);
+        defect.arcLengthMm = ceilVoxelLength(length * rule.aspectRatio, radialPitch);
         defect.angularSpanDeg = defect.arcLengthMm / interface.radius * 180 / pi;
         defect.axisDiametersMm = {thickness, defect.arcLengthMm, defect.lengthMm};
         defect.diameterMm = *std::max_element(defect.axisDiametersMm.begin(), defect.axisDiametersMm.end());
@@ -198,18 +209,18 @@ xray::Defect sampleGeometry(const Settings& settings, const DefectRule& rule, st
 bool sampleCenter(const Settings& settings, const GeneratedVolume& volume, xray::Defect& defect,
                   std::mt19937_64& random, bool anchor)
 {
+    const double axialAvailable = defectAxialHalfRange(settings, defect);
+    if (axialAvailable < 0)
+        return false;
     if (defect.shape == L"cylindrical_sector")
     {
         defect.angleDeg = sample(random, {0, 360});
         const double radius = (defect.innerRadiusMm + defect.outerRadiusMm) / 2;
         defect.centerMm = {radius * std::cos(defect.angleDeg * pi / 180), radius * std::sin(defect.angleDeg * pi / 180),
-                           sample(random, {-(settings.objectLengthMm - defect.lengthMm) / 2,
-                                           (settings.objectLengthMm - defect.lengthMm) / 2})};
-        return true;
+                           sample(random, {-axialAvailable, axialAvailable})};
+        return defectInsideAcquisitionFov(settings, defect);
     }
-    const auto extent = xray::defectHalfExtents(defect);
     const double radialAvailable = fillerRadius(settings) - xray::defectTransverseRadius(defect, 2);
-    const double axialAvailable = settings.objectLengthMm / 2 - extent[2];
     if (radialAvailable < 0 || axialAvailable < 0)
         return false;
     const double radius = radialAvailable * std::sqrt(sample(random, {0, 1}));
@@ -221,7 +232,7 @@ bool sampleCenter(const Settings& settings, const GeneratedVolume& volume, xray:
             defect.centerMm[axis] = volume.originMm[axis] + std::round((defect.centerMm[axis] - volume.originMm[axis]) /
                                                                        volume.spacingMm[axis]) *
                                                                 volume.spacingMm[axis];
-    return withinFiller(settings, defect);
+    return withinFiller(settings, defect) && defectInsideAcquisitionFov(settings, defect);
 }
 
 std::vector<std::vector<size_t>> placeDefects(const Settings& settings, GeneratedVolume& volume,
@@ -249,6 +260,11 @@ std::vector<std::vector<size_t>> placeDefects(const Settings& settings, Generate
         {
             auto defect = sampleGeometry(settings, settings.defectRules[ruleIndex], random);
             defect.id = rg::format(L"defect_%04zu", volume.defects.size());
+            if (defectAxialHalfRange(settings, defect) < 0)
+                throw rg::Exception(
+                    rg::format(L"Sampled %ls (%ls) in volume %u exceeds the available object/acquisition Z range; "
+                               L"reduce its dimensions or enlarge the detector FOV. No defect is discarded.",
+                               defect.id.c_str(), defect.type.c_str(), volumeIndex));
             bool accepted = false;
             for (unsigned int attempt = 0; attempt < placementAttempts; ++attempt)
             {
@@ -272,7 +288,8 @@ std::vector<std::vector<size_t>> placeDefects(const Settings& settings, Generate
             }
             if (!accepted)
                 throw rg::Exception(
-                    rg::format(L"Cannot place %ls (%ls) in volume %u after %u attempts; no defect is discarded.",
+                    rg::format(L"Cannot place %ls (%ls) in volume %u within its material and acquisition FOV "
+                               L"after %u attempts; no defect is discarded.",
                                defect.id.c_str(), defect.type.c_str(), volumeIndex, placementAttempts));
         }
     return masks;
@@ -287,7 +304,8 @@ unsigned char layeredMaterialAt(const Settings& settings, const std::array<doubl
         return static_cast<unsigned char>(settings.backgroundMaterialIndex);
     for (const auto& layer : settings.layers)
     {
-        radius -= layer.thicknessMm;
+        radius -= ceilVoxelLength(layer.thicknessMm, std::max(settings.physicalSizeMm[0] / settings.volumeSize[0],
+                                                              settings.physicalSizeMm[1] / settings.volumeSize[1]));
         if (radial > radius)
             return static_cast<unsigned char>(layer.materialIndex);
     }
@@ -316,8 +334,9 @@ bool isNormalSample(const Settings& settings, unsigned int volumeIndex)
            order.begin() + normalSampleCount(settings);
 }
 
-GeneratedVolume generateLayeredVolume(const Settings& settings, unsigned int volumeIndex, const rg::String& rawPath)
+GeneratedVolume generateLayeredVolume(const Settings& requested, unsigned int volumeIndex, const rg::String& rawPath)
 {
+    const auto settings = voxelizedSettings(requested);
     validateSettings(settings);
     if (settings.objectShape != L"layered_cylinder")
         throw rg::Exception(L"Layered generation requires object.shape=layered_cylinder.");

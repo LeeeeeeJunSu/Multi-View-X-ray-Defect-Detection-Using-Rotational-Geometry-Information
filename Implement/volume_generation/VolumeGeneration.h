@@ -13,6 +13,8 @@ struct Layer
     rg::String name;
     double thicknessMm = 0;
     unsigned int materialIndex = 0;
+    // Original physical thickness before rounding to the voxel grid; zero means not yet resolved.
+    double requestedThicknessMm = 0;
 };
 
 struct DefectRule
@@ -26,6 +28,21 @@ struct DefectRule
     double aspectRatio = 1;
     std::vector<rg::String> interfaces;
     unsigned int materialIndex = 0;
+};
+
+struct DefectPlacement
+{
+    bool enabled = false;
+    bool requireAllViews = false;
+    rg::String configPath;
+    double sodMm = 1000;
+    double sddMm = 1194.75;
+    double detectorThicknessMm = 0.25;
+    std::array<unsigned int, 2> detectorSize{512, 512};
+    std::array<double, 2> detectorPitchMm{0.2f, 0.2f};
+    unsigned int viewCount = 18;
+    float startAngleDeg = 0;
+    float angleSpanDeg = 360;
 };
 
 struct Settings
@@ -63,6 +80,8 @@ struct Settings
     unsigned int slabDepth = 16;
     std::vector<double> materialDensitiesGcm3;
     std::vector<DefectRule> defectRules;
+    // Optional, resolved acquisition snapshot for complete defect FOV containment in selected views.
+    DefectPlacement defectPlacement;
 };
 
 struct GeneratedVolume
@@ -78,6 +97,10 @@ struct GeneratedVolume
 
 rg::String defaultConfigPath();
 Settings loadSettings(const rg::String& configPath);
+// Positive lengths round up to an integral number of spacings, with at least one voxel.
+double ceilVoxelLength(double lengthMm, double spacingMm);
+// Idempotent effective layer geometry; preserves requested thicknesses for metadata.
+Settings voxelizedSettings(const Settings& requested);
 void validateSettings(const Settings& settings);
 GeneratedVolume generateVolume(const Settings& settings, unsigned int volumeIndex);
 unsigned int normalSampleCount(const Settings& settings);

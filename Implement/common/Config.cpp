@@ -106,11 +106,81 @@ void checkVector(const rg::JsonNode& root, const wchar_t* key, const std::array<
                 L"Dataset source/detector pose must match the GGEMS world-Y convention.");
 }
 
+INT64 trainingInteger(const rg::JsonNode& node, INT64 minimum, INT64 maximum, const wchar_t* field)
+{
+    const double value = node.as(std::numeric_limits<double>::quiet_NaN());
+    if (!std::isfinite(value) || value != std::floor(value) || value < static_cast<double>(minimum) ||
+        value > static_cast<double>(maximum))
+        throw rg::Exception(rg::format(L"training.%ls must be an integer in [%lld, %lld].", field, minimum, maximum));
+    return static_cast<INT64>(value);
+}
+
+void validateTrainingSettings(const TrainingSettings& training)
+{
+    require(!training.engineHost.empty(), L"training.engine_host must be a nonempty string.");
+    require(training.enginePort >= 1 && training.enginePort <= 65535, L"training.engine_port must be in [1, 65535].");
+    require(training.epochs >= 1 && training.epochs <= 100000, L"training.epochs must be in [1, 100000].");
+    require(!training.networkType.empty(), L"training.network_type must be a nonempty string.");
+    for (int size : training.inputSize)
+        require(size >= 1 && size <= 65536, L"training.input_size dimensions must be in [1, 65536].");
+    require(std::isfinite(training.validationFraction) && training.validationFraction > 0 &&
+                training.validationFraction < 0.5,
+            L"training.validation_fraction must be finite and strictly between 0 and 0.5.");
+    require(training.timeoutSeconds >= 1 && training.timeoutSeconds <= 604800,
+            L"training.timeout_seconds must be in [1, 604800].");
+    require(training.pollIntervalMs >= 1 && training.pollIntervalMs <= 60000,
+            L"training.poll_interval_ms must be in [1, 60000].");
+}
+
+TrainingSettings readTrainingSettings(const rg::JsonNode& root)
+{
+    TrainingSettings training;
+    if (!root.has(L"training"))
+        return training;
+    const auto node = root.child(L"training");
+    require(node.isObject(), L"training must be a JSON object.");
+    if (node.has(L"engine_host"))
+        training.engineHost = node.value(L"engine_host", L"");
+    if (node.has(L"engine_port"))
+        training.enginePort = static_cast<int>(trainingInteger(node.child(L"engine_port"), 1, 65535, L"engine_port"));
+    if (node.has(L"epochs"))
+        training.epochs = static_cast<int>(trainingInteger(node.child(L"epochs"), 1, 100000, L"epochs"));
+    if (node.has(L"network_type"))
+        training.networkType = node.value(L"network_type", L"");
+    if (node.has(L"input_size"))
+    {
+        const auto size = node.child(L"input_size");
+        require(size.isArray() && size.numChildren() == 2, L"training.input_size must contain two dimensions.");
+        for (int axis = 0; axis < 2; ++axis)
+            training.inputSize[axis] = static_cast<int>(trainingInteger(size.at(axis), 1, 65536, L"input_size"));
+    }
+    if (node.has(L"validation_fraction"))
+        training.validationFraction = node.value(L"validation_fraction", std::numeric_limits<double>::quiet_NaN());
+    if (node.has(L"seed"))
+        training.seed = static_cast<unsigned int>(
+            trainingInteger(node.child(L"seed"), 0, std::numeric_limits<unsigned int>::max(), L"seed"));
+    if (node.has(L"timeout_seconds"))
+        training.timeoutSeconds =
+            static_cast<int>(trainingInteger(node.child(L"timeout_seconds"), 1, 604800, L"timeout_seconds"));
+    if (node.has(L"poll_interval_ms"))
+        training.pollIntervalMs =
+            static_cast<int>(trainingInteger(node.child(L"poll_interval_ms"), 1, 60000, L"poll_interval_ms"));
+    if (node.has(L"no_augmentation"))
+    {
+        const auto value = node.child(L"no_augmentation");
+        require(value.as(false) == value.as(true), L"training.no_augmentation must be a JSON boolean.");
+        training.noAugmentation = value.as(false);
+    }
+    validateTrainingSettings(training);
+    return training;
+}
+
 Config readMethodSettings(const rg::String& path, const rg::JsonNode& root)
 {
     const auto parent = rg::FilePath::getEnclosingDirectory(path);
     Config config;
-    config.executionMode = root.value(L"execution_mode", L"infer");
+    config.executionMode = root.value(L"execution_mode", L"train_infer");
+    config.training = readTrainingSettings(root);
     const auto model = root.value(L"model_path", L"");
     if (!model.empty())
         config.modelPath = resolvePath(parent, model);
@@ -442,8 +512,11 @@ std::vector<Config> loadDatasetConfigs(const rg::String& path)
 void validateConfig(const Config& config, Method method)
 {
     require(config.rotationAxis == L"x" || config.rotationAxis == L"z", L"Invalid acquisition rotation axis.");
-    require(config.executionMode == L"infer" || config.executionMode == L"validate",
-            L"execution_mode must be infer or validate.");
+    const bool training = config.executionMode == L"train_infer" || config.executionMode == L"train_prepare";
+    require(training || config.executionMode == L"infer" || config.executionMode == L"validate",
+            L"execution_mode must be train_infer, train_prepare, infer, or validate.");
+    if (training)
+        validateTrainingSettings(config.training);
     require(config.width > 0 && config.height > 0, L"Detector dimensions must be positive.");
     require(config.views.size() >= 2, L"Multi-view detection requires at least two views.");
     require(config.neuroDevice >= 0 && config.rigelDevice >= 0, L"Device indices must be nonnegative.");
@@ -480,14 +553,18 @@ void validateConfig(const Config& config, Method method)
         require(!config.defectClasses.empty(), L"Specify defect_class_ids for the segmentation model.");
         for (int classId : config.defectClasses)
             require(classId >= 0, L"defect_class_ids must contain nonnegative integers.");
+        if (training)
+            require(config.defectClasses.size() == 1 && config.defectClasses.front() == 1,
+                    L"Segmentation training generates binary labels; defect_class_ids must be [1].");
     }
     if (config.executionMode == L"infer")
     {
         const auto modelExtension = rg::makeLower(rg::FilePath::getFileExt(config.modelPath));
-        require(modelExtension == L"nrpd" || modelExtension == L".nrpd",
-                L"model_path must name an .nrpd file for inference.");
-        require(rg::File::exists(config.modelPath), L"The user-trained .nrpd predictor file does not exist.");
-        require(rg::File(config.modelPath).getSize() > 0, L"The .nrpd predictor file is empty.");
+        require(modelExtension == L"nrpd" || modelExtension == L".nrpd" || modelExtension == L"net" ||
+                    modelExtension == L".net",
+                L"model_path must name a .net or .nrpd file for inference.");
+        require(rg::File::exists(config.modelPath), L"The trained model file does not exist.");
+        require(rg::File(config.modelPath).getSize() > 0, L"The trained model file is empty.");
     }
 }
 

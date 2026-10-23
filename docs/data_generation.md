@@ -4,11 +4,15 @@
 
 ## 입력과 실행
 
-기본 Config는 `Data/input/data_generation/config.json`이며 `volumes_manifest`로 볼륨 생성의 최신 성공 목록을 읽는다. 이 입력 폴더에는 `config.json`만 두며 RAW·GT를 복사하지 않는다. 먼저 볼륨을 생성한 뒤 촬영한다. VS Code에서는 `VolumeGeneration Debug` 후 `DataGeneration Debug`를 선택해 F5로 각각 실행한다. Args 입력은 필요 없다.
+기본 Config는 `Data/input/data_generation/config.json`이며 `volumes_manifest`로 완료된 볼륨 목록을 읽는다. 촬영할 실행의 `dataset.json`을 지정하거나, 최신 성공 목록을 자동 선택하려면 `../../output/volume_generation/latest.json`을 지정한다. 이 입력 폴더에는 `config.json`만 두며 RAW·GT를 복사하지 않는다. VS Code의 `DataGeneration Debug`는 같은 Config로 실행한다.
 
-제공 Config는 반지름 500 mm·길이 3,500 mm의 최신 Z축 원통에 맞춰 SDO(SOD) 4,000 mm·SDD 4,779 mm, 단색 9,000 keV, 2048×2048 검출기·0.2 mm pitch를 사용한다. ODD(회전 중심–검출기 중심)는 779 mm이며 검출기 입사면이 회전 RAW의 외접 반경 777.817 mm 밖에 있도록 정수 mm 단위에서 최소로 선택했다. 각 Z 위치에서 0°부터 340°까지 20° 간격의 18각도·각도당 1,000,000,000 광자를 사용한다. 자동 선택한 11개 Z 위치에서 총 198회 촬영한다. 회전 중심 평면의 FOV는 약 342.869 mm이며 전체 원통을 한 컷에 담는 설정은 아니다.
+제공 Config는 반지름 125 mm·길이 118 mm의 Z축 원통에 대해 SDO(SOD) 1,000 mm·SDD 1,194.75 mm, 단색 9,000 keV, 256×256 검출기·0.4 mm pitch를 사용한다. 유효 검출기 면적은 102.4×102.4 mm다. ODD(회전 중심–검출기 중심)는 194.75 mm이며 검출기 입사면의 회전 중심 거리는 194.625 mm로 회전 RAW의 외접 반경 194.454 mm 밖에 있다. 볼륨 중앙 Z=0 mm 한 위치에서 0°부터 340°까지 20° 간격의 18각도·각도당 10,000,000,000 광자로 총 18회 촬영한다. 회전 중심 평면의 FOV는 검출기 입사면 기준 약 85.717 mm이며 전체 원통을 한 컷에 담는 설정은 아니다.
 
-볼륨 생성의 새 `type`과 `cylindrical_sector` 주석을 읽고 2D 출력에 결함 종류·계면을 보존한다. 구·타원체는 정확한 접선 경계, 곡면 박리는 외접 구를 이용한 보수적 경계를 기록하며 결함별 `bounding_box_model`로 구분한다. 볼륨의 `material_densities_g_cm3`는 메타데이터이며 기존 RigelSim API가 사용하는 이름별 물성 조회를 재정의하지 않는다.
+볼륨 생성의 제공 Config는 실행당 정상 50개·결함 50개를 만들고 정상·결함 번호 순서는 시드로 섞는다. 결함 볼륨에는 구형 기공(Void)만 4–7개 생성한다. 요청 직경은 0.625–5 mm이며 세 축 간격 중 최댓값 2 mm로 올림한 실제 직경은 2·4·6 mm다. `defect_placement.acquisition_config`로 이 촬영 Config를 읽고 `visibility: "all_views"`를 적용해 각 기공의 실제 형상과 영향을 받는 복셀 셀 전체가 모든 18각도의 검출기 FOV에 포함되도록 배치한다. 기존 `any_view` 모드는 최소 한 각도의 완전 포함을 요구하며 `visibility` 생략 시 기본값이다. 기존 촬영 manifest 없이 볼륨부터 생성할 수 있고 해석한 촬영 기하와 모드를 실행 스냅샷에 보존한다. 이 조건은 기하학적 FOV 포함이며 잡음 속 검출 가능성은 판정하지 않는다. 촬영 조건을 바꾸면 볼륨을 다시 생성한 뒤 데이터 생성을 실행한다. 기본 100개 볼륨을 모두 촬영하면 1,800회 촬영한다.
+
+볼륨 간격은 XY `275/138 ≈ 1.992754 mm`·Z `2 mm`, 검출기 pitch는 `0.4 mm`다. 제조사 검출기의 실물 사양은 `hardware_profile`에 참조값으로 보존한다. `response_assumptions.simulation_linear_scale`은 참조 사양에 대한 물리 길이 스케일 0.25이며 검출기 픽셀 수 비율을 뜻하지 않는다. 시뮬레이션 면적과 제조사 참조 면적은 각각 기록한다.
+
+볼륨 생성의 `type`과 `cylindrical_sector` 주석을 읽고 2D 출력에 결함 종류·계면을 보존한다. 구·타원체는 정확한 접선 경계, 곡면 박리는 외접 구를 이용한 보수적 경계를 기록하며 결함별 `bounding_box_model`로 구분한다. 볼륨의 `material_densities_g_cm3`는 메타데이터이며 기존 RigelSim API가 사용하는 이름별 물성 조회를 재정의하지 않는다.
 
 ```powershell
 .\Tools\run-release.ps1 -App VolumeGeneration
@@ -71,7 +75,7 @@ RAW는 헤더 없이 X → Y → Z 순서(X가 가장 빠르게 변화)이며 �
 
 현재 GGEMS 입력은 +X/+Y/+Z 축의 원점 중심 격자다. 첫 복셀 중심의 `origin_mm`은 축별 `-(size-1) × spacing / 2`, `direction_vectors`는 identity다. 다른 origin·direction을 선언한 입력은 거부한다.
 
-볼륨 생성의 기본 RAW는 1,100×1,100×3,600 mm FOV, 1 mm 복셀, 직경 1,000 mm·길이 3,500 mm의 다층 Z축 원통이다. 외부·중앙 공동·결함은 Air다. 볼륨 정보의 `object` 및 host/background/defect 재질 번호는 촬영 단계의 볼륨 정보·설정에도 보존한다. 전체 FOV 크기와 원통 치수는 서로 다른 값이다.
+볼륨 생성의 기본 RAW는 138×138×59 복셀, 물리 크기 275×275×118 mm이며 간격은 `[275/138,275/138,2]` mm다. 직경 250 mm·길이 118 mm의 다층 Z축 원통을 표현한다. Z 길이 118 mm는 원통 전체 깊이에서의 촬영 cone Z 범위 약 96.432 mm와 양끝 10 mm·초점 V 여유 0.5 mm씩을 포함한다. 중앙 별형 공동도 길이가 118 mm여서 양 끝이 열려 있다. 외부·중앙 공동·기공은 Air다. RAW 크기는 한 개 1,123,596 bytes, 100개 합계 112,359,600 bytes다. 거친 격자에서는 얇은 층과 작은 기공의 세부 형상이 손실된다. 볼륨 정보의 `object` 및 host/background/defect 재질 번호는 촬영 단계의 볼륨 정보·설정에도 보존한다. 볼륨의 물리 크기와 촬영 FOV는 서로 다른 값이다.
 
 ## 촬영 설정과 확장
 
@@ -83,7 +87,8 @@ RAW는 헤더 없이 X → Y → Z 순서(X가 가장 빠르게 변화)이며 �
 | `acquisition.z_scan.position_count` | `auto`의 위치 수; 원통 끝 배경이 보이지 않는 범위에서 균등 배치하고 복셀 간격에 정렬 |
 | `acquisition.z_scan.positions_mm` | `manual`의 볼륨 중심 기준 Z 위치 목록; 복셀 간격에 정렬된 서로 다른 값 |
 | `acquisition.z_scan.avoid_background_air` | 수동 Z 위치에서도 피사체 외부 배경 노출을 검증; 자동 모드는 항상 안전 범위를 사용 |
-| `acquisition.z_scan.air_margin_mm` | 원통 끝과 촬영 cone 사이 여유, 기본 5 mm |
+| `acquisition.z_scan.air_margin_mm` | 원통 끝과 촬영 cone 사이 여유; 제공 Config 1.25 mm, 생략 시 5 mm |
+| `acquisition.z_scan.axial_context_margin_mm` | 계산용 Z 구간 양끝의 추가 여유; 제공 Config 25 mm, 생략 시 100 mm |
 | `acquisition.rotation_axis` | 현재 SDK 촬영은 볼륨 좌표의 `z`만 지원; 제공 Config와 생략 시 값 모두 `z` |
 | `acquisition.start_angle_deg`, `angle_span_deg` | 시작각과 범위; 종료각 제외 |
 | `acquisition.photon_counts` | 각 각도에서 촬영할 광자 수 목록 |
@@ -102,22 +107,23 @@ RAW는 헤더 없이 X → Y → Z 순서(X가 가장 빠르게 변화)이며 �
 
 예를 들어 18개·360°이면 각도는 0,20,…,340°다. 총 촬영 수는 **볼륨별 (Z 위치 수 × 각도 수) 합계 × 광자 수 목록 길이**다. `view_index`는 Z 위치 → 각도 순서로 펼친 유일 인덱스이고, `angle_index`, `z_position_index`, `scan_z_mm`를 별도로 저장한다. Z별 이미지는 기존 `view_...` 폴더에서 서로 다른 인덱스를 사용한다. 서로 다른 볼륨의 RAW 크기·간격·재질·결함 목록을 각각 사용하며 광원·검출기 조건은 현재 Config에서 공통으로 적용한다.
 
-자동 Z 배치는 중심에 배치한 Z축 원통의 메타데이터가 필요하다. 검출기 반높이 H, 입사면 거리 D=SDD−두께/2, 원통 반지름 R, 반길이 L에 대해 `|Z| ≤ L − air_margin_mm − H × (SOD+R)/D`를 사용한다. 검출기 폭도 같은 깊이 범위에서 원통 반지름 안에 들어오는지 보수적으로 검사한다. 현재 안전 범위는 −1,552…+1,552 mm이고 자동 위치는 `[-1552,-1242,-931,-621,-310,0,310,621,931,1242,1552]` mm다. 수동 범위가 안전 구간을 넘으면 오류로 알려 주며 배경을 숨기는 영상 후처리는 하지 않는다. 중앙 공동과 결함의 Air는 보존한다.
+자동 Z 배치는 중심에 배치한 Z축 원통의 메타데이터가 필요하다. 검출기 반높이 H, 입사면 거리 D=SDD−두께/2, 원통 반지름 R, 반길이 L에 대해 `|Z| ≤ L − air_margin_mm − H × (SOD+R)/D`를 사용한다. 검출기 폭도 같은 깊이 범위에서 원통 반지름 안에 들어오는지 보수적으로 검사한다. 현재 길이 118 mm·Z 간격 2 mm에 정렬한 안전 범위는 −8…+8 mm다. 예를 들어 `auto` 모드에서 `position_count: 3`을 지정하면 `[-8,0,8]` mm로 배치되지만, 제공 Config는 `manual` 모드로 `[0]`만 지정한다. 수동 범위가 안전 구간을 넘으면 오류로 알려 주며 배경을 숨기는 영상 후처리는 하지 않는다. 중앙 공동과 결함의 Air는 보존한다.
 
-원하는 Z만 선택하려면 `acquisition.z_scan`을 다음처럼 바꾼다. 여유를 늘리려면 `air_margin_mm`를 높이고 자동 모드를 사용하거나 수동 위치를 안쪽으로 옮긴다.
+제공 Config의 `acquisition.z_scan`은 다음과 같이 볼륨 중앙 한 위치만 선택한다. 다른 Z 위치가 필요하면 `positions_mm` 목록을 변경한다. 여유를 늘리려면 `air_margin_mm`를 높이고 자동 모드를 사용하거나 수동 위치를 안쪽으로 옮긴다.
 
 ```json
 "z_scan": {
   "mode": "manual",
-  "positions_mm": [-1200, -600, 0, 600, 1200],
+  "positions_mm": [0],
   "avoid_background_air": true,
-  "air_margin_mm": 5
+  "air_margin_mm": 1.25,
+  "axial_context_margin_mm": 25
 }
 ```
 
-번들 `XrayImageSimulation::setVolumeData(RgImage3bPtr, materials)`는 index RAW를 원점에 배치하므로 Origin만 옮겨서 Z 촬영을 구현할 수 없다. source/detector를 함께 Z 이동하는 방식도 현재 SDK에서 off-axis geometry로 거부된다. worker는 각 scan Z를 중심으로 고정 길이의 축방향 촬영 구간을 추출한다. 회전하는 전체 XY 격자 외접 반지름까지의 직접 투과 cone footprint, V 초점 크기의 보수적 여유, 양쪽 `axial_context_margin_mm` (기본 100 mm)를 보존한다. 입력과 출력 Z 격자의 짝수/홀수를 맞추어 복셀 위상을 유지하고, 외부 구간만 배경 재질로 채운다. 재샘플링 없이 원본 RAW와 3D GT는 보관하지만 계산용 볼륨은 축방향으로 절단된다. 먼 구간에서 돌아오는 산란은 생략되는 근사이며 context margin을 늘려 산란 민감도를 확인할 수 있다. window 크기는 Z 위치와 무관하다. 현재 조건은 약 614 Z planes, 742,940,000 voxels로 이전 최대 6704 planes, 8,111,840,000 voxels보다 작다. GGEMS의 대형 격자 예외를 피하도록 계산 격자는 보수적으로 signed 32-bit voxel 수 이하로 제한한다. 2D 주석은 원본 결함 중심에서 Z를 빼서 투영하고, 메소드 역투영은 원본 좌표계에서 광원·검출기를 +Z에 배치한다. 설정 스냅샷은 자동 위치를 확정한 `manual` 목록을 보관한다.
+번들 `XrayImageSimulation::setVolumeData(RgImage3bPtr, materials)`는 index RAW를 원점에 배치하므로 Origin만 옮겨서 Z 촬영을 구현할 수 없다. source/detector를 함께 Z 이동하는 방식도 현재 SDK에서 off-axis geometry로 거부된다. worker는 각 scan Z를 중심으로 고정 길이의 축방향 촬영 구간을 구성한다. 회전하는 전체 XY 격자 외접 반지름까지의 직접 투과 cone footprint, V 초점 크기의 보수적 여유, 양쪽 `axial_context_margin_mm` (제공 Config 25 mm, 생략 시 100 mm)를 사용한다. 입력과 출력 Z 격자의 짝수/홀수를 맞추어 복셀 위상을 유지하고, 입력 밖 구간만 배경 재질로 채운다. 원본 RAW와 3D GT는 재샘플링 없이 보관한다. 긴 입력은 계산 구간으로 절단하므로 먼 구간에서 돌아오는 산란이 생략될 수 있으며 context margin을 늘려 산란 민감도를 확인할 수 있다. 현재 118 mm 입력은 계산 구간 안에 전부 들어가고 나머지는 배경이다. window 크기는 Z 위치와 무관하며 제공 Config의 `simulation_volume_size`는 138×138×79, 총 1,504,476 voxels·Z 길이 158 mm다. GGEMS의 대형 격자 예외를 피하도록 계산 격자는 보수적으로 signed 32-bit voxel 수 이하로 제한한다. 2D 주석은 원본 결함 중심에서 Z를 빼서 투영하고, 메소드 역투영은 원본 좌표계에서 광원·검출기를 +Z에 배치한다. 설정 스냅샷은 자동 위치를 확정한 `manual` 목록을 보관한다.
 
-2026-10-08 설치 SDK의 `buildGgemsMaterialsText()`로 재질 이름과 실제 밀도를 검증했다. 사용자 승인에 따라 현재 모델은 `G4_AIR` (0.00120479), `G4_Fe` (7.874), `G4_NEOPRENE` (1.23), `G4_PLEXIGLASS` (1.19), `G4_GLASS_PLATE` (2.4 g/cm³)를 사용한다. Steel은 순철, Polyurethane은 PMMA, G10은 판유리로 근사한다. 특히 G10의 원래 밀도 1.85와 유리의 2.4는 차이가 있으므로 정량적인 실물 물성 모델로 취급하지 않는다. 설정과 최신 볼륨 메타데이터의 밀도를 엔진 값에 맞췄으며 `material_approximation`에 원래 값과 대체 값을 기록했다. RAW 재질 인덱스와 형상은 유지한다. `--validate`와 실제 generate는 RAW 로딩 전에 모든 재질 이름을 조회하고 실패한 이름을 한꺼번에 보고한다. `--prepare`는 물성 조회 없이 작업 구성을 보관한다. Z 이동은 별도 작은 시험 볼륨의 세 위치에서 실제 GGEMS 촬영 완료로 검증했다.
+제공 Config는 `G4_AIR` (0.00120479), `G4_Fe` (7.874), `G4_NEOPRENE` (1.23), `G4_PLEXIGLASS` (1.19), `G4_GLASS_PLATE` (2.4 g/cm³)를 사용한다. Steel은 순철, Polyurethane은 PMMA, G10은 판유리로 근사한다. 특히 G10의 원래 밀도 1.85와 유리의 2.4는 차이가 있으므로 정량적인 실물 물성 모델로 취급하지 않는다. `material_approximation`에는 대상 재질과 시뮬레이션 대체 재질의 밀도를 기록한다. `--validate`와 실제 generate는 RAW 로딩 전에 모든 재질 이름을 조회하고 실패한 이름을 한꺼번에 보고한다. `--prepare`는 물성 조회 없이 작업 구성을 보관한다.
 
 Gaussian/MTF blur는 이상 에너지 스코어링 영상에 적용하므로 `detector.material: "Galactic"`일 때만 사용한다. MTF 배열은 최소 두 점, 0에서 시작하는 증가 주파수와 `[0,1]` 값으로 지정하며 0 주파수 값은 양수여야 한다. `measurement_pitch_mm: 0`이면 SDK가 검출기의 u pitch를 사용한다. Pencil Beam은 SDK에서 초점 크기 없이 실행한다.
 
@@ -127,9 +133,9 @@ Gaussian/MTF blur는 이상 에너지 스코어링 영상에 적용하므로 `de
 
 SDD는 검출기 solid의 **중심**까지의 거리다. 실제 GGEMS 에너지 scoring과 2D 결함 투영은 입사면 `SDD - detector.thickness_mm / 2`에서 계산한다. `defects_2d.json`의 `geometry.detector_thickness_mm`, `geometry.projection_plane_sdd_mm`과 `projection_plane_convention`에 이 정보를 기록한다.
 
-`rotation_axis: "z"`로 SDK의 기존 갠트리 각도를 사용한다. 앱은 생성된 재질 볼륨을 축 재배열 없이 `setVolumeData(volume, materials)`에 전달하고 `run(photons,angleDeg)`에 각도를 직접 전달한다. 원통은 처음부터 Z축으로 세워서 생성하며 검출기 크기·pitch·초점 U/V와 저장 영상도 교환하거나 회전하지 않는다.
+`rotation_axis: "z"`로 앱에서 재질 볼륨을 직접 회전한다. 회전한 볼륨을 축 재배열 없이 `setVolumeData(volume, materials)`에 전달하고 SDK 호출은 `run(photons, 0.0f)`로 고정한다. 원통은 처음부터 Z축으로 세워서 생성하며 검출기 크기·pitch·초점 U/V와 저장 영상도 교환하거나 회전하지 않는다.
 
-번들 GGEMS는 소스·디텍터를 고정하고 내부에서 팬텀을 `Rz(-angle)`로 회전한다. 2D 결함 위치와 역투영은 이와 동등한 gantry `Rz(+angle)` 기하를 사용한다. SDK의 world-Y 제한은 광선 방향이며, 프로젝트 볼륨 좌표의 회전축은 Z다. 출력 `motion_model`은 `fixed_source_detector_rotating_phantom`으로 실제 촬영 방식을 기록한다. 원통을 X축에서 Z축으로 세우는 변경은 새 볼륨 생성과 새 촬영이 필요하다.
+프로젝트 코드가 Z 스캔 창을 만든 뒤 재질 볼륨을 원점 기준 `Rz(-angle)`로 직접 회전하여 GGEMS에 전달한다. `simulation.run(photons, 0.0f)`로 SDK 갠트리 각도는 항상 0도로 고정한다. 회전은 물리 좌표(mm) 기준 최근접 보간으로 재질 ID를 보존하며, 회전 전후 볼륨 크기·spacing·origin·방향 벡터를 그대로 유지한다. 원통형 물체를 기존 격자 안에서 회전하며, 역변환 좌표가 입력 격자 밖이면 배경 재질로 채운다. 격자 밖으로 회전하는 내용은 잘린다. 2D 결함 위치와 역투영은 이와 동등한 gantry `Rz(+angle)` 기하를 사용한다. SDK의 world-Y 제한은 광선 방향이며, 프로젝트 볼륨 좌표의 회전축은 Z다. 출력 `motion_model`은 `fixed_source_detector_rotating_phantom`으로 실제 촬영 방식을 기록한다. `sdk_gantry_angle_deg: 0`, `volume_rotation_method: application_nearest_neighbor`를 함께 기록하고, 결과의 `volume_rotation_deg`는 실제 볼륨 회전각인 `-angle`이다. `gantry_angle_deg`는 기존 주석·역투영과 호환되는 등가 갠트리 각도를 유지한다.
 
 ## 결과와 결함 위치
 
@@ -155,7 +161,7 @@ Data/output/data_generation/run_.../
       energy_per_photon.tiff      # 누적 keV / 방출 광자 수, float32
 ```
 
-모든 촬영이 완료된 뒤 출력 루트의 `latest.json`을 `{ "status": "complete", "dataset_path": "run_.../dataset.json" }`로 갱신한다. 메소드 1·2와 분석 단계는 특정 실행 폴더 또는 이 출력 루트를 `data_generation_directory`로 지정해 읽는다. 기본 경로 `../../output/data_generation`은 `Data/input/<stage>/config.json`에서 `Data/output/data_generation`을 가리킨다. 준비만 수행하거나 실패한 촬영은 마지막 완료 목록을 대체하지 않는다.
+모든 촬영이 완료된 뒤 출력 루트의 `latest.json`을 `{ "status": "complete", "dataset_path": "run_.../dataset.json" }`로 갱신한다. 메소드 1·2와 분석 단계는 특정 실행 폴더 또는 이 출력 루트를 `data_generation_directory`로 지정해 읽는다. 메소드 1·2의 기본 `data_generation_directory`는 `../../output/data_generation`이다. 준비만 수행하거나 실패·중단한 촬영은 마지막 완료 목록을 대체하지 않는다.
 
 볼륨 한 개를 입력해도 위처럼 볼륨별 폴더를 사용한다. 알려진 결함 정보가 있을 때만 `defects.json`과 `defects_2d.json`을 만든다.
 
@@ -175,28 +181,30 @@ Data/output/data_generation/run_.../
 
 ### Varex XRD 1621 xQ 프로파일
 
-공식 근거는 [XRD 1621 xQ 사양서 20008895-000 Rev A, 04/2024](https://www.vareximaging.com/wp-content/uploads/2024/04/20008895_Rev.A_XRD1621_xQ_Datasheet.pdf)다. xN ES 등 다른 모델의 15 fps·lag 수치를 xQ의 값으로 사용하지 않는다. `detector.hardware_profile`은 제조사 사양 및 미확인 하드웨어 정보를 보관한다. `detector.response_assumptions`는 현재 영상 생성에 적용한 근사와 미구현 응답을 명시한다. 두 객체 모두 설정 스냅샷에 보존한다.
+공식 근거는 [XRD 1621 xQ 사양서 20008895-000 Rev A, 04/2024](https://www.vareximaging.com/wp-content/uploads/2024/04/20008895_Rev.A_XRD1621_xQ_Datasheet.pdf)다. xN ES 등 다른 모델의 15 fps·lag 수치를 xQ의 값으로 사용하지 않는다. `detector.hardware_profile`은 축소하지 않은 제조사 사양 및 미확인 하드웨어 정보를 보관한다. `detector.response_assumptions`는 현재 영상 생성에 적용한 0.25 선형 스케일·시뮬레이션 면적·참조 면적과 미구현 응답을 명시한다. 두 객체 모두 설정 스냅샷에 보존한다.
 
 | 항목 | 현재 값 | 적용 구분 |
 | --- | --- | --- |
-| 센서 | a-Si, 2048×2048, 0.2 mm | 제조사 사양; 크기·pitch 실제 적용 |
-| 유효 면적 | 409.6×409.6 mm | 제조사 사양; size×pitch |
-| Binning | 1×1 | 기존 요청 유지; 실제 적용 |
+| 제조사 참조 센서 | a-Si, 2048×2048, 0.2 mm | 전체 실물 검출기 사양 |
+| 제조사 참조 유효 면적 | 409.6×409.6 mm | `hardware_profile.active_area_mm`에 보존 |
+| 시뮬레이션 검출기 | 256×256, 0.4 mm | 촬영 Config의 출력 크기·pitch |
+| 시뮬레이션 유효 면적 | 102.4×102.4 mm | 실제 적용하는 size×pitch; 참조 면적의 축별 1/4 |
+| Binning | 1×1 | 제조사 참조 모드; 현재 256×256 출력과 0.4 mm pitch는 별도 시뮬레이션 설정 |
 | 최대 프레임 속도 | 40 fps | 해당 모드의 하드웨어 최대치; 촬영 시간이나 노출 시간이 아님 |
 | 최소 프레임 주기 | 25 ms | 1/40 s에서 도출; 실제 노출 시간은 미확인 |
 | ADC | 16 bit, 최대 코드 65535 | 제조사 ADC 사양; 현재 float32 keV 출력에 DN 양자화 적용 안 함 |
 | 섬광체 | Gadox를 근사 모델로 선택 | 실제 장비 옵션은 미확인; 제조사는 CsI:Tl과 Gadox 옵션 제공 |
-| Blur | Gaussian σ=0.2 mm | 사용자 허용에 따라 선택한 공학 근사; xQ의 측정 MTF 값이 아님 |
-| Blur FWHM | 약 0.471 mm | 선택 Gaussian에서 계산한 값; 제조사 공간 해상도가 아님 |
+| Blur | Gaussian σ=0.05 mm | 0.2 mm 참고 근사의 1/4; xQ의 측정 MTF 값이 아님 |
+| Blur FWHM | 약 0.118 mm | 선택 Gaussian에서 계산한 값; 제조사 공간 해상도가 아님 |
 | Pixel aperture | GGEMS의 pixel binning | 별도 sinc blur를 추가하지 않음 |
-| 초점 U/V | 2×2 mm | 가속기용 참고 근사; 실제 사용 광원 측정값이 아님 |
+| 초점 U/V | 0.5×0.5 mm | 2×2 mm 가속기용 참고 근사의 1/4; 실제 사용 광원 측정값이 아님 |
 | 현재 광원 | 단색 9,000 keV | 현재 입력 유지; 9 MV 제동복사 스펙트럼을 의미하지 않음 |
-| scoring 재질·두께 | Galactic, 1 mm | 수치적인 이상 에너지 scoring solid; 섬광체나 44 mm 하우징 두께가 아님 |
+| scoring 재질·두께 | Galactic, 0.25 mm | 수치적인 이상 에너지 scoring solid; 섬광체나 44 mm 하우징 두께가 아님 |
 
 Gadox 섬광체 및 금속 변환층의 두께·흡수 효율, gain/offset, read noise, lag, MTF/DQE/NPS 측정값은 **정확한 정보 없음**으로 null을 보관한다. 제조사에서 지원한다는 실시간 offset/gain/불량 픽셀 보정은 제품 기능 기록이며 실제 보정 맵이나 전자 잡음 모델을 임의로 생성하지 않는다. 16 bit ADC를 모사하려면 고정된 keV→DN gain, offset, saturation과 noise 교정값이 필요하다. 프레임별 자동 min/max 정규화로 실제 DN을 대신하지 않는다.
 
-2 mm 초점은 [4/6 MeV 가속기와 XRD1621을 사용한 원 논문](https://www.sciencedirect.com/science/article/abs/pii/S0168900216313134)의 참고값에서 선택한 surrogate다. 해당 논문은 xQ 사양서 또는 현재 9 MeV 광원의 측정 결과가 아니다. Gadox 선택과 σ=0.2 mm는 가속기용이라는 사용자 조건에서 선택한 초기 근사이며 실제 검출기의 흡수율·DQE를 재현한다고 간주하지 않는다.
+초점의 2 mm 참조값은 [4/6 MeV 가속기와 XRD1621을 사용한 원 논문](https://www.sciencedirect.com/science/article/abs/pii/S0168900216313134)에서 선택한 surrogate이며 현재 시뮬레이션에는 이를 1/4로 줄인 0.5 mm를 적용한다. 해당 논문은 xQ 사양서 또는 현재 9 MeV 광원의 측정 결과가 아니다. Gadox와 Gaussian σ=0.05 mm는 시뮬레이션 근사 설정이다. 현재 검출기 pitch 0.4 mm에서 Gaussian σ는 0.125 pixel이다. `measurement_pitch_mm`도 길이 스케일에 맞춰 0.05 mm로 기록하지만 현재 blur 모드는 측정 MTF 대신 Gaussian 근사를 사용한다. 이 설정을 실제 검출기의 흡수율·DQE 재현으로 간주하지 않는다.
 
-Gaussian 적용은 공개 `RigelImageProcessing/RgImageGaussianBlur.h`의 `rgImageGaussianBlur<float,2>`를 사용한다. σ(mm)를 축별 pitch로 나눈 pixel σ로 변환하고 정규화한 양수 공간 커널을 각 채널과 합산 영상에 각각 한 번 적용한다. 합산 영상의 광자 수 정규화는 blur 이후에 수행한다. 번들 RigelSim Gaussian 경로는 별도 시험에서 희소 산란 채널에 −0.017 keV 수준의 음수 값을 만들어 이 경로를 대신 사용했다. 음수·NaN 검증은 유지하며 음수 신호를 임의로 잘라 숨기지 않는다. SDK Gaussian은 꺼서 이중 blur를 방지하고 MTF curve 모드는 기존 SDK 경로를 사용한다. 결과에는 `detector_response_model`, `detector_gaussian_sigma_mm`, `detector_adc_quantization_applied`를 기록한다.
+Gaussian 적용은 공개 `RigelImageProcessing/RgImageGaussianBlur.h`의 `rgImageGaussianBlur<float,2>`를 사용한다. σ(mm)를 축별 pitch로 나눈 pixel σ로 변환하고 정규화한 양수 공간 커널을 각 채널과 합산 영상에 각각 한 번 적용한다. 합산 영상의 광자 수 정규화는 blur 이후에 수행한다. 음수·NaN 검증은 유지하며 음수 신호를 임의로 잘라 숨기지 않는다. SDK Gaussian은 꺼서 이중 blur를 방지하고 MTF curve 모드는 기존 SDK 경로를 사용한다. 결과에는 `detector_response_model`, `detector_gaussian_sigma_mm`, `detector_adc_quantization_applied`를 기록한다.
 
 공개 API 근거는 `RigelSim/XrayImageSimulation.h`, `XraySourceConfig.h`, `XrayDetectorConfig.h`, `GgemsImageEngine.h`, `RigelCore/RgImageIO.h`, `RigelRad/RgRadUtil.h`다. 촬영에는 GGEMS가 활성화된 RigelSim DLL·런타임·kernel·물질 데이터와 OpenCL GPU/드라이버가 필요하다. 벤더 API 문서와 SDK 폴더는 [SDK 관리 문서](third_party.md)를 참고한다.

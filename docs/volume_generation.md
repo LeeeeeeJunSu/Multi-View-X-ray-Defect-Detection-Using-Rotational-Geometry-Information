@@ -1,6 +1,6 @@
 # 볼륨·3D 결함 위치 생성
 
-`volume_generation.exe`는 피사체 형상·재질, 결함 생성 규칙, 물리 FOV와 복셀 수를 받아 재질 번호 RAW와 3D 결함 주석을 만든다. 현재 Config는 이전 모델의 모든 길이를 0.5배로 맞춘 반지름 500 mm·길이 3,500 mm의 Z축 다층 원통, 1 mm 복셀, 시험용 1개 볼륨이다. 층 두께·중앙 공동·결함 크기·FOV·최소 표현 목표를 함께 줄이고 복셀 수·형상 비율·밀도·재질·시드는 유지한다. 생성 수는 Config의 `volume_count`로 조절한다. 요청 수치와 구현 규칙은 [전체 모델 사양](volume_generation_spec.md)에서 함께 관리한다. `data_generation`은 이 출력 목록을 읽어 여러 Z 위치의 RigelSim GGEMS GPU Monte Carlo 촬영과 2D 결함 위치 생성을 수행한다.
+`volume_generation.exe`는 피사체 형상·재질, 결함 생성 규칙, 물리 크기와 복셀 수를 받아 재질 번호 RAW와 3D 결함 주석을 만든다. 현재 Config는 반지름 125 mm·Z 길이 118 mm의 다층 원통, 138×138×59 복셀이다. 물리 크기는 275×275×118 mm이며 간격은 XY `275/138 ≈ 1.992754 mm`, Z `2 mm`다. 한 번 실행하면 정상 50개·결함 50개, 총 100개 볼륨을 생성한다. 결함 볼륨에는 구형 기공(Void)만 4–7개 생성하고 모두 중앙 Z=0 mm 촬영의 18각도 FOV 안에 완전히 들어가도록 배치한다. 요청 기공 직경은 0.625–5 mm이며, 2 mm 기준 올림 후 실제 직경은 2·4·6 mm다. 생성 수·정상 비율은 Config의 `volume_count`·`normal_sample_ratio`로 조절한다. 요청 수치와 구현 규칙은 [전체 모델 사양](volume_generation_spec.md)에서 함께 관리한다. `data_generation`은 새 볼륨 목록을 읽어 같은 촬영 기하에서 18각도의 RigelSim GGEMS GPU Monte Carlo 촬영과 2D 결함 위치 생성을 수행한다.
 
 ```text
 VolumeGeneration: 생성 조건 → RAW 볼륨 목록 + 볼륨 정보 + 3D 결함 위치
@@ -9,48 +9,80 @@ DataGeneration: 볼륨 목록 + 촬영 조건 → 프로젝션 목록 + 프로�
 
 ## 전체 모델 설정과 실행
 
-기본 Config의 `object.shape`은 `layered_cylinder`다. 케이스 → 단열층 → 라이너 → 충전재를 각각 별도 재질 번호로 만들고 중앙에 유한 길이의 별형 공기 공간을 둔다. 현재 시뮬레이션 재질은 G4_Fe → G4_NEOPRENE → G4_PLEXIGLASS → G4_GLASS_PLATE이며 배경·결함은 G4_AIR다. 사용자 승인으로 Steel·Polyurethane·G10을 표준 순철·PMMA·판유리로 근사하며, 밀도는 엔진 값 7.874·1.23·1.19·2.4 g/cm³를 따른다.
+기본 Config의 `object.shape`은 `layered_cylinder`다. 케이스 → 단열층 → 라이너 → 충전재를 각각 별도 재질 번호로 만들고 중앙에 유한 길이의 별형 공기 공간을 둔다. 현재 시뮬레이션 재질은 G4_Fe → G4_NEOPRENE → G4_PLEXIGLASS → G4_GLASS_PLATE이며 배경·결함은 G4_AIR다. Steel·Polyurethane·G10을 표준 순철·PMMA·판유리로 근사하며, 밀도는 엔진 값 7.874·1.23·1.19·2.4 g/cm³를 따른다.
 
 | 설정 | 의미 |
 | --- | --- |
+| `volume_count` | 한 번 실행할 때 생성할 총 볼륨 수; 제공 Config는 100 |
 | `normal_sample_ratio` | 요청 정상 비율 `[0,1]`; 정상 개수는 `volume_count × 비율`을 반올림하고 0.5는 올림 |
-| `minimum_feature_mm` | 최소 표현 목표 메타데이터; 작은 결함을 강제로 확대하지 않음 |
+| `defect_placement.acquisition_config` | 선택적 촬영 Config 경로; 결함 전체의 FOV 포함을 검사. 상대 경로는 볼륨 Config 폴더 기준 |
+| `defect_placement.visibility` | `all_views`: 모든 설정 각도에 완전 포함; `any_view`: 최소 한 각도에 완전 포함. 생략 시 `any_view`, 제공 Config는 `all_views` |
+| `minimum_feature_mm` | 요청된 최소 표현 목표 메타데이터; 실제 층·결함 치수에는 별도로 복셀 간격 기준 올림 적용 |
 | `physical_size_mm`, `volume_size`, `voxel_spacing_mm` | FOV, 복셀 수, 간격; 세 값의 일치 검증 |
-| `object.layers` | 바깥부터 `case`, `insulation`, `liner`; 두께와 재질 번호 |
+| `object.layers` | 바깥부터 `case`, `insulation`, `liner`; 요청 두께와 재질 번호. 생성 시 반경 방향 복셀 간격 기준으로 올림 |
 | `object.central_void.shape` | `star` 또는 `cylinder`; 생략한 기존 설정은 `cylinder`로 해석 |
 | `object.central_void.diameter_mm`, `length_mm` | 외접 직경·Z 길이; 원형에서는 원통 직경·길이 |
 | `object.central_void.point_count` | 별 끝 개수, 3–64의 정수; 별형 설정 필수 |
 | `object.central_void.inner_diameter_mm` | 골 꼭짓점 원의 직경; 별형에서 `0 < inner_diameter_mm < diameter_mm`, 필수 |
 | `object.central_void.rotation_deg` | XY 단면 회전각, degree; 기본 0° |
-| `materials`, `material_densities_g_cm3` | 번호별 이름·밀도; Air 밀도는 미지정 `null` |
-| `defects` | `void`, `debonding`, `crack`, `inclusion`별 개수·치수 범위·재질 번호 |
+| `materials`, `material_densities_g_cm3` | 번호별 이름·밀도 |
+| `defects` | `void`, `debonding`, `crack`, `inclusion` 중 사용할 종류의 개수·치수 범위·재질 번호. 제공 Config는 `void` 한 규칙이며 종류 중복은 거부 |
 | `defects[].interfaces` | Debonding 지정 계면 목록 |
 | `defects[].arc_to_length_ratio` | Debonding 원주 호 길이 / 축방향 길이; 기본 1.0 |
 | `defects[].in_plane_aspect_ratio` | Crack 두 번째 면내 축 / 길이; 기본 1.0 |
 | `allow_boundary_contact`, `allow_defect_overlap` | 현재 구현은 각각 `true`, `false` 지원 |
 | `slab_depth` | 저장할 Z 슬라이스 묶음; 기본 16 |
 
-RAW 한 개는 4.356 GB, 200개는 871.2 GB다. 정상·결함 순서는 시드로 섞고 결함 샘플은 최소 1개 결함을 포함한다. 전체 생성은 슬라이스 스트리밍을 사용한다. `generateVolume()` C++ API는 작은 볼륨이나 충분한 메모리가 있는 경우 사용하는 dense 반환 API다.
+RAW 한 개는 1,123,596 bytes (1.123596 MB), 100개는 112,359,600 bytes (112.3596 MB)다. 정상·결함 순서는 시드로 섞으므로 번호 0–49와 50–99로 클래스를 구분하지 않는다. 현재 결함 샘플은 각각 기공 4–7개를 포함한다. 전체 생성은 슬라이스 스트리밍을 사용한다. `generateVolume()` C++ API는 작은 볼륨이나 충분한 메모리가 있는 경우 사용하는 dense 반환 API다.
 
-별형의 기본값은 별 끝 6개, 외접 직경 300 mm, 골 직경 180 mm, 길이 6,800 mm다. 외측·내측 꼭짓점을 번갈아 직선으로 연결하고 Z 방향으로 압출한다. 꼭짓점 수와 골 직경은 검사 데이터용 선택값이며 실제 로켓의 설계 치수로 간주하지 않는다. `configuration.json`과 각 `volume.json`의 `object.central_void`에 형상·치수·회전각을 저장한다. 충전재 결함의 배치에서는 결함을 둘러싼 XY 원과 별형 다각형의 교차를 보수적으로 검사한다.
+원통 전체 깊이에서의 촬영 cone footprint는 `2 × 51.2 × (1000 + 125) / 1194.625 ≈ 96.432 mm`다. Z 길이 118 mm는 여기에 양끝 10 mm와 초점 V 여유 0.5 mm씩을 포함하며 59복셀·2 mm 간격으로 표현한다. 원통과 중앙 공동은 길이가 같아 양 끝이 열려 있다. 계산용 `axial_context_margin_mm`는 25 mm다.
+
+층·결함의 유효 치수는 `max(1, ceil(요청 치수 / 기준 간격)) × 기준 간격`으로 계산한다. 층 두께와 박리의 반경 방향 두께·호 길이는 `max(X 간격, Y 간격)`, 박리의 Z 길이는 Z 간격, 임의 회전 구·타원체의 주축 치수는 세 축 간격의 최댓값을 기준으로 한다. 현재 XY 간격 기준 층 두께는 다음과 같다.
+
+| 층 | 요청 두께 (mm) | 유효 두께 (mm) |
+| --- | --- | --- |
+| 케이스 | 1.5 | 약 1.992754 |
+| 단열층 | 1 | 약 1.992754 |
+| 라이너 | 0.375 | 약 1.992754 |
+
+결함 규칙의 범위는 요청된 연속 샘플링 범위로 보존한다. 각 결함을 샘플링하고 축비를 적용한 뒤 실제 직경·폭·길이·호 길이와 타원체 주축을 올림하므로 유효 축비는 요청 비율과 달라질 수 있다. RAW와 `defects.json`은 같은 유효 형상을 사용한다. 올림한 형상이 지정 영역에 들어가지 않으면 오류로 종료하며, 빈 결함 마스크는 기존 재배치 절차로 최소 한 복셀을 바꾸도록 처리한다.
+
+현재 격자에서 층은 모두 XY 기준 한 간격의 두께로 표현되고 기공 직경은 2·4·6 mm로 양자화된다. 복셀 간격보다 작은 층과 기공의 미세 형상은 재현하지 않는다.
+
+별형의 기본값은 별 끝 6개, 외접 직경 75 mm, 골 직경 37.5 mm, 길이 118 mm다. 외측·내측 꼭짓점을 번갈아 직선으로 연결하고 Z 방향으로 압출한다. 꼭짓점 수와 골 직경은 검사 데이터용 선택값이며 실제 로켓의 설계 치수로 간주하지 않는다. `configuration.json`과 각 `volume.json`의 `object.central_void`에 형상·치수·회전각을 저장한다. 충전재 결함의 배치에서는 결함을 둘러싼 XY 원과 별형 다각형의 교차를 보수적으로 검사한다.
 
 ```json
 "central_void": {
   "shape": "star",
   "point_count": 6,
-  "diameter_mm": 300.0,
-  "inner_diameter_mm": 180.0,
-  "length_mm": 6800.0,
+  "diameter_mm": 75.0,
+  "inner_diameter_mm": 37.5,
+  "length_mm": 118.0,
   "rotation_deg": 0.0
 }
 ```
 
-소량 시험 생성도 같은 비율 설정을 사용할 수 있다. `volume_count: 1`, `normal_sample_ratio: 0.3`이면 정상 0개·결함 1개, 200개이면 정상 60개·결함 140개다. 정상 개수가 반올림되어 전체 개수와 같다면 모든 결함 종류의 개수 범위를 `[0,0]`으로 지정할 수 있다. 실제 정상·결함 개수는 `--validate` 출력과 실행 manifest에서 확인한다.
+제공 Config의 `volume_count: 100`, `normal_sample_ratio: 0.5`는 정상 50개·결함 50개를 생성한다. 정상 개수가 반올림되어 전체 개수와 같다면 모든 결함 종류의 개수 범위를 `[0,0]`으로 지정할 수 있다. 실제 정상·결함 개수는 `--validate` 출력과 실행 manifest에서 확인한다.
+
+`defect_placement`는 현재 촬영 조건과 결함 배치를 연결하는 선택적 설정이다. 제공 Config는 다음 경로를 사용하며 기존 촬영 manifest는 필요하지 않다.
+
+```json
+"defect_placement": {
+  "acquisition_config": "../data_generation/config.json",
+  "visibility": "all_views"
+}
+```
+
+결함을 올림한 실제 형상으로 배치하고 그 AABB에 각 축의 반 복셀 여유를 포함해 연속 형상과 영향을 받는 복셀 셀 전체의 FOV 포함 여부를 검사한다. 현재 `all_views` 설정은 기공 4–7개 각각이 모든 18각도의 검출기 입사면 cone 내부에 완전히 들어가도록 한다. Z 중심은 촬영 cone의 보수적인 축방향 범위에서 형상의 반길이와 반 복셀 여유를 뺀 구간에 샘플링한다. 조건을 만족시키지 못하면 결함을 버리거나 개수를 줄이지 않고 오류로 종료한다. 기존 `any_view` 모드는 최소 한 촬영 뷰에서 완전히 포함되면 허용하며, 횡단면 가장자리의 계면 박리처럼 모든 각도에 포함하기 어려운 결함에 사용할 수 있다.
+
+FOV 연동은 Z축 `layered_cylinder`와 중앙 Z=0 mm의 단일 `manual` 촬영을 지원한다. `auto`, 0이 아닌 촬영 Z, 기본 배치와 다른 source/detector pose는 오류로 처리한다. `defect_placement`를 생략하면 기존 배치 규칙을 사용한다.
+
+이 보장은 이상적인 점광원 기하의 FOV 포함을 의미한다. 산란·잡음·감쇠·초점·blur를 포함한 실제 영상의 검출 가능성은 판정하지 않는다. 실행 스냅샷의 `defect_placement`에는 `visibility`, 출처 Config의 절대 경로인 `acquisition_config`, 해석한 `resolved_acquisition`(실제 각도·수동 Z 위치), `resolved_geometry`(SDO·SDD), `resolved_detector`(크기·pitch·두께)를 보관한다. 스냅샷을 다시 읽을 때는 원본 촬영 Config를 읽지 않는다. 촬영 Config를 변경하면 그 조건으로 볼륨을 다시 생성해야 같은 보장을 적용할 수 있다.
 
 ```powershell
 # 전체 사양 검증: RAW를 생성하지 않음
 .\Tools\run-release.ps1 -App VolumeGeneration -ValidateOnly
-# Config의 volume_count만큼 생성; 전체 데이터셋은 200으로 설정
+# 제공 Config로 정상 50개·결함 50개, 총 100개 생성
 .\Tools\run-release.ps1 -App VolumeGeneration
 ```
 
@@ -73,9 +105,9 @@ RAW 한 개는 4.356 GB, 200개는 871.2 GB다. 정상·결함 순서는 시드�
 | `execution_mode` | `generate`는 생성, `validate`는 설정만 검증 |
 | `volume_count` | 생성할 볼륨 수 |
 | `defect_count_range` | `[최소, 최대]` 결함 수, 양 끝 포함 |
-| `defect_diameter_mm_range` | `[최소, 최대]` 결함의 **가장 긴 주축 직경**, mm; 결함마다 균등 샘플링 |
+| `defect_diameter_mm_range` | `[최소, 최대]` 요청된 **가장 긴 주축 직경**, mm; 결함마다 균등 샘플링 후 실제 주축 치수를 복셀 간격 기준으로 올림 |
 | `defect_shape` | 호환 모드 필수 형상: `sphere` 또는 `ellipsoid` |
-| `defect_min_axis_ratio` | 타원체의 최소 축비 하한, `(0,1]`; 기본 0.5 |
+| `defect_min_axis_ratio` | 올림 전 타원체의 요청 최소 축비 하한, `(0,1]`; 기본 0.5 |
 | `defect_rotation_deg_ranges` | 타원체의 X·Y·Z 회전각 범위 `[[min,max],[min,max],[min,max]]`, degree; 각 범위 폭 ≤360°, 기본 각 축 `[0,360]` |
 | `physical_size_mm` | 볼륨의 `[X,Y,Z]` 전체 외곽/FOV 크기, mm; 피사체 치수와 별개 |
 | `volume_size` | `[X,Y,Z]` 복셀 수; 간격은 `physical_size_mm / volume_size` |
@@ -109,7 +141,7 @@ RAW 한 개는 4.356 GB, 200개는 871.2 GB다. 정상·결함 순서는 시드�
 }
 ```
 
-타원체는 결함마다 X·Y·Z 주축 중 하나를 무작위로 가장 긴 축으로 선택하고, 나머지 두 축의 길이 비율을 `[defect_min_axis_ratio,1]`에서 각각 샘플링한다. 세 회전각도 각 범위에서 독립적으로 샘플링한다. 결함 중심을 기준으로 고정 X축 → Y축 → Z축 순서로 회전하며 `R = Rz × Ry × Rx`다. 이 값은 결함 자체의 방향이며 데이터 생성의 볼륨 촬영 각도와 별개다.
+타원체는 결함마다 X·Y·Z 주축 중 하나를 무작위로 가장 긴 축으로 선택하고, 나머지 두 축의 길이 비율을 `[defect_min_axis_ratio,1]`에서 각각 샘플링한다. 세 회전각도 각 범위에서 독립적으로 샘플링한다. 샘플링 후 각 주축 직경을 복셀 간격 기준으로 올림하고 `diameter_mm`은 유효 주축의 최댓값으로 기록한다. 아래 축비 표는 올림 전 요청 형상의 기준이며 실제 축비는 올림에 따라 달라질 수 있다. 결함 중심을 기준으로 고정 X축 → Y축 → Z축 순서로 회전하며 `R = Rz × Ry × Rx`다. 이 값은 결함 자체의 방향이며 데이터 생성의 볼륨 촬영 각도와 별개다.
 
 | `defect_min_axis_ratio` | 가장 긴 축 / 가장 짧은 축의 상한 |
 | --- | --- |
@@ -134,7 +166,7 @@ RAW 한 개는 4.356 GB, 200개는 871.2 GB다. 정상·결함 순서는 시드�
 
 ## 출력 계약
 
-다층 모드의 `volume.json`에는 층별 반경·두께·재질·밀도, 중앙 빈 공간과 `sample_class`가 추가된다. `defects.json`은 `type`, `material_index`로 종류와 재질을 구분하며, 곡면 박리는 `shape: cylindrical_sector`, `interface`, `interface_radius_mm`, `inner_radius_mm`, `outer_radius_mm`, `angle_deg`, `angular_span_deg`, `length_mm`, `arc_length_mm`, `thickness_mm`를 함께 기록한다. `diameter_mm`은 기록된 세 치수의 최댓값이며 박리의 실제 외접 구 직경은 아니다. `dataset.json`·`latest.json`의 각 볼륨에도 `sample_class`를 기록한다.
+다층 모드의 `volume.json`에는 층별 유효 반경·두께·재질·밀도, 중앙 빈 공간과 `sample_class`가 추가된다. 층의 `thickness_mm`은 올림한 유효 두께이며 `requested_thickness_mm`에 원래 요청 두께를 보존한다. `configuration.json`에도 요청 두께와 유효 두께를 함께 저장하고 결함 규칙의 원래 샘플링 범위·비율을 보존한다. `defects.json`의 치수는 샘플링 후 올림한 실제 GT 형상이다. `type`, `material_index`로 종류와 재질을 구분하며, 곡면 박리는 `shape: cylindrical_sector`, `interface`, `interface_radius_mm`, `inner_radius_mm`, `outer_radius_mm`, `angle_deg`, `angular_span_deg`, `length_mm`, `arc_length_mm`, `thickness_mm`를 함께 기록한다. 박리의 반경 포함 구간은 레이어와 동일한 `inner_radius_mm < r <= outer_radius_mm`이며 `radial_boundary_model`로 기록한다. RAW와 공통 GT 포함 판정에 같은 경계 규칙을 적용해 안쪽의 세 번째 재질을 침범하지 않는다. `diameter_mm`은 기록된 세 치수의 최댓값이며 박리의 실제 외접 구 직경은 아니다. `data_generation`은 저장된 유효 형상과 RAW를 그대로 읽어 촬영·2D 주석에 사용한다. `dataset.json`·`latest.json`의 각 볼륨에도 `sample_class`를 기록한다.
 
 ```text
 Data/output/volume_generation/
@@ -175,7 +207,7 @@ Data/output/volume_generation/
 
 ## 데이터 생성으로 전달하기
 
-데이터 생성의 기본 Config는 `volumes_manifest: "../../output/volume_generation/latest.json"`을 사용한다. RAW·정보·결함 파일을 입력 폴더로 복사할 필요 없이 볼륨 생성을 먼저 실행하고 데이터 생성을 실행한다. 특정 실행을 촬영하려면 그 실행의 `dataset.json`을 지정한다.
+데이터 생성의 `volumes_manifest`에는 촬영할 완료 실행의 `dataset.json`을 지정한다. 최신 성공 실행을 자동 선택하려면 `../../output/volume_generation/latest.json`을 지정할 수 있다. RAW·정보·결함 파일을 입력 폴더로 복사할 필요 없이 볼륨 생성을 먼저 실행하고 데이터 생성을 실행한다.
 
 Config를 바꿔도 이미 생성한 결과는 바뀌지 않는다. 새 피사체 크기·재질·결함 형상·축비·회전 조건을 반영하려면 볼륨 생성을 다시 실행한 뒤 데이터 생성을 실행한다. 기존 결과 폴더는 보존하고 최신 성공 목록을 갱신한다.
 

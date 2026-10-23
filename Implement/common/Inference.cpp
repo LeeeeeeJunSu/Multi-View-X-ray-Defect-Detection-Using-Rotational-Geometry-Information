@@ -1,6 +1,8 @@
 #include "Inference.h"
+#include "ImageInput.h"
 #include <algorithm>
 #include <cmath>
+#include <RigelCore/RgFilePath.h>
 #include <RigelCore/RgGeometricOperations.hpp>
 #include <RigelImageProcessing/RigelImageProcessing.h>
 #include <RigelImageProcessing/RgImageLinearRemap.h>
@@ -115,11 +117,22 @@ RgImage2fPtr polygonsToMask(unsigned int width, unsigned int height, const std::
 }
 } // namespace
 
-Inference::Inference(const Config& config, Method method)
-    : m_config(config), m_method(method),
-      m_predictor(std::make_unique<nrt::PredictorV2>(config.neuroDevice, config.modelPath.c_str(), true))
+Inference::Inference(const Config& config, Method method) : m_config(config), m_method(method)
 {
-    checkStatus(m_predictor->get_status(), L"Cannot load user-trained .nrpd predictor");
+    const auto extension = rg::makeLower(rg::FilePath::getFileExt(config.modelPath));
+    if (extension == L"net" || extension == L".net")
+    {
+        const auto flags = method == Method::Anomaly
+                               ? static_cast<nrt::ModelV2::ModelIOFlag>(nrt::ModelV2::MODELIO_IN_IMAGE |
+                                                                        nrt::ModelV2::MODELIO_OUT_CAM |
+                                                                        nrt::ModelV2::MODELIO_OUT_ANOMALY_SCORE)
+                               : nrt::ModelV2::MODELIO_DEFAULT;
+        m_predictor = std::make_unique<nrt::PredictorV2>(config.modelPath.c_str(), flags, config.neuroDevice, 1, false,
+                                                         true, nrt::DEVICE_CUDA_GPU);
+    }
+    else
+        m_predictor = std::make_unique<nrt::PredictorV2>(config.neuroDevice, config.modelPath.c_str(), true);
+    checkStatus(m_predictor->get_status(), L"Cannot load trained NeuroR model/predictor");
     if (m_predictor->get_batch_size() != 1)
         throw rg::Exception(L"Export the .nrpd predictor with batch size 1.");
     const auto modelType = m_predictor->get_model_type();
@@ -133,11 +146,14 @@ Inference::Inference(const Config& config, Method method)
             throw rg::Exception(L"A defect_class_id exceeds the model's class count.");
 }
 
+void Inference::savePredictor(const rg::String& path)
+{
+    checkStatus(m_predictor->save_predictor(path.c_str()), L"Cannot save trained .nrpd predictor");
+}
+
 RgImage2fPtr Inference::predict(RgImage2f* image, double& inferenceMs, float& imageScore)
 {
-    auto remapped = image->createNew();
-    rgImageLinearRemap(image, m_config.inputMin, m_config.inputMax, 0, 255, true, remapped.get());
-    const auto gray = remapped->cast<unsigned char>()->download();
+    const auto gray = prepareInputImage(image, m_config)->download();
     std::vector<unsigned char> packed(gray.size() * static_cast<std::size_t>(m_config.inputChannels));
     for (std::size_t i = 0; i < gray.size(); ++i)
         for (int channel = 0; channel < m_config.inputChannels; ++channel)

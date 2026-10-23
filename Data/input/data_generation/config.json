@@ -1,6 +1,6 @@
 {
   "execution_mode": "generate",
-  "volumes_manifest": "../../output/volume_generation/latest.json",
+  "volumes_manifest": "../../output/volume_generation/run_20261023_112230_95900_0000/dataset.json",
   "output_directory": "../../output/data_generation",
   "acquisition": {
     "view_count": 18,
@@ -8,20 +8,20 @@
     "start_angle_deg": 0,
     "angle_span_deg": 360,
     "z_scan": {
-      "mode": "auto",
-      "position_count": 11,
+      "mode": "manual",
+      "positions_mm": [0],
       "avoid_background_air": true,
-      "air_margin_mm": 5,
-      "axial_context_margin_mm": 100
+      "air_margin_mm": 1.25,
+      "axial_context_margin_mm": 25
     },
     "photon_counts": [
-      1000000000
+      10000000000
     ],
     "random_seed": 1729
   },
   "geometry": {
-    "sdo_mm": 4000,
-    "sdd_mm": 4779
+    "sdo_mm": 1000,
+    "sdd_mm": 1194.75
   },
   "detector": {
     "hardware_profile": {
@@ -69,10 +69,14 @@
     },
     "response_assumptions": {
       "model": "ideal_energy_scoring_with_gaussian_blur",
+      "simulation_linear_scale": 0.25,
+      "simulation_detector_active_area_mm": [102.4, 102.4],
+      "reference_detector_active_area_mm": [409.6, 409.6],
+      "hardware_profile_semantics": "full_manufacturer_reference_not_the_scaled_simulation_detector",
       "calibration_status": "uncalibrated_engineering_surrogate",
       "scintillator_absorption_simulated": false,
       "converter_transport_simulated": false,
-      "gaussian_sigma_selection": "engineering_choice_1_native_pixel_not_measured_XRD1621_xQ_MTF",
+      "gaussian_sigma_selection": "engineering_choice_0.2_mm_reference_scaled_by_0.25_to_0.05_mm_not_measured_XRD1621_xQ_MTF",
       "scoring_thickness_semantics": "numerical_scoring_solid_not_scintillator_or_housing",
       "pixel_aperture": "included_in_GGEMS_pixel_binning",
       "temporal_response_simulated": false,
@@ -88,35 +92,35 @@
       "measured_nps": null
     },
     "size": [
-      2048,
-      2048
+      256,
+      256
     ],
     "pixel_pitch_mm": [
-      0.2,
-      0.2
+      0.4,
+      0.4
     ],
     "material": "Galactic",
-    "thickness_mm": 1.0,
+    "thickness_mm": 0.25,
     "blur": {
       "model": "gaussian",
-      "gaussian_sigma_mm": 0.2,
+      "gaussian_sigma_mm": 0.05,
       "includes_pixel_aperture": false,
-      "measurement_pitch_mm": 0.2
+      "measurement_pitch_mm": 0.05
     }
   },
   "source": {
     "energy_keV": 9000,
-    "focal_spot_mm": 2,
+    "focal_spot_mm": 0.5,
     "focal_spot_uv_mm": [
-      2,
-      2
+      0.5,
+      0.5
     ],
     "pencil_beam": false,
     "spectrum_file": "",
     "extensions": {
       "focal_spot_calibration_status": "uncalibrated_linac_reference_surrogate",
       "focal_spot_reference_url": "https://www.sciencedirect.com/science/article/abs/pii/S0168900216313134",
-      "focal_spot_reference_note": "2 mm linac spot reported for a 4/6 MeV XRD1621 system; selected as surrogate, not a measured 9 MeV source",
+      "focal_spot_reference_note": "2 mm linac spot reported for a 4/6 MeV XRD1621 system; simulation surrogate scaled by 0.25 to 0.5 mm, not a measured 9 MeV source",
       "energy_model": "9000_keV_monoenergetic_photons_not_a_9MV_bremsstrahlung_spectrum"
     }
   }

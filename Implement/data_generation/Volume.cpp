@@ -392,6 +392,52 @@ RgImage3bPtr positionMaterialVolume(const Settings& settings, RgImage3bPtr volum
     return translated;
 }
 
+RgImage3bPtr rotateMaterialVolume(const Settings& settings, RgImage3bPtr volume, double viewAngleDeg)
+{
+    require(volume && settings.rotationAxis == L"z" && std::isfinite(viewAngleDeg),
+            L"Material volume rotation requires a finite Z acquisition angle.");
+    const double radians = std::remainder(viewAngleDeg, 360.0) * std::acos(-1.0) / 180.0;
+    // Snap cardinal angles to avoid roundoff in inverse sampling.
+    const auto snap = [](double value) {
+        return std::abs(value) < 1e-12 ? 0.0 : (std::abs(std::abs(value) - 1) < 1e-12 ? std::copysign(1.0, value) : value);
+    };
+    const double c = snap(std::cos(radians)), s = snap(std::sin(radians));
+    if (c == 1 && s == 0)
+        return volume;
+    const auto inputSize = volume->Size;
+    const double dx = volume->Spacing[0], dy = volume->Spacing[1];
+    const auto size = inputSize;
+    const size_t plane = static_cast<size_t>(size[0]) * size[1];
+    require(plane <= static_cast<size_t>(std::numeric_limits<int>::max()) / size[2],
+            L"Rotated material volume exceeds the conservative GGEMS voxel limit.");
+    // The cylindrical object rotates inside the existing grid. Preserve size,
+    // spacing, origin and directions rather than expanding the rectangular bounds.
+    auto rotated = volume->copy(RgCopyNoPixels);
+    const auto original = volume->download();
+    const size_t inputPlane = static_cast<size_t>(inputSize[0]) * inputSize[1];
+    std::vector<size_t> sourceIndices(plane, inputPlane);
+    // Pull output centers through Rz(+angle), the inverse of the requested object
+    // rotation. Work in mm so anisotropic voxels rotate without distortion.
+    for (unsigned int y = 0; y < size[1]; ++y)
+        for (unsigned int x = 0; x < size[0]; ++x)
+        {
+            const double px = volume->Origin[0] + x * dx;
+            const double py = volume->Origin[1] + y * dy;
+            const auto ix = static_cast<long long>(std::floor((c * px - s * py - volume->Origin[0]) / dx + 0.5));
+            const auto iy = static_cast<long long>(std::floor((s * px + c * py - volume->Origin[1]) / dy + 0.5));
+            if (ix >= 0 && iy >= 0 && ix < inputSize[0] && iy < inputSize[1])
+                sourceIndices[static_cast<size_t>(y) * size[0] + x] = static_cast<size_t>(iy) * inputSize[0] + ix;
+        }
+    std::vector<unsigned char> pixels(plane * size[2], static_cast<unsigned char>(settings.backgroundMaterialIndex));
+    // Nearest-neighbor sampling preserves discrete material IDs, including air.
+    for (unsigned int z = 0; z < size[2]; ++z)
+        for (size_t index = 0; index < plane; ++index)
+            if (sourceIndices[index] != inputPlane)
+                pixels[static_cast<size_t>(z) * plane + index] = original[static_cast<size_t>(z) * inputPlane + sourceIndices[index]];
+    rotated->upload(pixels.data());
+    return rotated;
+}
+
 long acquisitionSeed(const Settings& settings, size_t acquisitionIndex)
 {
     require(acquisitionIndex < acquisitionCount(settings), L"Invalid acquisition index.");

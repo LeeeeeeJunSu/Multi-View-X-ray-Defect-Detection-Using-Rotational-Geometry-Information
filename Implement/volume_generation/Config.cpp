@@ -1,4 +1,5 @@
 #include "VolumeGeneration.h"
+#include "FieldOfView.h"
 #include "RuntimePaths.h"
 #include <algorithm>
 #include <cmath>
@@ -60,8 +61,13 @@ void readLayeredSettings(Settings& settings, const rg::JsonNode& root, const rg:
     if (!layers.isArray())
         throw rg::Exception(L"object.layers must be an ordered array from outer case to inner liner.");
     for (const auto& node : layers.children())
-        settings.layers.push_back({node.value(L"name", L""), number(node.child(L"thickness_mm")),
-                                   integer<unsigned int>(node.child(L"material_index"), 255)});
+    {
+        Layer layer{node.value(L"name", L""), number(node.child(L"thickness_mm")),
+                    integer<unsigned int>(node.child(L"material_index"), 255)};
+        if (node.has(L"requested_thickness_mm"))
+            layer.requestedThicknessMm = number(node.child(L"requested_thickness_mm"));
+        settings.layers.push_back(layer);
+    }
     const auto bore = object.child(L"central_void");
     settings.centralVoidShape = bore.value(L"shape", L"cylinder");
     settings.centralVoidDiameterMm = number(bore.child(L"diameter_mm"));
@@ -192,6 +198,10 @@ void validateLayeredSettings(const Settings& settings)
         throw rg::Exception(
             L"Star cores require 0 < inner_diameter_mm < diameter_mm, point_count in [3,64], and finite rotation_deg.");
     std::set<rg::String> types;
+    const double radialPitch = std::max(settings.physicalSizeMm[0] / settings.volumeSize[0],
+                                        settings.physicalSizeMm[1] / settings.volumeSize[1]);
+    const double axialPitch = settings.physicalSizeMm[2] / settings.volumeSize[2];
+    const double rotatedPitch = std::max(radialPitch, axialPitch);
     unsigned int maximumCount = 0;
     for (const auto& rule : settings.defectRules)
     {
@@ -199,17 +209,21 @@ void validateLayeredSettings(const Settings& settings)
             rule.materialIndex >= settings.materials.size() || rule.materialIndex == settings.hostMaterialIndex)
             throw rg::Exception(L"Invalid or duplicate defect rule, count range, or material index.");
         maximumCount += rule.countRange[1];
+        const bool enabled = rule.countRange[1] > 0 && normalSampleCount(settings) < settings.volumeCount;
         if (rule.type == L"void" || rule.type == L"inclusion")
         {
             if (!rangeValid(rule.diameterMmRange) ||
-                rule.diameterMmRange[1] > std::min(2 * fillRadius, settings.objectLengthMm))
-                throw rg::Exception(L"Invalid spherical defect diameter range.");
+                (enabled && ceilVoxelLength(rule.diameterMmRange[1], rotatedPitch) >
+                                std::min(2 * fillRadius, settings.objectLengthMm)))
+                throw rg::Exception(L"Spherical defect diameter range cannot fit after voxel rounding.");
         }
         else if (rule.type == L"crack" || rule.type == L"debonding")
         {
             if (!rangeValid(rule.thicknessMmRange) || !rangeValid(rule.lengthMmRange) || !positive(rule.aspectRatio) ||
                 rule.aspectRatio > 1 || rule.lengthMmRange[0] < rule.thicknessMmRange[1] ||
-                rule.lengthMmRange[1] > settings.objectLengthMm)
+                (enabled &&
+                 ceilVoxelLength(rule.lengthMmRange[1], rule.type == L"debonding" ? axialPitch : rotatedPitch) >
+                     settings.objectLengthMm))
                 throw rg::Exception(L"Invalid crack/debonding dimensions or aspect ratio (0,1].");
             if (rule.type == L"debonding")
             {
@@ -227,9 +241,10 @@ void validateLayeredSettings(const Settings& settings)
                         available = settings.layers[2].thicknessMm + fillRadius - settings.centralVoidDiameterMm / 2;
                     else
                         throw rg::Exception(L"Unknown debonding interface.");
-                    if (!unique.insert(name).second || rule.thicknessMmRange[1] > available)
-                        throw rg::Exception(
-                            L"Debonding thickness exceeds its adjacent layers or an interface is duplicated.");
+                    if (!unique.insert(name).second ||
+                        (enabled && ceilVoxelLength(rule.thicknessMmRange[1], radialPitch) > available))
+                        throw rg::Exception(L"Voxel-rounded debonding thickness exceeds its adjacent layers or an "
+                                            L"interface is duplicated.");
                 }
             }
         }
@@ -238,13 +253,53 @@ void validateLayeredSettings(const Settings& settings)
     }
     if (maximumCount > count || (normalSampleCount(settings) < settings.volumeCount && maximumCount == 0))
         throw rg::Exception(L"Defective samples require a nonzero possible count fitting the voxel grid.");
-    if (types.size() != 4)
-        throw rg::Exception(L"Provide all four defect rules; disable a type with count_range=[0,0].");
+    if (types.empty())
+        throw rg::Exception(L"Provide at least one supported defect rule.");
     if (settings.randomSeed > maximumExactJsonInteger ||
         settings.volumeCount - 1 > maximumExactJsonInteger - settings.randomSeed)
         throw rg::Exception(L"random_seed plus volume index must be an exactly representable JSON integer.");
 }
 } // namespace
+
+double ceilVoxelLength(double lengthMm, double spacingMm)
+{
+    if (!std::isfinite(lengthMm) || lengthMm <= 0 || !std::isfinite(spacingMm) || spacingMm <= 0)
+        throw rg::Exception(L"Voxel rounding requires positive finite lengths and spacings.");
+    double voxels = lengthMm / spacingMm;
+    if (!std::isfinite(voxels))
+        throw rg::Exception(L"Feature size exceeds the supported voxel rounding range.");
+    // Avoid adding a voxel to an exact multiple represented with floating-point roundoff.
+    const double nearest = std::round(voxels);
+    if (std::abs(voxels - nearest) <= 8 * std::numeric_limits<double>::epsilon() * std::max(1.0, voxels))
+        voxels = nearest;
+    const double rounded = std::max(1.0, std::ceil(voxels)) * spacingMm;
+    if (!std::isfinite(rounded))
+        throw rg::Exception(L"Rounded feature size exceeds the supported physical range.");
+    return rounded;
+}
+
+Settings voxelizedSettings(const Settings& requested)
+{
+    Settings effective = requested;
+    std::array<double, 3> spacing{};
+    for (size_t axis = 0; axis < 3; ++axis)
+    {
+        if (requested.volumeSize[axis] == 0 || !std::isfinite(requested.physicalSizeMm[axis]) ||
+            requested.physicalSizeMm[axis] <= 0)
+            throw rg::Exception(L"Voxel rounding requires positive volume dimensions and physical sizes.");
+        spacing[axis] = requested.physicalSizeMm[axis] / requested.volumeSize[axis];
+    }
+    if (effective.objectShape == L"layered_cylinder")
+        for (auto& layer : effective.layers)
+        {
+            if (!std::isfinite(layer.requestedThicknessMm) || layer.requestedThicknessMm < 0)
+                throw rg::Exception(L"Requested layer thickness must be positive when specified.");
+            if (layer.requestedThicknessMm == 0)
+                layer.requestedThicknessMm = layer.thicknessMm;
+            layer.thicknessMm = ceilVoxelLength(layer.thicknessMm, std::max(spacing[0], spacing[1]));
+        }
+    return effective;
+}
 
 rg::String defaultConfigPath()
 {
@@ -318,12 +373,15 @@ Settings loadSettings(const rg::String& configPath)
         readLayeredSettings(settings, root, object);
     else if (root.has(L"defects"))
         throw rg::Exception(L"Typed defect rules require object.shape=layered_cylinder.");
+    readDefectPlacement(settings, root, parent);
+    settings = voxelizedSettings(settings);
     validateSettings(settings);
     return settings;
 }
 
-void validateSettings(const Settings& settings)
+void validateSettings(const Settings& requested)
 {
+    const auto settings = voxelizedSettings(requested);
     if (settings.executionMode != L"generate" && settings.executionMode != L"validate")
         throw rg::Exception(L"Volume execution_mode must be generate or validate.");
     if (settings.outputRoot.empty() || settings.volumeCount == 0 || settings.volumeCount > 100000)
@@ -331,8 +389,10 @@ void validateSettings(const Settings& settings)
     if (settings.objectShape == L"layered_cylinder")
     {
         validateLayeredSettings(settings);
+        validateDefectPlacement(settings);
         return;
     }
+    validateDefectPlacement(settings);
     if (settings.defectCountRange[0] > settings.defectCountRange[1] || settings.defectCountRange[1] > 65536)
         throw rg::Exception(L"defect_count_range must be an inclusive ordered range in [0,65536].");
     if (!std::isfinite(settings.defectDiameterMmRange[0]) || !std::isfinite(settings.defectDiameterMmRange[1]) ||
@@ -355,6 +415,9 @@ void validateSettings(const Settings& settings)
         (!std::isfinite(settings.objectLengthMm) || settings.objectLengthMm <= 0 ||
          !std::isfinite(settings.objectDiameterMm) || settings.objectDiameterMm <= 0))
         throw rg::Exception(L"Cylinder length_mm and diameter_mm must be positive and finite.");
+    const double featurePitch = std::max({settings.physicalSizeMm[0] / settings.volumeSize[0],
+                                          settings.physicalSizeMm[1] / settings.volumeSize[1],
+                                          settings.physicalSizeMm[2] / settings.volumeSize[2]});
     size_t count = 1;
     for (size_t axis = 0; axis < 3; ++axis)
     {
@@ -367,8 +430,9 @@ void validateSettings(const Settings& settings)
         if (!std::isfinite(physical) || physical <= 0 || !std::isfinite(spacing) ||
             spacing < std::numeric_limits<float>::min() || spacing > std::numeric_limits<float>::max())
             throw rg::Exception(L"physical_size_mm must yield positive finite Rigel-compatible voxel spacing.");
-        const auto minimumWidth =
-            settings.defectDiameterMmRange[1] * (settings.defectShape == L"sphere" ? 1.0 : settings.defectMinAxisRatio);
+        const auto minimumWidth = ceilVoxelLength(
+            settings.defectDiameterMmRange[1] * (settings.defectShape == L"sphere" ? 1.0 : settings.defectMinAxisRatio),
+            featurePitch);
         if (settings.defectCountRange[1] > 0 && minimumWidth > physical)
             throw rg::Exception(L"Requested defect diameters/axis ratio cannot fit inside physical_size_mm.");
         if (settings.objectShape == L"cylinder")

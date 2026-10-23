@@ -51,8 +51,8 @@ Windows x64에서 Visual Studio의 C++ x64 빌드 도구와 Windows SDK, CMake 3
 | --- | --- | --- |
 | `volume_generation.exe` | `Data/input/volume_generation/config.json` | `generate` |
 | `data_generation.exe` | `Data/input/data_generation/config.json` | `generate` |
-| `method1.exe` | `Data/input/method_1/config.json` | `validate` |
-| `method2.exe` | `Data/input/method_2/config.json` | `validate` |
+| `method1.exe` | `Data/input/method_1/config.json` | `train_infer` |
+| `method2.exe` | `Data/input/method_2/config.json` | `train_infer` |
 | `analysis_visualization.exe` | `Data/input/analysis_visualization/config.json` | `analyze` |
 
 CMake의 저장소 경로를 사용하므로 다른 작업 디렉터리에서도 같은 Config를 읽는다. 상대 데이터 경로는 Config 폴더 기준이다. 저장소를 이동하면 다시 빌드한다. 실행용 Config를 복사하거나 Args를 입력할 필요 없다.
@@ -71,9 +71,17 @@ CMake의 저장소 경로를 사용하므로 다른 작업 디렉터리에서도
 
 기본 흐름은 볼륨 생성 실행 후 데이터 생성 실행이다. 볼륨 생성은 볼륨·공간 정보·3D 결함 위치와 `latest.json` 목록을 생성하고, 데이터 생성은 그 목록을 촬영한다. 총 촬영 수는 볼륨별 시점 수 합계 × 광자 수 종류다. `volumes[].view_count`가 없으면 공통 `acquisition.view_count`를 사용한다. 외부 RAW를 촬영하려면 `volumes` 배열에 실제 파일 경로와 볼륨 사양을 지정한다. 상세 계약은 [볼륨 생성 가이드](volume_generation.md)와 [데이터 생성 가이드](data_generation.md)를 참고한다.
 
-Method1·2의 기본값은 모델 없이 완료된 데이터 생성 촬영 목록·영상·기하를 검증하는 `validate`다. `data_generation_directory`는 특정 데이터 생성 실행 폴더 또는 출력 루트이고, `projection_image`로 누적/정규화 영상을 선택한다. TIFF·GT를 입력 폴더로 복사하지 않는다. 실제 추론은 사용자 학습 `.nrpd`와 모델 전처리·클래스·CAM 조건을 준비하고 `execution_mode`를 `infer`로 바꾼다. 모델 조건은 [구현 가이드](implementation.md)에 있다.
+Method1·2의 기본값 `train_infer`는 완료된 촬영으로 학습 자료를 만들고 Neuro-T REST 엔진에서 학습한 모델을 NeuroR로 추론한 뒤 3D 통합·재투영한다. `data_generation_directory`는 특정 완료 촬영 실행 또는 출력 루트이며 `projection_image`로 누적/정규화 영상을 고른다. TIFF·GT를 입력 폴더로 복사하지 않는다. 학습 저장과 추론은 같은 고정 선형 전처리·uint8 변환을 사용한다.
 
-분석 및 시각화의 `analyze`는 완료된 메소드 결과와 원본 데이터 생성의 GT를 비교한다. 기본 `validate` 메소드 실행으로는 분석 결과를 만들 수 없다. 먼저 실제 모델로 `infer`를 완료해야 하며 실패·부분·검증 결과와 원본 촬영이 다른 결과는 거부한다. 출력 루트의 `latest.json`은 마지막 완료 실행을 선택하므로 반복 실험을 고정할 때는 각 단계의 특정 실행 폴더를 지정한다.
+학습 엔진은 별도로 실행하며 기본 주소는 `127.0.0.1:8002`다. 기본 학습 설정은 `normal`, 512×512, 100 epochs, `no_augmentation: false`이고 배치 크기·학습률은 엔진 자동 설정이다. `training` 객체에서 주소·epochs·입력 크기·시드·분할·시간 제한을 바꾼다. 기본 분할은 검증 20%·시험 20%·나머지 학습이며 메소드 1은 정상 자료에 이 비율을 적용하고 이상은 전부 시험에 둔다. 볼륨 단위 분리가 어려워 시점으로 나누면 독립적이지 않은 분할로 기록하며, 같은 시점의 광자 수 변형은 함께 둔다.
+
+메소드 1은 정상 영상으로 Anomaly Classification을 학습한다. 메소드 2는 광선–3D 결함 형상 교차로 배경 0·결함 1 라벨을 만들며 학습 클래스는 `[1]`이다. 학습에 필요한 최소 영상 수와 분할 정책은 [구현 가이드](implementation.md#학습-설정과-데이터-계약)를 참고한다.
+
+두 메소드의 고정 전처리 구간은 0~0.0000256이며 학습 입력은 512×512다. 데이터에 맞는 전처리 설정과 분할·산출물 계약은 [구현 가이드](implementation.md)를 참고한다.
+
+`execution_mode: "train_prepare"`는 엔진 연결 없이 `training/task/images`, 학습·검증·시험 라벨과 분할 출처만 저장한다. `infer`는 `model_path`의 기존 `.net` 또는 `.nrpd`를 사용하고 `validate`·`-ValidateOnly`는 모델·엔진 없이 촬영 입력만 검사한다. 메소드의 학습 자료 준비는 Config의 `train_prepare`로 선택하며 스크립트 `-PrepareOnly`는 데이터 생성 전용이다.
+
+분석 및 시각화의 `analyze`는 완료된 메소드 결과와 원본 촬영 GT를 비교한다. `train_infer` 또는 `infer`의 추론·통합을 완료해야 하며 준비·실패·부분·검증 결과와 원본 촬영이 다른 결과는 거부한다. 학습 실행은 학습 영상을 포함한 전체 촬영을 추론하므로 `evaluation_scope`와 분할 출처를 확인하고 최종 지표를 독립 시험 성능으로 해석하지 않는다. 단일 볼륨의 시점 분할도 독립 시험이 아니다. 출력 루트 `latest.json`은 추론·통합 완료 후에만 갱신하므로 반복 실험을 고정할 때는 각 단계의 특정 실행 폴더를 지정한다.
 
 Rigel·NeuroR DLL은 실행 파일 옆에 배치한다. SDK에 포함된 `msvcp140.dll`, `vcomp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`은 실행 폴더에서 제외하고 설치된 MSVC runtime을 사용한다. NeuroR 모델과 호환되는 GPU, 드라이버 및 SDK 라이선스 조건을 충족해야 한다.
 
@@ -92,4 +100,6 @@ VS Code Task는 도구 탐색, 전체/프로젝트별 Debug 빌드, 전체 Relea
 
 포맷 검사는 프로젝트 C++ 파일을 읽기 전용으로 검사한다. 정적 분석은 빌드의 compile database에서 프로젝트 소스만 선택하고 `Third_Party` 헤더의 벤더 경고를 제외한다. 분석에 필요한 도구가 없으면 해당 도구의 설치와 재탐색 방법을 출력한다.
 
-각 `Data/input/<stage>/`에는 저장소에 포함된 실행용 `config.json`만 둔다. 외부 RAW·GT·사용자 모델은 입력 폴더 밖에 보관하고 Config의 파일 경로로 지정한다. 메소드 기본 `model_path`는 저장소의 `models/anomaly.nrpd`·`models/segmentation.nrpd`를 가리키며 다른 위치로 변경할 수 있다. 모델 파일은 제공하지 않는다. 결과와 런타임 로그는 `Data/output/<stage>/`에 둔다. `Build/`, `Tools/tools.env`, `models/`, 결과와 로그는 생성물 또는 로컬 자료로 관리한다.
+기본 빌드는 `training_tests`도 생성한다. `ctest --test-dir Build/Debug --output-on-failure`로 전처리·정상 라벨 조건·정확한 형상 마스크·분할 재현성·광자 수 묶음을 검사한다. Python이 있으면 `python Tests/test_training_engine.py Build/Debug/training_tests.exe`로 로컬 모의 HTTP 서버의 완료·실패·거절·작업 ID·취소 계약을 검사한다. 테스트 산출물은 `Build/` 아래에 저장한다.
+
+각 `Data/input/<stage>/`에는 실행용 `config.json`만 둔다. 외부 RAW·GT·기존 모델은 입력 폴더 밖에 보관하고 Config 경로로 지정한다. 학습 모드에는 외부 `model_path`가 필요하지 않다. 실행 폴더 `training/`에 전처리 영상·분할 라벨·출처, 엔진 요청·schema·상태, `engine/model.net`·`metrics.json`, `model.nrpd`, `training.json`을 저장한다. `train_prepare` 상태는 `prepared`이며 엔진 모델·지표·Predictor는 생성하지 않는다. 결과와 로그는 `Data/output/<stage>/`에 두며 `Build/`, `Tools/tools.env`, `models/`, 결과·로그는 생성물 또는 로컬 자료로 관리한다.

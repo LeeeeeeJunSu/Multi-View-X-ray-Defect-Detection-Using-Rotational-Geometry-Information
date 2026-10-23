@@ -1,104 +1,129 @@
 # 생성 단계와 메소드 1·2 구현 및 실행
 
-## 볼륨 생성과 촬영
+## 구성과 입력
 
-`volume_generation`은 원통 피사체·재질, 결함 수·최대 주축 직경 범위(mm), 구/타원체 형상·최소 축비·XYZ 회전 범위, 전체 FOV·복셀 수 및 시드로 RAW 볼륨 목록을 생성한다. 필수 `object`와 `defect_shape`로 피사체·결함 형상을 지정한다. 제공 Config의 `object`는 원점 중심·Z축·길이 64 mm·직경 40 mm의 세운 원통이고, `physical_size_mm`의 64³ mm는 피사체 치수와 별개인 볼륨 외곽이다. 원통 길이가 Z축 FOV와 같아 상하 끝면까지 채운다. 원통은 `host_material_index`, 외부는 `background_material_index`, 내부 결함은 `defect_material_index` 재질이다. `object.shape: "box"`는 전체 FOV를 host 재질로 채운다.
+`volume_generation`이 재질 RAW·볼륨 정보·3D 결함 목록을 만들고 `data_generation`이 RigelSim GGEMS GPU Monte Carlo 촬영을 수행한다. 메소드 1·2는 완료된 촬영 결과로 학습 데이터를 준비하고 Neuro-T REST 엔진에서 학습한 모델을 NeuroR로 추론한다. Rigel은 영상 입출력·전처리·기하·3D 통합·재투영을 담당한다. 상세 생성 계약은 [볼륨 생성](volume_generation.md)과 [데이터 생성](data_generation.md)을 참고한다.
 
-각 볼륨의 `volume.json`에는 크기·복셀 간격·FOV·origin·피사체·배경 재질을, `defects.json`에는 결함의 중심·회전 전 주축 길이·XYZ 회전·치환 복셀 수를 기록한다. 회전 convention은 `extrinsic_xyz_RzRyRx`이며 고정 X → Y → Z 순서다. 회전한 결함 전체가 원통의 끝면과 옆면 안에 있는 배치만 사용하며, 외부를 잘라 저장하거나 실패 시 요청 개수를 줄이지 않는다. 전체 생성이 성공하면 `Data/output/volume_generation/latest.json`에 볼륨 목록을 발행한다.
-
-`data_generation`은 `volumes_manifest` 또는 `volumes` 배열에서 RAW·볼륨 정보·3D 결함 위치를 읽는다. 볼륨 한 개도 목록 항목으로 입력한다. `geometry.sdo_mm`·`sdd_mm`, 볼륨당 시점 수와 상세 광원·검출기 조건을 받아 공개 RigelSim facade의 GGEMS GPU Monte Carlo 엔진으로 촬영한다. `projections.json`에 볼륨·시점·각도·광자 수·영상 경로 및 투영된 결함 중심·범위를 기록한다. bbox는 회전한 형상의 정확한 접선 범위이며 표시 중심은 3D 중심의 투영이다. 이 위치 정보에서 픽셀별 segmentation mask를 임의로 만들지는 않는다. 생성 Config를 바꿨다면 볼륨 생성을 다시 실행한 뒤 데이터 생성을 실행한다.
-
-```powershell
-.\Tools\run-release.ps1 -App VolumeGeneration
-.\Tools\run-release.ps1 -App DataGeneration
-```
-
-Config 기본값은 `Data/input/volume_generation/config.json`과 `Data/input/data_generation/config.json`이다. 각 입력 폴더에는 `config.json`만 두며 RAW·GT는 생성 결과나 별도 데이터 저장 위치의 경로를 지정한다. 볼륨 생성에서 만든 manifest 경로는 manifest 기준으로 해석하고, Config의 상대 입력·출력 경로는 Config 폴더 기준으로 해석한다. 상세 설정과 출력 계약은 [볼륨 생성 가이드](volume_generation.md)와 [데이터 생성 가이드](data_generation.md)를 참고한다.
-
-## 구성
-
-- Windows x64, MSVC, C++17, CMake 3.24 이상 및 Ninja를 사용한다. 개발 도구 탐색과 VS Code 설정은 [개발 환경 및 워크플로우](development.md)를 참고한다.
-- `Third_Party/Rigel`에 Rigel 5.0 SDK, `Third_Party/NeuroR`에 뉴로클 NeuroR 추론 SDK를 보관한다.
-- 저장소 루트의 [CMakeLists.txt](../CMakeLists.txt)는 `Implement`의 프로그램·공통 라이브러리를 구성하고, [Sdk.cmake](../Sdk.cmake)는 SDK 연결과 런타임 배치를 함께 관리한다. Rigel은 `*_500[d]_v142.lib`, RigelSim은 `RigelSim[d].lib`, NeuroR은 `nrt[_d].lib`를 연결한다.
-- NeuroR 패키지의 헤더 폴더명 `lnclude`는 벤더 원본 그대로 유지한다.
-- Rigel은 이미지 입출력·변환·리사이즈·Contour 기하 연산·3D 기하·역투영·재투영을 담당한다. NeuroR은 사용자가 준비한 Predictor의 로딩과 딥러닝 추론을 담당한다.
-- 학습, 학습 데이터 관리, `.net`에서 `.nrpd`로의 변환은 실행 프로그램의 범위에 포함하지 않는다.
+Windows x64·MSVC·C++17·CMake·Ninja를 사용한다. `Third_Party/Rigel`과 `Third_Party/NeuroR`의 벤더 폴더 구조를 유지하며 NeuroR 헤더 폴더는 원본 명칭 `lnclude`다. 학습 엔진은 SDK DLL과 별도로 실행해야 한다.
 
 | 구현 위치 | 역할 |
 | --- | --- |
-| [Implement/volume_generation](../Implement/volume_generation/) | 피사체·결함 생성 및 볼륨 manifest 저장 |
-| [Implement/data_generation](../Implement/data_generation/) | RAW 입력, GGEMS 촬영, 2D 결함 위치 저장 |
-| [Implement/method_1/Main.cpp](../Implement/method_1/Main.cpp), [Implement/method_2/Main.cpp](../Implement/method_2/Main.cpp) | 메소드별 실행 진입점 |
-| [Implement/common](../Implement/common/) | 촬영 결과 로딩, NeuroR 추론, Rigel 통합·재투영 및 결과 저장 |
-| [Implement/analysis_visualization](../Implement/analysis_visualization/) | GT 비교, 지표·대시보드 생성 |
+| [Implement/method_1/Main.cpp](../Implement/method_1/Main.cpp), [Implement/method_2/Main.cpp](../Implement/method_2/Main.cpp) | 메소드별 진입점 |
+| [Implement/common](../Implement/common/) | 촬영 입력 검증, 학습 데이터 생성, Neuro-T 연동, NeuroR 추론, 통합·재투영 |
+| [Implement/analysis_visualization](../Implement/analysis_visualization/) | 완료 결과의 GT 비교·지표·대시보드 |
 
-## 모델 준비
-
-1. Neuro-T/뉴로클 5.0에서 모델을 학습하고 대상 GPU용 `.nrpd` Predictor를 준비한다.
-2. 모델은 입력 폴더 밖에 보관하고 각 Config의 `model_path`로 지정한다. 기본 경로 `../../../models/anomaly.nrpd`와 `../../../models/segmentation.nrpd`는 저장소의 `models/`를 가리킨다. 다른 위치의 모델은 Config 기준 상대 경로나 절대 경로로 지정할 수 있으며 모델 파일은 제공하지 않는다.
-3. 두 모델 모두 batch size 1로 저장한다. `.nrpd`는 GPU용 최적화 Predictor이므로 저장 시 사용한 장치와 호환되는 GPU 및 실행 환경을 사용한다.
-4. 메소드 1은 **Anomaly Classification** 모델이며 CAM과 anomaly score 출력이 포함되어야 한다. Predictor 생성·내보내기 시 `MODELIO_IN_IMAGE | MODELIO_OUT_CAM | MODELIO_OUT_ANOMALY_SCORE` 출력을 선택한다.
-5. 메소드 2는 **Segmentation** 모델이며, `defect_class_ids`에 검출할 결함 클래스 번호를 명시한다. 예제의 `[1]`은 예시이며 사용자의 클래스 구성에 맞게 변경한다.
-
-## 촬영 결과를 읽는 입력 설정
-
-메소드 1·2는 각각 `Data/input/method_1/config.json`, `Data/input/method_2/config.json`을 읽는다. 영상과 GT를 입력 폴더로 복사하지 않고 데이터 생성의 manifest와 보관 파일을 사용한다. 기본 `validate`는 학습 모델 없이 촬영 목록·영상·기하를 검증한다. 모델과 추론 설정을 준비한 뒤 같은 `config.json`의 `execution_mode`를 `infer`로 변경한다.
+메소드 Config는 `Data/input/method_1/config.json`과 `Data/input/method_2/config.json`이다. 상대 경로는 Config 폴더 기준이며, TIFF·RAW·GT를 입력 폴더로 복사하지 않는다. `data_generation_directory`에는 특정 실행 폴더 또는 `latest.json`이 있는 출력 루트를 지정한다. 진행 중·실패·준비만 수행한 촬영은 거부한다.
 
 | 설정 | 의미 |
 | --- | --- |
-| `execution_mode` | `validate`는 입력 검증, `infer`는 학습 모델의 실제 추론 |
-| `data_generation_directory` | 데이터 생성의 특정 실행 폴더 또는 `latest.json`이 있는 출력 루트 |
-| `projection_image` | `normalized_image_path` 또는 `image_path` |
-| `model_path`, `output_directory` | 모델과 결과 경로; 상대 경로는 Config 폴더 기준 |
-| `neuro_device`, `rigel_device`, `rigel_gpu` | SDK 장치와 Rigel 통합·재투영의 CPU/GPU 선택; 데이터 생성의 GGEMS GPU 촬영과 별개 |
-| `input_channels` | 1 또는 3; 3이면 회색값을 RGB에 반복 |
-| `input_min`, `input_max` | 원본 값을 0~255로 고정 선형 변환하는 구간; 학습 전처리와 일치해야 함 |
-| `volume_threshold` | 정규화된 통합 3D 점수의 Mask 임계값; `score > threshold`인 복셀 선택 |
-| `anomaly_score_max`, `weight_cam_by_score` | 메소드 1의 anomaly score 정규화와 CAM 가중 설정 |
-| `defect_class_ids` | 메소드 2의 결함 클래스 번호 목록 |
+| `execution_mode` | `train_infer`(기본값), `train_prepare`, `infer`, `validate` |
+| `data_generation_directory` | 완료된 촬영 실행 또는 출력 루트 |
+| `projection_image` | 광자 수로 나눈 `normalized_image_path` 또는 누적 에너지 `image_path` |
+| `output_directory` | 실행 결과 루트 |
+| `model_path` | `infer`에서 사용할 기존 `.net` 또는 `.nrpd`; 학습 모드에서는 불필요 |
+| `neuro_device`, `rigel_device`, `rigel_gpu` | 추론 장치와 통합·재투영의 CPU/GPU 선택 |
+| `input_channels` | 1 또는 3; 3이면 같은 회색값을 채널마다 반복 |
+| `input_min`, `input_max` | 원본 값을 0~255로 고정 선형 변환하고 범위 밖을 제한하는 구간 |
+| `volume_threshold` | 정규화된 3D 점수의 Mask 임계값 |
+| `anomaly_score_max`, `weight_cam_by_score` | 메소드 1의 CAM 점수 가중 설정 |
+| `defect_class_ids` | 메소드 2의 결함 클래스; 학습 모드는 `[1]` |
 
-`data_generation_directory`가 출력 루트면 `latest.json`의 `dataset_path`로 마지막 완료 촬영을 선택한다. 특정 실험을 고정하려면 `Data/output/data_generation/run_...`를 지정한다. 진행 중·실패·prepare 결과는 추론 입력으로 사용할 수 없다. `projection_image: "normalized_image_path"`는 광자 수로 나눈 에너지 영상을, `"image_path"`는 누적 에너지 영상을 선택한다. 제공 전처리 0~0.02는 예시이며 두 영상의 값 범위와 학습 조건에 맞춰 지정한다.
+촬영 목록·각도·scan Z·회전축·검출기 크기·pitch·두께·SDO·SDD와 볼륨 격자는 데이터 생성 결과에서 읽는다. 별도 기하를 Config에 재입력하지 않는다. 추론·통합은 `(volume_id, photons)`별로 수행한다.
 
-볼륨 크기·간격·origin·direction, 검출기 크기·pitch·두께, SDO·SDD, 촬영 각도·시점 목록은 데이터 생성 결과에서 가져온다. Config에서 별도의 `views`, `volume`, `detector`, `geometry`를 입력하지 않는다. 각 `(volume_id, photons)` 조합을 하나의 독립 촬영 그룹으로 처리하고 서로 다른 광자 수의 시점을 섞지 않는다.
+## 실행 모드
 
-## 처리 과정
+| 모드 | 수행 내용 | 결과 상태 |
+| --- | --- | --- |
+| `train_infer` | 학습 자료 준비 → Neuro-T 학습 → 모델·Predictor 저장 → 전체 촬영 추론·통합·재투영 | 성공 시 `complete` |
+| `train_prepare` | 엔진 연결 없이 학습 자료·라벨·분할 출처 저장 | `prepared` |
+| `infer` | 기존 `.net` 또는 `.nrpd`를 읽어 추론·통합·재투영 | 성공 시 `complete` |
+| `validate` | 촬영 목록·영상·기하 입력 검증 | `validated` |
 
-1. 데이터 생성의 완료 촬영 목록을 볼륨·광자 수별로 묶고 영상·시점·좌표를 검증한다.
-2. 영상에 고정 학습 전처리를 적용한 뒤 NeuroR `PredictorV2`로 시점별 추론을 실행한다.
-3. 메소드 1은 BGR CAM을 Hue 기반 스칼라 점수로 변환하고 선택적으로 `anomaly_score / anomaly_score_max`를 곱한다. 메소드 2는 선택 클래스의 Contour 내부를 채우고 Hole을 제외한 Mask를 합집합으로 만든다.
-4. 원본 데이터 생성의 촬영 기하로 시점별 점수를 3D 격자에 통합한다. 시점별 coverage로 정규화하며 관측되지 않은 복셀은 0으로 처리한다.
-5. `volume_threshold`로 3D Mask를 만들고 동일 촬영 기하로 각 시점의 2D 검출 Mask를 생성한다.
-
-world-Y 광선, 보관된 `acquisition.rotation_axis: "z"`, TIFF column +gantry-local X·row +gantry-local Z 및 검출기 입사면 `SDD - thickness / 2`를 함께 사용한다. 제공 Config는 Z축으로 세운 원통의 길이축 회전이다. SDK는 고정 소스·디텍터에서 팬텀을 `Rz(-angle)`로 회전하며, 역투영은 동등한 gantry `Rz(+angle)` 기하를 사용한다. 공개 `ConebeamGeometryISO::addProjection(SDUV)`에 해당 기하의 광원·검출기 중심과 U·V 방향을 직접 지정한다. 수동 Gantry 각도나 다른 기하 convention을 입력 Config에서 다시 지정하지 않는다.
-
-메소드 1의 색상 CAM은 보정된 픽셀 결함 확률이 아니다. 모델의 CAM palette·이상 점수 범위와 전처리 조건을 맞춰야 한다. 모델을 준비하지 않은 검증 실행에서 검출 결과나 정확도를 생성하지 않는다.
-
-## 실행과 모델 조건
-
-기본 흐름은 `VolumeGeneration → DataGeneration → Method1 / Method2 → AnalysisVisualization`이다. 메소드 1·2의 기본 Config는 `validate`이므로 촬영 입력 확인까지만 수행한다. 사용자 학습 `.nrpd`를 준비하고 `execution_mode: "infer"`로 바꿔 실제 추론을 완료한 뒤 `AnalysisVisualization`을 실행한다. 전처리·클래스·CAM 조건은 학습 모델과 일치해야 한다.
+`--validate` 또는 스크립트의 `-ValidateOnly`는 Config 실행 모드와 관계없이 입력 검증을 선택한다. 학습 엔진이나 모델은 필요하지 않다. `train_prepare`는 Config에서 선택하며 데이터 생성 전용 스크립트 옵션 `-PrepareOnly`와 구분한다. 준비·검증·실패 결과는 분석 입력으로 사용할 수 없다.
 
 ```powershell
 .\Tools\run-release.ps1 -App VolumeGeneration
 .\Tools\run-release.ps1 -App DataGeneration
+# 학습 엔진을 실행하고 정상·결함 학습 데이터를 준비한 뒤
 .\Tools\run-release.ps1 -App Method1
 .\Tools\run-release.ps1 -App Method2
-# Method1/2의 infer가 완료된 뒤
+# 학습·추론·통합이 complete로 끝난 뒤
 .\Tools\run-release.ps1 -App AnalysisVisualization
+# 학습 없이 촬영 입력만 검증
+.\Tools\run-release.ps1 -App Method1 -ValidateOnly
 ```
 
-`infer`는 모델 파일과 Predictor 형식·모델 종류를 검사한다. `.nrpd` 추론에는 학습·내보내기 때 사용한 GPU와 호환되는 GPU·드라이버·SDK 실행 환경이 필요하다. SDK DLL은 빌드 시 실행 파일 옆에 배치하며 설치된 MSVC 2015–2022 x64 runtime을 사용한다.
+## 학습 설정과 데이터 계약
 
-CMake가 저장소 경로를 기록하므로 작업 디렉터리와 무관하게 고정 Config를 읽는다. 저장소를 이동하면 다시 빌드한다. 일반 실행에는 Args가 필요 없으며 진단용 Config 경로·`--validate`도 지원한다.
+Neuro-T 엔진 기본 주소는 REST `127.0.0.1:8002`다. 학습에는 `ANC`·`SEG`와 `network_type: "normal"`을 지원하는 엔진이 필요하다. `training` 객체에서 아래 값을 지정한다. 배치 크기와 학습률은 엔진 자동 설정을 사용한다.
 
-## 메소드 결과
+엔진이 학습 자료와 출력 절대 경로를 직접 읽고 쓰므로 같은 PC에서 실행하거나 동일 경로를 공유하는 환경이어야 한다.
 
-각 실행은 `Data/output/method_1/run_...` 또는 `Data/output/method_2/run_...`에 저장한다. 루트 `dataset.json`의 `groups` 배열은 `(volume_id, photons)`별 결과와 `run_report`를 연결한다. `source_data_generation_directory`는 원본 데이터 생성 실행을 기록한다.
+| `training` 필드 | 기본값 | 의미 |
+| --- | --- | --- |
+| `engine_host`, `engine_port` | `127.0.0.1`, `8002` | 실행 중인 Neuro-T REST 엔진 |
+| `epochs` | `100` | 학습 epoch 수 |
+| `network_type` | `normal` | 엔진 네트워크 설정 |
+| `input_size` | `[512, 512]` | 학습 입력 크기 |
+| `validation_fraction` | `0.2` | 검증·시험 각각의 분할 비율; `0 < 값 < 0.5`, 나머지는 학습 |
+| `seed` | `1729` | 재현 가능한 데이터 분할 시드 |
+| `timeout_seconds`, `poll_interval_ms` | `21600`, `2000` | 학습 제한 시간과 상태 확인 간격 |
+| `no_augmentation` | `false` | 기본값은 엔진 증강 사용 |
+
+학습 이미지 저장과 추론은 같은 `input_min`·`input_max` 선형 변환과 uint8 변환을 공유한다. 원본 촬영 입력은 256×256이며 학습 입력 크기 512×512는 엔진·NeuroR 전처리에서 처리한다. 두 메소드의 기본 변환 구간은 0~2.56×10⁻⁵(`input_max: 0.0000256`)다. 촬영 조건을 변경할 때는 입력 영상의 값 분포와 uint8 변환 후 포화 여부를 확인해 구간을 설정한다. 영상별 자동 대비 조정 없이 학습·추론 전체에 같은 구간을 사용한다.
+
+메소드 1은 Anomaly Classification이다. 정상 영상만 학습·검증에 사용하며 최소 정상 학습 10장·검증 3장·시험 3장과 이상 시험 영상 1장이 필요하다. 이상 영상은 전부 시험에 둔다. 정상은 명시적인 빈 결함 목록을 가진 정상 볼륨으로 확인하며, 결함 볼륨에서 결함이 시야에 안 보이는 영상은 정상으로 취급하지 않고 제외한다. 결함 주석이 없으면 학습을 거부한다.
+
+메소드 2는 배경 0·결함 1의 이진 Segmentation이다. 픽셀 중심 광선과 3D 구·회전 타원체·환형 부채꼴의 정확한 교차로 결함 실루엣을 만들고 겹친 결함은 합집합으로 채운다. 중심점이나 bbox를 채워 라벨을 만들지 않는다. 배경·결함 각 클래스가 포함된 학습 영상 10장·검증 영상 3장 이상과 시험 영상 3장 이상이 필요하다. 학습 모드의 `defect_class_ids`는 `[1]`이며 기존 모델을 사용하는 `infer`에서는 해당 모델의 클래스 구성을 따른다.
+
+분할 기본 정책은 검증 20%·시험 20%·나머지 학습이며 단위 수에 따라 반올림한다. 메소드 1은 정상 자료에 이 비율을 적용하고 이상은 모두 시험에 둔다. 클래스별 볼륨 수가 충분하면 볼륨 단위로 분리하고, 부족하면 시점 단위 분할로 전환해 독립적이지 않음을 기록한다. 같은 볼륨·시점의 서로 다른 광자 수 영상은 같은 분할에 둔다. 단일 볼륨을 여러 각도로 나눈 결과는 독립 시험 데이터가 아니다. 라벨과 `dataset.json`에는 영상 원본·볼륨·시점·광자 수·분할의 출처를 기록한다.
+
+현재 볼륨 생성 기본값 `volume_count: 100`, `normal_sample_ratio: 0.5`는 정상 50개·결함 50개다. 중앙 Z=0 한 위치·18각도·광자 수 한 종류의 촬영 1,800장에 대한 기본 볼륨 단위 분할은 다음과 같다. 실제 분할은 `training/dataset.json`에서 확인한다.
+
+| 메소드 | 학습 | 검증 | 시험 |
+| --- | --- | --- | --- |
+| 1 · ANC | 정상 30볼륨·540장 | 정상 10볼륨·180장 | 정상 10볼륨·180장 + 결함 실루엣이 있는 이상 영상 |
+| 2 · SEG | 정상·결함 각 30볼륨·총 1,080장 | 정상·결함 각 10볼륨·총 360장 | 정상·결함 각 10볼륨·총 360장 |
+
+현재 정상 RAW는 같은 고정 형상을 사용하고 촬영 시드만 달라지므로, 볼륨 단위로 분리해도 새로운 정상 형상에 대한 일반화 검증은 제한된다.
+
+## 학습 모델과 결과 처리
+
+학습 엔진의 `.net`을 NeuroR로 읽어 batch size 1 Predictor를 만들고 `model.nrpd`로 저장한다. 메소드 1은 `MODELIO_OUT_CAM`과 `MODELIO_OUT_ANOMALY_SCORE`, 메소드 2는 Segmentation 출력을 사용한다. 기존 `.net`과 `.nrpd`도 모델 종류·출력을 검사한다. `.nrpd`는 생성 장치와 호환되는 GPU·드라이버·SDK 환경이 필요하다.
+
+1. 원본 촬영 목록·영상·기하를 검증하고 학습 모드에서는 학습·검증·시험 자료와 라벨을 저장한다.
+2. Neuro-T에서 모델을 학습하고 `.net`·엔진 지표·요청·상태를 보관한 뒤 Predictor를 저장한다.
+3. 원본 촬영 전체를 추론한다. 메소드 1은 BGR CAM을 Hue 기반 스칼라 점수로 바꾸고 선택적으로 `anomaly_score / anomaly_score_max`를 곱한다. 메소드 2는 Contour 내부에서 Hole을 뺀 Mask들을 합집합으로 만든다.
+4. 원본 촬영 기하로 시점별 점수를 3D 격자에 역투영하고 coverage로 정규화한다. 관측되지 않은 복셀은 0이다.
+5. `volume_threshold`로 3D Mask를 만들고 같은 촬영 기하로 각 시점의 2D 검출 Mask를 재투영한다.
+
+학습 실행의 추론·3D 통합은 학습에 사용한 영상을 포함해 **원본 촬영 전체**에서 수행한다. 실행 `dataset.json`의 `evaluation_scope`에 이 범위를 기록한다. 최종 분석 지표를 독립 시험의 일반화 성능으로 해석할 수 없다. 엔진 시험 지표도 볼륨 분리 여부와 분할 출처를 함께 확인해야 한다.
+
+메소드 1의 색상 CAM은 보정된 픽셀 결함 확률이 아니다. 기하학적 라벨도 Monte Carlo noise·scatter·초점·blur를 포함한 실제 신호 영역과 다르다.
+
+## 산출물과 상태
 
 ```text
-run_.../
-  dataset.json
+Data/output/method_1 또는 method_2/run_.../
   configuration.json
-  volume_####/photons_<count>/
+  dataset.json
+  training/                    # 학습 모드
+    training.json              # 준비·학습 상태와 오류
+    dataset.json               # 원본·분할 출처
+    task/
+      images/
+      label_train.json
+      label_valid.json
+      label_test.json
+    engine/
+      model.net
+      metrics.json
+    model.nrpd
+    openapi.json               # 엔진 schema
+    train_request.json
+    train_submit.json
+    train_status.json
+  volume_####/photons_<count>/  # 추론 모드
     run.json
     fused_score.raw
     fused_score.json
@@ -109,18 +134,8 @@ run_.../
       detection.png
 ```
 
-`score.tiff`는 시점별 점수 또는 Segmentation Mask, `detection.png`는 통합 결과를 투영한 0/255 Mask다. 통합 RAW는 float32 점수와 0/1 Mask이며 JSON에 크기·dtype·byte order·간격·origin·direction을 기록한다. `run.json`은 추론·통합·투영 시간과 결과 경로를 제공한다.
+엔진 모델·지표·Predictor는 `train_infer` 성공 과정에서 생성하며 `train_prepare`에는 포함되지 않는다. `score.tiff`는 시점별 점수 또는 Segmentation Mask, `detection.png`는 최종 0/255 Mask다. 통합 RAW는 float32 점수와 0/1 Mask이며 JSON에 격자 정보를 기록한다. `run.json`은 모델·추론·통합·투영 시간과 경로를 제공하고 루트 `dataset.json`의 `groups`가 각 결과를 연결한다.
 
-추론이 모두 완료됐을 때만 출력 루트의 `latest.json`을 `{ "status": "complete", "dataset_path": "run_.../dataset.json" }`로 갱신한다. 검증 실행은 완료된 추론 결과를 대체하지 않는다. 새로운 실행 폴더를 사용하며 입력과 기존 결과를 덮어쓰지 않는다.
+모든 촬영의 추론·통합·재투영이 완료됐을 때만 출력 루트 `latest.json`을 갱신한다. `train_prepare`는 `prepared`, `validate`는 `validated`이며 마지막 완료 추론을 대체하지 않는다. 실패 상태와 오류는 실행 보고서에 기록한다.
 
-## 분석 및 시각화
-
-`Data/input/analysis_visualization/config.json`의 `data_generation_directory`와 `method_results: [{name,directory}]`로 촬영·메소드 결과를 선택한다. `analyze`는 지표·미리보기·대시보드를 만들고 `validate`는 입력만 검사한다. GT를 이 입력 폴더로 복사하지 않는다.
-
-모든 메소드 결과가 `complete`여야 하며 원본 데이터 생성 실행과 볼륨·광자 수·시점 연결이 일치해야 한다. `validated`, 실패 또는 부분 결과는 거부한다. 명시적 빈 결함 목록만 clean GT이며 GT가 알려지지 않은 입력은 평가할 수 없다.
-
-2D GT는 결함 구·회전 타원체와 픽셀 중심 광선의 교차로, 3D GT는 원본 복셀 중심의 형상 포함 여부로 계산한다. 중심점이나 bbox를 GT Mask로 사용하지 않는다. 2D 크기와 3D 크기·간격·origin·direction을 검증한다. 최종 `detection.png`와 `fused_mask.raw`로 픽셀·복셀 TP/FP/FN/TN 및 Precision·Recall·F1·Dice·IoU를 계산한다. `score_threshold`는 보조 `score_metrics`에만 사용하며 정의할 수 없는 지표는 `null`이다.
-
-결함별 recall은 GT와 예측이 한 픽셀/복셀 이상 겹치면 hit이다. 2D는 visible·unclipped이며 샘플링된 픽셀이 있는 결함, 3D는 샘플링된 복셀이 있는 결함을 평가한다. 이 지표는 IoU 임계값의 객체 일대일 Precision과 구분한다.
-
-분석 실행 폴더에는 `metrics.json`, `metrics.csv`, `dashboard.html`, `previews/*.png`를 기록한다. 지표의 기하 GT는 Monte Carlo noise·scatter·유한 초점·blur를 포함한 실제 신호 영역과 다르다. 설정과 상세 조건은 [분석 가이드](analysis_visualization.md)를 참고한다. 사용자 모델의 정확도 측정에는 실제 학습 모델과 그 모델에 맞는 실험 데이터가 필요하다.
+`analysis_visualization`은 완료된 메소드 결과가 원본 촬영의 볼륨·광자 수·시점과 일치하는지 확인하고 최종 Mask를 GT와 비교한다. 지표·한계·대시보드 계약은 [분석 가이드](analysis_visualization.md)를 참고한다.

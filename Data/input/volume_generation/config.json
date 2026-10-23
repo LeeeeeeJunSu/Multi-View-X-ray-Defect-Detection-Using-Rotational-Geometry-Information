@@ -1,52 +1,56 @@
 {
   "execution_mode": "generate",
-  "volume_count": 1,
-  "normal_sample_ratio": 0.3,
-  "minimum_feature_mm": 1.0,
+  "volume_count": 100,
+  "normal_sample_ratio": 0.5,
+  "defect_placement": {
+    "acquisition_config": "../data_generation/config.json",
+    "visibility": "all_views"
+  },
+  "minimum_feature_mm": 0.25,
   "physical_size_mm": [
-    1100.0,
-    1100.0,
-    3600.0
+    275.0,
+    275.0,
+    118.0
   ],
   "voxel_spacing_mm": [
-    1.0,
-    1.0,
-    1.0
+    1.9927536231884058,
+    1.9927536231884058,
+    2.0
   ],
   "volume_size": [
-    1100,
-    1100,
-    3600
+    138,
+    138,
+    59
   ],
   "slab_depth": 16,
   "object": {
     "shape": "layered_cylinder",
     "axis": "z",
-    "diameter_mm": 1000.0,
-    "length_mm": 3500.0,
+    "diameter_mm": 250.0,
+    "length_mm": 118.0,
     "layers": [
       {
         "name": "case",
-        "thickness_mm": 6.0,
+        "thickness_mm": 1.5,
         "material_index": 1
       },
       {
         "name": "insulation",
-        "thickness_mm": 4.0,
+        "thickness_mm": 1.0,
         "material_index": 2
       },
       {
         "name": "liner",
-        "thickness_mm": 1.5,
+        "thickness_mm": 0.375,
         "material_index": 3
       }
     ],
     "central_void": {
       "shape": "star",
       "point_count": 6,
-      "diameter_mm": 300.0,
-      "inner_diameter_mm": 150.0,
-      "length_mm": 3400.0,
+      "diameter_mm": 75.0,
+      "inner_diameter_mm": 37.5,
+      "length_mm": 118.0,
       "rotation_deg": 0.0
     }
   },
@@ -73,63 +77,12 @@
     {
       "type": "void",
       "count_range": [
-        0,
-        8
+        4,
+        7
       ],
       "diameter_mm_range": [
-        5.0,
-        40.0
-      ],
-      "material_index": 0
-    },
-    {
-      "type": "debonding",
-      "count_range": [
-        0,
-        4
-      ],
-      "thickness_mm_range": [
-        1.0,
+        0.625,
         5.0
-      ],
-      "length_mm_range": [
-        25.0,
-        250.0
-      ],
-      "arc_to_length_ratio": 1.0,
-      "interfaces": [
-        "case-insulation",
-        "insulation-liner",
-        "liner-filler"
-      ],
-      "material_index": 0
-    },
-    {
-      "type": "crack",
-      "count_range": [
-        0,
-        6
-      ],
-      "width_mm_range": [
-        0.5,
-        2.5
-      ],
-      "length_mm_range": [
-        15.0,
-        150.0
-      ],
-      "in_plane_aspect_ratio": 1.0,
-      "material_index": 0
-    },
-    {
-      "type": "inclusion",
-      "count_range": [
-        0,
-        5
-      ],
-      "diameter_mm_range": [
-        2.5,
-        15.0
       ],
       "material_index": 0
     }

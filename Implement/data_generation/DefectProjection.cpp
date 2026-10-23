@@ -259,7 +259,7 @@ void writeDefectProjection(const rg::String& path, const std::vector<Defect>& de
     root.set(L"rotation_convention",
              geometry.rotationAxis == L"x"
                  ? L"source/detector gantry Rx(+angle); equivalent stationary-beam object Rx(-angle)"
-                 : L"SDK phantom Rz(-angle); equivalent source/detector gantry Rz(+angle)");
+                 : L"application phantom Rz(-angle), SDK gantry 0; equivalent source/detector gantry Rz(+angle)");
     root.set(L"bounding_box_convention",
              L"[min_column,min_row,max_column,max_row]; continuous and unclipped; see per-defect bounding_box_model");
     root.set(L"detector_aperture_convention", L"[-0.5,width-0.5) x [-0.5,height-0.5) in pixel-center coordinates");

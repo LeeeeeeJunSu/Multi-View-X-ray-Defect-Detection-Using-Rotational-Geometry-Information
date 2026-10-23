@@ -64,6 +64,10 @@ int wmain(int argc, wchar_t** argv)
                            << L". RAW bytes per volume: " << bytes << L", total: " << bytes * settings.volumeCount
                            << L".\n"
                               L"Material densities are metadata; RigelSim resolves material physics by name.\n";
+                if (settings.defectPlacement.enabled)
+                    std::wcout << L"Every defect and its changed voxel cells must fit fully inside "
+                               << (settings.defectPlacement.requireAllViews ? L"each of " : L"at least one of ")
+                               << settings.defectPlacement.viewCount << L" central-Z detector views.\n";
             }
             return 0;
         }

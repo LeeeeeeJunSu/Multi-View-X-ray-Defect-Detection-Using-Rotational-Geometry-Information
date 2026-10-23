@@ -26,9 +26,24 @@ struct View
     bool hasDefectAnnotations = false;
 };
 
+struct TrainingSettings
+{
+    rg::String engineHost = L"127.0.0.1";
+    int enginePort = 8002;
+    int epochs = 100;
+    rg::String networkType = L"normal";
+    std::array<int, 2> inputSize{512, 512};
+    double validationFraction = 0.2;
+    unsigned int seed = 1729;
+    int timeoutSeconds = 21600;
+    int pollIntervalMs = 2000;
+    bool noAugmentation = false;
+};
+
 struct Config
 {
-    rg::String executionMode = L"infer";
+    rg::String executionMode = L"train_infer";
+    TrainingSettings training;
     rg::String modelPath;
     rg::String outputDirectory;
     rg::String dataGenerationDirectory;

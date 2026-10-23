@@ -2,6 +2,9 @@
 #include "DatasetPaths.h"
 #include "Fusion.h"
 #include "Inference.h"
+#include "ImageInput.h"
+#include "TrainingData.h"
+#include "TrainingEngine.h"
 #include "RuntimePaths.h"
 #include <algorithm>
 #include <iostream>
@@ -17,6 +20,8 @@ namespace
 {
 struct Runtime
 {
+    bool neuroInitialized = false;
+
     explicit Runtime(Method method)
     {
         rg::InitOptions options;
@@ -27,35 +32,11 @@ struct Runtime
     }
     ~Runtime()
     {
+        if (neuroInitialized)
+            nrt::cleanup();
         rgExit();
     }
 };
-
-RgImage2fPtr loadXray(const rg::String& path, const Config& config)
-{
-    rg::BufferedImage2Ptr loaded;
-    const auto extension = rg::makeLower(rg::FilePath::getFileExt(path));
-    if (extension == L"dcm" || extension == L".dcm")
-        loaded = rgLoadDicom(path, RgMemHost);
-    else
-        loaded = rgLoadImage(path, RgMemHost);
-    if (!loaded || loaded->Size[0] != config.width || loaded->Size[1] != config.height)
-        throw rg::Exception(
-            L"Input image size does not match the detector. Cropping/resizing requires corrected geometry.");
-    switch (loaded->getImageFormat())
-    {
-    case rg::ImageFormat::UnsignedChar:
-    case rg::ImageFormat::UnsignedShort:
-    case rg::ImageFormat::Short:
-    case rg::ImageFormat::Float:
-        break;
-    default:
-        throw rg::Exception(L"Use scalar uint8, uint16, int16, or float32 X-ray images.");
-    }
-    auto image = RgImage2f::New(RgMemHost, loaded->getImageInfo());
-    image->castFrom(loaded.get());
-    return image;
-}
 
 rg::String outputPath(const Config& config, const rg::String& relative)
 {
@@ -93,6 +74,17 @@ void saveFailure(rg::JsonDocument& dataset, const rg::String& path, int activeGr
     auto root = dataset.root();
     root.set(L"status", L"failed");
     root.set(L"error", error);
+    const auto trainingReportPath = root.value(L"training_report", L"");
+    if (!trainingReportPath.empty())
+    {
+        rg::JsonDocument trainingReport;
+        if (trainingReport.load(trainingReportPath) && trainingReport.root().value(L"status", L"") == L"preparing")
+        {
+            trainingReport.root().set(L"status", L"failed");
+            trainingReport.root().set(L"error", error);
+            trainingReport.save(trainingReportPath);
+        }
+    }
     if (activeGroup >= 0)
     {
         auto group = root.child(L"groups").at(activeGroup);
@@ -119,6 +111,8 @@ int run(int argc, wchar_t** argv, Method method)
                    << L" [config.json] [--validate]\n"
                       L"No arguments: use Data/input/<stage>/config.json and its execution_mode.\n"
                       L"Config data_generation_directory selects a data_generation result run or its output root.\n"
+                      L"train_infer prepares labels, trains Neuro-T, exports .nrpd, and runs detection.\n"
+                      L"train_prepare saves the learning dataset without contacting the engine.\n"
                       L"--validate saves input validation results without requiring a trained predictor.\n";
         return 0;
     }
@@ -180,11 +174,61 @@ int run(int argc, wchar_t** argv, Method method)
         datasetRoot.set(L"configuration", configurationPath);
         std::unique_ptr<Inference> inference;
         double modelLoadMs = 0;
-        if (configs.front().executionMode == L"infer")
+        const bool training =
+            configs.front().executionMode == L"train_infer" || configs.front().executionMode == L"train_prepare";
+        if (training)
+        {
+            const auto trainingDirectory = rg::FilePath::join(directory, L"training");
+            const auto trainingReport = rg::FilePath::join(trainingDirectory, L"training.json");
+            datasetRoot.set(L"training_report", trainingReport);
+            datasetRoot.set(L"training_dataset", rg::FilePath::join(trainingDirectory, L"dataset.json"));
+            datasetRoot.set(L"evaluation_scope",
+                            L"all source acquisitions, including learning images; not an independent test");
+            dataset.save(datasetPath);
+            rg::JsonDocument preparation;
+            preparation.root().set(L"status", L"preparing");
+            preparation.root().set(L"training_dataset", rg::FilePath::join(trainingDirectory, L"dataset.json"));
+            preparation.save(trainingReport);
+            std::wcout << L"Preparing Neuro-T learning dataset...\n";
+            const auto prepared = prepareTrainingData(configs, method, trainingDirectory);
+            if (configs.front().executionMode == L"train_prepare")
+            {
+                datasetRoot.set(L"status", L"prepared");
+                preparation.root().set(L"status", L"prepared");
+                preparation.save(trainingReport);
+                dataset.save(datasetPath);
+                std::wcout << L"Saved learning dataset: " << prepared.taskDirectory.c_str() << L"\n";
+                return 0;
+            }
+            const auto model = trainModel(configs.front(), method, prepared.taskDirectory, trainingDirectory);
+            for (auto& config : configs)
+                config.modelPath = model;
+            configCopy.root().set(L"trained_model_path", model);
+            configCopy.save(configurationPath);
+        }
+        if (configs.front().executionMode == L"infer" || configs.front().executionMode == L"train_infer")
         {
             rg::Stopwatch timer(true);
+            runtime.neuroInitialized = true;
             inference = std::make_unique<Inference>(configs.front(), method);
             modelLoadMs = timer.getElapsedMilliSeconds();
+            if (training)
+            {
+                const auto predictorPath = rg::FilePath::join(directory, L"training/model.nrpd");
+                inference->savePredictor(predictorPath);
+                for (auto& config : configs)
+                    config.modelPath = predictorPath;
+                configCopy.root().set(L"model_path", predictorPath);
+                configCopy.save(configurationPath);
+                rg::JsonDocument trainingReport;
+                const auto reportPath = rg::FilePath::join(directory, L"training/training.json");
+                if (!trainingReport.load(reportPath))
+                    throw rg::Exception(L"Cannot update trained predictor artifact report.");
+                trainingReport.root().touch(L"artifacts").set(L"predictor", predictorPath);
+                trainingReport.save(reportPath);
+                datasetRoot.set(L"model_path", predictorPath);
+                dataset.save(datasetPath);
+            }
         }
         std::vector<rg::String> volumeIds;
         for (size_t groupIndex = 0; groupIndex < configs.size(); ++groupIndex)
@@ -314,8 +358,7 @@ int run(int argc, wchar_t** argv, Method method)
         if (inference)
             publishLatestRun(outputRoot, directory);
         else
-            std::wcout << L"Input validation completed. Detection requires execution_mode: infer and a trained "
-                          L".nrpd model.\n";
+            std::wcout << L"Input validation completed. Use execution_mode: train_infer to train and detect.\n";
         std::wcout << L"Saved results: " << directory.c_str() << L"\n";
         return 0;
     }

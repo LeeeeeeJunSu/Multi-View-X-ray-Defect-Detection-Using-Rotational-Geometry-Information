@@ -9,6 +9,7 @@ class Inference
 {
   public:
     Inference(const Config& config, Method method);
+    void savePredictor(const rg::String& path);
     RgImage2fPtr predict(RgImage2f* image, double& inferenceMs, float& imageScore);
 
   private:

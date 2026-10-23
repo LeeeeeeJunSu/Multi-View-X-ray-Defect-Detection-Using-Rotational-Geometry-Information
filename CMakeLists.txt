@@ -20,12 +20,15 @@ target_link_options(xray_dataset_paths INTERFACE "$<$<CONFIG:Release>:/DEBUG:FUL
 add_library(xray_pipeline STATIC
     Implement/common/Config.cpp
     Implement/common/Inference.cpp
+    Implement/common/ImageInput.cpp
+    Implement/common/TrainingData.cpp
+    Implement/common/TrainingEngine.cpp
     Implement/common/Fusion.cpp
     Implement/common/Pipeline.cpp
 )
 target_include_directories(xray_pipeline PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Implement/common")
 target_link_libraries(xray_pipeline PUBLIC
-    Rigel::Core Rigel::Base Rigel::ImageProcessing Rigel::Rad NeuroR::Runtime xray_dataset_paths
+    Rigel::Core Rigel::Base Rigel::ImageProcessing Rigel::Rad NeuroR::Runtime xray_dataset_paths winhttp
 )
 # Rigel umbrella headers also emit MSVC autolink directives for transitive modules.
 target_link_directories(xray_pipeline PUBLIC "${RIGEL_ROOT}/lib")
@@ -42,6 +45,7 @@ target_link_libraries(method2 PRIVATE xray_pipeline)
 
 add_library(xray_volume_generation STATIC
     Implement/volume_generation/Config.cpp
+    Implement/volume_generation/FieldOfView.cpp
     Implement/volume_generation/Generation.cpp
     Implement/volume_generation/LayeredGeneration.cpp
     Implement/volume_generation/CentralVoidGeometry.cpp
@@ -73,6 +77,7 @@ target_compile_options(xray_generation PUBLIC "$<$<CONFIG:Release>:/Zi>")
 target_link_options(xray_generation INTERFACE "$<$<CONFIG:Release>:/DEBUG:FULL;/OPT:REF;/OPT:ICF>")
 add_executable(data_generation Implement/data_generation/Main.cpp)
 target_link_libraries(data_generation PRIVATE xray_generation)
+target_link_libraries(xray_pipeline PRIVATE xray_generation)
 
 add_library(xray_analysis STATIC Implement/analysis_visualization/Analysis.cpp)
 target_include_directories(xray_analysis PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Implement/analysis_visualization")
@@ -81,3 +86,20 @@ add_executable(analysis_visualization Implement/analysis_visualization/Main.cpp)
 target_link_libraries(analysis_visualization PRIVATE xray_analysis)
 
 stage_sdk_runtime(method1 method2 data_generation volume_generation analysis_visualization)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(material_rotation_tests Tests/MaterialRotationTests.cpp)
+    target_link_libraries(material_rotation_tests PRIVATE xray_generation)
+    add_dependencies(material_rotation_tests stage_sdk_runtime)
+    add_test(NAME material_volume_rotation COMMAND material_rotation_tests)
+    add_executable(volume_generation_tests Tests/VolumeGenerationTests.cpp)
+    target_link_libraries(volume_generation_tests PRIVATE xray_volume_generation)
+    add_dependencies(volume_generation_tests stage_sdk_runtime)
+    add_test(NAME volume_generation_voxel_rounding
+        COMMAND volume_generation_tests "${CMAKE_BINARY_DIR}/volume_generation_test_outputs")
+    add_executable(training_tests Tests/TrainingTests.cpp Tests/TrainingGeometryTests.cpp)
+    target_link_libraries(training_tests PRIVATE xray_pipeline)
+    add_dependencies(training_tests stage_sdk_runtime)
+    add_test(NAME training_data COMMAND training_tests "${CMAKE_BINARY_DIR}/training_test_outputs")
+endif()

@@ -265,7 +265,8 @@ void validateSimulationMaterials(const Settings& settings)
     std::wstring failures;
     for (size_t index = 0; index < volumeCount(settings); ++index)
     {
-        for (const auto& material : selectVolume(settings, index).materials)
+        const auto selected = selectVolume(settings, index);
+        for (const auto& material : selected.materials)
         {
             if (!checked.insert(material.c_str()).second)
                 continue;
@@ -303,7 +304,9 @@ rg::String generateDataset(const Settings& inputSettings, bool prepareOnly)
     root.set(L"acquisitions_expected", static_cast<INT64>(acquisitionCount(inputSettings)));
     root.set(L"acquisitions_completed", static_cast<INT64>(0));
     root.set(L"projections_manifest", projectionsPath);
-    root.set(L"geometry_convention", L"world-Y beam; SDK rotates phantom about volume Z by -gantry angle");
+    root.set(L"geometry_convention", L"world-Y beam; application resamples phantom Rz(-view angle); SDK gantry angle = 0");
+    root.set(L"sdk_gantry_angle_deg", 0.0);
+    root.set(L"volume_rotation_method", L"application_nearest_neighbor");
     root.set(L"motion_model", L"fixed_source_detector_rotating_phantom");
     root.set(L"rotation_axis", inputSettings.rotationAxis);
     root.set(L"simulation_coordinate_mapping", L"engine XYZ = volume XYZ - (0,0,scan_z_mm); fixed axial cone window "
@@ -605,7 +608,10 @@ int runWorker(const Settings& inputSettings, const rg::String& jobPath)
         }
         rgInitSim();
         XrayImageSimulation simulation;
-        const auto simulationVolume = positionMaterialVolume(settings, volume, scanZ);
+        const auto simulationVolume = rotateMaterialVolume(settings, positionMaterialVolume(settings, volume, scanZ), angle);
+        root.set(L"sdk_gantry_angle_deg", 0.0);
+        root.set(L"volume_rotation_deg", -static_cast<double>(angle));
+        root.set(L"volume_rotation_method", L"application_nearest_neighbor");
         writeArray(root.touch(L"simulation_volume_size"),
                    std::array<unsigned int, 3>{simulationVolume->Size[0], simulationVolume->Size[1],
                                                simulationVolume->Size[2]});
@@ -614,7 +620,7 @@ int runWorker(const Settings& inputSettings, const rg::String& jobPath)
         job.save(resultPath);
         configureSimulation(simulation, settings, simulationVolume, seed);
         simulation.initialize();
-        const auto result = simulation.run(static_cast<size_t>(photons), angle);
+        const auto result = simulation.run(static_cast<size_t>(photons), 0.0f);
         if (!result || result->getNumOfPhotons() != static_cast<size_t>(photons))
             throw rg::Exception(L"RigelSim did not finish the requested photon acquisition.");
         saveChannel(outputDirectory, L"primary.tiff", applyDetectorBlur(result->getPrimaryImage(), settings), settings);

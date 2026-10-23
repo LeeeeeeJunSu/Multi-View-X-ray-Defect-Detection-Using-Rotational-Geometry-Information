@@ -88,6 +88,8 @@ std::vector<double> scanZPositions(const Settings& settings);
 unsigned int projectionViewCount(const Settings& settings);
 double viewZPosition(const Settings& settings, unsigned int viewIndex);
 RgImage3bPtr positionMaterialVolume(const Settings& settings, RgImage3bPtr volume, double zMm);
+// Resample material labels by Rz(-viewAngleDeg) about the world origin on the unchanged input grid.
+RgImage3bPtr rotateMaterialVolume(const Settings& settings, RgImage3bPtr volume, double viewAngleDeg);
 RgImage2fPtr applyDetectorBlur(RgImage2fPtr image, const Settings& settings);
 long acquisitionSeed(const Settings& settings, size_t acquisitionIndex);
 // Validation does not initialize RigelSim or produce files.

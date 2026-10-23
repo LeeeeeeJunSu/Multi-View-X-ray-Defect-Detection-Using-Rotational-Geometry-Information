@@ -141,7 +141,8 @@ inline bool defectContainsPoint(const Defect& defect, const std::array<double, 3
         constexpr double degrees = 57.2957795130823208768;
         const double radius = std::hypot(point[0], point[1]);
         const double angle = std::atan2(point[1], point[0]) * degrees;
-        return radius >= defect.innerRadiusMm && radius <= defect.outerRadiusMm &&
+        // Match material shells: the inner radial boundary belongs to the next inward material.
+        return radius > defect.innerRadiusMm && radius <= defect.outerRadiusMm &&
                std::abs(std::remainder(angle - defect.angleDeg, 360.0)) <= defect.angularSpanDeg / 2 &&
                std::abs(point[2] - defect.centerMm[2]) <= defect.lengthMm / 2;
     }

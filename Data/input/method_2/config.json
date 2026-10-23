@@ -1,17 +1,28 @@
 {
-  "execution_mode": "validate",
+  "execution_mode": "train_infer",
   "data_generation_directory": "../../output/data_generation",
   "projection_image": "normalized_image_path",
-  "model_path": "../../../models/segmentation.nrpd",
   "output_directory": "../../output/method_2",
   "neuro_device": 0,
   "rigel_device": 0,
   "rigel_gpu": true,
   "input_channels": 3,
   "input_min": 0,
-  "input_max": 0.02,
+  "input_max": 0.0000256,
   "volume_threshold": 0.6,
   "defect_class_ids": [
     1
-  ]
+  ],
+  "training": {
+    "engine_host": "127.0.0.1",
+    "engine_port": 8002,
+    "epochs": 100,
+    "network_type": "normal",
+    "input_size": [512, 512],
+    "validation_fraction": 0.2,
+    "seed": 1729,
+    "timeout_seconds": 21600,
+    "poll_interval_ms": 2000,
+    "no_augmentation": false
+  }
 }
