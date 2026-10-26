@@ -110,7 +110,7 @@ int run(int argc, wchar_t** argv, Method method)
         std::wcout << L"Usage: " << (method == Method::Anomaly ? L"method1" : L"method2")
                    << L" [config.json] [--validate]\n"
                       L"No arguments: use Data/input/<stage>/config.json and its execution_mode.\n"
-                      L"Config data_generation_directory selects a data_generation result run or its output root.\n"
+                      L"Config preprocessing_directory selects a completed AIE run or its output root.\n"
                       L"train_infer prepares labels, trains Neuro-T, exports .nrpd, and runs detection.\n"
                       L"train_prepare saves the learning dataset without contacting the engine.\n"
                       L"--validate saves input validation results without requiring a trained predictor.\n";
@@ -147,6 +147,8 @@ int run(int argc, wchar_t** argv, Method method)
         std::wcout << L"Config: " << configPath.c_str() << L"\nMode: " << configs.front().executionMode.c_str()
                    << L"\nSource dataset: " << configs.front().dataGenerationDirectory.c_str() << L"\nGroups: "
                    << configs.size() << L"\n";
+        if (!configs.front().preprocessingDirectory.empty())
+            std::wcout << L"AIE preprocessing: " << configs.front().preprocessingDirectory.c_str() << L"\n";
         const auto outputRoot = configs.front().outputDirectory;
         const auto directory = createRunDirectory(outputRoot);
         datasetPath = rg::FilePath::join(directory, L"dataset.json");
@@ -159,6 +161,12 @@ int run(int argc, wchar_t** argv, Method method)
         datasetRoot.set(L"source_data_generation_directory", configs.front().dataGenerationDirectory);
         datasetRoot.set(L"source_dataset", configs.front().datasetManifestPath);
         datasetRoot.set(L"source_projections", configs.front().projectionsManifestPath);
+        if (!configs.front().preprocessingDirectory.empty())
+        {
+            datasetRoot.set(L"source_preprocessing_directory", configs.front().preprocessingDirectory);
+            datasetRoot.set(L"source_preprocessing_dataset", configs.front().preprocessingManifestPath);
+            datasetRoot.set(L"source_preprocessing_projections", configs.front().preprocessingProjectionsManifestPath);
+        }
         datasetRoot.set(L"groups_expected", static_cast<INT64>(configs.size()));
         datasetRoot.set(L"groups_completed", static_cast<INT64>(0));
         dataset.save(datasetPath);
@@ -169,6 +177,11 @@ int run(int argc, wchar_t** argv, Method method)
         configCopy.root().set(L"model_path", configs.front().modelPath);
         configCopy.root().set(L"output_directory", outputRoot);
         configCopy.root().set(L"execution_mode", configs.front().executionMode);
+        configCopy.root().set(L"projection_image", configs.front().projectionImage);
+        configCopy.root().set(L"input_min", configs.front().inputMin);
+        configCopy.root().set(L"input_max", configs.front().inputMax);
+        if (!configs.front().preprocessingDirectory.empty())
+            configCopy.root().set(L"preprocessing_directory", configs.front().preprocessingDirectory);
         const auto configurationPath = rg::FilePath::join(directory, L"configuration.json");
         configCopy.save(configurationPath);
         datasetRoot.set(L"configuration", configurationPath);
@@ -262,6 +275,8 @@ int run(int argc, wchar_t** argv, Method method)
             root.set(L"rotation_axis", config.rotationAxis);
             root.set(L"photons", static_cast<INT64>(config.photons));
             root.set(L"source_data_generation_directory", config.dataGenerationDirectory);
+            if (!config.preprocessingDirectory.empty())
+                root.set(L"source_preprocessing_directory", config.preprocessingDirectory);
             root.set(L"model_path", config.modelPath);
             root.set(L"model_load_ms", modelLoadMs);
             root.set(L"volume_threshold", config.volumeThreshold);
@@ -279,6 +294,8 @@ int run(int argc, wchar_t** argv, Method method)
                 auto entry = root.child(L"views").append();
                 entry.set(L"view_index", static_cast<INT32>(view.viewIndex));
                 entry.set(L"image", view.imagePath);
+                if (!config.preprocessingDirectory.empty())
+                    entry.set(L"source_capture_image", view.sourceImagePath);
                 entry.set(L"gantry_angle_deg", view.gantryAngleScalarDeg);
                 entry.set(L"scan_z_mm", view.scanZMm);
                 entry.set(L"rotation_axis", config.rotationAxis);

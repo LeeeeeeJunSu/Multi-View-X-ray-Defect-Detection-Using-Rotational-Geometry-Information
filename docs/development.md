@@ -30,12 +30,13 @@ Windows x64에서 Visual Studio의 C++ x64 빌드 도구와 Windows SDK, CMake 3
 .\Tools\build-release.ps1
 .\Tools\build-debug.ps1 -App VolumeGeneration
 .\Tools\build-release.ps1 -App DataGeneration
+.\Tools\build-release.ps1 -App Preprocessing
 .\Tools\build-debug.ps1 -App Method1
 .\Tools\build-release.ps1 -App Method2
 .\Tools\build-release.ps1 -App AnalysisVisualization
 ~~~
 
-- `-App`은 `All`(기본값), `VolumeGeneration`, `DataGeneration`, `Method1`, `Method2`, `AnalysisVisualization`을 선택한다.
+- `-App`은 `All`(기본값), `VolumeGeneration`, `DataGeneration`, `Preprocessing`, `Method1`, `Method2`, `AnalysisVisualization`을 선택한다.
 - Debug와 Release는 각각 `Build/Debug`, `Build/Release`에서 Ninja로 빌드한다. 실행 파일·SDK DLL·PDB·`compile_commands.json`도 해당 폴더에 생성한다.
 - 기본 빌드는 증분 빌드다. 기존 CMake 캐시의 소스 구조 표시 `XRAY_SOURCE_LAYOUT` 또는 저장소 경로가 현재와 다르면 자동으로 `--fresh` 재구성한다. 컴파일러·도구를 바꾸거나 다른 generator/configuration의 캐시를 사용할 때는 `-Configure`로 새로 구성한다.
 - MSVC의 `/showIncludes` 출력은 `VSLANG=1033`으로 통일한다. 빌드 후 Ninja에 실제 헤더 의존성이 기록됐는지 확인해 헤더 변경이 증분 빌드에 반영되도록 한다.
@@ -45,12 +46,13 @@ Windows x64에서 Visual Studio의 C++ x64 빌드 도구와 Windows SDK, CMake 3
 
 ## 실행
 
-다섯 프로그램은 인자 없이 각 고정 Config를 읽는다. 실행 모드와 입력·출력·모델 경로, 볼륨 생성 조건, RAW 사양·재질, 촬영 및 전처리·분석 설정을 JSON에서 관리한다.
+여섯 프로그램은 인자 없이 각 고정 Config를 읽는다. 실행 모드와 입력·출력·모델 경로, 볼륨 생성 조건, RAW 사양·재질, 촬영 및 전처리·분석 설정을 JSON에서 관리한다.
 
 | 실행 파일 | 고정 Config | 예제 실행 모드 |
 | --- | --- | --- |
 | `volume_generation.exe` | `Data/input/volume_generation/config.json` | `generate` |
 | `data_generation.exe` | `Data/input/data_generation/config.json` | `generate` |
+| `preprocessing.exe` | `Data/input/preprocessing/config.json` | `process` |
 | `method1.exe` | `Data/input/method_1/config.json` | `train_infer` |
 | `method2.exe` | `Data/input/method_2/config.json` | `train_infer` |
 | `analysis_visualization.exe` | `Data/input/analysis_visualization/config.json` | `analyze` |
@@ -60,6 +62,7 @@ CMake의 저장소 경로를 사용하므로 다른 작업 디렉터리에서도
 ~~~powershell
 .\Tools\run-debug.ps1 -App VolumeGeneration
 .\Tools\run-debug.ps1 -App DataGeneration
+.\Tools\run-release.ps1 -App Preprocessing
 .\Tools\run-debug.ps1 -App Method1
 .\Tools\run-release.ps1 -App Method2
 .\Tools\run-release.ps1 -App AnalysisVisualization
@@ -69,15 +72,17 @@ CMake의 저장소 경로를 사용하므로 다른 작업 디렉터리에서도
 
 스크립트는 선택한 프로젝트를 먼저 빌드한다. `-SkipBuild`는 준비된 실행 파일을 사용한다. 진단·자동화용 `-ConfigPath`, `-ValidateOnly`, 데이터 생성의 `-PrepareOnly`, `-ShowHelp`도 지원하지만 VS Code 실행에는 필요 없다.
 
-기본 흐름은 볼륨 생성 실행 후 데이터 생성 실행이다. 볼륨 생성은 볼륨·공간 정보·3D 결함 위치와 `latest.json` 목록을 생성하고, 데이터 생성은 그 목록을 촬영한다. 총 촬영 수는 볼륨별 시점 수 합계 × 광자 수 종류다. `volumes[].view_count`가 없으면 공통 `acquisition.view_count`를 사용한다. 외부 RAW를 촬영하려면 `volumes` 배열에 실제 파일 경로와 볼륨 사양을 지정한다. 상세 계약은 [볼륨 생성 가이드](volume_generation.md)와 [데이터 생성 가이드](data_generation.md)를 참고한다.
+기본 흐름은 볼륨 생성 → 데이터 생성 → AIE 전처리 → 메소드 1·2 → 분석이다. 볼륨 생성은 볼륨·공간 정보·3D 결함 위치와 `latest.json` 목록을 생성하고, 데이터 생성은 그 목록을 촬영한다. 총 촬영 수는 볼륨별 시점 수 합계 × 광자 수 종류다. `volumes[].view_count`가 없으면 공통 `acquisition.view_count`를 사용한다. 외부 RAW를 촬영하려면 `volumes` 배열에 실제 파일 경로와 볼륨 사양을 지정한다. 상세 계약은 [볼륨 생성 가이드](volume_generation.md)와 [데이터 생성 가이드](data_generation.md)를 참고한다.
 
-Method1·2의 기본값 `train_infer`는 완료된 촬영으로 학습 자료를 만들고 Neuro-T REST 엔진에서 학습한 모델을 NeuroR로 추론한 뒤 3D 통합·재투영한다. `data_generation_directory`는 특정 완료 촬영 실행 또는 출력 루트이며 `projection_image`로 누적/정규화 영상을 고른다. TIFF·GT를 입력 폴더로 복사하지 않는다. 학습 저장과 추론은 같은 고정 선형 전처리·uint8 변환을 사용한다.
+전처리 설정과 외부 PC 촬영 결과 가져오기는 [전처리 가이드](preprocessing.md)를 참고한다.
+
+Method1·2의 기본값 `train_infer`는 완료된 전처리 결과로 학습 자료를 만들고 Neuro-T REST 엔진에서 학습한 모델을 NeuroR로 추론한 뒤 3D 통합·재투영한다. `preprocessing_directory`는 특정 완료 전처리 실행 또는 출력 루트이며 `projection_image: "preprocessed_image_path"`를 사용한다. 기하와 GT는 전처리 결과가 기록한 원본 촬영에서 읽는다. TIFF·GT를 입력 폴더로 복사하지 않는다. 학습 저장과 추론은 같은 고정 선형 전처리·uint8 변환을 사용한다.
 
 학습 엔진은 별도로 실행하며 기본 주소는 `127.0.0.1:8002`다. 기본 학습 설정은 `normal`, 512×512, 100 epochs, `no_augmentation: false`이고 배치 크기·학습률은 엔진 자동 설정이다. `training` 객체에서 주소·epochs·입력 크기·시드·분할·시간 제한을 바꾼다. 기본 분할은 검증 20%·시험 20%·나머지 학습이며 메소드 1은 정상 자료에 이 비율을 적용하고 이상은 전부 시험에 둔다. 볼륨 단위 분리가 어려워 시점으로 나누면 독립적이지 않은 분할로 기록하며, 같은 시점의 광자 수 변형은 함께 둔다.
 
 메소드 1은 정상 영상으로 Anomaly Classification을 학습한다. 메소드 2는 광선–3D 결함 형상 교차로 배경 0·결함 1 라벨을 만들며 학습 클래스는 `[1]`이다. 학습에 필요한 최소 영상 수와 분할 정책은 [구현 가이드](implementation.md#학습-설정과-데이터-계약)를 참고한다.
 
-두 메소드의 고정 전처리 구간은 0~0.0000256이며 학습 입력은 512×512다. 데이터에 맞는 전처리 설정과 분할·산출물 계약은 [구현 가이드](implementation.md)를 참고한다.
+두 메소드의 학습 입력은 512×512다. 변환 구간과 분할·산출물 계약은 [구현 가이드](implementation.md)를 참고한다.
 
 `execution_mode: "train_prepare"`는 엔진 연결 없이 `training/task/images`, 학습·검증·시험 라벨과 분할 출처만 저장한다. `infer`는 `model_path`의 기존 `.net` 또는 `.nrpd`를 사용하고 `validate`·`-ValidateOnly`는 모델·엔진 없이 촬영 입력만 검사한다. 메소드의 학습 자료 준비는 Config의 `train_prepare`로 선택하며 스크립트 `-PrepareOnly`는 데이터 생성 전용이다.
 
@@ -87,11 +92,11 @@ Rigel·NeuroR DLL은 실행 파일 옆에 배치한다. SDK에 포함된 `msvcp1
 
 ## VS Code와 검사 도구
 
-Microsoft C/C++ 확장에서 `VolumeGeneration Debug`, `DataGeneration Debug`, `Method1 Debug`, `Method2 Debug`, `AnalysisVisualization Debug`를 선택하고 F5를 누르면 해당 프로젝트를 빌드하고 실행한다. `args`는 비어 있으며 Config 경로 입력창은 없다.
+Microsoft C/C++ 확장에서 `VolumeGeneration Debug`, `DataGeneration Debug`, `Preprocessing Debug`, `Method1 Debug`, `Method2 Debug`, `AnalysisVisualization Debug`를 선택하고 F5를 누르면 해당 프로젝트를 빌드하고 실행한다. `args`는 비어 있으며 Config 경로 입력창은 없다.
 
 실행 설정은 [.vscode/launch.json](../.vscode/launch.json), 빌드·실행 Task는 [.vscode/tasks.json](../.vscode/tasks.json), 편집기 설정은 [.vscode/settings.json](../.vscode/settings.json)에 있다. 디버그 작업 디렉터리는 각 `Data/input/<stage>`이며 실행 파일은 `Build/Debug`에서 사용한다.
 
-VS Code Task는 도구 탐색, 전체/프로젝트별 Debug 빌드, 전체 Release 빌드, 볼륨·데이터 생성 Release 실행 및 설정 검증, 메소드별 Debug/Release 실행과 C++ 검사를 제공한다. IntelliSense는 `Build/Debug/compile_commands.json`을 사용한다.
+VS Code Task는 도구 탐색, 전체/프로젝트별 Debug 빌드, 전체 Release 빌드, 볼륨·데이터 생성·전처리 Release 실행 및 설정 검증, 메소드별 Debug/Release 실행과 C++ 검사를 제공한다. IntelliSense는 `Build/Debug/compile_commands.json`을 사용한다.
 
 ~~~powershell
 .\Tools\run-format-check.ps1

@@ -4,7 +4,7 @@
 
 융합시스템심화종합설계 7조의 프로젝트로, 여러 회전각에서 촬영한 X-ray 영상과 촬영 기하정보를 함께 활용해 결함 검출 성능을 높이는 것을 목표로 한다. 단일 영상에서 구분하기 어려운 저대비·미세 결함과 노이즈를 다중 시점의 기하학적 일관성을 이용해 구분하고, 오탐 감소 효과를 비교한다.
 
-`volume_generation`은 다층 원통·별형 중앙 빈 공간과 결함 생성 규칙을 입력받아 재질 번호 RAW, 3D 결함 위치와 볼륨 정보를 생성한다. 현재 사양은 외경 250 mm·Z 길이 118 mm, 138×138×59 복셀이며 간격은 XY 약 1.992754 mm·Z 2 mm다. 한 번 실행하면 총 100개(정상 50개·결함 50개)를 생성한다. 결함 볼륨에는 기공(Void)만 4–7개 만들고, 각 기공 전체가 현재 촬영 조건의 18각도 모두에서 검출기 FOV 안에 들어가도록 배치한다. [전체 모델 사양](Docs/volume_generation_spec.md)에서 수치·생성 규칙을 관리한다. 생성 수와 정상 비율은 Config의 `volume_count`·`normal_sample_ratio`로 조절한다. 다른 결함 종류와 기존 단일 재질 원통·구·타원체 모드도 지원한다. `data_generation`은 이 목록과 촬영 조건으로 RigelSim GGEMS GPU Monte Carlo 촬영을 수행한다. 메소드 1·2는 촬영 결과에서 학습 데이터를 만들고 Neuro-T 엔진으로 학습한 모델을 NeuroR로 추론해 검출 결과를 저장한다. Rigel 5.0이 영상 처리와 기하·3D 통합을 담당하며 `analysis_visualization`은 완료된 추론 결과를 형상 GT와 비교해 지표·대시보드를 만든다.
+`volume_generation`은 다층 원통·별형 중앙 빈 공간과 결함 생성 규칙을 입력받아 재질 번호 RAW, 3D 결함 위치와 볼륨 정보를 생성한다. 현재 사양은 외경 250 mm·Z 길이 118 mm, 138×138×59 복셀이며 간격은 XY 약 1.992754 mm·Z 2 mm다. 한 번 실행하면 총 100개(정상 50개·결함 50개)를 생성한다. 결함 볼륨에는 기공(Void)만 4–7개 만들고, 각 기공 전체가 현재 촬영 조건의 18각도 모두에서 검출기 FOV 안에 들어가도록 배치한다. [전체 모델 사양](Docs/volume_generation_spec.md)에서 수치·생성 규칙을 관리한다. 생성 수와 정상 비율은 Config의 `volume_count`·`normal_sample_ratio`로 조절한다. 다른 결함 종류와 기존 단일 재질 원통·구·타원체 모드도 지원한다. `data_generation`은 이 목록과 촬영 조건으로 RigelSim GGEMS GPU Monte Carlo 촬영을 수행한다. `preprocessing`은 완료된 촬영에 Rigel AIE 필터를 적용한다. 메소드 1·2는 전처리 결과에서 학습 데이터를 만들고 Neuro-T 엔진으로 학습한 모델을 NeuroR로 추론해 검출 결과를 저장한다. Rigel 5.0이 영상 처리와 기하·3D 통합을 담당하며 `analysis_visualization`은 완료된 추론 결과를 형상 GT와 비교해 지표·대시보드를 만든다.
 
 ## 프로젝트 구조
 
@@ -13,6 +13,7 @@
 ├── Implement/                 # 구현 소스
 │   ├── volume_generation/     # RAW 볼륨·3D 결함 위치·볼륨 정보 생성
 │   ├── data_generation/       # GGEMS GPU 촬영·2D 결함 위치 생성
+│   ├── preprocessing/         # 촬영 영상의 Rigel AIE 전처리
 │   ├── method_1/              # Anomaly Detection
 │   ├── method_2/              # Segmentation
 │   ├── analysis_visualization/ # 2D/3D GT 비교·지표·대시보드
@@ -33,27 +34,28 @@
 
 구현은 `Implement`, 문서는 `Docs`, 실행 데이터는 `Data`에서 관리한다. 메소드 1·2의 이름은 4주차 보고서의 검출 방법 순서에 맞춘다. SDK의 헤더·라이브러리·바이너리 구조는 `Third_Party`에 유지하며 벤더 API 문서와 PDF는 `Docs/third_party`에서 관리한다.
 
-각 `Data/input/<stage>/`에는 `config.json`만 두고, 결과는 `Data/output/<stage>/`에 저장한다. `stage`는 `volume_generation`, `data_generation`, `method_1`, `method_2`, `analysis_visualization`이다. Config 안의 상대 경로는 해당 Config 폴더 기준이다. 데이터 생성은 완료된 볼륨 목록을 읽고, 메소드 1·2와 분석 단계는 앞 단계의 실행 폴더 또는 출력 루트를 참조한다. 입력 실행은 각 Config의 경로로 선택한다. 외부 RAW·GT와 사용자 모델은 원래 저장 위치를 Config의 경로로 지정하며 TIFF·RAW·GT를 다음 단계의 입력 폴더로 복사할 필요가 없다. 데이터 생성과 메소드의 출력 루트 `latest.json`은 마지막 완료 실행을 가리킨다. 런타임 로그는 `Data/output/<stage>/logs/`, 빌드 산출물은 `Build/Debug`·`Build/Release`에서 관리한다.
+각 `Data/input/<stage>/`에는 `config.json`만 두고, 결과는 `Data/output/<stage>/`에 저장한다. `stage`는 `volume_generation`, `data_generation`, `preprocessing`, `method_1`, `method_2`, `analysis_visualization`이다. Config 안의 상대 경로는 해당 Config 폴더 기준이다. 데이터 생성은 완료된 볼륨 목록을 읽고, 전처리는 완료된 촬영 목록을 읽는다. 메소드 1·2는 완료된 전처리 결과를, 분석은 원본 촬영과 메소드 결과를 참조한다. 입력 실행은 각 Config의 경로로 선택한다. 외부 RAW·GT와 사용자 모델은 원래 저장 위치를 Config의 경로로 지정하며 TIFF·RAW·GT를 다음 단계의 입력 폴더로 복사할 필요가 없다. 데이터 생성·전처리·메소드의 출력 루트 `latest.json`은 마지막 완료 실행을 가리킨다. 런타임 로그는 `Data/output/<stage>/logs/`, 빌드 산출물은 `Build/Debug`·`Build/Release`에서 관리한다.
 
 ```text
-VolumeGeneration → DataGeneration → Method1 / Method2 → AnalysisVisualization
+VolumeGeneration → DataGeneration → Preprocessing → Method1 / Method2 → AnalysisVisualization
 ```
 
 ## VS Code에서 실행
 
-VS Code의 실행 및 디버그에서 `VolumeGeneration Debug`, `DataGeneration Debug`, `Method1 Debug`, `Method2 Debug`, `AnalysisVisualization Debug` 중 하나를 선택하고 F5를 누른다. 자동 빌드 후 **Args나 경로 입력 없이** 다음 고정 Config를 읽는다.
+VS Code의 실행 및 디버그에서 `VolumeGeneration Debug`, `DataGeneration Debug`, `Preprocessing Debug`, `Method1 Debug`, `Method2 Debug`, `AnalysisVisualization Debug` 중 하나를 선택하고 F5를 누른다. 자동 빌드 후 **Args나 경로 입력 없이** 다음 고정 Config를 읽는다.
 
 | 프로젝트 | 고정 Config | 예제 기본 동작 |
 | --- | --- | --- |
 | VolumeGeneration | `Data/input/volume_generation/config.json` | 반지름 125 mm·길이 118 mm의 Z축 다층 원통·별형 공동, 138×138×59 복셀·XY 약 1.992754 mm/Z 2 mm; 정상 50개·결함 50개, 기공 4–7개를 모든 18각도 FOV 안에 배치 |
-| DataGeneration | `Data/input/data_generation/config.json` | 볼륨 중앙 Z=0 mm 한 곳에서 18각도(0°~340°·20° 간격), 10,000,000,000 광자, 256²·0.4 mm 검출기, 유효 면적 102.4² mm, SOD 1,000 mm·ODD 194.75 mm; 총 1,800회 |
+| DataGeneration | `Data/input/data_generation/config.json` | 볼륨 중앙 Z=0 mm 한 곳에서 18각도(0°~340°·20° 간격), 1,000,000,000 광자, 256²·0.4 mm 검출기, 유효 면적 102.4² mm, SOD 1,000 mm·ODD 194.75 mm; 총 1,800회 |
+| Preprocessing | `Data/input/preprocessing/config.json` | 촬영 영상에 Rigel AIE 적용 후 학습·추론 입력 저장 |
 | Method1 | `Data/input/method_1/config.json` | 정상 영상으로 Anomaly Classification 학습 후 CAM·점수 추론 및 3D 통합 |
 | Method2 | `Data/input/method_2/config.json` | 결함 실루엣의 이진 라벨로 Segmentation 학습 후 추론 및 3D 통합 |
 | AnalysisVisualization | `Data/input/analysis_visualization/config.json` | 완료된 촬영·메소드 결과의 GT 지표·대시보드 생성 |
 
 실행 파일도 인자 없이 호출할 수 있다. CMake가 빌드 시 저장소 경로를 기록하므로 작업 디렉터리가 달라도 같은 Config를 읽는다. 경로·RAW 크기/타입/간격·촬영 조건·모델·전처리·실행 모드는 Config에서 변경한다. 상대 데이터 경로는 해당 Config 폴더 기준이다. 저장소를 이동하면 다시 빌드한다.
 
-볼륨 생성의 `execution_mode`는 `generate`/`validate`, 데이터 생성은 `generate`/`prepare`/`validate`, 메소드 1·2는 `train_infer`(기본값)/`train_prepare`/`infer`/`validate`, 분석 단계는 `analyze`/`validate`다. `train_infer`는 학습 데이터 준비 → Neuro-T 학습 → 모델 저장 → 추론·3D 통합을 실행한다. `train_prepare`는 엔진 연결 없이 학습 데이터만 저장하며, `infer`는 `model_path`의 기존 `.net` 또는 `.nrpd`를 사용한다. `validate`와 `-ValidateOnly`는 촬영 입력만 검증한다. 준비·검증 결과는 분석 입력이 아니다.
+볼륨 생성의 `execution_mode`는 `generate`/`validate`, 데이터 생성은 `generate`/`prepare`/`validate`, 전처리는 `process`/`validate`, 메소드 1·2는 `train_infer`(기본값)/`train_prepare`/`infer`/`validate`, 분석 단계는 `analyze`/`validate`다. `train_infer`는 학습 데이터 준비 → Neuro-T 학습 → 모델 저장 → 추론·3D 통합을 실행한다. `train_prepare`는 엔진 연결 없이 학습 데이터만 저장하며, `infer`는 `model_path`의 기존 `.net` 또는 `.nrpd`를 사용한다. `validate`와 `-ValidateOnly`는 촬영 입력만 검증한다. 준비·검증 결과는 분석 입력이 아니다.
 
 학습 기본값은 Neuro-T REST `127.0.0.1:8002`, `normal` 네트워크, 512×512 입력, 100 epochs, 증강 사용이다. 배치 크기와 학습률은 엔진이 정한다. 메소드 1에는 정상 학습 10장·검증 3장·시험 3장 이상과 이상 시험 영상 1장 이상이 필요하다. 설정·분할·출력 계약은 [메소드 구현 가이드](Docs/implementation.md)에 있다.
 
@@ -63,6 +65,7 @@ VS Code의 실행 및 디버그에서 `VolumeGeneration Debug`, `DataGeneration 
 | --- | --- |
 | [볼륨 생성](Docs/volume_generation.md) | 피사체·결함 설정, RAW·3D 위치 출력 계약 |
 | [데이터 생성](Docs/data_generation.md) | GGEMS GPU Monte Carlo 촬영, 광원·검출기 확장, 프로젝션 출력 계약 |
+| [AIE 전처리](Docs/preprocessing.md) | 촬영 결과 입력·AIE 파라미터·전처리 결과와 학습 연결 |
 | [메소드 1·2 구현](Docs/implementation.md) | 학습 데이터·Neuro-T 학습, 모델 저장, 추론·3D 통합·재투영 |
 | [분석 및 시각화](Docs/analysis_visualization.md) | GT 지표와 대시보드 |
 | [개발 환경](Docs/development.md) | CMake·SDK 구성, 빌드·실행·VS Code·검사 도구 |
@@ -96,7 +99,7 @@ VS Code의 실행 및 디버그에서 `VolumeGeneration Debug`, `DataGeneration 
 
 ## 메소드 1: Anomaly Detection
 
-데이터 생성의 완료 결과에서 정상 영상을 분리해 Neuro-T Anomaly Classification 모델을 학습한다. 학습 모델의 CAM·점수를 3D로 통합한 뒤 2D 검출 Mask를 생성한다. `data_generation_directory`와 `projection_image`로 입력을 선택하며 크기·거리·각도는 데이터 생성 결과에서 가져온다. 정상은 명시적인 빈 결함 목록으로 확인하고, 결함 주석이 없는 영상을 정상으로 취급하지 않는다.
+전처리의 완료 결과에서 정상 영상을 분리해 Neuro-T Anomaly Classification 모델을 학습한다. 학습 모델의 CAM·점수를 3D로 통합한 뒤 2D 검출 Mask를 생성한다. `preprocessing_directory`와 `projection_image: "preprocessed_image_path"`로 입력을 선택하며 크기·거리·각도는 데이터 생성 결과에서 가져온다. 정상은 명시적인 빈 결함 목록으로 확인하고, 결함 주석이 없는 영상을 정상으로 취급하지 않는다.
 
 ## 메소드 2: Segmentation
 

@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('VolumeGeneration', 'DataGeneration', 'Method1', 'Method2', 'AnalysisVisualization')]
+    [ValidateSet('VolumeGeneration', 'DataGeneration', 'Preprocessing', 'Method1', 'Method2', 'AnalysisVisualization')]
     [string]$App = 'Method1',
     [string]$ConfigPath = '',
     [switch]$ValidateOnly,

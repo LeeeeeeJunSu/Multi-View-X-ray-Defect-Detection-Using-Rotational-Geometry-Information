@@ -1,0 +1,14 @@
+{
+  "execution_mode": "process",
+  "data_generation_directory": "../../output/data_generation",
+  "projection_image": "normalized_image_path",
+  "output_directory": "../../output/preprocessing",
+  "rigel_gpu": true,
+  "rigel_device": 0,
+  "aie": {
+    "gaussian_sigma": 1.0,
+    "contrast": 0.6,
+    "image_details": 0.7,
+    "contrast_enhance": 0.8
+  }
+}

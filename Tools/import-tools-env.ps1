@@ -92,6 +92,10 @@ function Assert-NinjaMsvcDependencies {
         $objects['CMakeFiles/xray_analysis.dir/Implement/analysis_visualization/Analysis.cpp.obj'] = 'Analysis.h'
         $objects['CMakeFiles/analysis_visualization.dir/Implement/analysis_visualization/Main.cpp.obj'] = 'Analysis.h'
     }
+    if ($App -in @('All', 'Preprocessing')) {
+        $objects['CMakeFiles/xray_preprocessing.dir/Implement/preprocessing/Preprocessing.cpp.obj'] = 'Preprocessing.h'
+        $objects['CMakeFiles/preprocessing.dir/Implement/preprocessing/Main.cpp.obj'] = 'Preprocessing.h'
+    }
     foreach ($objectPath in $objects.Keys) {
         $expectedHeader = $objects[$objectPath]
         $output = @(& $env:NINJA -C $BuildDirectory -t deps $objectPath 2>&1)
@@ -104,7 +108,7 @@ function Assert-NinjaMsvcDependencies {
 
 function Get-ProjectCppFiles {
     param([string]$ProjectRoot)
-    $roots = @('Implement/common', 'Implement/volume_generation', 'Implement/data_generation',
+    $roots = @('Implement/common', 'Implement/volume_generation', 'Implement/data_generation', 'Implement/preprocessing',
         'Implement/method_1', 'Implement/method_2', 'Implement/analysis_visualization')
     foreach ($root in $roots) {
         $sourceRoot = Join-Path $ProjectRoot $root

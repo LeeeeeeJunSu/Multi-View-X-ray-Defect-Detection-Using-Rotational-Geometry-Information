@@ -1,7 +1,7 @@
 param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Debug',
-    [ValidateSet('VolumeGeneration', 'DataGeneration', 'Method1', 'Method2', 'AnalysisVisualization')]
+    [ValidateSet('VolumeGeneration', 'DataGeneration', 'Preprocessing', 'Method1', 'Method2', 'AnalysisVisualization')]
     [string]$App = 'Method1',
     [string]$ConfigPath = '',
     [switch]$ValidateOnly,
@@ -23,7 +23,7 @@ $runtimeDirectory = Join-Path $projectRoot "Build/$Configuration"
 if ($SkipBuild -and -not (Get-BuildLayoutStatus -BuildDirectory $runtimeDirectory -ProjectRoot $projectRoot)) {
     throw "Build files use a different source layout. Run Tools/build-$($Configuration.ToLowerInvariant()).ps1 before -SkipBuild."
 }
-$executableName = @{ VolumeGeneration = 'volume_generation.exe'; DataGeneration = 'data_generation.exe'; Method1 = 'method1.exe'; Method2 = 'method2.exe'; AnalysisVisualization = 'analysis_visualization.exe' }[$App]
+$executableName = @{ VolumeGeneration = 'volume_generation.exe'; DataGeneration = 'data_generation.exe'; Preprocessing = 'preprocessing.exe'; Method1 = 'method1.exe'; Method2 = 'method2.exe'; AnalysisVisualization = 'analysis_visualization.exe' }[$App]
 $executable = Join-Path $runtimeDirectory $executableName
 if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
     throw "Executable missing: $executable. Run Tools/build-$($Configuration.ToLowerInvariant()).ps1."
@@ -46,7 +46,7 @@ if ($ShowHelp) {
     if ($PrepareOnly) { $arguments += '--prepare' }
 }
 Add-ToolPathEntry $runtimeDirectory
-$projectName = @{ VolumeGeneration = 'volume_generation'; DataGeneration = 'data_generation'; Method1 = 'method_1'; Method2 = 'method_2'; AnalysisVisualization = 'analysis_visualization' }[$App]
+$projectName = @{ VolumeGeneration = 'volume_generation'; DataGeneration = 'data_generation'; Preprocessing = 'preprocessing'; Method1 = 'method_1'; Method2 = 'method_2'; AnalysisVisualization = 'analysis_visualization' }[$App]
 Push-Location (Join-Path $projectRoot "Data/input/$projectName")
 try {
     & $executable @arguments

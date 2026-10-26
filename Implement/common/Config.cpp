@@ -6,6 +6,7 @@
 #include <limits>
 #include <map>
 #include <set>
+#include <tuple>
 #include <type_traits>
 #include <RigelCore/RgFile.h>
 #include <RigelCore/RgFilePath.h>
@@ -64,6 +65,10 @@ bool close(double first, double second)
 rg::String pathKey(const rg::String& path)
 {
     auto absolute = rg::FilePath::getAbsolutePath(path);
+    if (absolute.rfind(L"\\\\?\\UNC\\", 0) == 0)
+        absolute = L"\\\\" + absolute.substr(8);
+    else if (absolute.rfind(L"\\\\?\\", 0) == 0)
+        absolute = absolute.substr(4);
     for (auto& character : absolute)
         if (character == L'/')
             character = L'\\';
@@ -185,16 +190,55 @@ Config readMethodSettings(const rg::String& path, const rg::JsonNode& root)
     if (!model.empty())
         config.modelPath = resolvePath(parent, model);
     config.outputDirectory = pathFrom(root, L"output_directory", parent);
-    config.dataGenerationDirectory = resolveRunDirectory(pathFrom(root, L"data_generation_directory", parent));
-    config.projectionImage = root.value(L"projection_image", L"normalized_image_path");
+    rg::JsonDocument preprocessing;
+    if (root.has(L"preprocessing_directory"))
+    {
+        config.preprocessingDirectory = resolveRunDirectory(pathFrom(root, L"preprocessing_directory", parent));
+        config.preprocessingManifestPath = resolvePath(config.preprocessingDirectory, L"dataset.json");
+        loadDocument(preprocessing, config.preprocessingManifestPath);
+        const auto prepared = preprocessing.root();
+        require(prepared.value(L"status", L"") == L"complete" && prepared.value(L"stage", L"") == L"preprocessing" &&
+                    prepared.value(L"filter", L"") == L"Rigel.AIE" && prepared.value(L"geometry_preserved", false),
+                L"Methods require a completed, geometry-preserving Rigel AIE preprocessing run.");
+        require(root.value(L"projection_image", L"preprocessed_image_path") == L"preprocessed_image_path",
+                L"A preprocessing input must select preprocessed_image_path.");
+        config.dataGenerationDirectory =
+            resolveRunDirectory(pathFrom(prepared, L"source_data_generation_directory", config.preprocessingDirectory));
+        if (root.has(L"data_generation_directory"))
+            require(samePath(config.dataGenerationDirectory,
+                             resolveRunDirectory(pathFrom(root, L"data_generation_directory", parent))),
+                    L"Configured source capture differs from the preprocessing provenance.");
+        config.preprocessingProjectionsManifestPath =
+            pathFrom(prepared, L"projections_manifest", config.preprocessingDirectory);
+        // Validate the original capture first, then replace only its image inputs below.
+        config.projectionImage = prepared.value(L"source_projection_image", L"");
+    }
+    else
+    {
+        config.dataGenerationDirectory = resolveRunDirectory(pathFrom(root, L"data_generation_directory", parent));
+        config.projectionImage = root.value(L"projection_image", L"normalized_image_path");
+    }
     require(config.projectionImage == L"normalized_image_path" || config.projectionImage == L"image_path",
-            L"projection_image must be normalized_image_path or image_path.");
+            L"The source projection image must be normalized_image_path or image_path.");
     config.neuroDevice = root.value(L"neuro_device", 0);
     config.rigelDevice = root.value(L"rigel_device", 0);
     config.rigelGpu = root.value(L"rigel_gpu", true);
     config.inputChannels = root.value(L"input_channels", 3);
     config.inputMin = root.value(L"input_min", 0.0f);
     config.inputMax = root.value(L"input_max", 65535.0f);
+    if (!config.preprocessingDirectory.empty())
+    {
+        require(root.has(L"input_min") == root.has(L"input_max"),
+                L"Specify both input_min and input_max, or omit both to use the AIE output range.");
+        if (!root.has(L"input_min"))
+        {
+            const auto range = readArray<double, 2>(preprocessing.root(), L"output_range");
+            config.inputMin = static_cast<float>(range[0]);
+            config.inputMax = static_cast<float>(range[1]);
+        }
+        require(std::isfinite(config.inputMin) && std::isfinite(config.inputMax) && config.inputMin < config.inputMax,
+                L"AIE training requires a finite input window; a constant output needs an explicit window.");
+    }
     config.volumeThreshold = root.value(L"volume_threshold", 0.6f);
     config.anomalyScoreMax = root.value(L"anomaly_score_max", 100.0f);
     config.weightCamByScore = root.value(L"weight_cam_by_score", true);
@@ -380,6 +424,96 @@ void checkAcquisitionFile(const rg::String& path, const Config& config, const Vi
                 L"Projection result pixel pitch differs from the archived configuration.");
     }
 }
+
+void selectPreprocessedImages(std::vector<Config>& configs)
+{
+    if (configs.empty() || configs.front().preprocessingDirectory.empty())
+        return;
+    const auto& base = configs.front();
+    rg::JsonDocument dataset, processed, original;
+    loadDocument(dataset, base.preprocessingManifestPath);
+    loadDocument(processed, base.preprocessingProjectionsManifestPath);
+    loadDocument(original, base.projectionsManifestPath);
+    const auto root = dataset.root();
+    require(
+        samePath(pathFrom(root, L"source_dataset_manifest", base.preprocessingDirectory), base.datasetManifestPath) &&
+            samePath(pathFrom(root, L"source_projections_manifest", base.preprocessingDirectory),
+                     base.projectionsManifestPath),
+        L"Preprocessing source manifests differ from the validated capture.");
+    require(processed.root().value(L"status", L"") == L"complete" &&
+                processed.root().value(L"stage", L"") == L"preprocessing" &&
+                samePath(pathFrom(processed.root(), L"source_data_generation_directory",
+                                  rg::FilePath::getEnclosingDirectory(base.preprocessingProjectionsManifestPath)),
+                         base.dataGenerationDirectory),
+            L"The preprocessing projection index is incomplete or names another capture.");
+    const auto images = processed.root().child(L"projections");
+    const auto sourceImages = original.root().child(L"projections");
+    const auto expected = count(root, L"images_expected");
+    require(images.isArray() && sourceImages.isArray() && expected == count(root, L"images_completed") &&
+                expected == static_cast<std::size_t>(images.numChildren()) &&
+                expected == static_cast<std::size_t>(sourceImages.numChildren()),
+            L"The preprocessing image count differs from its completed source capture.");
+    using Key = std::tuple<rg::String, std::size_t, std::size_t>;
+    auto key = [](const rg::JsonNode& node) {
+        const auto id = node.value(L"volume_id", L"");
+        require(!id.empty(), L"Every preprocessing projection needs a volume id.");
+        return Key{id, count(node, L"photons"), count(node, L"view_index", true)};
+    };
+    std::map<Key, rg::JsonNode> preparedByView, originalByView;
+    for (const auto& image : images.children())
+        require(image.isObject() && preparedByView.emplace(key(image), image).second,
+                L"Duplicate preprocessing projection identity.");
+    for (const auto& image : sourceImages.children())
+        require(image.isObject() && originalByView.emplace(key(image), image).second,
+                L"Duplicate source capture projection identity.");
+    const auto parent = rg::FilePath::getEnclosingDirectory(base.preprocessingProjectionsManifestPath);
+    const auto sourceParent = rg::FilePath::getEnclosingDirectory(base.projectionsManifestPath);
+    const std::wstring prefix = std::wstring(pathKey(base.preprocessingDirectory).c_str()) + L"\\";
+    std::set<rg::String> uniqueOutputs;
+    std::size_t selected = 0;
+    for (auto& config : configs)
+    {
+        for (auto& view : config.views)
+        {
+            const Key identity{config.volumeId, config.photons, view.viewIndex};
+            const auto prepared = preparedByView.find(identity), source = originalByView.find(identity);
+            require(prepared != preparedByView.end() && source != originalByView.end(),
+                    L"An AIE image is missing from its capture view series.");
+            const auto image = prepared->second;
+            const auto originalImage = source->second;
+            require(image.value(L"status", L"") == L"complete" &&
+                        image.value(L"preprocessing_filter", L"") == L"Rigel.AIE" &&
+                        samePath(pathFrom(image, L"source_image_path", parent), view.imagePath),
+                    L"An AIE image names a different source projection or is incomplete.");
+            require(close(finiteNumber(image, L"gantry_angle_deg"), view.gantryAngleScalarDeg) &&
+                        close(image.value(L"scan_z_mm", 0.0), view.scanZMm) &&
+                        image.value(L"rotation_axis", L"") == config.rotationAxis &&
+                        annotationAvailability(image) == view.hasDefectAnnotations,
+                    L"AIE processing changed the source acquisition geometry or annotation availability.");
+            for (const auto* field : {L"volume_index", L"angle_index", L"z_position_index", L"random_seed"})
+                require(count(image, field, true) == count(originalImage, field, true),
+                        L"AIE processing changed a source acquisition index or seed.");
+            for (const auto* field : {L"job", L"result"})
+                require(samePath(pathFrom(image, field, parent), pathFrom(originalImage, field, sourceParent)),
+                        L"AIE processing names a different source job/result.");
+            if (view.hasDefectAnnotations)
+                require(samePath(pathFrom(image, L"defects_path", parent), view.annotationsPath),
+                        L"AIE processing changed source ground-truth annotations.");
+            const auto output = pathFrom(image, L"preprocessed_image_path", parent);
+            const std::wstring outputKey(pathKey(output).c_str());
+            require(outputKey.compare(0, prefix.size(), prefix) == 0 && rg::File::exists(output) &&
+                        uniqueOutputs.insert(pathKey(output)).second,
+                    L"AIE outputs must exist uniquely inside their preprocessing run folder.");
+            view.sourceImagePath = view.imagePath;
+            view.imagePath = output;
+            preparedByView.erase(prepared);
+            ++selected;
+        }
+        config.projectionImage = L"preprocessed_image_path";
+    }
+    require(selected == expected && preparedByView.empty(),
+            L"Preprocessing contains missing or additional capture projections.");
+}
 } // namespace
 
 rg::String resolvePath(const rg::String& parent, const rg::String& path)
@@ -469,6 +603,7 @@ std::vector<Config> loadDatasetConfigs(const rg::String& path)
         view.scanZMm = volume.zPositions[viewIndex / volume.anglesPerPosition];
         require(close(image.value(L"scan_z_mm", 0.0), view.scanZMm), L"Projection Z differs from its volume schedule.");
         view.imagePath = pathFrom(image, base.projectionImage.c_str(), projectionsParent);
+        view.sourceImagePath = view.imagePath;
         const auto jobPath = pathFrom(image, L"job", projectionsParent);
         const auto resultPath = pathFrom(image, L"result", projectionsParent);
         require(annotationAvailability(image) == volume.annotated,
@@ -506,6 +641,7 @@ std::vector<Config> loadDatasetConfigs(const rg::String& path)
                 config.views.push_back(entry.second);
             configurations.push_back(std::move(config));
         }
+    selectPreprocessedImages(configurations);
     return configurations;
 }
 

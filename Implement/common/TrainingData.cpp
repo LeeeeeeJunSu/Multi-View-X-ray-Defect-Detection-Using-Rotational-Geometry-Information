@@ -451,6 +451,11 @@ TrainingData prepareTrainingData(const std::vector<Config>& configs, Method meth
              L"ideal point-source geometry; transport noise, scatter, focal spot and detector blur excluded");
     root.set(L"input_min", first.inputMin);
     root.set(L"input_max", first.inputMax);
+    if (!first.preprocessingDirectory.empty())
+    {
+        root.set(L"source_preprocessing_directory", first.preprocessingDirectory);
+        root.set(L"source_preprocessing_dataset", first.preprocessingManifestPath);
+    }
     root.set(L"input_channels", first.inputChannels);
     root.set(L"preprocessing", L"shared clamped Rigel linear remap to [0,255], uint8 cast; grayscale repeated for RGB");
     report.save(result.reportPath);
@@ -588,6 +593,8 @@ TrainingData prepareTrainingData(const std::vector<Config>& configs, Method meth
             provenance.set(L"split", splitName(sample.split));
             provenance.set(L"image", imagePath);
             provenance.set(L"source_image", view.imagePath);
+            if (!config.preprocessingDirectory.empty())
+                provenance.set(L"source_capture_image", view.sourceImagePath);
             provenance.set(L"volume_id", config.volumeId);
             provenance.set(L"source_volume", config.volumePath);
             provenance.set(L"source_configuration", config.sourceConfigurationPath);

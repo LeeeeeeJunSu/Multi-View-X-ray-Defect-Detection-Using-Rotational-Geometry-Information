@@ -14,7 +14,9 @@
                 "-App",
                 "VolumeGeneration"
             ],
-            "options": { "cwd": "${workspaceFolder}" },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "problemMatcher": "$msCompile"
         },
         {
@@ -30,7 +32,9 @@
                 "-App",
                 "VolumeGeneration"
             ],
-            "options": { "cwd": "${workspaceFolder}" },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "problemMatcher": "$msCompile"
         },
         {
@@ -47,7 +51,9 @@
                 "VolumeGeneration",
                 "-ValidateOnly"
             ],
-            "options": { "cwd": "${workspaceFolder}" },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "problemMatcher": "$msCompile"
         },
         {
@@ -106,6 +112,79 @@
             "problemMatcher": "$msCompile"
         },
         {
+            "label": "Build Preprocessing Debug",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/build-debug.ps1",
+                "-App",
+                "Preprocessing"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Preprocessing Release",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/run-release.ps1",
+                "-App",
+                "Preprocessing"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Validate Preprocessing",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/run-debug.ps1",
+                "-App",
+                "Preprocessing",
+                "-ValidateOnly"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Preprocessing Debug",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/run-debug.ps1",
+                "-App",
+                "Preprocessing"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$msCompile"
+        },
+        {
             "label": "Setup tools environment",
             "type": "process",
             "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
@@ -125,16 +204,36 @@
             "label": "Build AnalysisVisualization Debug",
             "type": "process",
             "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/Tools/build-debug.ps1", "-App", "AnalysisVisualization"],
-            "options": { "cwd": "${workspaceFolder}" },
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/build-debug.ps1",
+                "-App",
+                "AnalysisVisualization"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "problemMatcher": "$msCompile"
         },
         {
             "label": "AnalysisVisualization Release",
             "type": "process",
             "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
-            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/Tools/run-release.ps1", "-App", "AnalysisVisualization"],
-            "options": { "cwd": "${workspaceFolder}" },
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/Tools/run-release.ps1",
+                "-App",
+                "AnalysisVisualization"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
             "problemMatcher": "$msCompile"
         },
         {

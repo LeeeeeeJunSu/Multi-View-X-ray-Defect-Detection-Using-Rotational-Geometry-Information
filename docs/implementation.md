@@ -2,28 +2,29 @@
 
 ## 구성과 입력
 
-`volume_generation`이 재질 RAW·볼륨 정보·3D 결함 목록을 만들고 `data_generation`이 RigelSim GGEMS GPU Monte Carlo 촬영을 수행한다. 메소드 1·2는 완료된 촬영 결과로 학습 데이터를 준비하고 Neuro-T REST 엔진에서 학습한 모델을 NeuroR로 추론한다. Rigel은 영상 입출력·전처리·기하·3D 통합·재투영을 담당한다. 상세 생성 계약은 [볼륨 생성](volume_generation.md)과 [데이터 생성](data_generation.md)을 참고한다.
+`volume_generation`이 재질 RAW·볼륨 정보·3D 결함 목록을 만들고 `data_generation`이 RigelSim GGEMS GPU Monte Carlo 촬영을 수행한다. `preprocessing`은 완료된 촬영에 Rigel AIE를 적용한다. 메소드 1·2는 완료된 전처리 결과로 학습 데이터를 준비하고 Neuro-T REST 엔진에서 학습한 모델을 NeuroR로 추론한다. Rigel은 영상 입출력·전처리·기하·3D 통합·재투영을 담당한다. 상세 생성 계약은 [볼륨 생성](volume_generation.md)과 [데이터 생성](data_generation.md)을 참고한다.
 
 Windows x64·MSVC·C++17·CMake·Ninja를 사용한다. `Third_Party/Rigel`과 `Third_Party/NeuroR`의 벤더 폴더 구조를 유지하며 NeuroR 헤더 폴더는 원본 명칭 `lnclude`다. 학습 엔진은 SDK DLL과 별도로 실행해야 한다.
 
 | 구현 위치 | 역할 |
 | --- | --- |
 | [Implement/method_1/Main.cpp](../Implement/method_1/Main.cpp), [Implement/method_2/Main.cpp](../Implement/method_2/Main.cpp) | 메소드별 진입점 |
+| [Implement/preprocessing](../Implement/preprocessing/) | 촬영 결과의 Rigel AIE 전처리·완료 결과 목록 |
 | [Implement/common](../Implement/common/) | 촬영 입력 검증, 학습 데이터 생성, Neuro-T 연동, NeuroR 추론, 통합·재투영 |
 | [Implement/analysis_visualization](../Implement/analysis_visualization/) | 완료 결과의 GT 비교·지표·대시보드 |
 
-메소드 Config는 `Data/input/method_1/config.json`과 `Data/input/method_2/config.json`이다. 상대 경로는 Config 폴더 기준이며, TIFF·RAW·GT를 입력 폴더로 복사하지 않는다. `data_generation_directory`에는 특정 실행 폴더 또는 `latest.json`이 있는 출력 루트를 지정한다. 진행 중·실패·준비만 수행한 촬영은 거부한다.
+메소드 Config는 `Data/input/method_1/config.json`과 `Data/input/method_2/config.json`이다. 상대 경로는 Config 폴더 기준이며, TIFF·RAW·GT를 입력 폴더로 복사하지 않는다. `preprocessing_directory`에는 특정 완료 전처리 실행 폴더 또는 `latest.json`이 있는 출력 루트를 지정한다. `projection_image`는 `preprocessed_image_path`를 선택한다. 진행 중·실패·준비만 수행한 결과는 거부하며, 촬영 기하와 GT는 전처리 결과가 기록한 원본 촬영 출처를 따라 읽는다. AIE 파라미터와 출력 계약은 [전처리 가이드](preprocessing.md)에 있다.
 
 | 설정 | 의미 |
 | --- | --- |
 | `execution_mode` | `train_infer`(기본값), `train_prepare`, `infer`, `validate` |
-| `data_generation_directory` | 완료된 촬영 실행 또는 출력 루트 |
-| `projection_image` | 광자 수로 나눈 `normalized_image_path` 또는 누적 에너지 `image_path` |
+| `preprocessing_directory` | 완료된 AIE 전처리 실행 또는 출력 루트 |
+| `projection_image` | 기본값 `preprocessed_image_path`; AIE 전처리 영상 |
 | `output_directory` | 실행 결과 루트 |
 | `model_path` | `infer`에서 사용할 기존 `.net` 또는 `.nrpd`; 학습 모드에서는 불필요 |
 | `neuro_device`, `rigel_device`, `rigel_gpu` | 추론 장치와 통합·재투영의 CPU/GPU 선택 |
 | `input_channels` | 1 또는 3; 3이면 같은 회색값을 채널마다 반복 |
-| `input_min`, `input_max` | 원본 값을 0~255로 고정 선형 변환하고 범위 밖을 제한하는 구간 |
+| `input_min`, `input_max` | 생략 시 완료된 전처리 실행의 `output_range`를 공유; 함께 지정하면 수동 고정 구간으로 덮어씀 |
 | `volume_threshold` | 정규화된 3D 점수의 Mask 임계값 |
 | `anomaly_score_max`, `weight_cam_by_score` | 메소드 1의 CAM 점수 가중 설정 |
 | `defect_class_ids` | 메소드 2의 결함 클래스; 학습 모드는 `[1]` |
@@ -44,12 +45,13 @@ Windows x64·MSVC·C++17·CMake·Ninja를 사용한다. `Third_Party/Rigel`과 `
 ```powershell
 .\Tools\run-release.ps1 -App VolumeGeneration
 .\Tools\run-release.ps1 -App DataGeneration
+.\Tools\run-release.ps1 -App Preprocessing
 # 학습 엔진을 실행하고 정상·결함 학습 데이터를 준비한 뒤
 .\Tools\run-release.ps1 -App Method1
 .\Tools\run-release.ps1 -App Method2
 # 학습·추론·통합이 complete로 끝난 뒤
 .\Tools\run-release.ps1 -App AnalysisVisualization
-# 학습 없이 촬영 입력만 검증
+# 학습 없이 전처리 입력과 촬영 기하만 검증
 .\Tools\run-release.ps1 -App Method1 -ValidateOnly
 ```
 
@@ -70,7 +72,7 @@ Neuro-T 엔진 기본 주소는 REST `127.0.0.1:8002`다. 학습에는 `ANC`·`S
 | `timeout_seconds`, `poll_interval_ms` | `21600`, `2000` | 학습 제한 시간과 상태 확인 간격 |
 | `no_augmentation` | `false` | 기본값은 엔진 증강 사용 |
 
-학습 이미지 저장과 추론은 같은 `input_min`·`input_max` 선형 변환과 uint8 변환을 공유한다. 원본 촬영 입력은 256×256이며 학습 입력 크기 512×512는 엔진·NeuroR 전처리에서 처리한다. 두 메소드의 기본 변환 구간은 0~2.56×10⁻⁵(`input_max: 0.0000256`)다. 촬영 조건을 변경할 때는 입력 영상의 값 분포와 uint8 변환 후 포화 여부를 확인해 구간을 설정한다. 영상별 자동 대비 조정 없이 학습·추론 전체에 같은 구간을 사용한다.
+학습 이미지 저장과 추론은 전처리 실행의 전체 영상에서 측정한 `output_range`로 0~255 선형 변환과 uint8 변환을 수행한다. `input_min`·`input_max`를 함께 지정하면 해당 고정 구간을 사용한다. AIE 영상은 원본의 256×256 크기를 유지하며 학습 입력 크기 512×512는 엔진·NeuroR 전처리에서 처리한다.
 
 메소드 1은 Anomaly Classification이다. 정상 영상만 학습·검증에 사용하며 최소 정상 학습 10장·검증 3장·시험 3장과 이상 시험 영상 1장이 필요하다. 이상 영상은 전부 시험에 둔다. 정상은 명시적인 빈 결함 목록을 가진 정상 볼륨으로 확인하며, 결함 볼륨에서 결함이 시야에 안 보이는 영상은 정상으로 취급하지 않고 제외한다. 결함 주석이 없으면 학습을 거부한다.
 
@@ -91,9 +93,9 @@ Neuro-T 엔진 기본 주소는 REST `127.0.0.1:8002`다. 학습에는 `ANC`·`S
 
 학습 엔진의 `.net`을 NeuroR로 읽어 batch size 1 Predictor를 만들고 `model.nrpd`로 저장한다. 메소드 1은 `MODELIO_OUT_CAM`과 `MODELIO_OUT_ANOMALY_SCORE`, 메소드 2는 Segmentation 출력을 사용한다. 기존 `.net`과 `.nrpd`도 모델 종류·출력을 검사한다. `.nrpd`는 생성 장치와 호환되는 GPU·드라이버·SDK 환경이 필요하다.
 
-1. 원본 촬영 목록·영상·기하를 검증하고 학습 모드에서는 학습·검증·시험 자료와 라벨을 저장한다.
+1. 완료된 AIE 전처리 목록·영상과 원본 촬영 기하를 검증하고 학습 모드에서는 학습·검증·시험 자료와 라벨을 저장한다.
 2. Neuro-T에서 모델을 학습하고 `.net`·엔진 지표·요청·상태를 보관한 뒤 Predictor를 저장한다.
-3. 원본 촬영 전체를 추론한다. 메소드 1은 BGR CAM을 Hue 기반 스칼라 점수로 바꾸고 선택적으로 `anomaly_score / anomaly_score_max`를 곱한다. 메소드 2는 Contour 내부에서 Hole을 뺀 Mask들을 합집합으로 만든다.
+3. 원본 촬영 목록과 대응하는 AIE 전처리 영상 전체를 추론한다. 메소드 1은 BGR CAM을 Hue 기반 스칼라 점수로 바꾸고 선택적으로 `anomaly_score / anomaly_score_max`를 곱한다. 메소드 2는 Contour 내부에서 Hole을 뺀 Mask들을 합집합으로 만든다.
 4. 원본 촬영 기하로 시점별 점수를 3D 격자에 역투영하고 coverage로 정규화한다. 관측되지 않은 복셀은 0이다.
 5. `volume_threshold`로 3D Mask를 만들고 같은 촬영 기하로 각 시점의 2D 검출 Mask를 재투영한다.
 

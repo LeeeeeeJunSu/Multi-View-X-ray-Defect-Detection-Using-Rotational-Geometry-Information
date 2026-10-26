@@ -79,13 +79,26 @@ add_executable(data_generation Implement/data_generation/Main.cpp)
 target_link_libraries(data_generation PRIVATE xray_generation)
 target_link_libraries(xray_pipeline PRIVATE xray_generation)
 
+add_library(xray_preprocessing STATIC Implement/preprocessing/Preprocessing.cpp)
+target_include_directories(xray_preprocessing PUBLIC
+    "${CMAKE_CURRENT_SOURCE_DIR}/Implement/preprocessing" "${CMAKE_CURRENT_SOURCE_DIR}/Implement/common")
+target_link_libraries(xray_preprocessing PUBLIC
+    Rigel::Core Rigel::Base Rigel::ImageProcessing xray_dataset_paths)
+target_link_directories(xray_preprocessing PUBLIC "${RIGEL_ROOT}/lib")
+target_compile_definitions(xray_preprocessing PUBLIC NOMINMAX WIN32_LEAN_AND_MEAN XRAY_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_compile_options(xray_preprocessing PUBLIC /utf-8 /W4 /permissive- /external:anglebrackets /external:W0)
+target_compile_options(xray_preprocessing PUBLIC "$<$<CONFIG:Release>:/Zi>")
+target_link_options(xray_preprocessing INTERFACE "$<$<CONFIG:Release>:/DEBUG:FULL;/OPT:REF;/OPT:ICF>")
+add_executable(preprocessing Implement/preprocessing/Main.cpp)
+target_link_libraries(preprocessing PRIVATE xray_preprocessing)
+
 add_library(xray_analysis STATIC Implement/analysis_visualization/Analysis.cpp)
 target_include_directories(xray_analysis PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/Implement/analysis_visualization")
 target_link_libraries(xray_analysis PUBLIC xray_generation Rigel::ImageProcessing)
 add_executable(analysis_visualization Implement/analysis_visualization/Main.cpp)
 target_link_libraries(analysis_visualization PRIVATE xray_analysis)
 
-stage_sdk_runtime(method1 method2 data_generation volume_generation analysis_visualization)
+stage_sdk_runtime(method1 method2 data_generation preprocessing volume_generation analysis_visualization)
 
 include(CTest)
 if(BUILD_TESTING)

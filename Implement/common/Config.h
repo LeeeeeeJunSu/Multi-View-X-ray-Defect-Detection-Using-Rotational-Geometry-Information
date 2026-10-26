@@ -19,6 +19,7 @@ inline const wchar_t* projectName(Method method)
 struct View
 {
     rg::String imagePath;
+    rg::String sourceImagePath;
     unsigned int viewIndex = 0;
     float gantryAngleScalarDeg = 0;
     double scanZMm = 0;
@@ -47,6 +48,9 @@ struct Config
     rg::String modelPath;
     rg::String outputDirectory;
     rg::String dataGenerationDirectory;
+    rg::String preprocessingDirectory;
+    rg::String preprocessingManifestPath;
+    rg::String preprocessingProjectionsManifestPath;
     rg::String datasetManifestPath;
     rg::String projectionsManifestPath;
     rg::String volumeId;

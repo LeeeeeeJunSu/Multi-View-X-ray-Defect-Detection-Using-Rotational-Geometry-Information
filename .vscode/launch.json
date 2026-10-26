@@ -35,6 +35,17 @@
       "console": "integratedTerminal"
     },
     {
+      "name": "Preprocessing Debug",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/Build/Debug/preprocessing.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/Data/input/preprocessing",
+      "preLaunchTask": "Build Preprocessing Debug",
+      "envFile": "${workspaceFolder}/Tools/tools.env",
+      "console": "integratedTerminal"
+    },
+    {
       "name": "Method1 Debug",
       "type": "cppvsdbg",
       "request": "launch",
