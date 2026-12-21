@@ -1,4 +1,5 @@
 #pragma once
+#include "AngleModels.h"
 #include <array>
 #include <vector>
 #include <RigelCore/RigelCore.h>
@@ -45,6 +46,9 @@ struct Config
 {
     rg::String executionMode = L"train_infer";
     TrainingSettings training;
+    rg::String modelGrouping = L"all_views";
+    double angleGroupPeriodDeg = 360.0;
+    std::vector<AngleModel> angleModels;
     rg::String modelPath;
     rg::String outputDirectory;
     rg::String dataGenerationDirectory;
@@ -59,6 +63,8 @@ struct Config
     rg::String defectsPath;
     rg::String sourceConfigurationPath;
     rg::String projectionImage = L"normalized_image_path";
+    rg::String reconstructionGrid = L"source_grid";
+    rg::String reconstructionOutput = L"detection";
     std::size_t photons = 0;
     int neuroDevice = 0;
     int rigelDevice = 0;
@@ -76,8 +82,6 @@ struct Config
     float inputMax = 65535;
     int inputChannels = 3;
     float volumeThreshold = 0.6f;
-    float anomalyScoreMax = 100;
-    bool weightCamByScore = true;
     std::vector<int> defectClasses;
     std::vector<View> views;
 };

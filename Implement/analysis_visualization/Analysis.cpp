@@ -247,7 +247,7 @@ struct SourceView
 };
 struct Source
 {
-    rg::String directory;
+    rg::String directory, projectionsManifestPath;
     std::map<std::wstring, SourceVolume> volumes;
     std::map<ViewKey, SourceView> views;
     std::map<GroupKey, std::set<uint64_t>> groups;
@@ -291,6 +291,7 @@ Source readSource(const Settings& settings)
                 L"Duplicate source volume ID.");
     }
     const auto projectionsPath = resolve(source.directory, manifest.root().value(L"projections_manifest", L""));
+    source.projectionsManifestPath = projectionsPath;
     const auto projectionsParent = rg::FilePath::getEnclosingDirectory(projectionsPath);
     auto projections = loadJson(projectionsPath);
     require(projections.root().value(L"status", L"") == L"complete", L"Source projection manifest is incomplete.");
@@ -357,6 +358,117 @@ Source readSource(const Settings& settings)
     for (const auto& acquisition : manifest.root().child(L"acquisitions").children())
         require(acquisition.value(L"status", L"") == L"complete", L"A source acquisition is incomplete.");
     return source;
+}
+struct MethodInputs
+{
+    std::map<ViewKey, rg::String> images;
+    rg::String preprocessingDirectory, preprocessingDataset, preprocessingProjections;
+};
+MethodInputs readMethodInputs(const rg::String& configurationPath, const Source& source)
+{
+    const auto parent = rg::FilePath::getEnclosingDirectory(configurationPath);
+    auto configuration = loadJson(configurationPath);
+    const auto config = configuration.root();
+    require(pathKey(resolveRunDirectory(resolve(parent, config.value(L"data_generation_directory", L"")))) ==
+                pathKey(source.directory),
+            L"A method configuration refers to a different data-generation run.");
+    MethodInputs inputs;
+    const bool preprocessed = config.has(L"preprocessing_directory");
+    const auto projectionField =
+        config.value(L"projection_image", preprocessed ? L"preprocessed_image_path" : L"normalized_image_path");
+    if (!preprocessed)
+    {
+        require(projectionField == L"image_path" || projectionField == L"normalized_image_path",
+                L"A method without preprocessing must select image_path or normalized_image_path.");
+        for (const auto& entry : source.views)
+            inputs.images.emplace(entry.first,
+                                  projectionField == L"image_path" ? entry.second.image : entry.second.normalizedImage);
+        return inputs;
+    }
+    require(projectionField == L"preprocessed_image_path",
+            L"A method with preprocessing must select preprocessed_image_path.");
+    inputs.preprocessingDirectory = resolveRunDirectory(resolve(parent, config.value(L"preprocessing_directory", L"")));
+    inputs.preprocessingDataset = rg::FilePath::join(inputs.preprocessingDirectory, L"dataset.json");
+    auto dataset = loadJson(inputs.preprocessingDataset);
+    const auto prepared = dataset.root();
+    require(prepared.value(L"status", L"") == L"complete" && prepared.value(L"stage", L"") == L"preprocessing" &&
+                prepared.value(L"filter", L"") == L"Rigel.AIE" && prepared.value(L"geometry_preserved", false),
+            L"Analysis requires completed, geometry-preserving Rigel AIE preprocessing inputs.");
+    require(pathKey(resolve(inputs.preprocessingDirectory, prepared.value(L"source_data_generation_directory", L""))) ==
+                    pathKey(source.directory) &&
+                pathKey(resolve(inputs.preprocessingDirectory, prepared.value(L"source_dataset_manifest", L""))) ==
+                    pathKey(rg::FilePath::join(source.directory, L"dataset.json")) &&
+                pathKey(resolve(inputs.preprocessingDirectory, prepared.value(L"source_projections_manifest", L""))) ==
+                    pathKey(source.projectionsManifestPath),
+            L"Preprocessing provenance differs from the validated original capture.");
+    const auto sourceField = prepared.value(L"source_projection_image", L"");
+    require(sourceField == L"image_path" || sourceField == L"normalized_image_path",
+            L"Preprocessing must identify its original source projection image field.");
+    inputs.preprocessingProjections =
+        resolve(inputs.preprocessingDirectory, prepared.value(L"projections_manifest", L""));
+    const auto projectionsParent = rg::FilePath::getEnclosingDirectory(inputs.preprocessingProjections);
+    auto projections = loadJson(inputs.preprocessingProjections);
+    require(projections.root().value(L"status", L"") == L"complete" &&
+                projections.root().value(L"stage", L"") == L"preprocessing" &&
+                pathKey(resolve(projectionsParent, projections.root().value(L"source_data_generation_directory",
+                                                                            L""))) == pathKey(source.directory),
+            L"The preprocessing projection index is incomplete or names another capture.");
+    const auto entries = projections.root().child(L"projections");
+    require(entries.isArray() && entries.numChildren() == source.views.size() &&
+                integer(prepared.child(L"images_expected")) == source.views.size() &&
+                integer(prepared.child(L"images_completed")) == source.views.size(),
+            L"Preprocessing image totals differ from the complete original capture.");
+    // Match the same identity/geometry/provenance contract used by Config.cpp's
+    // selectPreprocessedImages; original images remain the source of GT geometry.
+    auto originals = loadJson(source.projectionsManifestPath);
+    const auto originalParent = rg::FilePath::getEnclosingDirectory(source.projectionsManifestPath);
+    std::map<ViewKey, rg::JsonNode> originalByView;
+    for (const auto& entry : originals.root().child(L"projections").children())
+    {
+        const ViewKey key{std::wstring(entry.value(L"volume_id", L"").c_str()), integer(entry.child(L"photons")),
+                          integer(entry.child(L"view_index"))};
+        require(source.views.count(key) == 1 && originalByView.emplace(key, entry).second,
+                L"Original capture projection identities changed during analysis.");
+    }
+    require(originalByView.size() == source.views.size(), L"Original capture projection identities are incomplete.");
+    std::set<std::wstring> uniqueOutputs;
+    const auto prefix = pathKey(inputs.preprocessingDirectory) + L"\\";
+    for (const auto& entry : entries.children())
+    {
+        const ViewKey key{std::wstring(entry.value(L"volume_id", L"").c_str()), integer(entry.child(L"photons")),
+                          integer(entry.child(L"view_index"))};
+        require(entry.isObject() && source.views.count(key) == 1,
+                L"A preprocessing projection references an unknown original volume/photon/view.");
+        const auto& original = source.views.at(key);
+        const auto originalEntry = originalByView.at(key);
+        const auto& volume = source.volumes.at(std::get<0>(key)).settings;
+        const auto& sourceImage = sourceField == L"image_path" ? original.image : original.normalizedImage;
+        require(
+            entry.value(L"status", L"") == L"complete" && entry.value(L"preprocessing_filter", L"") == L"Rigel.AIE" &&
+                pathKey(resolve(projectionsParent, entry.value(L"source_image_path", L""))) == pathKey(sourceImage) &&
+                pathKey(resolve(projectionsParent, entry.value(L"defects_path", L""))) == pathKey(original.defectsPath),
+            L"A preprocessing image is incomplete or names a different source image/annotations.");
+        const auto annotated = entry.child(L"has_defect_annotations");
+        require(annotated.valid() && annotated.as(false) == annotated.as(true) && annotated.as(false) &&
+                    entry.value(L"rotation_axis", L"") == volume.rotationAxis &&
+                    std::abs(number(entry.child(L"gantry_angle_deg")) - original.angle) < 1e-5 &&
+                    std::abs(number(entry.child(L"scan_z_mm")) -
+                             generation::viewZPosition(volume, static_cast<unsigned int>(std::get<2>(key)))) < 1e-6,
+                L"Preprocessing changed source acquisition geometry or annotation availability.");
+        for (const auto* field : {L"volume_index", L"angle_index", L"z_position_index", L"random_seed"})
+            require(integer(entry.child(field)) == integer(originalEntry.child(field)),
+                    L"Preprocessing changed a source acquisition index or seed.");
+        for (const auto* field : {L"job", L"result"})
+            require(pathKey(resolve(projectionsParent, entry.value(field, L""))) ==
+                        pathKey(resolve(originalParent, originalEntry.value(field, L""))),
+                    L"Preprocessing names a different source acquisition job/result.");
+        const auto image = resolve(projectionsParent, entry.value(L"preprocessed_image_path", L""));
+        const auto imageKey = pathKey(image);
+        require(imageKey.compare(0, prefix.size(), prefix) == 0 && rg::File::exists(image) &&
+                    uniqueOutputs.insert(imageKey).second && inputs.images.emplace(key, image).second,
+                L"Preprocessed images must exist uniquely inside their run and have unique capture identities.");
+    }
+    return inputs;
 }
 struct ViewResult
 {
@@ -454,6 +566,7 @@ std::vector<MethodAnalysis> inspect(const Settings& settings, const rg::String& 
                               {}};
         require(result.implementation == L"method1_anomaly" || result.implementation == L"method2_segmentation",
                 L"Method result implementation identifier is unsupported.");
+        std::map<std::wstring, MethodInputs> inputCache;
         std::set<GroupKey> seen;
         for (const auto& group : groups.children())
         {
@@ -487,15 +600,24 @@ std::vector<MethodAnalysis> inspect(const Settings& settings, const rg::String& 
                             pathKey(source.directory),
                     L"A method group run report is incomplete or refers to a different source/group/method.");
             const auto configurationPath = resolve(directory, group.value(L"configuration", L""));
-            const auto configurationParent = rg::FilePath::getEnclosingDirectory(configurationPath);
-            auto methodConfig = loadJson(configurationPath);
-            require(pathKey(resolveRunDirectory(
-                        resolve(configurationParent, methodConfig.root().value(L"data_generation_directory", L"")))) ==
-                        pathKey(source.directory),
-                    L"A method configuration refers to a different data-generation run.");
-            const auto projectionField = methodConfig.root().value(L"projection_image", L"normalized_image_path");
-            require(projectionField == L"image_path" || projectionField == L"normalized_image_path",
-                    L"Method projection_image must select image_path or normalized_image_path.");
+            const auto configurationKey = pathKey(configurationPath);
+            auto cached = inputCache.find(configurationKey);
+            if (cached == inputCache.end())
+                cached = inputCache.emplace(configurationKey, readMethodInputs(configurationPath, source)).first;
+            const auto& inputs = cached->second;
+            if (!inputs.preprocessingDirectory.empty())
+            {
+                require(
+                    pathKey(resolve(directory, root.value(L"source_preprocessing_directory", L""))) ==
+                            pathKey(inputs.preprocessingDirectory) &&
+                        pathKey(resolve(directory, root.value(L"source_preprocessing_dataset", L""))) ==
+                            pathKey(inputs.preprocessingDataset) &&
+                        pathKey(resolve(directory, root.value(L"source_preprocessing_projections", L""))) ==
+                            pathKey(inputs.preprocessingProjections) &&
+                        pathKey(resolve(reportParent, report.root().value(L"source_preprocessing_directory", L""))) ==
+                            pathKey(inputs.preprocessingDirectory),
+                    L"Method result preprocessing provenance differs from its validated configuration.");
+            }
             auto fusedMetadata = loadJson(resolve(directory, group.value(L"fused_volume_metadata", L"")));
             require(fusedMetadata.root().value(L"dtype", L"") == L"float32" &&
                         fusedMetadata.root().value(L"byte_order", L"") == L"little_endian",
@@ -541,7 +663,7 @@ std::vector<MethodAnalysis> inspect(const Settings& settings, const rg::String& 
                         L"Method view pairing is unknown or duplicated.");
                 geometry.scanZMm = generation::viewZPosition(selected, static_cast<unsigned int>(index));
                 const auto& original = source.views.at({key.first, photons, index});
-                const auto& sourceImage = projectionField == L"image_path" ? original.image : original.normalizedImage;
+                const auto& sourceImage = inputs.images.at({key.first, photons, index});
                 const double angle = number(view.child(L"gantry_angle_deg"));
                 require(std::abs(angle - original.angle) < 1e-5 &&
                             pathKey(resolve(directory, view.value(L"image", L""))) == pathKey(sourceImage) &&

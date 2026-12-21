@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'">
+<title>다중시점 X-ray 결함 검출</title>
+<link rel="stylesheet" href="viewer/screen.css"><script defer src="data/objects.js"></script><script defer src="viewer/view.js"></script></head>
+<body><main>
+<header><h1>다중시점 X-ray 결함 검출</h1>
+<nav aria-label="결과 화면"><button id="showCases" aria-pressed="true">시편별 비교</button><button id="showScores" aria-pressed="false">전체 결과</button></nav></header>
+<p id="alert" role="alert" hidden></p>
+<noscript>압축을 모두 풀고 자바스크립트를 지원하는 브라우저에서 여세요.</noscript>
+<section id="exam" aria-label="시편과 기공 살펴보기">
+<div class="controls">
+<label>대표 사례<select id="preset" aria-label="대표 사례"></select></label>
+<label>시험 시편<select id="sample"></select></label><label>확대할 기공<select id="pore"></select></label>
+<label>정상 기준<select id="ref"><option value="A">각도별</option><option value="G">60° 간격 공유</option></select></label>
+<label>비교 조건<select id="mode"><option value="B">기본 네 방법</option><option value="S">보완 후, M3 가중치 이전</option><option value="I">보완 후, M3 독립 학습</option><option value="P">M3 학습 방식 비교</option><option value="R">M3 정상 기준 비교</option></select></label>
+</div>
+<div class="overview">
+<div class="scene"><h2 id="headline"></h2><p id="why"></p></div>
+<div class="overlay"><div class="legend"><span class="truth">정답</span><span class="pred">예측</span></div>
+<label class="small">표시<select id="display"><option value="3">정답과 예측</option><option value="1">정답만</option><option value="2">예측만</option><option value="0">영상만</option></select></label>
+</div></div>
+<div id="work">
+<div class="frame"><div class="frhead"><h3>시편 전체</h3><span id="fullMethod"></span></div>
+<canvas id="full" width="1024" height="1024" aria-label="시편 전체 X-ray 영상과 확대 영역"></canvas>
+<div id="summary"></div></div>
+<div><div class="frhead"><h3 id="cropLabel">같은 위치 확대</h3><span>영상을 선택해 시편 전체와 대조</span></div><div class="crops" id="crops"></div><p id="distance"></p></div>
+</div>
+<div class="transport"><button id="play" aria-pressed="false">회전 재생</button><button id="prev" aria-label="이전 각도">이전</button><output for="angle" id="degree" aria-live="off">0°</output><input id="angle" type="range" value="0" min="0" max="17" step="1" aria-label="촬영 각도">
+<button id="next" aria-label="다음 각도">다음</button><button id="zero">0°로</button></div>
+<p id="context"></p>
+<details><summary>화면과 판정 읽는 법</summary>
+<div class="help"><p>합성 영상에서 기공을 선택하면 전체 화면의 흰 사각형과 오른쪽 확대 영상이 같은 위치를 따라갑니다. 전체 영상은 256 × 256픽셀, 확대 영역은 40 × 40픽셀입니다. 가장자리에서는 기공이 가운데에서 벗어날 수 있습니다. 정상 시편은 전체 화면으로 비교합니다.</p>
+<p>노란 실선은 정답, 청록 점선은 예측입니다. 화면 안에 걸친 주변 기공도 모두 표시합니다. M3은 3차원 박스를 투영하고 다른 세 방법은 윤곽을 투영했습니다. 두 선이 일치하는 곳에서는 점선 사이로 실선이 보입니다.</p>
+<p>기공을 찾았는지는 18장의 영상에서 구한 3차원 중심으로 판정했습니다. 중심 거리가 정답 반지름 이내인 쌍 중에서 반지름 대비 거리가 짧은 순으로 하나씩 연결했습니다. 한 시점의 겹침 정도와 3차원 판정은 다를 수 있습니다.</p>
+<p>검출에는 연결된 예측까지의 거리, 미검출에는 가장 가까운 예측까지의 거리가 나옵니다. 시편에 예측이 없으면 거리를 표시하지 않습니다. 보완 조건의 M1은 기본과 같습니다. 화살표 키로 한 장씩 넘길 수 있습니다.</p></div></details>
+</section>
+<section id="results" hidden><h2>검증과 시험에서의 16개 조건</h2>
+<p>정상 기준은 각도별 18개 또는 60° 간격의 여섯 방향씩 묶어 계산한 3개입니다. 모든 시편에서 18장을 사용했습니다.</p>
+<div class="line"><label>자료 선택<select id="split"><option value="test">시험 시편 20개</option><option value="val">검증 시편 20개</option></select></label><p id="scoreInfo"></p></div>
+<div class="scroll"><table id="resultsTable"></table></div>
+<div class="help"><p>중심 검출은 정답 1개와 예측 1개를 연결합니다. 남은 정답은 미검출, 남은 예측은 오검출입니다. F1은 정밀도와 재현율의 조화평균입니다.</p><p>윤곽은 정답과 예측의 교집합 면적을 합집합 면적으로 나눈 비율(IoU)이 0.70 이상일 때 일치로 셌습니다. M3의 박스에는 IoU 0.50을 적용했습니다. 서로 다른 기준이므로 항목별로 비교합니다.</p><p>판정 기준은 검증 시편에서 결정했습니다. 과거 개발에서 같은 합성 자료를 사용했으므로 결과는 이 자료 내 비교에 한정합니다.</p></div></section>
+<footer>저장된 예측으로 비교한 결과입니다. 새 영상에 대한 추론은 수행하지 않습니다.</footer>
+</main></body></html>

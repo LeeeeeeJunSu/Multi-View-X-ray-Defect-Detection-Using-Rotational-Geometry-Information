@@ -18,6 +18,9 @@ target_compile_options(xray_dataset_paths PUBLIC "$<$<CONFIG:Release>:/Zi>")
 target_link_options(xray_dataset_paths INTERFACE "$<$<CONFIG:Release>:/DEBUG:FULL;/OPT:REF;/OPT:ICF>")
 
 add_library(xray_pipeline STATIC
+    Implement/common/AngleModels.cpp
+    Implement/common/AngleTraining.cpp
+    Implement/common/AngleInference.cpp
     Implement/common/Config.cpp
     Implement/common/Inference.cpp
     Implement/common/ImageInput.cpp
@@ -42,6 +45,20 @@ add_executable(method1 Implement/method_1/Main.cpp)
 add_executable(method2 Implement/method_2/Main.cpp)
 target_link_libraries(method1 PRIVATE xray_pipeline)
 target_link_libraries(method2 PRIVATE xray_pipeline)
+
+# The R-CNN methods use PyTorch; Neuro-T only exposes the ANC/SEG tasks above.
+find_package(Python3 COMPONENTS Interpreter QUIET)
+if(NOT Python3_Interpreter_FOUND)
+    set(Python3_EXECUTABLE "python.exe")
+endif()
+add_executable(method3 Implement/method_3/Main.cpp)
+add_executable(method4 Implement/method_4/Main.cpp)
+foreach(target IN ITEMS method3 method4)
+    target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/Implement/common")
+    target_compile_definitions(${target} PRIVATE
+        XRAY_SOURCE_DIR="${CMAKE_SOURCE_DIR}" XRAY_PYTHON_EXECUTABLE="${Python3_EXECUTABLE}")
+    target_compile_options(${target} PRIVATE /utf-8 /W4 /permissive-)
+endforeach()
 
 add_library(xray_volume_generation STATIC
     Implement/volume_generation/Config.cpp
@@ -111,8 +128,25 @@ if(BUILD_TESTING)
     add_dependencies(volume_generation_tests stage_sdk_runtime)
     add_test(NAME volume_generation_voxel_rounding
         COMMAND volume_generation_tests "${CMAKE_BINARY_DIR}/volume_generation_test_outputs")
-    add_executable(training_tests Tests/TrainingTests.cpp Tests/TrainingGeometryTests.cpp)
+    add_executable(training_tests Tests/TrainingTests.cpp Tests/TrainingGeometryTests.cpp Tests/AngleModelTests.cpp
+        Tests/AngleSegmentationTests.cpp)
     target_link_libraries(training_tests PRIVATE xray_pipeline)
     add_dependencies(training_tests stage_sdk_runtime)
     add_test(NAME training_data COMMAND training_tests "${CMAKE_BINARY_DIR}/training_test_outputs")
+    add_executable(fusion_tests Tests/FusionTests.cpp)
+    target_link_libraries(fusion_tests PRIVATE xray_pipeline)
+    add_dependencies(fusion_tests stage_sdk_runtime)
+    add_test(NAME fusion_normalized_fov COMMAND fusion_tests)
+    if(Python3_Interpreter_FOUND)
+        add_test(NAME method3_help COMMAND method3 --help)
+        add_test(NAME method4_help COMMAND method4 --help)
+        execute_process(
+            COMMAND "${Python3_EXECUTABLE}" -c "import numpy, PIL, torch, torchvision"
+            RESULT_VARIABLE XRAY_LEARNING_DEPENDENCIES OUTPUT_QUIET ERROR_QUIET)
+        if(XRAY_LEARNING_DEPENDENCIES EQUAL 0)
+            add_test(NAME multiview_rcnn
+                COMMAND "${Python3_EXECUTABLE}" -m unittest discover -s Tests -p "test_multiview*.py")
+            set_tests_properties(multiview_rcnn PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+        endif()
+    endif()
 endif()

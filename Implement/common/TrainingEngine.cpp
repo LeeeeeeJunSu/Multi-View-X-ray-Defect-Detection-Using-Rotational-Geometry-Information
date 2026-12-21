@@ -358,6 +358,24 @@ bool artifactsReady(const rg::String& modelPath, const rg::String& metricsPath)
     return metrics.load(metricsPath) && metrics.root().isObject();
 }
 
+bool resolveCompletedArtifacts(const rg::String& engineDirectory, rg::JsonNode artifacts, rg::String& modelPath)
+{
+    // Neuro-T 5 writes learned artifacts below result; older engines use the output root.
+    for (const auto& directory : {rg::String(rg::FilePath::join(engineDirectory, L"result")), engineDirectory})
+    {
+        const auto model = rg::String(rg::FilePath::join(directory, L"model.net"));
+        const auto metrics = rg::String(rg::FilePath::join(directory, L"metrics.json"));
+        if (!artifactsReady(model, metrics))
+            continue;
+        modelPath = model;
+        artifacts.set(L"model", model);
+        artifacts.set(L"metrics", metrics);
+        artifacts.set(L"predict_result", rg::FilePath::join(directory, L"predict_result.json"));
+        return true;
+    }
+    return false;
+}
+
 rg::String pathSegment(const rg::String& value)
 {
     const auto bytes = toUtf8(value);
@@ -426,8 +444,9 @@ rg::String trainModel(const Config& config, Method method, const rg::String& tas
     if (!rg::Directory::ensureExists(trainingDirectory))
         throw rg::Exception(L"Cannot create the training result directory.");
     const auto engineDirectory = rg::String(rg::FilePath::join(trainingDirectory, L"engine"));
-    const auto modelPath = rg::String(rg::FilePath::join(engineDirectory, L"model.net"));
-    const auto metricsPath = rg::String(rg::FilePath::join(engineDirectory, L"metrics.json"));
+    const auto resultDirectory = rg::String(rg::FilePath::join(engineDirectory, L"result"));
+    auto modelPath = rg::String(rg::FilePath::join(resultDirectory, L"model.net"));
+    const auto metricsPath = rg::String(rg::FilePath::join(resultDirectory, L"metrics.json"));
     const auto reportPath = rg::String(rg::FilePath::join(trainingDirectory, L"training.json"));
     const auto started = Clock::now();
     rg::JsonDocument reportDocument;
@@ -445,7 +464,7 @@ rg::String trainModel(const Config& config, Method method, const rg::String& tas
     artifacts.set(L"model", modelPath);
     artifacts.set(L"metrics", metricsPath);
     artifacts.set(L"recipe", rg::FilePath::join(engineDirectory, L"recipe.json"));
-    artifacts.set(L"predict_result", rg::FilePath::join(engineDirectory, L"predict_result.json"));
+    artifacts.set(L"predict_result", rg::FilePath::join(resultDirectory, L"predict_result.json"));
     artifacts.set(L"schema", rg::FilePath::join(trainingDirectory, L"openapi.json"));
     artifacts.set(L"request", rg::FilePath::join(trainingDirectory, L"train_request.json"));
     artifacts.set(L"submission", rg::FilePath::join(trainingDirectory, L"train_submit.json"));
@@ -513,7 +532,7 @@ rg::String trainModel(const Config& config, Method method, const rg::String& tas
             // without depending on the engine retaining a completed task in its in-memory queue.
             if (completed)
             {
-                if (artifactsReady(modelPath, metricsPath))
+                if (resolveCompletedArtifacts(engineDirectory, artifacts, modelPath))
                 {
                     report.set(L"status", L"complete");
                     report.set(L"finished_at", utcNow());
@@ -581,7 +600,7 @@ rg::String trainModel(const Config& config, Method method, const rg::String& tas
                     throw rg::Exception(rg::String(L"Neuro-T status could not be confirmed after three reads: ") +
                                         error.getDescription());
             }
-            if (completed && artifactsReady(modelPath, metricsPath))
+            if (completed && resolveCompletedArtifacts(engineDirectory, artifacts, modelPath))
             {
                 report.set(L"status", L"complete");
                 report.set(L"finished_at", utcNow());

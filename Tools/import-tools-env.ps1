@@ -79,6 +79,8 @@ function Assert-NinjaMsvcDependencies {
     }
     if ($App -in @('All', 'Method1')) { $objects['CMakeFiles/method1.dir/Implement/method_1/Main.cpp.obj'] = 'Pipeline.h' }
     if ($App -in @('All', 'Method2')) { $objects['CMakeFiles/method2.dir/Implement/method_2/Main.cpp.obj'] = 'Pipeline.h' }
+    if ($App -in @('All', 'Method3')) { $objects['CMakeFiles/method3.dir/Implement/method_3/Main.cpp.obj'] = 'LearningMethodLauncher.h' }
+    if ($App -in @('All', 'Method4')) { $objects['CMakeFiles/method4.dir/Implement/method_4/Main.cpp.obj'] = 'LearningMethodLauncher.h' }
     if ($App -in @('All', 'VolumeGeneration')) {
         $objects['CMakeFiles/xray_volume_generation.dir/Implement/volume_generation/Config.cpp.obj'] = 'VolumeGeneration.h'
         $objects['CMakeFiles/volume_generation.dir/Implement/volume_generation/Main.cpp.obj'] = 'VolumeGeneration.h'
@@ -109,7 +111,7 @@ function Assert-NinjaMsvcDependencies {
 function Get-ProjectCppFiles {
     param([string]$ProjectRoot)
     $roots = @('Implement/common', 'Implement/volume_generation', 'Implement/data_generation', 'Implement/preprocessing',
-        'Implement/method_1', 'Implement/method_2', 'Implement/analysis_visualization')
+        'Implement/method_1', 'Implement/method_2', 'Implement/method_3', 'Implement/method_4', 'Implement/analysis_visualization')
     foreach ($root in $roots) {
         $sourceRoot = Join-Path $ProjectRoot $root
         if (Test-Path -LiteralPath $sourceRoot -PathType Container) {

@@ -1,6 +1,8 @@
 #include "Fusion.h"
 #include "AcquisitionGeometry.h"
+#include <algorithm>
 #include <cmath>
+#include <limits>
 #include <RigelImageProcessing/RigelImageProcessing.h>
 #include <RigelImageProcessing/RgImageMath.hpp>
 #include <RigelImageProcessing/RgImageThreshold.h>
@@ -15,18 +17,6 @@ Fusion::Fusion(const Config& config) : m_config(config)
     const auto memory = config.rigelGpu ? RgMemGpu : RgMemHost;
     if (config.rigelGpu)
         m_stream = rg::Stream::New(config.rigelDevice);
-    m_sum = rg::rad::createVolume(
-        memory, config.rigelDevice, rgSize3u(config.volumeSize[0], config.volumeSize[1], config.volumeSize[2]),
-        rgVec3f(config.voxelSpacingMm[0], config.voxelSpacingMm[1], config.voxelSpacingMm[2]), rgVec3f(0, 0, 0));
-    // Saved RAW voxels and GGEMS use increasing +X/+Y/+Z world coordinates.
-    m_sum->setDirectionVector(0, rgVec3f(1, 0, 0));
-    m_sum->setDirectionVector(1, rgVec3f(0, 1, 0));
-    m_sum->setDirectionVector(2, rgVec3f(0, 0, 1));
-    m_sum->setOrigin(rgPoint3f(-static_cast<float>(config.volumeSize[0] - 1) * config.voxelSpacingMm[0] / 2,
-                               -static_cast<float>(config.volumeSize[1] - 1) * config.voxelSpacingMm[1] / 2,
-                               -static_cast<float>(config.volumeSize[2] - 1) * config.voxelSpacingMm[2] / 2));
-    m_coverage = m_sum->createNew();
-    m_work = m_sum->createNew();
     // ISO's native -Y source, +X detector U, +Z detector V match GGEMS world coordinates.
     m_geometry = rg::rad::ConebeamGeometryISO::New();
     for (const auto& view : config.views)
@@ -45,6 +35,55 @@ Fusion::Fusion(const Config& config) : m_config(config)
         if (!m_geometry->addProjection(pose))
             throw rg::Exception(L"Cannot represent the GGEMS source/detector pose in Rigel reconstruction geometry.");
     }
+    auto size = rgSize3u(config.volumeSize[0], config.volumeSize[1], config.volumeSize[2]);
+    auto spacing = rgVec3f(config.voxelSpacingMm[0], config.voxelSpacingMm[1], config.voxelSpacingMm[2]);
+    auto center = rgVec3f(0, 0, 0);
+    if (config.reconstructionGrid == L"detector_fov")
+    {
+        if (config.views.empty() || config.rotationAxis != L"z")
+            throw rg::Exception(L"Detector-FOV reconstruction currently requires a Z-axis circular acquisition.");
+        for (const auto& view : config.views)
+            if (std::abs(view.scanZMm - config.views.front().scanZMm) > 1e-5)
+                throw rg::Exception(L"Detector-FOV reconstruction requires a single scan-Z position.");
+        auto projection = rg::rad::createProjection(RgMemHost, 0, config.width, config.height, config.pixelPitchMm[0],
+                                                    config.pixelPitchMm[1]);
+        projection->setDirectionVector(0, rgVec2f(1, 0));
+        projection->setDirectionVector(1, rgVec2f(0, 1));
+        projection->setOrigin(rgPoint2f(-static_cast<float>(config.width - 1) * config.pixelPitchMm[0] / 2,
+                                        -static_cast<float>(config.height - 1) * config.pixelPitchMm[1] / 2));
+        // Public Rigel FOV includes the cone region; coverage records actual view support.
+        // Evidence: RgRadUtil.h; bundled rad12.5 Streak Artifacts Preview and RgRadUtilTests.
+        const auto fov = rg::rad::getReconstructionFov(m_geometry.get(), projection.get(), false, true);
+        // Object-plane detector sampling, as in bundled RgBackprojectionTests.
+        const double entranceSdd = config.sddMm - config.detectorThicknessMm / 2;
+        const float pitch = static_cast<float>(std::min(config.pixelPitchMm[0], config.pixelPitchMm[1]) *
+                                               static_cast<double>(config.sodMm) / entranceSdd);
+        if (!std::isfinite(pitch) || pitch <= 0)
+            throw rg::Exception(L"Invalid object-plane detector pitch.");
+        spacing = rgVec3f(pitch, pitch, pitch);
+        for (unsigned int axis = 0; axis < 3; ++axis)
+        {
+            const double extent = static_cast<double>(fov.m_max[axis]) - fov.m_min[axis];
+            const double samples = std::floor(extent / pitch + 1e-5) + 1;
+            if (!std::isfinite(samples) || samples < 2 || samples > 65536)
+                throw rg::Exception(L"Invalid reconstruction FOV or derived grid size.");
+            size[axis] = static_cast<unsigned int>(samples);
+            center[axis] = (fov.m_min[axis] + fov.m_max[axis]) / 2;
+        }
+    }
+    m_sum = rg::rad::createVolume(memory, config.rigelDevice, size, spacing, center);
+    // Saved RAW voxels and GGEMS use increasing +X/+Y/+Z world coordinates.
+    for (unsigned int axis = 0; axis < 3; ++axis)
+    {
+        auto direction = rgVec3f(0, 0, 0);
+        direction[axis] = 1;
+        m_sum->setDirectionVector(axis, direction);
+    }
+    m_sum->setOrigin(rgPoint3f(center[0] - static_cast<float>(size[0] - 1) * spacing[0] / 2,
+                               center[1] - static_cast<float>(size[1] - 1) * spacing[1] / 2,
+                               center[2] - static_cast<float>(size[2] - 1) * spacing[2] / 2));
+    m_coverage = m_sum->createNew();
+    m_work = m_sum->createNew();
 }
 
 RgImage2fPtr Fusion::createProjection(unsigned int index) const
@@ -88,15 +127,18 @@ void Fusion::accumulate(RgImage2f* score, unsigned int index)
     ++m_accumulated;
 }
 
-void Fusion::finalize()
+void Fusion::finalize(bool createDetectionMask)
 {
     if (m_finalized || m_accumulated != m_config.views.size())
         throw rg::Exception(L"Finalize only after every view was accumulated.");
     rg::div<float, 3>(m_sum.get(), m_coverage.get(), 0.0f, m_sum.get(), nullptr, m_stream.get());
-    rg::clamp<float, 3>(m_sum.get(), 0.0f, 1.0f, m_sum.get(), nullptr, m_stream.get());
-    m_mask = m_sum->createNew();
-    rgImageThresholdBinary<float, float, 3>(m_sum.get(), m_mask.get(), m_config.volumeThreshold, 0, 1, nullptr,
-                                            m_stream.get());
+    if (createDetectionMask)
+    {
+        rg::clamp<float, 3>(m_sum.get(), 0.0f, 1.0f, m_sum.get(), nullptr, m_stream.get());
+        m_mask = m_sum->createNew();
+        rgImageThresholdBinary<float, float, 3>(m_sum.get(), m_mask.get(), m_config.volumeThreshold, 0, 1, nullptr,
+                                                m_stream.get());
+    }
     if (m_stream)
         m_stream->synchronize();
     m_finalized = true;
@@ -104,8 +146,8 @@ void Fusion::finalize()
 
 RgImage2bPtr Fusion::reproject(unsigned int index) const
 {
-    if (!m_finalized)
-        throw rg::Exception(L"Finalize fusion before forward projection.");
+    if (!m_finalized || !m_mask)
+        throw rg::Exception(L"Create a detection mask before forward projection.");
     auto projection = createProjection(index)->cast<unsigned char>();
     projection->setImageIndex(index);
     rgBinaryForwardProjection(m_mask.get(), m_geometry.get(), projection.get(),

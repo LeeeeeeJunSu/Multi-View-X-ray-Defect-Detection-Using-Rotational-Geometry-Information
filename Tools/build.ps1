@@ -2,7 +2,7 @@ param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Release',
     [string]$BuildDirectory = '',
-    [ValidateSet('All', 'VolumeGeneration', 'DataGeneration', 'Preprocessing', 'Method1', 'Method2', 'AnalysisVisualization')]
+    [ValidateSet('All', 'VolumeGeneration', 'DataGeneration', 'Preprocessing', 'Method1', 'Method2', 'Method3', 'Method4', 'AnalysisVisualization')]
     [string]$App = 'All',
     [switch]$Configure
 )
@@ -37,7 +37,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'CMake configure failed.' }
     }
     $arguments = @('--build', $BuildDirectory, '--parallel')
-    $target = @{ VolumeGeneration = 'volume_generation'; DataGeneration = 'data_generation'; Preprocessing = 'preprocessing'; Method1 = 'method1'; Method2 = 'method2'; AnalysisVisualization = 'analysis_visualization' }[$App]
+    $target = @{ VolumeGeneration = 'volume_generation'; DataGeneration = 'data_generation'; Preprocessing = 'preprocessing'; Method1 = 'method1'; Method2 = 'method2'; Method3 = 'method3'; Method4 = 'method4'; AnalysisVisualization = 'analysis_visualization' }[$App]
     if ($App -ne 'All') { $arguments += @('--target', $target) }
     & $env:CMAKE @arguments
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }

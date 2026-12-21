@@ -76,9 +76,16 @@ def run_case(executable, case):
                 return
             output = Path(params["output_directory"])
             output.mkdir()
+            result_directory = output / "result" if case in ("nested_result", "nested_preferred") else output
+            result_directory.mkdir(exist_ok=True)
             # Artifacts intentionally appear before completion: the client must keep polling.
-            (output / "model.net").write_bytes(b"contract-test-model")
-            (output / "metrics.json").write_text('{"test":true}', encoding="utf-8")
+            (result_directory / "model.net").write_bytes(b"contract-test-model")
+            (result_directory / "metrics.json").write_text('{"test":true}', encoding="utf-8")
+            (result_directory / "predict_result.json").write_text('{"data":[]}', encoding="utf-8")
+            (output / "recipe.json").write_text('{"model_type":"SEG"}', encoding="utf-8")
+            if case == "nested_preferred":
+                (output / "model.net").write_bytes(b"legacy-root-model")
+                (output / "metrics.json").write_text('{"legacy":true}', encoding="utf-8")
             self.respond({"task_id": "test_task"})
 
         def do_PATCH(self):
@@ -95,15 +102,26 @@ def run_case(executable, case):
         server.shutdown()
         server.server_close()
         worker.join()
-    report = json.loads((root / "training.json").read_text(encoding="utf-8"))
+    report_path = root / "training.json"
+    assert report_path.is_file(), (
+        case, "Client exited before writing its training report", result.returncode,
+        result.stdout.decode(errors="replace"), result.stderr.decode(errors="replace"))
+    report = json.loads(report_path.read_text(encoding="utf-8"))
     assert state["posts"] == 1, (case, "POST must never be retried")
     assert state["params"]["task_directory"] == str(task), "Unicode task path changed"
     assert state["params"]["epochs"] == 1
     assert state["params"]["network_type"] == "normal"
     assert "batch_size" not in state["params"] and "learning_rate" not in state["params"]
-    if case == "success":
+    if case in ("success", "nested_result", "nested_preferred"):
         assert result.returncode == 0 and state["polls"] >= 3, result.stderr.decode(errors="replace")
         assert report["status"] == "complete" and not report["task_may_be_running"]
+        output = root / "engine"
+        result_directory = output if case == "success" else output / "result"
+        for key, filename in (("model", "model.net"), ("metrics", "metrics.json"),
+                              ("predict_result", "predict_result.json")):
+            assert Path(report["artifacts"][key]) == result_directory / filename, (case, key)
+            assert Path(report["artifacts"][key]).is_file(), (case, key)
+        assert Path(report["artifacts"]["recipe"]) == output / "recipe.json", case
     else:
         assert result.returncode != 0 and report["status"] == "failed", case
         if case in ("failed", "rejected", "timeout"):
@@ -117,5 +135,5 @@ def run_case(executable, case):
 
 if __name__ == "__main__":
     binary = Path(sys.argv[1]).resolve(strict=True)
-    for scenario in ("success", "failed", "rejected", "missing_id", "timeout"):
+    for scenario in ("success", "nested_result", "nested_preferred", "failed", "rejected", "missing_id", "timeout"):
         run_case(binary, scenario)

@@ -15,6 +15,8 @@
 #include <RigelCore/RgJson.h>
 
 void runTrainingGeometryTests(const rg::String& root);
+void runAngleModelTests();
+void runAngleSegmentationTests(const rg::String& root);
 
 namespace
 {
@@ -175,9 +177,11 @@ int wmain(int argc, wchar_t** argv)
         }
         else
         {
+            runAngleModelTests();
             const auto root = xray::createRunDirectory(argv[1]);
             dataTests(root);
             runTrainingGeometryTests(root);
+            runAngleSegmentationTests(root);
         }
         std::wcout << L"Training checks passed.\n";
     }

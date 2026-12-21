@@ -186,6 +186,22 @@ Config readMethodSettings(const rg::String& path, const rg::JsonNode& root)
     Config config;
     config.executionMode = root.value(L"execution_mode", L"train_infer");
     config.training = readTrainingSettings(root);
+    config.modelGrouping = root.value(L"model_grouping", L"all_views");
+    if (root.has(L"angle_group_period_deg"))
+        config.angleGroupPeriodDeg = finiteNumber(root, L"angle_group_period_deg");
+    if (root.has(L"reconstruction_grid"))
+        config.reconstructionGrid = root.value(L"reconstruction_grid", L"");
+    if (root.has(L"reconstruction_output"))
+        config.reconstructionOutput = root.value(L"reconstruction_output", L"");
+    if (root.has(L"angle_models"))
+        require(root.child(L"angle_models").isArray(), L"angle_models must be an array.");
+    for (const auto& entry : root.child(L"angle_models").children())
+    {
+        require(entry.isObject(), L"Each angle_models entry must be an object.");
+        const auto angle = finiteNumber(entry, L"gantry_angle_deg");
+        config.angleModels.push_back({normalizedModelAngle(angle, config.angleGroupPeriodDeg),
+                                      pathFrom(entry, L"model_path", parent), L""});
+    }
     const auto model = root.value(L"model_path", L"");
     if (!model.empty())
         config.modelPath = resolvePath(parent, model);
@@ -240,8 +256,8 @@ Config readMethodSettings(const rg::String& path, const rg::JsonNode& root)
                 L"AIE training requires a finite input window; a constant output needs an explicit window.");
     }
     config.volumeThreshold = root.value(L"volume_threshold", 0.6f);
-    config.anomalyScoreMax = root.value(L"anomaly_score_max", 100.0f);
-    config.weightCamByScore = root.value(L"weight_cam_by_score", true);
+    require(!root.value(L"weight_cam_by_score", false),
+            L"Anomaly-score CAM weighting was removed. Remove weight_cam_by_score/anomaly_score_max from the config.");
     if (root.has(L"defect_class_ids"))
         require(root.child(L"defect_class_ids").isArray(), L"defect_class_ids must be an array.");
     for (const auto& node : root.child(L"defect_class_ids").children())
@@ -653,6 +669,25 @@ void validateConfig(const Config& config, Method method)
             L"execution_mode must be train_infer, train_prepare, infer, or validate.");
     if (training)
         validateTrainingSettings(config.training);
+    require(config.modelGrouping == L"all_views" || config.modelGrouping == L"gantry_angle",
+            L"model_grouping must be all_views or gantry_angle.");
+    require(config.reconstructionGrid == L"source_grid" || config.reconstructionGrid == L"detector_fov",
+            L"reconstruction_grid must be source_grid or detector_fov.");
+    require(config.reconstructionOutput == L"detection" || config.reconstructionOutput == L"normalized_volume",
+            L"reconstruction_output must be detection or normalized_volume.");
+    if (config.modelGrouping == L"gantry_angle")
+    {
+        require(config.angleGroupPeriodDeg >= 1e-3 && config.angleGroupPeriodDeg <= 360.0 &&
+                    std::abs(std::remainder(360.0, config.angleGroupPeriodDeg)) <= 1e-6,
+                L"angle_group_period_deg must divide 360 degrees and be at least 0.001 degrees.");
+        if (training)
+            require(config.angleModels.empty(), L"Training creates new angle models; omit angle_models.");
+    }
+    else
+    {
+        require(config.angleModels.empty(), L"angle_models requires model_grouping: gantry_angle.");
+        require(config.angleGroupPeriodDeg == 360.0, L"A different angle period requires model_grouping: gantry_angle.");
+    }
     require(config.width > 0 && config.height > 0, L"Detector dimensions must be positive.");
     require(config.views.size() >= 2, L"Multi-view detection requires at least two views.");
     require(config.neuroDevice >= 0 && config.rigelDevice >= 0, L"Device indices must be nonnegative.");
@@ -665,7 +700,6 @@ void validateConfig(const Config& config, Method method)
             L"Invalid input intensity window.");
     require(std::isfinite(config.volumeThreshold) && config.volumeThreshold > 0 && config.volumeThreshold < 1,
             L"volume_threshold must be strictly between 0 and 1.");
-    require(std::isfinite(config.anomalyScoreMax) && config.anomalyScoreMax > 0, L"Invalid anomaly_score_max.");
     for (float pitch : config.pixelPitchMm)
         require(std::isfinite(pitch) && pitch > 0, L"Pixel pitch must be positive.");
     for (std::size_t i = 0; i < 3; ++i)
@@ -695,12 +729,26 @@ void validateConfig(const Config& config, Method method)
     }
     if (config.executionMode == L"infer")
     {
-        const auto modelExtension = rg::makeLower(rg::FilePath::getFileExt(config.modelPath));
-        require(modelExtension == L"nrpd" || modelExtension == L".nrpd" || modelExtension == L"net" ||
-                    modelExtension == L".net",
-                L"model_path must name a .net or .nrpd file for inference.");
-        require(rg::File::exists(config.modelPath), L"The trained model file does not exist.");
-        require(rg::File(config.modelPath).getSize() > 0, L"The trained model file is empty.");
+        const auto checkModel = [](const rg::String& path) {
+            const auto extension = rg::makeLower(rg::FilePath::getFileExt(path));
+            require(extension == L"nrpd" || extension == L".nrpd" || extension == L"net" || extension == L".net",
+                    L"Inference models must name .net or .nrpd files.");
+            require(rg::File::exists(path) && rg::File(path).getSize() > 0,
+                    L"A trained model file is missing or empty.");
+        };
+        if (config.modelGrouping == L"gantry_angle")
+        {
+            require(!config.angleModels.empty(), L"Angle inference requires angle_models.");
+            for (const auto& model : config.angleModels)
+            {
+                checkModel(model.modelPath);
+                selectAngleModel(config.angleModels, model.angleDeg, config.angleGroupPeriodDeg);
+            }
+            for (const auto& view : config.views)
+                selectAngleModel(config.angleModels, view.gantryAngleScalarDeg, config.angleGroupPeriodDeg);
+        }
+        else
+            checkModel(config.modelPath);
     }
 }
 

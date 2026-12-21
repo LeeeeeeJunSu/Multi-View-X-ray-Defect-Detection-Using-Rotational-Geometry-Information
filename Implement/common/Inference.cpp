@@ -50,10 +50,10 @@ bool contains(const std::vector<RgPoint2f>& polygon, const RgPoint2f& point)
     return false;
 }
 // CAM is a vendor-coloured visualization, not a calibrated probability map.
-RgImage2fPtr camToScoreMap(const unsigned char* bgr, unsigned int width, unsigned int height, float scoreWeight)
+RgImage2fPtr camToScoreMap(const unsigned char* bgr, unsigned int width, unsigned int height)
 {
-    if (!bgr || width == 0 || height == 0 || !std::isfinite(scoreWeight) || scoreWeight < 0 || scoreWeight > 1)
-        throw rg::Exception(L"Invalid CAM buffer or score weight.");
+    if (!bgr || width == 0 || height == 0)
+        throw rg::Exception(L"Invalid CAM buffer.");
     auto result = RgImage2f::New(RgMemHost, rgSize2u(width, height));
     float* output = result->getDataPtr();
     const auto count = static_cast<std::size_t>(width) * height;
@@ -74,7 +74,7 @@ RgImage2fPtr camToScoreMap(const unsigned char* bgr, unsigned int width, unsigne
                 hue += 360;
             intensity = std::clamp(1.0f - hue / 240.0f, 0.0f, 1.0f);
         }
-        output[i] = intensity * scoreWeight;
+        output[i] = intensity;
     }
     return result;
 }
@@ -179,10 +179,8 @@ RgImage2fPtr Inference::predict(RgImage2f* image, double& inferenceMs, float& im
         if (width <= 0 || height <= 0 || !cam.get_data_ptr() ||
             cam.get_byte_size() != static_cast<nrt::UInt64>(width) * height * 3)
             throw rg::Exception(L"Expected a three-channel BGR CAM.");
-        const float weight =
-            m_config.weightCamByScore ? std::clamp(imageScore / m_config.anomalyScoreMax, 0.0f, 1.0f) : 1.0f;
         auto scalar = camToScoreMap(static_cast<const unsigned char*>(cam.get_data_ptr()),
-                                    static_cast<unsigned int>(width), static_cast<unsigned int>(height), weight);
+                                    static_cast<unsigned int>(width), static_cast<unsigned int>(height));
         auto fullSize = image->createNew();
         rgImageResize(scalar.get(), fullSize.get());
         return fullSize;

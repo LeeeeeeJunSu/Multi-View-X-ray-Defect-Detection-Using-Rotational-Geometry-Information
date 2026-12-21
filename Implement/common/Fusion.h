@@ -10,7 +10,7 @@ class Fusion
   public:
     explicit Fusion(const Config& config);
     void accumulate(RgImage2f* score, unsigned int index);
-    void finalize();
+    void finalize(bool createDetectionMask = true);
     RgImage2bPtr reproject(unsigned int index) const;
     RgImage3fPtr scoreVolume() const
     {
@@ -19,6 +19,14 @@ class Fusion
     RgImage3fPtr maskVolume() const
     {
         return m_mask;
+    }
+    RgImage3fPtr coverageVolume() const
+    {
+        return m_coverage;
+    }
+    unsigned int accumulatedViews() const
+    {
+        return m_accumulated;
     }
 
   private:

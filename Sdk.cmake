@@ -24,7 +24,7 @@ if(NOT WIN32 OR NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
 endif()
 
 set(RIGEL_ROOT "${CMAKE_SOURCE_DIR}/Third_Party/Rigel" CACHE PATH "Rigel 5.0 SDK root")
-set(NEUROR_ROOT "${CMAKE_SOURCE_DIR}/Third_Party/NeuroR" CACHE PATH "NeuroR 5.0 SDK root")
+set(NEUROR_ROOT "${CMAKE_SOURCE_DIR}/Third_Party/NeuroR" CACHE PATH "NeuroR SDK root matching the Neuro-T Engine version")
 
 function(add_rigel_target target_name library_name)
     foreach(suffix IN ITEMS _500_v142 _500d_v142)
@@ -71,7 +71,7 @@ set_target_properties(Rigel::Sim PROPERTIES
     INTERFACE_INCLUDE_DIRECTORIES "${RIGEL_ROOT}/include"
 )
 
-# The vendor package uses 'lnclude' (lowercase L), matching SEC-LinacX-Viewer.
+# Support the legacy 'lnclude' name and the official installer's 'include' directory.
 if(EXISTS "${NEUROR_ROOT}/lnclude/nrt.h")
     set(NEUROR_INCLUDE_DIR "${NEUROR_ROOT}/lnclude")
 elseif(EXISTS "${NEUROR_ROOT}/include/nrt.h")
@@ -79,18 +79,35 @@ elseif(EXISTS "${NEUROR_ROOT}/include/nrt.h")
 else()
     message(FATAL_ERROR "Missing nrt.h under ${NEUROR_ROOT}")
 endif()
-foreach(path IN ITEMS lib/nrt.lib lib/nrt_d.lib bin/nrt.dll bin/nrt_d.dll)
-    if(NOT EXISTS "${NEUROR_ROOT}/${path}")
-        message(FATAL_ERROR "Missing NeuroR SDK file: ${NEUROR_ROOT}/${path}")
+if(EXISTS "${NEUROR_ROOT}/lib/Release/nrt.lib" OR EXISTS "${NEUROR_ROOT}/lib/Debug/nrt.lib")
+    # Official installers keep each configuration's headers-compatible runtime and dependencies together.
+    set(NEUROR_IMPLIB_DEBUG "${NEUROR_ROOT}/lib/Debug/nrt.lib")
+    set(NEUROR_IMPLIB_RELEASE "${NEUROR_ROOT}/lib/Release/nrt.lib")
+    set(NEUROR_BIN_DEBUG "${NEUROR_ROOT}/lib/Debug")
+    set(NEUROR_BIN_RELEASE "${NEUROR_ROOT}/lib/Release")
+    set(NEUROR_DLL_DEBUG "${NEUROR_BIN_DEBUG}/nrt.dll")
+    set(NEUROR_DLL_RELEASE "${NEUROR_BIN_RELEASE}/nrt.dll")
+else()
+    set(NEUROR_IMPLIB_DEBUG "${NEUROR_ROOT}/lib/nrt_d.lib")
+    set(NEUROR_IMPLIB_RELEASE "${NEUROR_ROOT}/lib/nrt.lib")
+    set(NEUROR_BIN_DEBUG "${NEUROR_ROOT}/bin")
+    set(NEUROR_BIN_RELEASE "${NEUROR_ROOT}/bin")
+    set(NEUROR_DLL_DEBUG "${NEUROR_BIN_DEBUG}/nrt_d.dll")
+    set(NEUROR_DLL_RELEASE "${NEUROR_BIN_RELEASE}/nrt.dll")
+endif()
+foreach(path IN ITEMS "${NEUROR_IMPLIB_DEBUG}" "${NEUROR_IMPLIB_RELEASE}"
+                      "${NEUROR_DLL_DEBUG}" "${NEUROR_DLL_RELEASE}")
+    if(NOT EXISTS "${path}")
+        message(FATAL_ERROR "Missing NeuroR SDK file: ${path}")
     endif()
 endforeach()
 add_library(NeuroR::Runtime SHARED IMPORTED GLOBAL)
 set_target_properties(NeuroR::Runtime PROPERTIES
     IMPORTED_CONFIGURATIONS "Debug;Release"
-    IMPORTED_IMPLIB_DEBUG "${NEUROR_ROOT}/lib/nrt_d.lib"
-    IMPORTED_LOCATION_DEBUG "${NEUROR_ROOT}/bin/nrt_d.dll"
-    IMPORTED_IMPLIB_RELEASE "${NEUROR_ROOT}/lib/nrt.lib"
-    IMPORTED_LOCATION_RELEASE "${NEUROR_ROOT}/bin/nrt.dll"
+    IMPORTED_IMPLIB_DEBUG "${NEUROR_IMPLIB_DEBUG}"
+    IMPORTED_LOCATION_DEBUG "${NEUROR_DLL_DEBUG}"
+    IMPORTED_IMPLIB_RELEASE "${NEUROR_IMPLIB_RELEASE}"
+    IMPORTED_LOCATION_RELEASE "${NEUROR_DLL_RELEASE}"
     MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release
     MAP_IMPORTED_CONFIG_MINSIZEREL Release
     INTERFACE_INCLUDE_DIRECTORIES "${NEUROR_INCLUDE_DIR}"
@@ -101,7 +118,7 @@ function(stage_sdk_runtime)
     add_custom_target(stage_sdk_runtime
         COMMAND ${CMAKE_COMMAND}
             "-DRIGEL_BIN=${RIGEL_ROOT}/bin"
-            "-DNEUROR_BIN=${NEUROR_ROOT}/bin"
+            "-DNEUROR_BIN=$<IF:$<CONFIG:Debug>,${NEUROR_BIN_DEBUG},${NEUROR_BIN_RELEASE}>"
             "-DOUTPUT_DIR=$<TARGET_FILE_DIR:method1>"
             -P "${CMAKE_CURRENT_FUNCTION_LIST_FILE}"
         COMMENT "Staging Rigel and NeuroR runtime DLLs"
