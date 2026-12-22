@@ -8,3 +8,6 @@
 /Data/output/
 *.user
 /Tools/tools.env
+# Python model/runtime bytecode is generated locally.
+__pycache__/
+*.py[cod]

@@ -381,6 +381,70 @@
             "problemMatcher": "$msCompile"
         },
         {
+            "label": "Build Method3 Debug",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-File", "${workspaceFolder}/Tools/build-debug.ps1", "-App", "Method3"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Method3 Debug",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-File", "${workspaceFolder}/Tools/run-debug.ps1", "-App", "Method3"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Method3 Release",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-File", "${workspaceFolder}/Tools/run-release.ps1", "-App", "Method3"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Validate Method3",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-File", "${workspaceFolder}/Tools/run-debug.ps1", "-App", "Method3", "-ValidateOnly"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Build Method4 Debug",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-File", "${workspaceFolder}/Tools/build-debug.ps1", "-App", "Method4"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Method4 Debug",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-File", "${workspaceFolder}/Tools/run-debug.ps1", "-App", "Method4"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Method4 Release",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-File", "${workspaceFolder}/Tools/run-release.ps1", "-App", "Method4"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Validate Method4",
+            "type": "process",
+            "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",
+            "args": ["-NoProfile", "-File", "${workspaceFolder}/Tools/run-debug.ps1", "-App", "Method4", "-ValidateOnly"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$msCompile"
+        },
+        {
             "label": "C++ format check",
             "type": "process",
             "command": "${env:WINDIR}/System32/WindowsPowerShell/v1.0/powershell.exe",

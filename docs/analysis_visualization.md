@@ -16,7 +16,7 @@
 
 `data_generation_directory`와 각 `method_results[].directory`에 특정 실행 폴더 또는 출력 루트를 지정한다. 출력 루트의 `latest.json`은 마지막 완료 실행의 `dataset_path`를 가리킨다. 메소드 결과의 `source_data_generation_directory`는 선택한 촬영 실행과 같아야 한다. 볼륨·광자 수·시점별 연결이 완전해야 하며 실패·진행 중·검증만 수행한 메소드 결과는 거부한다.
 
-메소드 기본 Config는 모델 없이 입력을 확인하는 `validate`다. 지표를 계산하려면 사용자 학습 `.nrpd`로 `infer`를 완료해야 한다. `execution_mode: "validate"`는 분석 입력만 검사하며 결과를 만들지 않고, `analyze`는 지표와 대시보드를 생성한다. 모델 준비와 메소드 결과 계약은 [메소드 1·2 구현 가이드](implementation.md)를 참고한다.
+메소드 1·2의 기본 C++ 설정은 완료된 AIE 전처리 결과로 학습과 추론을 수행하는 `train_infer`다. 기본 `normalized_volume`에는 최종 마스크가 없으므로 마스크 분석에는 `reconstruction_output: "detection"`으로 완료한 결과를 사용한다. 기존 모델을 사용하는 `infer`도 분석할 수 있다. `preprocessed_image_path`를 사용한 메소드 결과는 완료된 Rigel AIE manifest의 원본 촬영·볼륨·광자 수·시점·기하·GT 출처와 이미지 경로를 검증한다. GT는 원본 촬영 기하에서 계산하고 미리보기에는 실제 AIE 입력을 사용한다. `execution_mode: "validate"`는 분석 입력만 검사하며 결과를 만들지 않고, `analyze`는 지표와 대시보드를 생성한다. 모델 준비와 메소드 결과 계약은 [메소드 1·2 구현 가이드](implementation.md)를 참고한다.
 
 ## GT와 좌표
 

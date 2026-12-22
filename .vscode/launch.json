@@ -66,6 +66,28 @@
       "preLaunchTask": "Build Method2 Debug",
       "envFile": "${workspaceFolder}/Tools/tools.env",
       "console": "integratedTerminal"
+    },
+    {
+      "name": "Method3 Debug",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/Build/Debug/method3.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/Data/input/method_3",
+      "preLaunchTask": "Build Method3 Debug",
+      "envFile": "${workspaceFolder}/Tools/tools.env",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Method4 Debug",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/Build/Debug/method4.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}/Data/input/method_4",
+      "preLaunchTask": "Build Method4 Debug",
+      "envFile": "${workspaceFolder}/Tools/tools.env",
+      "console": "integratedTerminal"
     }
   ]
 }
