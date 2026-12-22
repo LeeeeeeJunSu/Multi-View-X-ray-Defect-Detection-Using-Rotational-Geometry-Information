@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'sha256-rYnggmrAQk3vWh95r0AzNMmTf7LUSTV6c4NzuaYj3+U='; script-src 'self' file: 'sha256-m+AhAe0GoquccDtq7d5UQM/+kjrxo4Mok++SXulytWA='; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>다중시점 X-ray 결함 검출</title>
+
+<style>
+:root{--ink:#142433;--muted:#465d70;--line:#c3ced5;--teal:#00685f;--truth:#ffda54;--pred:#42f6e0}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font:16px/1.55 'Malgun Gothic','Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}main{max-width:1430px;margin:auto;padding:0 clamp(18px,3.7vw,66px) 32px}button,select,input{font:inherit;accent-color:var(--teal)}
+button,select{border:1px solid #bdcbd5;cursor:pointer;background:white;color:var(--ink);padding:6px 11px;line-height:1.5;border-radius:3px}
+button:hover,select:hover{background:#edf6f4;border-color:#41817e}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #069ea2;outline-offset:3px}
+header,.line,.overview,.transport,.overlay,.legend,.frhead{display:flex;justify-content:space-between;align-items:center;gap:14px}header{border-bottom:2px solid var(--ink);padding:22px 0 13px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.1vw,32px);letter-spacing:-1px}h2{font-size:clamp(21px,1.8vw,27px);letter-spacing:-.8px}h3{font-size:17px}
+nav{display:flex}nav button{font-weight:700;border:none;font-size:16px;padding:7px 17px}nav button[aria-pressed=true],#play{color:white;background:var(--teal)}
+.controls{display:grid;grid-template-columns:1.35fr .87fr .86fr .85fr 1.25fr;gap:16px;padding:17px 0 21px;border-bottom:1px solid var(--line)}
+label{display:flex;flex-direction:column;font-size:14px;font-weight:700;gap:6px;color:var(--muted);min-width:0}select{font-size:15px;font-weight:400;width:100%}select:disabled{color:#5a6974;background:#eef2f4;cursor:default}
+.overview{margin:20px 0 18px;gap:20px;min-height:70px}.overview p,#context,.help,#results p{color:var(--muted);margin-top:5px}
+.overlay{flex-shrink:0}.legend{background:#1b2b38;color:white;font-size:14px;padding:9px 14px;border-radius:2px;gap:18px}.legend span{display:flex;align-items:center;gap:7px}.legend span:before{content:"";width:27px;border-top:3px solid var(--truth)}.legend .pred:before{border-top:3px dashed var(--pred)}.small{flex-direction:row;align-items:center;gap:10px}.small select{width:auto}
+#work{display:grid;grid-template-columns:30% 1fr;gap:clamp(20px,2.7vw,42px);align-items:start}.frhead{line-height:1.4;padding-bottom:10px}.frhead span{font-size:14px;color:var(--muted)}
+canvas{background:#0f1a21;width:100%;height:auto;display:block}#full{aspect-ratio:1}
+.crops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.crops button{display:block;padding:0;border:0;color:var(--ink);text-align:left;line-height:1.5;min-width:0;border-radius:0}.crops button[aria-pressed=true] canvas{outline:3px solid var(--teal);outline-offset:2px}.crops button:hover{background:#f6fbfa}.crops b,.crops strong,.crops span{display:block}.crops b{font-size:clamp(15px,1.25vw,19px);padding:14px 0 5px;letter-spacing:-.4px}.crops strong{font-size:16px;color:var(--teal)}.crops span{font-size:14px;color:var(--muted);padding-top:3px}.crops strong.miss{color:#8c3a20}#summary{font-size:15px;font-weight:700;margin:10px 0}
+.transport{border-top:1px solid var(--line);padding:14px 0 0;margin-top:12px}.transport button{font-size:15px;padding:7px 15px}#angle{width:100%;flex:1;cursor:pointer}#degree{width:3.8em;text-align:center;font-size:20px;font-weight:700}#context{margin-top:13px;color:var(--ink)}
+details{border-top:1px solid var(--line);padding:15px 0 8px;margin-top:21px}summary{cursor:pointer;font-weight:700}.help{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-size:15px;padding-top:8px}.help p{margin:3px 0}
+#results{margin-top:24px}.line{justify-content:flex-start;margin:20px 0 14px;align-items:end;gap:28px}.line label{min-width:205px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}th,td{text-align:right;padding:7px 10px;border-bottom:1px solid #dce2e6}th{background:#edf2f4}th:first-child,th:nth-child(2),td:first-child,td:nth-child(2){text-align:left}tr.group td{border-top:2px solid #718494}td.pick{color:var(--teal);font-weight:700}footer{color:var(--muted);font-size:13px;margin-top:18px}
+#alert{color:#a63610;padding:15px;font-size:18px}
+@media(max-width:1100px){.controls{grid-template-columns:repeat(3,1fr)}.overview{flex-wrap:wrap}.crops{gap:10px}.crops b{font-size:15px}.frhead span{font-size:12px}}
+@media(max-width:840px){main{padding:0 18px 30px}header{flex-wrap:wrap}#work{grid-template-columns:1fr}.frame{max-width:430px;width:100%;margin:auto}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.crops{grid-template-columns:repeat(2,1fr);gap:19px}.help{grid-template-columns:1fr}.transport{flex-wrap:wrap;gap:10px}.transport button{padding:6px 11px}#angle{order:5;flex-basis:100%}.frhead,.overlay,.line{flex-wrap:wrap}.overlay{flex-shrink:1}#summary{margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+#distance{margin-top:24px;padding:12px 0 0;border-top:1px solid #d2dde3;font-size:15px;color:#425667}
+@media (max-width:1160px){#distance{margin-top:16px}.controls label:last-child{grid-column:span 2}.controls{grid-template-columns:1.3fr 1fr 1fr}}
+@media (max-width:840px){.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}.controls label:nth-child(4){grid-column:1/-1}.transport{gap:5px}.transport button{font-size:14px;padding:6px 9px}#degree{width:3em}.frhead span{font-size:13px}}
+@media (max-width:480px){.controls{gap:10px}.transport button{padding:5px 7px}.crops b{font-size:14px}#degree{font-size:17px}#angle{order:6}.transport{justify-content:space-between;background:white;padding-bottom:9px}}
+</style></head>
+<body><main>
+<header><h1>다중시점 X-ray 결함 검출</h1>
+<nav aria-label="결과 화면"><button id="showCases" aria-pressed="true">시편별 비교</button><button id="showScores" aria-pressed="false">전체 결과</button></nav></header>
+<p id="alert" role="alert" hidden></p>
+<noscript>압축을 모두 풀고 자바스크립트를 지원하는 브라우저에서 여세요.</noscript>
+<section id="exam" aria-label="시편과 기공 살펴보기">
+<div class="controls">
+<label>대표 사례<select id="preset" aria-label="대표 사례"></select></label>
+<label>시험 시편<select id="sample"></select></label><label>확대할 기공<select id="pore"></select></label>
+<label>정상 기준<select id="ref"><option value="A">각도별</option><option value="G">60° 간격 공유</option></select></label>
+<label>비교 조건<select id="mode"><option value="B">기본 네 방법</option><option value="S">보완 후, M3 가중치 이전</option><option value="I">보완 후, M3 독립 학습</option><option value="P">M3 학습 방식 비교</option><option value="R">M3 정상 기준 비교</option></select></label>
+</div>
+<div class="overview">
+<div class="scene"><h2 id="headline"></h2><p id="why"></p></div>
+<div class="overlay"><div class="legend"><span class="truth">정답</span><span class="pred">예측</span></div>
+<label class="small">표시<select id="display"><option value="3">정답과 예측</option><option value="1">정답만</option><option value="2">예측만</option><option value="0">영상만</option></select></label>
+</div></div>
+<div id="work">
+<div class="frame"><div class="frhead"><h3>시편 전체</h3><span id="fullMethod"></span></div>
+<canvas id="full" width="1024" height="1024" aria-label="시편 전체 X-ray 영상과 확대 영역"></canvas>
+<div id="summary"></div></div>
+<div><div class="frhead"><h3 id="cropLabel">같은 위치 확대</h3><span>영상을 선택해 시편 전체와 대조</span></div><div class="crops" id="crops"></div><p id="distance"></p></div>
+</div>
+<div class="transport"><button id="play" aria-pressed="false">회전 재생</button><button id="prev" aria-label="이전 각도">이전</button><output for="angle" id="degree" aria-live="off">0°</output><input id="angle" type="range" value="0" min="0" max="17" step="1" aria-label="촬영 각도">
+<button id="next" aria-label="다음 각도">다음</button><button id="zero">0°로</button></div>
+<p id="context"></p>
+<details><summary>화면과 판정 읽는 법</summary>
+<div class="help"><p>합성 영상에서 기공을 선택하면 전체 화면의 흰 사각형과 오른쪽 확대 영상이 같은 위치를 따라갑니다. 전체 영상은 256 × 256픽셀, 확대 영역은 40 × 40픽셀입니다. 가장자리에서는 기공이 가운데에서 벗어날 수 있습니다. 정상 시편은 전체 화면으로 비교합니다.</p>
+<p>노란 실선은 정답, 청록 점선은 예측입니다. 화면 안에 걸친 주변 기공도 모두 표시합니다. M3은 3차원 박스를 투영하고 다른 세 방법은 윤곽을 투영했습니다. 두 선이 일치하는 곳에서는 점선 사이로 실선이 보입니다.</p>
+<p>기공을 찾았는지는 18장의 영상에서 구한 3차원 중심으로 판정했습니다. 중심 거리가 정답 반지름 이내인 쌍 중에서 반지름 대비 거리가 짧은 순으로 하나씩 연결했습니다. 한 시점의 겹침 정도와 3차원 판정은 다를 수 있습니다.</p>
+<p>검출에는 연결된 예측까지의 거리, 미검출에는 가장 가까운 예측까지의 거리가 나옵니다. 시편에 예측이 없으면 거리를 표시하지 않습니다. 보완 조건의 M1은 기본과 같습니다. 화살표 키로 한 장씩 넘길 수 있습니다.</p></div></details>
+</section>
+<section id="results" hidden><h2>검증과 시험에서의 16개 조건</h2>
+<p>정상 기준은 각도별 18개 또는 60° 간격의 여섯 방향씩 묶어 계산한 3개입니다. 모든 시편에서 18장을 사용했습니다.</p>
+<div class="line"><label>자료 선택<select id="split"><option value="test">시험 시편 20개</option><option value="val">검증 시편 20개</option></select></label><p id="scoreInfo"></p></div>
+<div class="scroll"><table id="resultsTable"></table></div>
+<div class="help"><p>중심 검출은 정답 1개와 예측 1개를 연결합니다. 남은 정답은 미검출, 남은 예측은 오검출입니다. F1은 정밀도와 재현율의 조화평균입니다.</p><p>윤곽은 정답과 예측의 교집합 면적을 합집합 면적으로 나눈 비율(IoU)이 0.70 이상일 때 일치로 셌습니다. M3의 박스에는 IoU 0.50을 적용했습니다. 서로 다른 기준이므로 항목별로 비교합니다.</p><p>판정 기준은 검증 시편에서 결정했습니다. 과거 개발에서 같은 합성 자료를 사용했으므로 결과는 이 자료 내 비교에 한정합니다.</p></div></section>
+<footer>저장된 예측으로 비교한 결과입니다. 새 영상에 대한 추론은 수행하지 않습니다.</footer>
+</main>
+<script src="data/results.js"></script>
+<script>
+'use strict';
+(function(){
+const by=id=>document.getElementById(id), X=window.XRAY;
+function alertText(s){by('alert').hidden=false;by('alert').textContent=s}
+if(!X){alertText('시험 자료를 읽지 못했습니다. ZIP을 모두 푼 뒤 결과 보기 파일을 다시 여세요.');return}
+const C=X.cases, names={B1:'기본 M1',B2:'기본 M2',B3:'기본 M3',B4:'기본 M4',S2:'M2 기준 완화',S3:'M3 가중치 이전',I3:'M3 독립 학습',S4:'M4 후보 추가'};
+// Only annotated pores appear in the menu. Resolve the sample, pore, and
+// measurements from the local result file. No case IDs or stored errors here.
+const presets=[];
+const guides=[
+ [/^네 방법/, 'B',2],
+ [/^방법에 따라/, 'B',1],
+ [/^M2/, 'S',1],
+ [/^M3/, 'I',2],
+ [/^중심 거리.*부근/, 'P',2],
+ [/^다른 기공/, 'I',2],
+ [/^한 기공/, 'I',2],
+ [/^중심 거리/, 'I',2]
+];
+const numberWord=n=>['영','한','두','세','네','다섯','여섯','일곱'][n]||String(n);
+const threshold=key=>X.selection.settings[key].threshold.toFixed(2);
+const annotated=[];
+for(const [uid,v] of Object.entries(C)){
+ v.gt.forEach((g,i)=>{
+  if(!g.label)return;
+  const rank=guides.findIndex(([pattern])=>pattern.test(g.label));
+  if(rank<0)return;
+  const nearest=key=>Math.min(...v.out[key].objects.map(p=>Math.hypot(...p.xyz.map((a,j)=>a-g.xyz[j]))));
+  annotated.push({uid,v,g,i,rank,d:nearest('AI3'),transfer:nearest('AS3')});
+ });
+}
+annotated.sort((a,b)=>a.rank-b.rank||b.d-a.d);
+for(const {uid,v,g,i,rank,d,transfer} of annotated){
+ const [,mode,active]=guides[rank],radius=g.mm/2;
+ const hits=key=>numberWord(v.out[key].centers[0]);
+ let message;
+ switch(rank){
+  case 0:
+   message='회전할 때 위치가 바뀌는 같은 기공을 살펴보세요. 네 방법이 모두 이 기공의 중심을 찾았습니다.';break;
+  case 1:
+   message='가운데 '+g.mm+' mm 기공을 M1만 놓쳤습니다. 주변에 보이는 다른 기공의 정답도 함께 표시했습니다.';break;
+  case 2:
+   message='M2의 후보 기준을 '+threshold('AB2')+'에서 '+threshold('AS2')+'으로 낮추자 이 기공의 중심을 찾았습니다.';break;
+  case 3:
+   message='이 시편의 '+numberWord(v.gt.length)+' 기공 중 기본 M3는 '+hits('AB3')+' 개, 독립 학습을 거친 M3는 '+hits('AI3')+' 개를 모두 찾았습니다.';break;
+  case 4:
+   message='허용 거리는 '+radius+' mm입니다. 가중치를 옮겼을 때는 '+transfer.toFixed(3)+' mm, 독립 학습에서는 '+d.toFixed(3)+' mm였습니다.';break;
+  case 5:
+   message='0°에서 겹쳐 보이던 박스가 '+(X.angle_step*3)+'°에서는 다른 기공을 따라갑니다. 가운데 기공은 놓쳤습니다.';break;
+  case 6:
+   message='가장 가까운 중심은 '+d.toFixed(3)+' mm 떨어져 있습니다. 나머지 두 예측은 오검출입니다.';break;
+  case 7:
+   message=presets.some(row=>row[6]===rank)?
+    '예측 중심이 반지름보다 '+(d-radius).toFixed(3)+' mm 더 멀어 이 기공과 연결되지 않았습니다.':
+    '가장 가까운 예측이 허용 거리 '+radius+' mm를 벗어났습니다. 미검출과 오검출을 하나씩 셉니다.';break;
+ }
+ presets.push([uid,i,mode,0,active,message,rank]);
+}
+const options=(id,arr)=>by(id).replaceChildren(...arr.map(([v,n])=>new Option(n,v)));
+options('preset',[['','직접 선택'],...presets.map(([v,i],n)=>[n,C[v].gt[i].label])]);
+options('sample',Object.keys(C).sort((a,b)=>Number(!!C[b].gt.length)-Number(!!C[a].gt.length)||a.localeCompare(b)).map(v=>[v,C[v].label]));
+// 시편 20개가 한 장에 들어 있다. 선택한 시편의 18개 촬영 방향만 캔버스로 옮긴다.
+const sheet=new Image(), image=document.createElement('canvas'), layout=X.atlas;
+image.width=layout.tile_width;image.height=layout.tile_height;
+let angle=0,active=2,loaded='',loop=null;
+const boxes=[];
+for(let j=0;j<4;j++){
+ const btn=document.createElement('button');btn.type='button';
+ btn.innerHTML='<canvas width="640" height="640"></canvas><b></b><strong></strong><span></span>';
+ btn.onclick=()=>{active=j;draw()};
+ boxes.push(btn);by('crops').append(btn)
+}
+function codes(){
+ const r=by('ref').value,m=by('mode').value;
+ const p={B:['B1','B2','B3','B4'],S:['B1','S2','S3','S4'],I:['B1','S2','I3','S4'],P:['B3','S3','I3','S4']};
+ return m==='R'?['AB3','GB3','AI3','GI3']:p[m].map(s=>r+s)
+}
+function name(c){return by('mode').value==='R'?(c[0]==='A'?'각도별 ':'공유 ')+(c[1]==='B'?'기본 M3':'독립 M3'):names[c.slice(1)]}
+function trace(ctx,polys,x,y,s,z,dashed){
+ ctx.beginPath();
+ for(const item of polys)for(const loop of item){
+  loop.forEach(([a,b],i)=>{const u=(a-x)*s,v=(b-y)*s;if(!i)ctx.moveTo(u,v);else ctx.lineTo(u,v)});
+  ctx.closePath()
+ }
+ ctx.lineCap='butt';ctx.lineJoin='round';
+ ctx.setLineDash(dashed?[z*2.8,z*1.8]:[]);
+ ctx.strokeStyle='rgba(8,20,27,.92)';ctx.lineWidth=z*1.62;ctx.stroke();
+ ctx.strokeStyle=dashed?'#42f6e0':'#ffda54';ctx.lineWidth=z;ctx.stroke();ctx.setLineDash([])
+}
+function paint(canvas,v,code,x,y,w,marked){
+ const ctx=canvas.getContext('2d'),n=canvas.width,s=n/w,layer=+by('display').value;
+ ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(image,(angle%layout.angles_per_row)*X.size+x,Math.floor(angle/layout.angles_per_row)*X.size+y,w,w,0,0,n,n);
+ if(layer&1)trace(ctx,v.truth[angle],x,y,s,w===256?5.1:7.2,false);
+ if(layer&2)trace(ctx,v.out[code].projected[angle],x,y,s,w===256?5.1:7.2,true);
+ if(marked){
+  ctx.lineWidth=6;ctx.strokeStyle='#111b';ctx.strokeRect(marked[0]*s,marked[1]*s,40*s,40*s);
+  ctx.lineWidth=3;ctx.strokeStyle='white';ctx.strokeRect(marked[0]*s,marked[1]*s,40*s,40*s);
+ }
+}
+function draw(){
+ let uid=by('sample').value,v=C[uid],i=+by('pore').value,target=v.gt[i],cc=codes(),sel=cc[active],raw=v.out[sel];
+ if(loaded!==uid)return;
+ let x=0,y=0,w=256;
+ if(target){
+  const [x1,y1,x2,y2]=target.bounds[angle],center=(a,b)=>Math.max(0,Math.min(216,Math.floor((a+b-40)/2)));
+  x=center(x1,x2);y=center(y1,y2);w=40;
+ }
+ by('distance').textContent=target?'지름 '+target.mm+' mm의 허용 거리 '+target.mm/2+' mm. 검출은 연결된 예측까지, 미검출은 가장 가까운 예측까지의 3차원 거리입니다.':'정상 시편에는 거리를 잴 정답 기공이 없습니다.';
+ by('degree').textContent=angle*20+'°';by('angle').value=angle;
+ by('fullMethod').textContent=name(sel);
+ by('summary').textContent=v.gt.length?'시편 내 중심 검출 '+raw.centers[0]+'/'+v.gt.length+'개, 오검출 '+raw.centers[1]+'개':(raw.visible?'기공으로 잘못 판정':'정상 판정, 예측 없음');
+ by('cropLabel').textContent=target?'같은 위치 확대':'시편 전체 비교';
+ paint(by('full'),v,sel,0,0,256,target&&[x,y]);
+ let idx=by('preset').value;
+ const original=idx!==''&&presets[+idx][2]===by('mode').value&&by('ref').value==='A';
+ by('headline').textContent=original?target.label:v.label+(target?'  /  '+target.mm+' mm 기공':'');
+ by('why').textContent=original?presets[+idx][5]:target?'시편 전체에서 흰 사각형을 확대한 모습입니다. 확대 영역에 걸친 다른 기공도 함께 표시합니다.':'정상 시편에는 정답 기공이 없습니다. 예측이 하나라도 있으면 불량으로 분류합니다.';
+ cc.forEach((c,j)=>{
+  const data=v.out[c],box=boxes[j],matched=data.pairs[i],r=box.children;
+  const ishit=target?!!matched:!data.visible;
+  paint(r[0],v,c,x,y,w,false);r[1].textContent=name(c);
+  box.setAttribute('aria-pressed',j===active?'true':'false');
+  const hd=target?(matched?'검출':'미검출'):(data.visible?'불량 오판':'정상');
+  r[2].textContent=hd;r[2].className=ishit?'':'miss';
+  const dists=target?data.objects.map(obj=>Math.hypot(...obj.xyz.map((a,j)=>a-target.xyz[j]))):[];
+  const description=matched?'중심 거리 '+matched[1].toFixed(3)+' mm':dists.length?'최단 거리 '+Math.min(...dists).toFixed(3)+' mm':(data.objects.length?'예측 '+data.objects.length+'개':'시편 전체 예측 없음');
+  r[3].textContent=description;
+  box.setAttribute('aria-label',name(c)+'의 전체 영상 보기. '+hd+'. '+description)
+ });
+ let kind=by('mode').value;by('ref').disabled=kind==='R';
+ by('context').textContent=kind==='R'?'각도마다 정상 기준을 따로 구한 경우와 60° 간격의 여섯 방향씩 묶어 구한 경우를 비교합니다. 모두 18장을 씁니다.':kind==='P'?'M3는 박스, M4는 박스 안에서 추정한 기공 영역을 보여 줍니다. 가중치 이전에는 M4의 분류와 박스 보정 가중치만 사용했습니다.':kind==='B'?'M1은 이상 반응, M2는 분할 확률을 모읍니다. M3와 M4는 영상 특징을 먼저 결합해 각각 박스와 기공 영역을 예측합니다.':'M1은 기본 결과입니다. M2는 같은 확률값에 낮은 후보 기준을 적용하고, M3와 M4는 기본 예측에 작은 후보를 추가했습니다.';
+}
+function setPore(i=0){
+ const g=C[by('sample').value].gt;
+ options('pore',g.length?g.map((x,k)=>[k,'기공 '+(k+1)+'  ('+x.mm+' mm)']):[[0,'기공 없음']]);
+ by('pore').disabled=!g.length;by('pore').value=i
+}
+function load(){
+ const uid=by('sample').value;
+ if(!sheet.complete || !sheet.naturalWidth){
+  by('work').style.opacity='.4';return;
+ }
+ if(sheet.naturalWidth!==layout.width || sheet.naturalHeight!==layout.height){
+  alertText('영상 크기가 맞지 않습니다. 같은 ZIP에 있는 data 폴더를 사용하세요.');return;
+ }
+ if(loaded!==uid){
+  const slot=C[uid].slot, w=image.width,h=image.height;
+  const x=(slot%layout.columns)*w,y=Math.floor(slot/layout.columns)*h;
+  image.getContext('2d').drawImage(sheet,x,y,w,h,0,0,w,h);
+  loaded=uid;
+ }
+ by('alert').hidden=true;
+ by('work').style.opacity='1';
+ draw();
+}
+sheet.onload=load;
+sheet.onerror=()=>{by('work').style.opacity='0';alertText('영상을 찾을 수 없습니다. ZIP을 모두 풀고 data 폴더와 함께 열어 주세요.')};
+function step(n){angle=(n+18)%18;draw()}
+function pause(){clearInterval(loop);loop=null;by('play').textContent='회전 재생';by('play').setAttribute('aria-pressed','false')}
+function preset(){
+ const key=by('preset').value;if(key===''){draw();return}
+ pause();const [v,i,m,a,sel]=presets[+key];by('sample').value=v;by('ref').value='A';by('mode').value=m;
+ setPore(i);angle=a;active=sel;load()
+}
+by('preset').onchange=preset;
+by('sample').onchange=()=>{pause();setPore();by('preset').value='';angle=0;load()};
+by('pore').onchange=()=>{by('preset').value='';draw()};
+by('mode').onchange=by('ref').onchange=()=>{if(by('mode').value==='R')by('ref').value='A';draw()};
+by('display').onchange=draw;
+by('play').onclick=()=>{if(loop){pause()}else{loop=setInterval(()=>step(angle+1),700);by('play').textContent='일시 정지';by('play').setAttribute('aria-pressed','true')}};
+by('prev').onclick=()=>{pause();step(angle-1)};by('next').onclick=()=>{pause();step(angle+1)};
+by('zero').onclick=()=>{pause();step(0)};
+by('angle').oninput=()=>{pause();step(+by('angle').value)};
+document.addEventListener('keydown',e=>{if(by('exam').hidden||e.target.matches('select,input')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pause();step(angle+(e.key==='ArrowRight'?1:-1))}});
+function scores(){
+ const test=by('split').value==='test',matrix=test?X.scores:X.val,t=by('resultsTable');
+ const split=X.selection.splits[test?'test':'validation'];
+ const sizes=[2,4,6].map(mm=>split.sizes[mm]),totals=[sizes.reduce((a,b)=>a+b,0),...sizes];
+ t.replaceChildren();
+ const header=t.createTHead().insertRow();
+ for(const s of ['정상 기준','방식',test?'시편 정답':'균형 정확도','중심 검출','2 mm','4 mm','6 mm','미검출','오검출','중심 F1','윤곽 F1','박스 F1']){
+  const h=document.createElement('th');h.textContent=s;h.scope='col';header.append(h)
+ }
+ const tb=t.createTBody();
+ by('scoreInfo').textContent='기공 '+totals[0]+'개, 정답 투영 '+(totals[0]*18).toLocaleString('ko-KR')+'개. '+(test?'시편 정답 수와 기공 중심 검출 수는 별개입니다.':'균형 정확도는 정상과 불량 각각의 정답률을 평균한 값입니다.');
+ for(const c of Object.keys(X.scores)){
+  const r=matrix[c],box=c[2]==='3',tr=tb.insertRow(),f=r.proj_f1.toFixed(3);if(c==='GB1')tr.className='group';
+  const cells=[c[0]==='A'?'각도별':'60° 간격 공유',names[c.slice(1)],test?r.correct+'/'+split.volumes.length:(r.volume_ba*100).toFixed(0)+'%',r.center[0]+'/'+totals[0],...r.by_mm.map((n,i)=>n+'/'+totals[i+1]),r.center[2],r.center[1],r.center_f1.toFixed(3),box?'—':f,box?f:'—'];
+  cells.forEach((a,i)=>{const cell=tr.insertCell();cell.textContent=a;if(c==='AI3'&&i===9||c==='AB2'&&i===10)cell.className='pick'})
+ }
+}
+function switchpage(results){pause();by('exam').hidden=results;by('results').hidden=!results;by('showCases').setAttribute('aria-pressed',String(!results));by('showScores').setAttribute('aria-pressed',String(results));if(results)scores()}
+by('showScores').onclick=()=>switchpage(true);by('showCases').onclick=()=>switchpage(false);by('split').onchange=scores;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+sheet.src='data/views.webp';
+by('preset').value=String(Math.max(0,presets.findIndex(p=>p[6]===3)));preset();
+})();
+</script>
+</body></html>
