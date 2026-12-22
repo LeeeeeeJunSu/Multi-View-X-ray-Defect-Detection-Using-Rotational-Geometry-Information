@@ -21,6 +21,13 @@ Unauthorized use is prohibited.
 
 #endif
 
+// NRT link support. Do not modify; required for the library to load.
+extern "C" NRT int nrt_abi_anchor_rt(void);
+#define NRT_ABI_ANCHOR nrt_abi_anchor_rt
+#if defined(_MSC_VER) && !defined(DLL_EXPORTS)
+#pragma comment(linker, "/include:__imp_nrt_abi_anchor_rt")
+#endif
+
 #define NRT_INITIALIZE_PARAM 0xff7bc6;
 
 #define NRT_MIN_IMG_HW 32
@@ -47,9 +54,8 @@ struct in_place_t {
 };
 constexpr in_place_t in_place{};
 
-template <typename T>
-class Optional {
- private:
+template <typename T> class Optional {
+private:
   template <typename U, bool = !std::is_trivially_destructible<U>::value>
   struct OptionalStorage {
     union {
@@ -65,13 +71,13 @@ class Optional {
     inline ~OptionalStorage() { reset(); }
 
     inline void reset() {
-      if (in_use) data.~U();
+      if (in_use)
+        data.~U();
       in_use = false;
     }
   };
 
-  template <typename U>
-  struct OptionalStorage<U, false> {
+  template <typename U> struct OptionalStorage<U, false> {
     union {
       char dummy;
       U data;
@@ -93,7 +99,7 @@ class Optional {
     ::new (reinterpret_cast<void *>(&obj)) U(std::forward<Args>(args)...);
   }
 
- public:
+public:
   inline constexpr Optional() = default;
   inline constexpr Optional(nullopt_t) {};
   inline Optional(const T &value) : storage(in_place, value) {}
@@ -226,35 +232,32 @@ enum Status {
 };
 
 typedef unsigned long long UInt64;
-/// @brief Indicates data
+/// @brief Indicates the data type
 enum DType {
-  DTYPE_NONE = 0, /*!< Invalid data type value*/
-  DTYPE_INT8 = 1, /*!< Represents an 8 - bit integer(char) */
+  DTYPE_NONE = 0, /*!< Invalid data type value */
+  DTYPE_INT8 = 1, /*!< Represents an 8 - bit integer (char) */
   DTYPE_UINT8 =
-      2, /*!< Represents an 8 - bit unsigned integer( unsigned char) */
-  DTYPE_INT16 = 3, /*!<  Represents an 16 - bit integer(short) */
+      2, /*!< Represents an 8 - bit unsigned integer (unsigned char) */
+  DTYPE_INT16 = 3, /*!< Represents a 16 - bit integer (short) */
   DTYPE_UINT16 =
-      4, /*!<  Represents an 16 - bit unsigned integer(unsigned short) */
-  DTYPE_INT32 = 5, /*!<  Represents an 32 - bit integer(int) */
+      4, /*!< Represents a 16 - bit unsigned integer (unsigned short) */
+  DTYPE_INT32 = 5, /*!< Represents a 32 - bit integer (int) */
   DTYPE_UINT32 =
-      6,           /*!< Represents an 32 - bit unsigned integer(unsigned int) */
-  DTYPE_INT64 = 7, /*!< Represents an 64 - bit integer(long long) */
+      6,           /*!< Represents a 32 - bit unsigned integer (unsigned int) */
+  DTYPE_INT64 = 7, /*!< Represents a 64 - bit integer (long long) */
   DTYPE_UINT64 =
-      8, /*!< Represents an 64 - bit unsigned integer(unsigned long long) */
-  DTYPE_FLOAT16 = 9,  /*!< Represents an 16 - bit half precision float */
-  DTYPE_FLOAT32 = 10, /*!<  Represents an 32- bit floating-point (float) */
-  DTYPE_FLOAT64 = 11, /*!<  Represents an 64 - bit floating-point (double) */
+      8, /*!< Represents a 64 - bit unsigned integer (unsigned long long) */
+  DTYPE_FLOAT16 = 9,  /*!< Represents a 16 - bit half precision float */
+  DTYPE_FLOAT32 = 10, /*!< Represents a 32 - bit floating-point (float) */
+  DTYPE_FLOAT64 = 11, /*!< Represents a 64 - bit floating-point (double) */
 };
 
 /// @private
-template <bool b>
-struct sassert;
+template <bool b> struct sassert;
 /// @private
-template <>
-struct sassert<true> {};
+template <> struct sassert<true> {};
 /// @private
-template <int I>
-struct int2type {
+template <int I> struct int2type {
   enum { value = I };
   operator int() const { return (value); }
   int operator()() const { return (value); }
@@ -262,16 +265,17 @@ struct int2type {
 
 /*! @private */ template <typename T>
 struct type2value : int2type<DTYPE_NONE> {};
-/*! @private */ template <>
-struct type2value<char> : int2type<DTYPE_INT8> {};
+// const T maps to the same dtype as T; without this a const pointer silently
+// resolves to DTYPE_NONE and every copy_to/from_buffer call rejects it.
+/*! @private */ template <typename T>
+struct type2value<const T> : type2value<T> {};
+/*! @private */ template <> struct type2value<char> : int2type<DTYPE_INT8> {};
 /*! @private */ template <>
 struct type2value<unsigned char> : int2type<DTYPE_UINT8> {};
-/*! @private */ template <>
-struct type2value<short> : int2type<DTYPE_INT16> {};
+/*! @private */ template <> struct type2value<short> : int2type<DTYPE_INT16> {};
 /*! @private */ template <>
 struct type2value<unsigned short> : int2type<DTYPE_UINT16> {};
-/*! @private */ template <>
-struct type2value<int> : int2type<DTYPE_INT32> {};
+/*! @private */ template <> struct type2value<int> : int2type<DTYPE_INT32> {};
 /*! @private */ template <>
 struct type2value<unsigned int> : int2type<DTYPE_UINT32> {};
 /*! @private */ template <>
@@ -309,6 +313,8 @@ struct sizeof_dtype<DTYPE_INT64> : int2type<sizeof(long long)>,
 /*! @private */ template <>
 struct sizeof_dtype<DTYPE_UINT64> : int2type<sizeof(unsigned long long)>,
                                     sassert<sizeof(unsigned long long) == 8> {};
+/*! @private */ template <>
+struct sizeof_dtype<DTYPE_FLOAT16> : int2type<2>, sassert<true> {};
 /*! @private */ template <>
 struct sizeof_dtype<DTYPE_FLOAT32> : int2type<sizeof(float)>,
                                      sassert<sizeof(float) == 4> {};
@@ -386,11 +392,13 @@ struct NRT Shape {
   /// @param axis_index axis_index Index of axis to set value
   /// @param value Value to be set for the axis
   void set_axis(int axis_index, int value) {
-    if (axis_index < num_dim) dims[axis_index] = value;
+    if (axis_index < num_dim)
+      dims[axis_index] = value;
   }
 
   int get_dim(int dim_index) {
-    if (0 <= dim_index && dim_index < MAX_DIM) return dims[dim_index];
+    if (0 <= dim_index && dim_index < MAX_DIM)
+      return dims[dim_index];
     return -1;
   }
 
@@ -439,14 +447,14 @@ NRT struct Roi {
 NRT struct BoxRule {
   int order_column;
   Optional<int> condition_category;
-  Optional<std::string> condition_fixed_value;  // Only one character allowed
+  Optional<std::string> condition_fixed_value; // Only one character allowed
   bool condition_priority;
   int x;
   int y;
   int width;
   int height;
   std::map<std::string, std::string>
-      correction_dict;  // Only pair of one character allowed
+      correction_dict; // Only pair of one character allowed
 };
 
 /// @brief Represents a text rule for detection\n
@@ -478,7 +486,7 @@ class NRT DataImpl;
 /// Data memory space is managed by reference counter. Automatically released
 /// when the last reference is destroyed
 class NRT NDBuffer {
- public:
+public:
   NDBuffer();
   NDBuffer(Shape _shape, DType _dtype = DTYPE_UINT8, bool zeroInit = false);
   NDBuffer(const unsigned char *buff, UInt64 buff_size, Shape _shape,
@@ -547,8 +555,7 @@ class NRT NDBuffer {
   /// @param buff_size The size of the buffer. Number of elements.
   /// @return The size of the data that was actually copied. If the type is
   /// different from the dtype of the buffer, return -1 and exit.
-  template <typename T>
-  int copy_to_buffer(T *dst_buff, UInt64 buff_size) {
+  template <typename T> int copy_to_buffer(T *dst_buff, UInt64 buff_size) {
     return _copy_to_buffer((void *)(dst_buff), buff_size, sizeof(T),
                            type2value<T>());
   }
@@ -560,8 +567,7 @@ class NRT NDBuffer {
   /// @param buff_size The size of the buffer. Number of elements.
   /// @return The size of the data that was actually copied. If the type is
   /// different from the dtype of the buffer, return -1 and exit.
-  template <typename T>
-  int copy_from_buffer(T *src_buff, UInt64 buff_size) {
+  template <typename T> int copy_from_buffer(T *src_buff, UInt64 buff_size) {
     return _copy_from_buffer((void *)(src_buff), buff_size, sizeof(T),
                              type2value<T>());
   }
@@ -607,12 +613,10 @@ class NRT NDBuffer {
 
   void *get_data_ptr() const;
 
-  template <typename T>
-  T *get_data_ptr() {
+  template <typename T> T *get_data_ptr() {
     return reinterpret_cast<T *>(get_data_ptr());
   }
-  template <typename T>
-  const T *get_data_ptr() const {
+  template <typename T> const T *get_data_ptr() const {
     return reinterpret_cast<T *>(get_data_ptr());
   }
 
@@ -635,6 +639,106 @@ class NRT NDBuffer {
 
   NDBuffer clone() const;
 
+  /// @brief Returns a new NDBuffer handle with the given shape, sharing the
+  /// same underlying data without copying (zero-copy).\n The total number of
+  /// elements of new_shape must be equal to that of the current buffer.\n At
+  /// most one axis may be -1; its size is then inferred from the remaining
+  /// axes (numpy style).\n
+  /// @param new_shape The new shape.
+  /// @return A reshaped view of this buffer. If the element counts do not
+  /// match or the shape is invalid, an empty NDBuffer is returned.
+  NDBuffer reshape(const Shape &new_shape) const;
+
+  /// @brief Returns a one-dimensional view of this buffer, sharing the same
+  /// underlying data without copying (zero-copy).\n Equivalent to
+  /// reshape(Shape(total_number_of_elements)).
+  NDBuffer flatten() const;
+
+  /// @brief Returns a zero-copy view of the element at the index position of
+  /// the first axis.\n The shape of the view is the current shape excluding
+  /// the first axis.\n In many cases, the first axis represents a batch, so it
+  /// is mainly used to access each item in the batch without copying.\n
+  /// @param idx0 Index of first axis
+  /// @return A view of the selected item. If idx0 is out of range, an empty
+  /// NDBuffer is returned.
+  NDBuffer at(int idx0) const;
+
+  /// @brief Wraps an external memory buffer as an NDBuffer without copying
+  /// (zero-copy).\n The NDBuffer does NOT take ownership of the memory; the
+  /// caller must keep the memory alive while the returned NDBuffer (or any
+  /// view of it) is in use.\n reset() on the returned buffer detaches it from
+  /// the external memory and allocates its own storage.\n
+  /// @param buff Start address of the external buffer. Must cover shape *
+  /// dtype element size bytes.
+  /// @param _shape Shape of the buffer.
+  /// @param _dtype Data type of the buffer.
+  /// @return An NDBuffer viewing the external memory. If buff is null or the
+  /// shape/dtype is invalid, an empty NDBuffer is returned.
+  static NDBuffer wrap(void *buff, Shape _shape, DType _dtype = DTYPE_UINT8);
+
+  /// @brief Returns a new NDBuffer converted to the given dtype, applying
+  /// dst = src * alpha + beta to every element.\n The shape is preserved.\n
+  /// @param new_dtype Target data type. FLOAT16 is not supported.
+  /// @param alpha Scale factor applied to each element.
+  /// @param beta Offset added to each element after scaling.
+  /// @return The converted buffer. If the dtype is not supported, an empty
+  /// NDBuffer is returned.
+  NDBuffer astype(DType new_dtype, double alpha = 1.0, double beta = 0.0) const;
+
+  /// @brief Returns a new NDBuffer with its axes permuted (numpy style).\n
+  /// The dtype is preserved and the data is copied into the new layout.\n
+  /// example. A [H, W, C] buffer with axes (2, 0, 1) becomes [C, H, W]; a
+  /// [N, H, W, C] buffer with axes (0, 3, 1, 2) becomes [N, C, H, W].\n
+  /// @param axes Permutation of the axis indexes 0 .. num_dim-1, carried in a
+  /// Shape whose num_dim must equal the buffer's num_dim.
+  /// @return The transposed buffer. If axes is not a valid permutation or the
+  /// dtype is not supported, an empty NDBuffer is returned.
+  NDBuffer transpose(const Shape &axes) const;
+
+  /// @brief Returns a new NDBuffer with all axes reversed (numpy style
+  /// transpose without arguments).\n example. [N, H, W, C] becomes
+  /// [C, W, H, N].
+  NDBuffer transpose() const;
+
+  /// @brief Fused form of transpose: permutes the axes, converts to the
+  /// given dtype and applies dst = src * alpha + beta in a single pass over
+  /// the data.\n example. Model input preprocessing [H, W, C] uint8 =>
+  /// [C, H, W] float32 scaled to [0, 1] is
+  /// transpose(Shape(2, 0, 1), DTYPE_FLOAT32, 1.0 / 255).\n
+  /// @param axes Permutation of the axis indexes 0 .. num_dim-1, carried in a
+  /// Shape whose num_dim must equal the buffer's num_dim.
+  /// @param new_dtype Target data type. FLOAT16 is not supported.
+  /// @param alpha Scale factor applied to each element (e.g. 1/255 to map
+  /// uint8 pixels to [0, 1]; mean/std standardization is alpha = 1/std,
+  /// beta = -mean/std).
+  /// @param beta Offset added after scaling.
+  /// @return The transposed and converted buffer. If axes is not a valid
+  /// permutation or a dtype is not supported, an empty NDBuffer is returned.
+  NDBuffer transpose(const Shape &axes, DType new_dtype, double alpha = 1.0,
+                     double beta = 0.0) const;
+
+  /// @brief Returns a new NDBuffer with the order of elements reversed along
+  /// the given axis.\n The shape and dtype are preserved.\n example. For a
+  /// [H, W, C] image, flip(2) reverses the channel order (BGR to RGB).
+  /// @param axis Index of the axis to reverse.
+  /// @return The flipped buffer. If axis is out of range or the dtype is not
+  /// supported, an empty NDBuffer is returned.
+  NDBuffer flip(int axis) const;
+
+  /// @brief Finds the minimum and maximum element values of the buffer.\n
+  /// @param min_val Output for the minimum value.
+  /// @param max_val Output for the maximum value.
+  /// @return true on success. false if the buffer is empty or the dtype is
+  /// not supported.
+  bool minmax(double *min_val, double *max_val) const;
+
+  /// @brief Returns a new NDBuffer of the same shape and dtype where each
+  /// element is 1 if src > thres, otherwise 0.\n
+  /// @param thres Threshold value.
+  /// @return The binarized buffer. If the dtype is not supported, an empty
+  /// NDBuffer is returned.
+  NDBuffer threshold(double thres) const;
+
   void reset(Shape _shape, DType _dtype = DTYPE_UINT8);
 
   bool empty() const;
@@ -643,11 +747,11 @@ class NRT NDBuffer {
 
   static NDBuffer load_image(const wchar_t *image_path);
 
-  /// @brief It takes an multiple image paths and resizes it into a target
+  /// @brief It takes multiple image paths and resizes them into a target
   /// shape, making it an NDBuffer and returning it.
   /// @param target_shape Target shape value to resize. It must be
   /// three-dimensional and have the form [height, width, channel]\n The current
-  /// version only supports 3 channel or 1channel images, so the value of the
+  /// version only supports 3 channel or 1 channel images, so the value of the
   /// last dimension must be 3 or 1.\n
   /// @param image_paths Multiple image paths. Each image path must be separated
   /// by a newline.\n example. "C:/path/image1.png\nC:/path/image2.png\n"
@@ -655,7 +759,7 @@ class NRT NDBuffer {
   /// @return The image loaded NDBuffer is returned.\n
   /// The shape of the buffer returned according to the input is as follows.\n
   /// [number_of_image, target_height, target_width, target_channel]
-  /// If image loading fails, an empty NDbuffer is returned.
+  /// If image loading fails, an empty NDBuffer is returned.
   static NDBuffer load_images(
       Shape target_shape, const wchar_t *image_paths,
       InterpolationType resize_method = InterpolationType::INTER_LINEAR);
@@ -726,8 +830,9 @@ class NRT NDBuffer {
   static NDBuffer from_numpy_dim4_float64(double *inarr4, int d1, int d2,
                                           int d3, int d4);
 
- private:
+private:
   class NDBufferImpl;
+  friend class NDBufferInternal;
   NDBufferImpl *pimpl;
   NDBuffer(NDBufferImpl *impl);
 };
@@ -765,11 +870,11 @@ NRT NDBuffer make_roi_info(int original_height, int original_width, int x,
                            int y, int roi_height, int roi_width);
 
 /// @brief Class to hold multiple NDBuffers
-/// NDbuffers with different shapes and dtypes can have as elements
+/// NDBuffers with different shapes and dtypes can have as elements
 /// Data memory space is managed by reference counter. Automatically released
 /// when the last reference is destroyed
 class NRT NDBufferList {
- public:
+public:
   NDBufferList();
   ~NDBufferList();
 
@@ -788,35 +893,37 @@ class NRT NDBufferList {
   void resize(int size);
   void clear();
 
- private:
+private:
   class NDBufferListImpl;
   NDBufferListImpl *pimpl;
 };
 
 inline int get_dtype_elemsize(DType d) {
   switch (d) {
-    case DTYPE_NONE:
-      return 0;
-    case DTYPE_INT8:
-      return 1;
-    case DTYPE_UINT8:
-      return 1;
-    case DTYPE_INT16:
-      return 2;
-    case DTYPE_UINT16:
-      return 2;
-    case DTYPE_INT32:
-      return 4;
-    case DTYPE_UINT32:
-      return 4;
-    case DTYPE_INT64:
-      return 8;
-    case DTYPE_UINT64:
-      return 8;
-    case DTYPE_FLOAT32:
-      return 4;
-    case DTYPE_FLOAT64:
-      return 8;
+  case DTYPE_NONE:
+    return 0;
+  case DTYPE_INT8:
+    return 1;
+  case DTYPE_UINT8:
+    return 1;
+  case DTYPE_INT16:
+    return 2;
+  case DTYPE_UINT16:
+    return 2;
+  case DTYPE_INT32:
+    return 4;
+  case DTYPE_UINT32:
+    return 4;
+  case DTYPE_INT64:
+    return 8;
+  case DTYPE_UINT64:
+    return 8;
+  case DTYPE_FLOAT16:
+    return 2;
+  case DTYPE_FLOAT32:
+    return 4;
+  case DTYPE_FLOAT64:
+    return 8;
   }
   return 0;
 }
@@ -829,16 +936,18 @@ enum DevType {
   DEVICE_CPU = 1,
   /// Represents a cuda-capable GPU device.
   DEVICE_CUDA_GPU = 2,
-  /// Represents a OpenVINO device. (deprecated)
+  /// Represents an OpenVINO device. (deprecated)
   DEVICE_OPEN_VINO = 3,
   /// Represents a DirectML GPU device.
   DEVICE_DIRECT_ML_GPU = 4,
-
+  /// Represents an OpenVINO CPU device.
   DEVICE_OPEN_VINO_CPU = 6,
-
+  /// Represents an OpenVINO GPU device.
   DEVICE_OPEN_VINO_GPU = 7,
-
+  /// Represents an OpenVINO NPU device.
   DEVICE_OPEN_VINO_NPU = 8,
+  /// Represents a DeepX NPU device. Not supported yet.
+  DEVICE_DEEPX_NPU = 9,
 };
 
 /// @brief Device descriptor class
@@ -848,27 +957,28 @@ struct NRT Device {
 
   static int get_num_devices(DevType type = DEVICE_CUDA_GPU);
   static Device get_device(int index, DevType type = DEVICE_CUDA_GPU);
-  static Device get_gpu_device(int index);
-  static Device get_gpu_device(int index, DevType type);
-  static Device get_cpu_device();
-  static Device get_cpu_device(DevType type);
-  static std::vector<std::string> list_available_devices(
-      DevType type = DEVICE_CUDA_GPU);
+  static std::vector<std::string>
+  list_available_devices(DevType type = DEVICE_CUDA_GPU);
 
-  static int get_num_gpu_devices(DevType type = DEVICE_CUDA_GPU);
   static Status get_gpu_mem_info(int gid, UInt64 &free_mem, UInt64 &total_mem);
 
   /// @brief Returns the device name.
   const char *get_device_name();
+
+private:
+  // Internal helpers behind get_device(); they carry the per-process
+  // device-type fixation. Not part of the public API.
+  static Device get_gpu_device(int index, DevType type);
+  static Device get_cpu_npu_device(int index, DevType type);
 };
 
 /// @brief Key Value Data Structure Classes
 /// Used for data input and output.
-/// Key is of type string and value is of type NDbuffer
+/// Key is of type string and value is of type NDBuffer
 /// Data memory space is managed by reference counter. Automatically released
 /// when the last reference is destroyed
 class NRT Dict {
- public:
+public:
   Dict();
   ~Dict();
 
@@ -883,7 +993,7 @@ class NRT Dict {
   UInt64 get_count() const;
   void clear();
 
- private:
+private:
   class DictImpl;
   DictImpl *pimpl;
 };
@@ -958,9 +1068,12 @@ NRT Status set_roi_mask(const NDBuffer &inputs, NDBuffer &outputs,
 /// @param target_shape  Target shape value to resize. It must be
 /// three-dimensional and have the form [height, width, channel]
 /// @param interpol_ty Indicates the interpolation method to use for resize.
+/// @param use_aa Apply the anti-aliasing prefilter on 8-bit bilinear/bicubic
+/// downscales (torchvision antialias=True). Ignored otherwise.
 NRT Status resize(const NDBuffer &inputs, NDBuffer &outputs,
                   const Shape &target_shape,
-                  InterpolationType interpol_ty = INTER_LINEAR);
+                  InterpolationType interpol_ty = INTER_LINEAR,
+                  bool use_aa = false);
 
 /// @brief Resize NDBuffer Image with scale_factor
 /// @param inputs Input image buffer
@@ -971,8 +1084,10 @@ NRT Status resize(const NDBuffer &inputs, NDBuffer &outputs,
 /// @param scale_factor  This value is multiplied by the height and width of the
 /// input image to determine the shape of the output image.
 /// @param interpol_ty Indicates the interpolation method to use for resize.
+/// @param use_aa See resize(inputs, outputs, target_shape, ...).
 NRT Status resize(const NDBuffer &inputs, NDBuffer &outputs, float scale_factor,
-                  InterpolationType interpol_ty = INTER_LINEAR);
+                  InterpolationType interpol_ty = INTER_LINEAR,
+                  bool use_aa = false);
 
 /// @brief Patch the original image to fit the model input value. This is only
 /// used if the value of is_patch_mode () of the model object is true.
@@ -1008,7 +1123,7 @@ NRT Status merge_patches_to_orginal_shape(const NDBuffer &patches,
 /// @param pred_map It is primarily a prediction map, which is the result of
 /// execution of the segmentation model, or data that merges the result of the
 /// prediction map of a patch into the original image size as input.
-/// @param bounding_rects  Outputs the bouding rect of the prediction map,
+/// @param bounding_rects  Outputs the bounding rect of the prediction map,
 /// excluding the background area.\n The shape of bounding_rects is as follows :
 /// [n, 6]\n
 ///	The six values in the second dimension are :\n
@@ -1019,7 +1134,7 @@ NRT Status merge_patches_to_orginal_shape(const NDBuffer &patches,
 /// area rectangle\n 5 : Class index of the detection area rectangle\n
 /// @param size_thres Specifies the size threshold input. The shape must be  [3]
 /// or [num_classes, 3], and the dtype of size_thres must be DTYPE_INT32.\n Each
-/// of the thress values of last axis is height_thres, width_thres and
+/// of the three values of last axis is height_thres, width_thres and
 /// thres_cond.\n The meaning of each value is as follows.\n height_thres :
 /// Height threshold\n width_thres : Width threshold\n thres_cond\n
 ///    Case thres_cond == 0, \n
@@ -1044,7 +1159,7 @@ NRT Status pred_map_threshold_by_size(NDBuffer &pred_map,
 /// prediction map of a patch into the original image size as input.
 /// @param img It is (an) original Image of the prediction to get grayscale
 /// score.
-/// @param bounding_rects  Outputs the bouding rect of the prediction map,
+/// @param bounding_rects  Outputs the bounding rect of the prediction map,
 /// excluding the background area.\n The shape of bounding_rects is as follows :
 /// [n, 6]\n
 ///	The six values in the second dimension are :\n
@@ -1055,12 +1170,13 @@ NRT Status pred_map_threshold_by_size(NDBuffer &pred_map,
 /// area rectangle\n 5 : Class index of the detection area rectangle\n
 /// @param gray_thres Specifies the average grayscale threshold input. The shape
 /// must be  [2] or [num_classes, 2], and the dtype of gray_thres must be
-/// DTYPE_INT32.\n Each of the thress values of last axis is min_thres,
+/// DTYPE_INT32.\n Each of the two values of last axis is min_thres,
 /// max_thres\n The meaning of each value is as follows.\n min_thres : Minimum
 /// threshold\n max_thres : Maximum threshold\n If the model has a threshold
 /// set, it can also be used as the value returned by the get_gray_threshold()
 /// method of the model object.\n
-/// @param num_classes Represents the total
+/// @param num_classes Represents the total number of classes represented in the
+/// prediction map.
 NRT Status pred_map_threshold_by_gray(NDBuffer &pred_map, const NDBuffer &img,
                                       NDBuffer &bounding_rects,
                                       const NDBuffer &gray_thres,
@@ -1077,13 +1193,13 @@ NRT Status pred_map_threshold_by_gray(NDBuffer &pred_map, const NDBuffer &img,
 /// detection area rectangle\n 2 : Upper left y coordinate of detection area
 /// rectangle\n 3 : Height of detection area rectangle\n 4 : Width of detection
 /// area rectangle\n 5 : Class index of the detection area rectangle\n
-/// @param h_ratio  It is hegith ratio which is 'resized_image_height /
-/// orginal_image_height'.\n
+/// @param h_ratio  It is height ratio which is 'resized_image_height /
+/// original_image_height'.\n
 /// @param w_ratio  It is width ratio which is 'resized_image_width /
-/// orginal_image_width'.\n
+/// original_image_width'.\n
 /// @param size_thres Specifies the size threshold input. The shape must be  [1,
 /// 3] or [num_classes, 3], and the dtype of size_thres must be DTYPE_INT32.\n
-/// Each of the thress values of last axis is height_thres, width_thres and
+/// Each of the three values of last axis is height_thres, width_thres and
 /// thres_cond.\n The meaning of each value is as follows.\n height_thres :
 /// Height threshold\n width_thres : Width threshold\n thres_cond\n
 ///    Case thres_cond == 0, \n
@@ -1109,7 +1225,7 @@ NRT Status pred_box_threshold_by_size(NDBuffer &output_bcyxhw,
 /// which has a shape of [batch_size, number_of_classes].
 /// @param prob_thres Specifies the threshold value, which must be in the range
 /// (0, 1).
-/// @param result_classes Outputs thresholded classifation results. The
+/// @param result_classes Outputs thresholded classification results. The
 /// result_classes is returned as shape of [batch_size, 1].\n
 /// @param thres_mode Threshold mode. This is only used in classification model
 /// now.\n If the highest probability class has a lower probability than
@@ -1132,7 +1248,7 @@ NRT Status prob_map_threshold(const NDBuffer &prob_map, const float prob_thres,
 /// probability threshold for each class.\n If the model has a threshold set, it
 /// can also be used as the value returned by the get_prob_threshold() method of
 /// the model object.\n
-/// @param result_classes Outputs thresholded classifation results. The
+/// @param result_classes Outputs thresholded classification results. The
 /// result_classes is returned as shape of [batch_size, 1].\n
 /// @param thres_mode Threshold mode. This is only used in classification model
 /// now.\n If the highest probability class has a lower probability than
@@ -1151,7 +1267,7 @@ NRT Status prob_map_threshold(const NDBuffer &prob_map,
 /// execution of the segmentation model, or data that merges the result of the
 /// prediction map of a patch into the original image size as input.
 /// @param prob_map  Probability vector resulting from segmentation prediction,
-/// which has a shape of [batch_size, img_heigth, img_width, num_classes].
+/// which has a shape of [batch_size, img_height, img_width, num_classes].
 /// @param prob_thres Specifies the threshold value, which must be in the range
 /// (0, 1).
 NRT Status pred_map_threshold_by_pixel_prob(NDBuffer &pred_map,
@@ -1166,7 +1282,7 @@ NRT Status pred_map_threshold_by_pixel_prob(NDBuffer &pred_map,
 /// execution of the segmentation model, or data that merges the result of the
 /// prediction map of a patch into the original image size as input.
 /// @param prob_map  Probability vector resulting from segmentation prediction,
-/// which has a shape of [batch_size, img_heigth, img_width, num_classes].
+/// which has a shape of [batch_size, img_height, img_width, num_classes].
 /// @param prob_thres Specifies the threshold value for each class.\n
 /// The shape and dtype should be [number_of_classes] and DTYPE_FLOAT32.\n
 /// Each entry must be in the range (0, 1) float value and represents the
@@ -1184,7 +1300,7 @@ NRT Status pred_map_threshold_by_pixel_prob(NDBuffer &pred_map,
 /// execution of the segmentation model, or data that merges the result of the
 /// prediction map of a patch into the original image size as input.
 /// @param prob_map  Probability vector resulting from segmentation prediction,
-/// which has a shape of [batch_size, img_heigth, img_width, num_classes].
+/// which has a shape of [batch_size, img_height, img_width, num_classes].
 /// @param prob_thres Specifies the threshold value, which must be in the range
 /// (0, 1).
 NRT Status pred_map_threshold_by_blob_prob(NDBuffer &pred_map,
@@ -1199,7 +1315,7 @@ NRT Status pred_map_threshold_by_blob_prob(NDBuffer &pred_map,
 /// execution of the segmentation model, or data that merges the result of the
 /// prediction map of a patch into the original image size as input.
 /// @param prob_map  Probability vector resulting from segmentation prediction,
-/// which has a shape of [batch_size, img_heigth, img_width, num_classes].
+/// which has a shape of [batch_size, img_height, img_width, num_classes].
 /// @param prob_thres Specifies the threshold value for each class.\n
 /// The shape and dtype should be [number_of_classes] and DTYPE_FLOAT32.\n
 /// Each entry must be in the range (0, 1) float value and represents the
@@ -1211,7 +1327,7 @@ NRT Status pred_map_threshold_by_blob_prob(NDBuffer &pred_map,
                                            const NDBuffer &prob_thres);
 
 /// @brief The input image is output by applying a color map.\n
-/// input_images must be an NDbuffer object that is a single image of a 3D shape
+/// input_images must be an NDBuffer object that is a single image of a 3D shape
 /// or multiple images of a 4D shape.\n In the current version, only 1 or 3
 /// channel images of DTYPE_UINT8 type can be input.
 NRT Status convert_to_colormap(const NDBuffer &input_images,
@@ -1241,8 +1357,8 @@ NRT enum ModelType : int {
   PATCHED_CLASSIFICATION = 9,
   /// Enhancement model
   ENHANCEMENT = 10,
-  /// Rotated Object Detection model to detect the box area
-  ROTATED_DETECTION = 11,
+  /// Oriented Object Detection model to detect the box area
+  ORIENTED_OBJECT_DETECTION = 11,
 };
 
 NRT Status extract_patches_to_target_shape(
@@ -1257,13 +1373,13 @@ enum PredictorFlag {
 /// @brief Model class\n
 /// This class requires a trained model file to instantiate.
 class NRT Model {
- public:
+public:
   /// @brief Flag indicating the model's input / output.
   typedef int ModelIOFlag;
   enum {
-    /// Indicates  Basic input / output of model
+    /// Indicates Basic input / output of model
     MODELIO_DEFAULT = 0,
-    /// Indicates image input In the current version, all models use image
+    /// Indicates image input. In the current version, all models use image
     /// input, so the value is set by default.
     MODELIO_IN_IMAGE = 1 << 0,
     /// Indicates class prediction.
@@ -1276,6 +1392,9 @@ class NRT Model {
     MODELIO_OUT_ANOMALY_SCORE = 1 << 19,
     /// Indicates rotation degree. Valid only for OCR model with rotation.
     MODELIO_OUT_ROTATION_DEGREE = 1 << 20,
+    /// Indicates per-pixel anomaly score map output. Valid only for anomaly
+    /// segmentation; off by default, request explicitly to receive it.
+    MODELIO_OUT_SCOREMAP = 1 << 23,
   };
   Model();
   /// @brief Constructor
@@ -1335,7 +1454,7 @@ class NRT Model {
   ///     The execution procedure is as follows and refer to the example code
   ///     for details.\n nrt::resize() // with scale_factor\n
   ///     extract_patches_to_target_shape()\n
-  ///     executor.excuite()\n
+  ///     executor.execute()\n
   ///	    merge_patches_to_orginal_shape()\n
   /// If the patch mode value is false,  the patch separation process is not
   /// necessary.\n In this case, if the original image and the model input size
@@ -1364,7 +1483,7 @@ class NRT Model {
 
   /// @brief Return the ModelIOFlag of the output corresponding to the index
   /// argument.\n
-  /// @param output_index The index value in the range [0, num_inputs)
+  /// @param output_index The index value in the range [0, num_outputs)
   ModelIOFlag get_output_flag(int output_index) const;
 
   /// @brief Returns the number of classes the model outputs.
@@ -1386,7 +1505,7 @@ class NRT Model {
   ///     tells how the model search priorities were set at the start of
   ///     training and is not information about the last selected model.\n
   /// "EMB" : Indicates that it has been trained by exploring favorable models
-  /// priorities for he Embedded devices such as Nvidia Jetson\n
+  /// priorities for the Embedded devices such as Nvidia Jetson\n
   ///     Some models are disadvantageous in terms of inference speed in general
   ///     GPU but may be advantageous in embedded device\n This value tells how
   ///     the model search priorities were set at the start of training and is
@@ -1472,7 +1591,7 @@ class NRT Model {
   class ModelImpl;
   ModelImpl *get_internalptr() const { return pimpl; }
 
- private:
+private:
   ModelImpl *pimpl;
 };
 
@@ -1507,14 +1626,14 @@ NRT struct Threshold {
 };
 
 class NRT ModelV2 {
- public:
+public:
   /// @brief Flag indicating the model's input / output.
   typedef int ModelIOFlag;
   enum {
-    /// Indicates  Basic input / output of model
+    /// Indicates Basic input / output of model
     MODELIO_DEFAULT = 0,
 
-    /// Indicates image input In the current version, all models use image
+    /// Indicates image input. In the current version, all models use image
     /// input, so the value is set by default.
     MODELIO_IN_IMAGE = 1 << 0,
 
@@ -1532,6 +1651,9 @@ class NRT ModelV2 {
     MODELIO_IN_IMAGE_V2 = 1 << 21,
     /// Enhanced Image
     MODELIO_OUT_IMAGE = 1 << 22,
+    /// Indicates per-pixel anomaly score map output. Valid only for anomaly
+    /// segmentation; off by default, request explicitly to receive it.
+    MODELIO_OUT_SCOREMAP = 1 << 23,
   };
   ModelV2();
   /// @brief Constructor
@@ -1554,8 +1676,8 @@ class NRT ModelV2 {
   const ModelType get_model_type() const;
 
   /// @brief Returns the model trained version
-  const std::string &get_model_version();
-  const std::string &get_model_version() const;
+  const std::string get_model_version();
+  const std::string get_model_version() const;
 
   Status get_status();
 
@@ -1587,15 +1709,22 @@ class NRT ModelV2 {
   /// @param class_index The index value in the range [0, num_classes)
   const std::string get_class_name(int class_index) const;
 
+  /// @brief Returns the TextRule embedded in this model, if any. Valid only
+  /// for OCR models.
+  const Optional<TextRule> &get_text_rule() const;
+
   /// @brief The name of the model specified at the start of training
   const std::string get_model_name() const;
 
-  const NDBuffer get_roi_info() { return NDBuffer(); }
-  const NDBuffer get_mask_info() { return NDBuffer(); }
+  /// @brief roi [6] int32 (original_h, original_w, x, y, height, width)
+  const NDBuffer get_roi_info() const;
+  /// @brief mask [roi_h, roi_w, 1] uint8, 255 = keep
+  const NDBuffer get_mask_info() const;
+  ThresholdMode get_threshold_mode() const;
 
-  const NDBuffer get_prob_threshold() { return NDBuffer(); }
-  const NDBuffer get_size_threshold() { return NDBuffer(); }
-  const NDBuffer get_gray_threshold() { return NDBuffer(); }
+  const NDBuffer get_prob_threshold() const;
+  const NDBuffer get_size_threshold() const;
+  const NDBuffer get_gray_threshold() const;
 
   bool is_patch_mode() const;
 
@@ -1607,7 +1736,7 @@ class NRT ModelV2 {
   ModelV2Impl *get_internalptr() { return pimpl; }
   const ModelV2Impl *get_internalptr() const { return pimpl; }
 
- private:
+private:
   friend class Executor;
   ModelV2Impl *pimpl;
 };
@@ -1624,20 +1753,20 @@ NRT Status match_with_template(NDBufferList &list,
 /// @brief Configuration class for Executor\n
 /// It can be used to specify configuration values in the Executor constructor.
 class NRT ExecutorConfig {
- public:
+public:
   ExecutorConfig();
   ~ExecutorConfig();
   ExecutorConfig(const ExecutorConfig &src);
   ExecutorConfig &operator=(const ExecutorConfig &rhs);
 
   /// @brief Specifies whether to use fp16(or Half Precision). The default
-  /// vallue is false.\n When set to true, if the device can use FP16 in the
+  /// value is false.\n When set to true, if the device can use FP16 in the
   /// executor, the internal float operation is set to FP16 to improve the
   /// operation speed. \n However, the initialization time can be increased up
   /// to several tens of minutes and there may be some impact on the inference
   /// result. \n The execution speed increases, but the inference results may be
   /// slightly different for some inputs. \n In addition, depending on the
-  /// device, the Exectuor initialization time may increase to several tens of
+  /// device, the Executor initialization time may increase to several tens of
   /// minutes.
   ExecutorConfig &set_fp16flag(bool flag);
   bool get_fp16flag() const;
@@ -1675,42 +1804,44 @@ class NRT ExecutorConfig {
   float get_anomaly_sensitivity();
   float get_anomaly_sensitivity() const;
 
- private:
+private:
   class ExecutorConfigImpl;
   ExecutorConfigImpl *pimpl;
 };
 
-template <typename T>
-class FutureImpl;
+template <typename T> class FutureImpl;
 enum FutureStatus { READY, TIMEOUT, DEFERRED };
 class NRT ExecuteFuture {
- public:
+public:
   ExecuteFuture();
+  ExecuteFuture(long long _timeout_ms, bool _is_valid);
 
   ~ExecuteFuture();
 
   ExecuteFuture(const ExecuteFuture &src);
   ExecuteFuture &operator=(const ExecuteFuture &rhs);
 
-  FutureStatus wait_for(const long long &timeout_ms) const;
+  FutureStatus wait() const;
   Status get() const;
 
- private:
+private:
   friend class Executor;
   friend class Predictor;
+  int64_t timeout_ms;
+  bool is_valid;
 
   FutureImpl<Status> *pimpl;
 };
 /// @brief Executor class\n
 /// Execution class that performs the actual I / O of the model.
 class NRT Executor {
- public:
+public:
   Executor();
   /// @brief Constructor
   /// @param model The model object to execute.
   /// @param device The descriptor for the device on which the Executor will
   /// run.
-  /// @param batch_size The batch size to use for one excution.
+  /// @param batch_size The batch size to use for one execution.
   /// @param config configuration values for executor creation.
   /// @param context_cnt This variable stores the current count of active
   /// contexts. A higher context count indicates that an asynchronous or
@@ -1827,7 +1958,8 @@ class NRT Executor {
   /// model object,\n
   /// and you can check which output values through get_output_shape,
   /// get_output_dtype, and get_output_flag.
-  ExecuteFuture execute_async(const NDBuffer input, NDBufferList &outputs);
+  ExecuteFuture execute_async(const NDBuffer input, NDBufferList &outputs,
+                              long long timeout_ms);
 
   /// @brief Perform prediction through executor.\n
   /// @param inputs Input data. The number of NDBuffers in the NDBufferList is
@@ -1861,7 +1993,8 @@ class NRT Executor {
   /// values, the order in NDBufferList is the same as the order found in the
   /// model object,\n and you can check which output values through
   /// get_output_shape, get_output_dtype, and get_output_flag.
-  ExecuteFuture execute_async(const NDBufferList input, NDBufferList &outputs);
+  ExecuteFuture execute_async(const NDBufferList input, NDBufferList &outputs,
+                              long long timeout_ms);
 
   /// @brief Save executor which is optimized for the device.\n
   /// Only the executor using the gpu device can be saved and loaded.\n
@@ -1883,15 +2016,19 @@ class NRT Executor {
   void set_anomaly_score(float anomaly_score);
   void set_anomaly_score_max(float anomaly_score_max);
   std::vector<float> get_anomaly_score();
+  float get_overlap_ratio();
 
   Status get_status();
   Status destroy();
 
   class ExecutorImpl;
   ExecutorImpl *get_internalptr() const { return pimpl; }
+  int64_t get_async_time() const { return async_threshold_time; }
+  void benchmark(int height, int width);
 
- private:
+private:
   ExecutorImpl *pimpl;
+  int64_t async_threshold_time;
 };
 
 class Input;
@@ -1899,18 +2036,21 @@ class Result;
 class PredictorEngine;
 
 class NRT PredictFuture {
- public:
+public:
   PredictFuture();
+  PredictFuture(long long _timeout_ms, bool _is_valid);
 
   ~PredictFuture();
 
   PredictFuture(const PredictFuture &src);
   PredictFuture &operator=(const PredictFuture &rhs);
 
-  FutureStatus wait_for(const long long &timeout_ms) const;
+  FutureStatus wait() const;
   Result get() const;
 
- private:
+private:
+  long long timeout_ms;
+  bool is_valid;
   friend class Predictor;
   friend class PredictorV2;
 
@@ -1921,7 +2061,7 @@ class NRT PredictFuture {
 /// The high-level module class that includes the nrt::Model class and the
 /// nrt::Executor class.
 class NRT Predictor {
- public:
+public:
   Predictor();
   /// @brief Constructor
   /// @param model_path The path of the model file.
@@ -1929,7 +2069,7 @@ class NRT Predictor {
   /// model.\n
   /// @param device_idx The descriptor for the device on which the Predictor
   /// will run.
-  /// @param batch_size The batch size to use for one excution.
+  /// @param batch_size The batch size to use for one execution.
   /// @param fp16_flag The flag to use fp16 option on the Predictor.
   /// @param threshold_flag The flag to use the threshold on the Predictor.
   /// @param dev_type The dev_type to use the select device type on the
@@ -1939,7 +2079,7 @@ class NRT Predictor {
   /// multi-threaded environment is more suitable.
   Predictor(const wchar_t *model_path,
             Model::ModelIOFlag modelio_flag = Model::MODELIO_DEFAULT,
-            int device_idx = -1, int batch_size = 1, bool fp16_flag = false,
+            int device_idx = 0, int batch_size = 1, bool fp16_flag = false,
             bool threshold_flag = true, DevType type = DEVICE_CPU,
             int context_cnt = 1);
   /// @brief Constructor\n
@@ -1957,12 +2097,11 @@ class NRT Predictor {
             bool threshold_flag = true, int context_cnt = 1);
 
   /// @brief Constructor\n
-  /// @param device_idx The descriptor for the device on which the Predicter
+  /// @param device_idx The descriptor for the device on which the Predictor
   /// will run.
-  /// @param predictor_engine_ptr A PredicterEngine object containing the
+  /// @param predictor_engine_ptr A PredictorEngine object containing the
   /// Predictor engine data.
-  /// @param len A PredicterEngine object containing the Predictor
-  /// engine data.
+  /// @param len The length of the Predictor engine data.
   /// @param threshold_flag Flag indicating whether to apply a threshold.
   /// @param context_cnt This variable stores the current count of active
   /// contexts. A higher context count indicates that an asynchronous or
@@ -2065,8 +2204,10 @@ class NRT Predictor {
   Status execute(const NDBuffer &input, NDBufferList &outputs);
   Status execute(const NDBufferList &inputs, NDBufferList &outputs);
 
-  ExecuteFuture execute_async(const NDBuffer input, NDBufferList &outputs);
-  ExecuteFuture execute_async(const NDBufferList inputs, NDBufferList &outputs);
+  ExecuteFuture execute_async(const NDBuffer input, NDBufferList &outputs,
+                              long long timeout_ms);
+  ExecuteFuture execute_async(const NDBufferList inputs, NDBufferList &outputs,
+                              long long timeout_ms);
 
   /// @brief Perform prediction through executor.\n
   /// @param inputs Input data. The number of NDBuffers in the NDBufferList is
@@ -2084,7 +2225,7 @@ class NRT Predictor {
   /// model object,\n and you can check which output values through
   /// get_output_shape, get_output_dtype, and get_output_flag.
 
-  PredictFuture predict_async(const Input input);
+  PredictFuture predict_async(const Input input, long long timeout_ms);
 
   /// @brief Perform prediction through predictor.\n
   /// @param input Input data. The nrt::Input contains original input data.
@@ -2097,7 +2238,10 @@ class NRT Predictor {
   friend class Input;
   friend class Flowchart;
 
- private:
+private:
+  void benchmark();
+
+  int64_t async_processing_time;
   class PredictorImpl;
   PredictorImpl *pimpl;
 };
@@ -2105,7 +2249,7 @@ class NRT Predictor {
 /// @brief Input class\n
 /// The high-level module class that includes the multiple original input.
 class NRT Input {
- public:
+public:
   Input();
   /// @brief Constructor\n
   /// @param image_paths Multiple image paths. Each image path must be separated
@@ -2133,7 +2277,7 @@ class NRT Input {
   /// @param channel_sz The descriptor for the images' channel size.
   Status extend(const wchar_t *image_paths, int channel_sz = 3);
   /// @brief Add more input data with memory address. \n
-  /// @param addr The memmory address of the input data.\n
+  /// @param addr The memory address of the input data.\n
   /// @param shape The descriptor for the input shape.
   /// The dimension of the shape must be 3 or 4.
   /// @param dtype The descriptor for the input data type.
@@ -2163,7 +2307,7 @@ class NRT Input {
 
   void clear();
 
- private:
+private:
   class InputImpl;
   InputImpl *pimpl;
 };
@@ -2171,7 +2315,7 @@ class NRT Input {
 /// @brief Input class\n
 /// The high-level module class that includes the multiple original input.
 class NRT InputV2 {
- public:
+public:
   InputV2();
   /// @brief Constructor\n
   /// @param image_paths Multiple image paths. Each image path must be separated
@@ -2199,7 +2343,7 @@ class NRT InputV2 {
   /// @param channel_sz The descriptor for the images' channel size.
   Status extend(const wchar_t *image_paths, int channel_sz = 3);
   /// @brief Add more input data with memory address. \n
-  /// @param addr The memmory address of the input data.\n
+  /// @param addr The memory address of the input data.\n
   /// @param shape The descriptor for the input shape.
   /// The dimension of the shape must be 3 or 4.
   /// @param dtype The descriptor for the input data type.
@@ -2218,13 +2362,13 @@ class NRT InputV2 {
 
   void clear();
 
- private:
+private:
   class InputV2Impl;
   InputV2Impl *pimpl;
 };
 
 class NRT PredictorV2 {
- public:
+public:
   PredictorV2();
   /// @brief Constructor
   /// @param model_path The path of the model file.
@@ -2232,7 +2376,7 @@ class NRT PredictorV2 {
   /// model.\n
   /// @param device_idx The descriptor for the device on which the Predictor
   /// will run.
-  /// @param batch_size The batch size to use for one excution.
+  /// @param batch_size The batch size to use for one execution.
   /// @param fp16_flag The flag to use fp16 option on the Predictor.
   /// @param threshold_flag The flag to use the threshold on the Predictor.
   /// @param dev_type The dev_type to use the select device type on the
@@ -2242,9 +2386,66 @@ class NRT PredictorV2 {
   /// multi-threaded environment is more suitable.
   PredictorV2(const wchar_t *model_path,
               ModelV2::ModelIOFlag modelio_flag = ModelV2::MODELIO_DEFAULT,
-              int device_idx = -1, int batch_size = 1, bool fp16_flag = false,
+              int device_idx = 0, int batch_size = 1, bool fp16_flag = false,
               bool threshold_flag = true, DevType type = DEVICE_CPU,
               const NDBuffer &enh_target = NDBuffer(), int context_cnt = 1);
+  /// @brief Constructor
+  /// @param model_path The path of the model file.
+  /// @param modelio_flag Specifies the value to use for input and output of the
+  /// model.\n
+  /// @param device_idx The descriptor for the device on which the Predictor
+  /// will run.
+  /// @param batch_size The batch size to use for one execution.
+  /// @param fp16_flag The flag to use fp16 option on the Predictor.
+  /// @param threshold_flag The flag to use the threshold on the Predictor.
+  /// @param dev_type The dev_type to use the select device type on the
+  /// predictor.
+  /// @param context_cnt This variable stores the current count of active
+  /// contexts. A higher context count indicates that an asynchronous or
+  /// multi-threaded environment is more suitable.
+  PredictorV2(std::vector<unsigned char> &&model_data,
+              ModelV2::ModelIOFlag modelio_flag = ModelV2::MODELIO_DEFAULT,
+              int device_idx = 0, int batch_size = 1, bool fp16_flag = false,
+              bool threshold_flag = true, DevType type = DEVICE_CPU,
+              const NDBuffer &enh_target = NDBuffer(), int context_cnt = 1);
+  /// @brief Constructor taking a populated nrt::ExecutorConfig.\n
+  /// The config carries the fp16 flag, the enhancement target size and the
+  /// patch overlap ratio, so every per-model build option travels in one
+  /// object.
+  /// @param model_path The path of the model file.
+  /// @param config The build options for the Predictor.
+  /// @param modelio_flag Specifies the value to use for input and output of the
+  /// model.
+  /// @param device_idx The descriptor for the device on which the Predictor
+  /// will run.
+  /// @param batch_size The batch size to use for one execution.
+  /// @param threshold_flag The flag to use the threshold on the Predictor.
+  /// @param type The dev_type to use the select device type on the predictor.
+  /// @param context_cnt This variable stores the current count of active
+  /// contexts.
+  PredictorV2(const wchar_t *model_path, const ExecutorConfig &config,
+              ModelV2::ModelIOFlag modelio_flag = ModelV2::MODELIO_DEFAULT,
+              int device_idx = 0, int batch_size = 1,
+              bool threshold_flag = true, DevType type = DEVICE_CPU,
+              int context_cnt = 1);
+  /// @brief Constructor taking a populated nrt::ExecutorConfig.\n
+  /// @param model_data The model data.
+  /// @param config The build options for the Predictor.
+  /// @param modelio_flag Specifies the value to use for input and output of the
+  /// model.
+  /// @param device_idx The descriptor for the device on which the Predictor
+  /// will run.
+  /// @param batch_size The batch size to use for one execution.
+  /// @param threshold_flag The flag to use the threshold on the Predictor.
+  /// @param type The dev_type to use the select device type on the predictor.
+  /// @param context_cnt This variable stores the current count of active
+  /// contexts.
+  PredictorV2(std::vector<unsigned char> &&model_data,
+              const ExecutorConfig &config,
+              ModelV2::ModelIOFlag modelio_flag = ModelV2::MODELIO_DEFAULT,
+              int device_idx = 0, int batch_size = 1,
+              bool threshold_flag = true, DevType type = DEVICE_CPU,
+              int context_cnt = 1);
   /// @brief Constructor\n
   /// @param device_idx The descriptor for the device on which the Predictor
   /// will run.
@@ -2260,12 +2461,11 @@ class NRT PredictorV2 {
               bool threshold_flag = true, int context_cnt = 1);
 
   /// @brief Constructor\n
-  /// @param device_idx The descriptor for the device on which the Predicter
+  /// @param device_idx The descriptor for the device on which the Predictor
   /// will run.
-  /// @param predictor_engine_ptr A PredicterEngine object containing the
+  /// @param predictor_engine_ptr A PredictorEngine object containing the
   /// Predictor engine data.
-  /// @param len A PredicterEngine object containing the Predictor
-  /// engine data.
+  /// @param len The length of the Predictor engine data.
   /// @param threshold_flag Flag indicating whether to apply a threshold.
   /// @param context_cnt This variable stores the current count of active
   /// contexts. A higher context count indicates that an asynchronous or
@@ -2299,7 +2499,7 @@ class NRT PredictorV2 {
   /// @brief Used when the return value of is_patch_mode () is true. In this
   /// case, you should scale it according to scale_factor before separating it
   /// into patches.
-  // float get_scale_factor();
+  float get_scale_factor();
 
   /// @brief Returns the Threshold Mode specified in the model file.\n
   /// This value is only used in Classification model now.\n
@@ -2308,7 +2508,7 @@ class NRT PredictorV2 {
   /// THRES_MODE_SECOND. If no Threshold Mode is set for the model,
   /// ThresholdMode.THRES_MODE_UNKNOWN is returned.\n This returned
   /// ThresholdMode is used as input value to prob_map_threshold function.
-  // ThresholdMode get_threshold_mode();
+  ThresholdMode get_threshold_mode();
 
   /// @brief Returns the Probability Threshold specified in the model file.\n
   /// This value is set in the UI or is the default.\n
@@ -2326,7 +2526,7 @@ class NRT PredictorV2 {
 
   /// @brief Returns the static input size of preprocessing images.\n
   /// The values refer to [static_height, static_width].
-  // NDBuffer get_preprocessing_input_size();
+  NDBuffer get_preprocessing_input_size();
 
   /// @brief Returns the ROI information.\n
   /// The values refer to [original_height, original_width, x, y, roi_height,
@@ -2349,6 +2549,17 @@ class NRT PredictorV2 {
   void set_anomaly_sensitivity_max(float sensitivity_max);
   std::vector<float> get_anomaly_sensitivity();
 
+  /// @brief Returns the patch overlap ratio the executor was built with.\n
+  /// Returns -1.0f when the predictor has no V2 executor.
+  float get_overlap_ratio() const;
+
+  /// @brief Returns the sensitivity value stored in the model metadata.\n
+  /// Unlike get_anomaly_sensitivity(), which reflects the executor's runtime
+  /// anomaly score, this returns the raw ModelMetadata::sensitivity baked into
+  /// the model file.\n Returns 0.0f (the metadata default) when the predictor
+  /// has no loaded model.
+  float get_sensitivity() const;
+
   /// @brief Save predictor which is optimized for the device.\n
   /// Only the predictor using the gpu device can be saved and loaded.\n
   /// The predictor file will have optimized model, device and batch_size
@@ -2369,8 +2580,10 @@ class NRT PredictorV2 {
   Status execute(const NDBuffer &input, NDBufferList &outputs);
   Status execute(const NDBufferList &inputs, NDBufferList &outputs);
 
-  ExecuteFuture execute_async(const NDBuffer input, NDBufferList &outputs);
-  ExecuteFuture execute_async(const NDBufferList inputs, NDBufferList &outputs);
+  ExecuteFuture execute_async(const NDBuffer input, NDBufferList &outputs,
+                              long long timeout_ms);
+  ExecuteFuture execute_async(const NDBufferList inputs, NDBufferList &outputs,
+                              long long timeout_ms);
 
   /// @brief Perform prediction through executor.\n
   /// @param inputs Input data. The number of NDBuffers in the NDBufferList is
@@ -2388,7 +2601,7 @@ class NRT PredictorV2 {
   /// model object,\n and you can check which output values through
   /// get_output_shape, get_output_dtype, and get_output_flag.
 
-  PredictFuture predict_async(const InputV2 input);
+  PredictFuture predict_async(const InputV2 input, long long timeout_ms);
 
   /// @brief Perform prediction through predictor.\n
   /// @param input Input data. The nrt::Input contains original input data.
@@ -2401,16 +2614,252 @@ class NRT PredictorV2 {
   friend class InputV2;
   friend class Flowchart;
 
- private:
+private:
+  void benchmark();
+
+  int64_t async_processing_time;
   class PredictorV2Impl;
   PredictorV2Impl *pimpl;
+};
+
+class PackedInfo;
+
+class NRT ConverterV2 {
+public:
+  class Impl;
+  class NRT Info {
+  public:
+    enum class Shape {
+      None = 0,
+      Original = 1,
+      Box = 2,
+      FittedBox = 3,
+    };
+    enum class Type {
+      None = 0,
+      Crop = 1,
+      Mask = 2,
+      Rotate = 3,
+      Root = 4,
+    };
+
+  private:
+    Type type;
+    Shape shape;
+    int width;
+    int height;
+    int padding;
+    int degree;
+    bool actual;
+    bool inverted;
+    bool mask_to_single_image;
+    bool include_unlabeled;
+
+    Info(Type _crop_type, Shape _crop_shape)
+        : type(_crop_type), shape(_crop_shape), mask_to_single_image(false),
+          include_unlabeled(false), actual(false), inverted(false), width(-1),
+          height(-1), padding(-1), degree(0) {};
+
+    Info(Type _crop_type, Shape _crop_shape, bool _mask_to_single_image,
+         bool _include_unlabeled, bool _actual, bool _inverted, int _width,
+         int _height, int _padding, int _degree)
+        : type(_crop_type), shape(_crop_shape),
+          mask_to_single_image(_mask_to_single_image),
+          include_unlabeled(_include_unlabeled), actual(_actual),
+          inverted(_inverted), width(_width), height(_height),
+          padding(_padding), degree(_degree) {};
+
+  public:
+    Info() : Info(Type::None, Shape::None) {};
+    Info(const Info &info)
+        : type(info.type), shape(info.shape),
+          mask_to_single_image(info.mask_to_single_image),
+          include_unlabeled(info.include_unlabeled), actual(info.actual),
+          inverted(info.inverted), width(info.width), height(info.height),
+          padding(info.padding), degree(info.degree) {};
+    static inline Info none() { return Info(Type::None, Shape::None); }
+    static inline Info crop_equal(Shape shape, int width, int height,
+                                  int degree) {
+      Info info(Type::Crop, shape);
+      info.width = width;
+      info.height = height;
+      info.degree = degree;
+      return info;
+    }
+    static inline Info crop_actual(Shape shape, int padding, int degree) {
+      Info info(Type::Crop, shape);
+      info.actual = true;
+      info.padding = padding;
+      info.degree = degree;
+      return info;
+    }
+    static inline Info mask(Shape shape, bool _mask_to_single_image,
+                            bool _include_unlabeled) {
+      Info info(Type::Mask, shape);
+      info.inverted = false;
+      info.mask_to_single_image = _mask_to_single_image;
+      info.include_unlabeled = _include_unlabeled;
+      return info;
+    }
+    static inline Info inverted_mask(Shape shape, bool _mask_to_single_image,
+                                     bool _include_unlabeled) {
+      Info info(Type::Mask, shape);
+      info.inverted = true;
+      info.mask_to_single_image = _mask_to_single_image;
+      info.include_unlabeled = _include_unlabeled && _mask_to_single_image;
+      return info;
+    }
+    static inline Info rotate() { return Info(Type::Rotate, Shape::None); }
+    static inline Info root() { return Info(Type::Root, Shape::None); }
+    inline bool is_inverted() const { return type != Type::Mask || inverted; }
+    inline bool is_actual_crop() const { return type == Type::Crop && actual; }
+    inline bool should_convert_to_single_image() const {
+      return type == Type::Mask && mask_to_single_image;
+    }
+    inline bool should_pass_unlabeled_image() const {
+      return type != Type::Mask || (include_unlabeled && mask_to_single_image);
+    }
+
+    inline Shape get_shape() const { return shape; }
+    inline Type get_type() const { return type; }
+    inline std::pair<int, int> get_resolution() const {
+      return std::make_pair(width, height);
+    }
+    inline int get_padding() const { return padding >= 0 ? padding : 0; }
+    inline int get_degree() const { return degree; }
+
+    friend PackedInfo;
+  };
+
+  ConverterV2();
+  ConverterV2(const Info &info);
+  ConverterV2(const ConverterV2 &);
+  ConverterV2(ConverterV2 &&) noexcept;
+  InputV2 convert(const InputV2 &input, const Result &result,
+                  const std::set<int> &obj_idx) const;
+  void destroy();
+
+  const Info &get_info() const;
+  ~ConverterV2() { destroy(); };
+
+private:
+  Impl *pimpl;
+};
+class FlowchartResult;
+
+class NRT FlowchartV2 {
+public:
+  class Impl;
+  class NRT Visitor {
+  protected:
+    Impl &graph;
+    std::vector<bool> visit_flag;
+
+    virtual void apply_model(int node_idx, PredictorV2 &model) = 0;
+    virtual void apply_class(int node_idx, int class_idx) = 0;
+    virtual void apply_convert(int node_idx, const ConverterV2 &converter) = 0;
+
+    virtual bool check_stop_condition() const = 0;
+
+    virtual void collect_model(int cur_idx, PredictorV2 &model) {}
+    virtual void collect_class(int cur_idx, int class_idx) {}
+    virtual void collect_convert(int cur_idx, const ConverterV2 &converter) {}
+
+  private:
+    bool dirty;
+    void visit(int cur_idx);
+
+  public:
+    Visitor(FlowchartV2 &fc) : graph(*fc.pimpl), dirty(false) {};
+    virtual ~Visitor() {}
+    int get_correct_idx_from_node_idx(int node_idx);
+    void run();
+    bool is_dirty() const { return dirty; }
+  };
+  class NRT Info {
+  public:
+    Info();
+    Info(const Info &fc);
+    Info(const std::vector<unsigned char> &data);
+    Info(const wchar_t *flowchart_path);
+    Info(Info &&fc) noexcept;
+
+    void destroy();
+    ~Info() { destroy(); }
+    std::vector<unsigned char> save();
+    void save(const wchar_t *flowchart_path);
+    bool verify();
+
+    void set_root(int root_idx);
+    void add_model(const ModelV2 &model);
+    void add_model(std::vector<unsigned char> &&model_byte);
+    /// @brief Adds a node reusing an already added model.\n
+    /// The duplicated node shares one executor with the source node, so it
+    /// also shares every per-model option set on that model index.
+    /// @param model_idx The index of the model to reuse, in add_model() order.
+    void duplicate_model(int model_idx);
+    /// @brief Sets the patch overlap ratio of one model node.\n
+    /// Only meaningful for PATCHED_CLASSIFICATION models.\n
+    /// Allowed values are 0.5, 0.25, 0.125 and 0. A negative value keeps the
+    /// ratio baked into the model metadata.\n
+    /// Nodes made with duplicate_model() share the ratio of their source.
+    /// @param model_idx The index of the model node, in add_model() order.
+    /// @param overlap_ratio The overlap ratio to build the model node with.
+    void set_model_overlap_ratio(int model_idx, float overlap_ratio);
+    void add_converter(const ConverterV2::Info &converter);
+    void add_class(int class_idx, const std::string &name);
+    void add_edge(int from, int to);
+
+    class Impl;
+
+  private:
+    Impl *pimpl;
+
+    friend FlowchartV2;
+  };
+
+  FlowchartV2();
+  FlowchartV2(const wchar_t *flowchart_path,
+              ModelV2::ModelIOFlag modelio_flag = ModelV2::MODELIO_DEFAULT,
+              int device_idx = 0, int batch_size = 1, bool fp16_flag = false,
+              bool threshold_flag = true, DevType type = DEVICE_CPU,
+              const NDBuffer &enh_target = NDBuffer(), int context_cnt = 1);
+  FlowchartV2(Info &&info,
+              ModelV2::ModelIOFlag modelio_flag = ModelV2::MODELIO_DEFAULT,
+              int device_idx = 0, int batch_size = 1, bool fp16_flag = false,
+              bool threshold_flag = true, DevType type = DEVICE_CPU,
+              const NDBuffer &enh_target = NDBuffer(), int context_cnt = 1);
+  FlowchartV2(const std::vector<unsigned char> &engine_data, int device_idx = 0,
+              bool threshold_flag = false, int context_cnt = 1);
+  FlowchartV2(int device_idx, const wchar_t *engine_path,
+              bool threshold_flag = false, int context_cnt = 1);
+  FlowchartV2(const FlowchartV2 &fc);
+  FlowchartV2(FlowchartV2 &&fc) noexcept;
+
+  FlowchartV2 &operator=(const FlowchartV2 &rhs);
+
+  void destroy();
+  ~FlowchartV2() { destroy(); }
+
+  FlowchartResult predict(InputV2 &input);
+  void print();
+
+  const PredictorV2 &get_model(int model_idx);
+  int get_model_count();
+  Status get_status() const;
+
+  std::vector<unsigned char> save();
+  Status save(const wchar_t *flowchart_path);
+
+private:
+  Impl *pimpl;
 };
 
 /// @brief Class class
 /// The one of the nrt::Result element for the high-level module.
 /// This class indicates the class of the image from the classification model.
 class NRT Class {
- public:
+public:
   Class();
   /// @brief Constructor\n
   /// @param class_idx The class index from the model.
@@ -2432,7 +2881,7 @@ class NRT Class {
 
   void set_child_result(const Result &result);
 
- private:
+private:
   class ClassImpl;
   ClassImpl *pimpl;
 };
@@ -2440,7 +2889,7 @@ class NRT Class {
 /// @brief The class to hold multiple class index.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT ClassList {
- public:
+public:
   ClassList();
   ~ClassList();
 
@@ -2464,7 +2913,7 @@ class NRT ClassList {
   friend class Result;
   friend class Predictor;
 
- private:
+private:
   class ClassListImpl;
   ClassListImpl *pimpl;
 };
@@ -2473,7 +2922,7 @@ class NRT ClassList {
 /// The one of the nrt::Result element for the high-level module.
 /// It has each classes probability on the each batch index.
 class NRT ProbsList {
- public:
+public:
   ProbsList();
   ~ProbsList();
 
@@ -2497,7 +2946,7 @@ class NRT ProbsList {
   friend class Result;
   friend class Predictor;
 
- private:
+private:
   class ProbsListImpl;
   ProbsListImpl *pimpl;
 };
@@ -2508,7 +2957,7 @@ class NRT ProbsList {
 /// On C++/C#, using get_height(), get_width() and using get_data_ptr().
 /// On Python, using to_numpy() and reshape().
 class NRT CAM {
- public:
+public:
   CAM();
   ~CAM();
 
@@ -2525,7 +2974,7 @@ class NRT CAM {
   friend class CAMList;
   friend class Predictor;
 
- private:
+private:
   class CAMImpl;
   CAMImpl *pimpl;
 };
@@ -2533,7 +2982,7 @@ class NRT CAM {
 /// @brief Class to hold multiple CAM.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT CAMList {
- public:
+public:
   CAMList();
   CAMList(const NDBuffer &cam_buff, const NDBuffer &org_shapes = NDBuffer());
   ~CAMList();
@@ -2553,7 +3002,7 @@ class NRT CAMList {
   void resize(int size);
   void clear();
 
- private:
+private:
   class CAMListImpl;
   CAMListImpl *pimpl;
 };
@@ -2607,7 +3056,7 @@ struct NRT Point {
 /// @brief Class to hold multiple Point.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT Points {
- public:
+public:
   Points();
   ~Points();
 
@@ -2628,7 +3077,7 @@ class NRT Points {
   friend class PointsList;
   friend class Blob;
 
- private:
+private:
   class PointsImpl;
   PointsImpl *pimpl;
 };
@@ -2636,7 +3085,7 @@ class NRT Points {
 /// @brief Class to hold multiple Points.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT PointsList {
- public:
+public:
   PointsList();
   ~PointsList();
 
@@ -2656,7 +3105,7 @@ class NRT PointsList {
 
   friend class Blob;
 
- private:
+private:
   class PointsListImpl;
   PointsListImpl *pimpl;
 };
@@ -2686,7 +3135,7 @@ struct NRT Rect {
 /// @brief Indicates the Blob.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT Blob {
- public:
+public:
   Blob();
   ~Blob();
 
@@ -2709,6 +3158,7 @@ class NRT Blob {
 
   /// Get the Points that indicate the main contour of the Blob.
   Points get_contour();
+  Points get_contour() const;
   /// Get the PointsList that indicate the holes of the Blob.
   PointsList get_holes();
 
@@ -2731,7 +3181,7 @@ class NRT Blob {
   friend class OIConverter;
   friend class Result;
 
- private:
+private:
   class BlobImpl;
   BlobImpl *pimpl;
 };
@@ -2739,7 +3189,7 @@ class NRT Blob {
 /// @brief Class to hold multiple Blob.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT BlobList {
- public:
+public:
   BlobList();
   ~BlobList();
 
@@ -2759,7 +3209,7 @@ class NRT BlobList {
 
   void set_child_result(int blob_idx, const Result &result) const;
 
- private:
+private:
   class BlobListImpl;
   BlobListImpl *pimpl;
 };
@@ -2767,7 +3217,7 @@ class NRT BlobList {
 /// @brief Indicates the bounding box from the output of object detection and
 /// OCR.\n The one of the nrt::Result element for the high-level module.
 class NRT Bbox {
- public:
+public:
   Bbox();
   Bbox(int batch_idx, int class_idx, int x, int y, int w, int h,
        float prob = 0);
@@ -2787,7 +3237,7 @@ class NRT Bbox {
 
   void set_child_result(const Result &result) const;
 
- private:
+private:
   class BboxImpl;
   BboxImpl *pimpl;
 };
@@ -2795,7 +3245,7 @@ class NRT Bbox {
 /// @brief Class to hold multiple Bbox.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT BboxList {
- public:
+public:
   BboxList();
   ~BboxList();
 
@@ -2816,7 +3266,7 @@ class NRT BboxList {
   void set_child_result(int bbox_idx, const Result &result) const;
   friend class Predictor;
 
- private:
+private:
   class BboxListImpl;
   BboxListImpl *pimpl;
 };
@@ -2824,9 +3274,9 @@ class NRT BboxList {
 /// @brief Class that indicates the angle.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT Angle {
- public:
+public:
   Angle();
-  Angle(int degree);
+  Angle(float degree);
   ~Angle();
 
   Angle(const Angle &src);
@@ -2839,7 +3289,7 @@ class NRT Angle {
 
   void set_child_result(const Result &result) const;
 
- private:
+private:
   class AngleImpl;
   AngleImpl *pimpl;
 };
@@ -2847,7 +3297,7 @@ class NRT Angle {
 /// @brief Class to hold multiple angles.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT AngleList {
- public:
+public:
   AngleList();
   ~AngleList();
 
@@ -2867,7 +3317,7 @@ class NRT AngleList {
 
   void set_child_result(int batch_idx, const Result &result) const;
 
- private:
+private:
   class AngleListImpl;
   AngleListImpl *pimpl;
 };
@@ -2876,7 +3326,7 @@ class NRT AngleList {
 /// The one of the nrt::Result element for the high-level module.
 /// It only used with Flowchart.
 class NRT Image {
- public:
+public:
   Image();
   Image(int batch_idx, int child_node_idx, NDBuffer img = NDBuffer());
   ~Image();
@@ -2893,7 +3343,7 @@ class NRT Image {
   void set_child_result(const Result &result) const;
   const Result &get_child_result() const;
 
- private:
+private:
   class ImageImpl;
   ImageImpl *pimpl;
 };
@@ -2901,7 +3351,7 @@ class NRT Image {
 /// @brief Class to hold multiple images.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT ImageList {
- public:
+public:
   ImageList();
   ~ImageList();
 
@@ -2925,7 +3375,7 @@ class NRT ImageList {
   void set_child_result(int batch_idx, int child_node_idx,
                         const Result &result) const;
 
- private:
+private:
   class ImageListImpl;
   ImageListImpl *pimpl;
 };
@@ -2933,7 +3383,7 @@ class NRT ImageList {
 /// @brief Indicates the bounding box from the output of object detection and
 /// OCR.\n The one of the nrt::Result element for the high-level module.
 class NRT TextBbox {
- public:
+public:
   TextBbox();
   TextBbox(int batch_idx, int class_idx, int order_idx, bool condition_check,
            char res_char, int batch_result_idx, int x, int y, int w, int h);
@@ -2955,7 +3405,7 @@ class NRT TextBbox {
 /// @brief Text to hold multiple TextBbox.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT Text {
- public:
+public:
   Text();
   ~Text();
 
@@ -2970,7 +3420,7 @@ class NRT Text {
 
   void set_result(const std::vector<TextBbox> &bboxes) const;
 
- private:
+private:
   class TextImpl;
   TextImpl *pimpl;
 };
@@ -2978,7 +3428,7 @@ class NRT Text {
 /// @brief TextList to hold multiple Text.\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT TextList {
- public:
+public:
   TextList();
   ~TextList();
 
@@ -2994,14 +3444,14 @@ class NRT TextList {
 
   void clear() const;
 
- private:
+private:
   class TextListImpl;
   TextListImpl *pimpl;
 };
 /// @brief Result Class\n
 /// The one of the nrt::Result element for the high-level module.
 class NRT Result {
- public:
+public:
   Result();
   /// @brief Constructor\n
   /// @param init_status The initial status of the Result.
@@ -3047,11 +3497,123 @@ class NRT Result {
   friend class Predictor;
   friend class PredictorV2;
 
- private:
+private:
   class ResultImpl;
   ResultImpl *pimpl;
 
   void set_status(Status status);
+};
+
+class NRT FlowchartResult {
+public:
+  struct Node {
+    int32_t model_idx;
+    int32_t result_idx;
+    int32_t batch_size;
+    bool operator<(const Node &rhs) const {
+      return this->model_idx != rhs.model_idx
+                 ? this->model_idx < rhs.model_idx
+                 : this->result_idx < rhs.result_idx;
+    }
+    bool operator==(const Node &rhs) const {
+      return this->model_idx == rhs.model_idx &&
+             this->result_idx == rhs.result_idx;
+    }
+    bool operator!=(const Node &rhs) const { return !this->operator==(rhs); }
+  };
+
+  class NRT Visitor {
+  public:
+    Visitor(FlowchartResult &_graph) : dirty(false), graph(_graph) {}
+    virtual ~Visitor() {}
+    void run(Node root) {
+      if (!dirty) {
+        dirty = true;
+        for (int i = 0; i < root.batch_size; i++) {
+          start(i);
+          visit(root, i, 0);
+        }
+      }
+    }
+
+  protected:
+    virtual void classification(const Result &res, int model_idx,
+                                int object_idx) {};
+    virtual void patched_classification(const Result &res, int model_idx,
+                                        int object_idx) {};
+    virtual void segmentation(const Result &res, int model_idx,
+                              int object_idx) {};
+    virtual void detection(const Result &res, int model_idx, int object_idx) {};
+    virtual void oriented_detection(const Result &res, int model_idx,
+                                    int object_idx) {};
+    virtual void rotation(const Result &res, int model_idx, int object_idx) {};
+    virtual void enhancement(const Result &res, int model_idx, int object_idx) {
+    };
+    virtual void single_image(int batch_idx, int class_idx) {}
+
+    virtual void start(int batch_idx) {};
+    virtual void apply() {};
+    virtual void collect() {};
+    FlowchartResult &graph;
+
+  private:
+    bool dirty;
+    void visit(Node cur_node, int parent_batch_idx, int parent_class_idx);
+    static int get_object_count(const Result &result);
+  };
+
+  FlowchartResult(int model_size)
+      : root({0, 0}), results(model_size, std::vector<Result>()), graph(),
+        image_graph(), status(Status::STATUS_ERROR_UNKNOWN) {}
+  FlowchartResult(const FlowchartResult &fc_r)
+      : root(fc_r.root), results(fc_r.results), graph(fc_r.graph),
+        image_graph(fc_r.image_graph), status(fc_r.status) {}
+  const std::vector<Result> &get_result_by_model_idx(int model_idx) const;
+  const Result &get_result(const Node &node) const {
+    return get_result_by_model_idx(node.model_idx)[node.result_idx];
+  }
+  const std::multimap<std::pair<Node, int>, std::tuple<Node, int>> &
+  get_graph() const {
+    return graph;
+  }
+  const std::multimap<std::pair<Node, int>, std::tuple<Node, int, int>> &
+  get_image_graph() const {
+    return image_graph;
+  }
+  const Node &get_root() const { return root; }
+  void set_status(Status _status) { status = _status; }
+  Status get_status() const { return status; }
+
+  void set_root(Node root_node) { root = root_node; }
+  Node set_result(Result result, int model_idx) {
+    if (model_idx >= 0 && model_idx < results.size()) {
+      results[model_idx].push_back(result);
+      return {model_idx, int(results[model_idx].size()) - 1};
+    }
+    return {model_idx, -1};
+  }
+  void set_edge(Node from, Node to, int object_idx, int target_batch_idx) {
+    int model_size = results.size();
+    if (from.model_idx < model_size && to.model_idx < model_size)
+      graph.insert({{from, object_idx}, {to, target_batch_idx}});
+  }
+
+  void set_image_edge(Node from, Node to, int object_idx, int target_batch_idx,
+                      int class_idx) {
+    int model_size = results.size();
+    if (from.model_idx < model_size && to.model_idx < model_size)
+      image_graph.insert(
+          {{from, object_idx}, {to, target_batch_idx, class_idx}});
+  }
+
+  void run(Visitor &visitor) { visitor.run(root); }
+
+private:
+  Status status;
+  Node root;
+  std::vector<std::vector<Result>> results;
+  std::multimap<std::pair<Node, int>, std::tuple<Node, int>> graph;
+  std::multimap<std::pair<Node, int>, std::tuple<Node, int, int>> image_graph;
 };
 
 /// @brief Indicates the shape of the converter
@@ -3083,7 +3645,7 @@ enum OIConvertType {
 /// This class convert the nrt::Result from nrt::Predictor to the nrt::Input.
 /// It is used on Flowchart to connect each nrt::FlowchartNode.
 class NRT OIConverter {
- public:
+public:
   OIConverter();
   /// @brief Constructor\n
   /// @param shape The convert shape. OIConvertShape - ORIGINAL(0), BOX(1),
@@ -3092,8 +3654,8 @@ class NRT OIConverter {
   /// CROP_ACTUAL(1), MASK(2), INVERTED_MASK(3)
   /// @param crop_equal_width The crop equal width value is used for creating
   /// new nrt::Input. If use other type, set -1.
-  /// @param crop_equal_height The crop equal height value is used for creating
-  /// new nrt::Input. If use other type, set -1.
+  /// @param crop_equal_height The crop equal height value is used for
+  /// creating new nrt::Input. If use other type, set -1.
   /// @param padding The padding value is used for creating new nrt::Input. If
   /// use other type, set -1.
   OIConverter(OIConvertShape shape, OIConvertType type, int crop_equal_width,
@@ -3108,7 +3670,8 @@ class NRT OIConverter {
   /// @param input Pre input data that was used when you got the result.
   /// @param result Result data.
   /// @param class_indices Class indices that you want to convert.
-  /// @param input_elem_idxs Pre input element index vector that will be filled
+  /// @param input_elem_idxs Pre input element index vector that will be
+  /// filled
   /// @param input_class_indices Indices of classes for creating next Input.
   /// with the converted pre input data's index.
   Input convert(const Input &input, const Result &result,
@@ -3122,8 +3685,8 @@ class NRT OIConverter {
   /// @brief Returns the convert type. OIConvertType - CROP_EQUAL(0),
   /// CROP_ACTUAL(1), MASK(2), INVERTED_MASK(3)
   OIConvertType get_convert_type();
-  /// @brief Returns the crop equal width value. Only used in CROP_EQUAL convert
-  /// type.
+  /// @brief Returns the crop equal width value. Only used in CROP_EQUAL
+  /// convert type.
   int get_crop_equal_width();
   /// @brief Returns the crop equal height value. Only used in CROP_EQUAL
   /// convert type.
@@ -3155,7 +3718,7 @@ class NRT OIConverter {
 
   friend class Flowchart;
 
- private:
+private:
   class OIConverterImpl;
   OIConverterImpl *pimpl;
 };
@@ -3163,7 +3726,7 @@ class NRT OIConverter {
 /// @brief FlowchartNode class\n
 /// This class used to build nrt::Flowchart.
 class NRT FlowchartNode {
- public:
+public:
   FlowchartNode();
   /// @brief Constructor\n
   /// @param init_status Initial status.\n
@@ -3194,7 +3757,7 @@ class NRT FlowchartNode {
 
   friend class Flowchart;
 
- private:
+private:
   Status delete_node();
 
   FlowchartNode *parent;
@@ -3205,17 +3768,17 @@ class NRT FlowchartNode {
 };
 
 /// @brief Flowchart class\n
-/// It can be built with code (create each nrt::FlowchartNode) or built with GUI
-/// in Inference Center.
+/// It can be built with code (create each nrt::FlowchartNode) or built with
+/// GUI in Inference Center.
 class NRT Flowchart {
- public:
+public:
   Flowchart();
   /// @brief Constructor\n
   /// @param flowchart_path Path of the flowchart file.\n
   /// You can create flowchart file and export "Export complete flowchart for
   /// Runtime" in Inference Center.
-  /// @param modelio_flag Specifies the value to use for input and output of the
-  /// Flowchart.
+  /// @param modelio_flag Specifies the value to use for input and output of
+  /// the Flowchart.
   /// @param device_idx The descriptor for the device on which the Flowchart
   /// will run.
   /// @param batch_size The batch size to be used for the Flowchart.
@@ -3224,7 +3787,7 @@ class NRT Flowchart {
   /// @param dev_type The type of device utilized for model inference.
   Flowchart(const wchar_t *flowchart_path,
             Model::ModelIOFlag modelio_flag = Model::MODELIO_DEFAULT,
-            int device_idx = -1, int batch_size = 1, bool fp16_flag = false,
+            int device_idx = 0, int batch_size = 1, bool fp16_flag = false,
             bool threshold_flag = true, DevType dev_type = DevType::DEVICE_CPU);
   /// @brief Constructor\n
   /// @param flowchart_path Path of the flowchart file.\n
@@ -3232,15 +3795,15 @@ class NRT Flowchart {
   /// Runtime" in Inference Center.
   /// @param batch_sizes The batch sizes to be used for each FlowchartNode.
   /// It must be 1 dimension and int32 data type.
-  /// @param modelio_flag Specifies the value to be used for input and output of
-  /// the Flowchart.
+  /// @param modelio_flag Specifies the value to be used for input and output
+  /// of the Flowchart.
   /// @param device_idx The descriptor for the device on which the Flowchart
   /// will run.
   /// @param fp16_flag The flag to be used fp16 option on the Flowchart.
   /// @param threshold_flag The flag to use the threshold on the Flowchart.
   Flowchart(const wchar_t *flowchart_path, NDBuffer batch_sizes,
             Model::ModelIOFlag modelio_flag = Model::MODELIO_DEFAULT,
-            int device_idx = -1, bool fp16_flag = false,
+            int device_idx = 0, bool fp16_flag = false,
             bool threshold_flag = true);
   /// @brief Constructor\n
   /// @param device_idx The descriptor for the device on which the Flowchart
@@ -3284,18 +3847,19 @@ class NRT Flowchart {
   /// CROP_ACTUAL(1), MASK(2), INVERTED_MASK(3)
   /// @param crop_equal_width The crop equal width value is used for creating
   /// new nrt::Input. If use other type, set -1.
-  /// @param crop_equal_height The crop equal height value is used for creating
-  /// new nrt::Input. If use other type, set -1.
-  /// @param padding The padding value is used for creating new nrt::Input.  If
+  /// @param crop_equal_height The crop equal height value is used for
+  /// creating new nrt::Input. If use other type, set -1.
+  /// @param padding The padding value is used for creating new nrt::Input. If
   /// use other type, set -1.
-  FlowchartNode &create_node(
-      FlowchartNode &parent_node, std::set<int> parent_class_indices,
-      const Predictor &predictor,
-      OIConvertShape convert_shape = OIConvertShape::BOX,
-      OIConvertType convert_type = OIConvertType::CROP_ACTUAL,
-      int convert_crop_equal_width = -1, int convert_crop_equal_height = -1,
-      int convert_padding = 0, bool include_unlabeled = false,
-      bool mask_to_single_image = false);
+  FlowchartNode &
+  create_node(FlowchartNode &parent_node, std::set<int> parent_class_indices,
+              const Predictor &predictor,
+              OIConvertShape convert_shape = OIConvertShape::BOX,
+              OIConvertType convert_type = OIConvertType::CROP_ACTUAL,
+              int convert_crop_equal_width = -1,
+              int convert_crop_equal_height = -1, int convert_padding = 0,
+              bool include_unlabeled = false,
+              bool mask_to_single_image = false);
 
   /// @brief Get the node of the Flowchart.\n
   /// Only available in C++. Use FlowchartNode::get_child(class_idx) in C# and
@@ -3303,9 +3867,9 @@ class NRT Flowchart {
   /// @param depth Depth of the node to get.
   /// @param class_idx Class index of the each node.
   /// You must put class indices as many as the depth.
-  /// You can check the node's information with print_flowchart(), and then use
-  /// this method. ex) get_node(3, 1, 0, 2), get_node(2, 0, 0), get_node(4, 2,
-  /// 1, 0, 1) ..
+  /// You can check the node's information with print_flowchart(), and then
+  /// use this method. ex) get_node(3, 1, 0, 2), get_node(2, 0, 0),
+  /// get_node(4, 2, 1, 0, 1) ..
   FlowchartNode &get_node(const std::vector<std::set<int>> &class_indices = {});
 
   /// @brief Get the node of the Flowchart.\n
@@ -3314,20 +3878,21 @@ class NRT Flowchart {
   /// @param depth Depth of the node to get.
   /// @param class_idx Class index of the each node.
   /// You must put class indices as many as the depth.
-  /// You can check the node's information with print_flowchart(), and then use
-  /// this method. ex) get_node(3, 1, 0, 2), get_node(2, 0, 0), get_node(4, 2,
-  /// 1, 0, 1) .
-  /// WILL DEPRECATE SOON.
+  /// You can check the node's information with print_flowchart(), and then
+  /// use this method. ex) get_node(3, 1, 0, 2), get_node(2, 0, 0),
+  /// get_node(4, 2, 1, 0, 1) . WILL DEPRECATE SOON.
   FlowchartNode &get_node(int depth, ...);
 
   /// @brief Delete the node of the Flowchart.\n
-  /// Only available in C++. Use FlowchartNode::delete_node() in C# and Python.
+  /// Only available in C++. Use FlowchartNode::delete_node() in C# and
+  /// Python.
   /// @param depth Depth of the node to delete.
   /// @param class_indices Class indices of the each depth of node.
   Status delete_node(const std::vector<int> &class_indices);
 
   /// @brief Delete the node of the Flowchart.\n
-  /// Only available in C++. Use FlowchartNode::delete_node() in C# and Python.
+  /// Only available in C++. Use FlowchartNode::delete_node() in C# and
+  /// Python.
   /// @param depth Depth of the node to delete.
   /// @param class_idx Class index of the each node.
   /// WILL DEPRECATE SOON
@@ -3343,9 +3908,9 @@ class NRT Flowchart {
 
   /// @brief Save flowchart engine file which is optimized for the device.\n
   /// Only the flowchart using the gpu device can be saved and loaded.\n
-  /// The flowchart engine file will have optimized model, device and batch_size
-  /// information.\n Please load the same device that were saved when creating
-  /// the flowchart engine.
+  /// The flowchart engine file will have optimized model, device and
+  /// batch_size information.\n Please load the same device that were saved
+  /// when creating the flowchart engine.
   /// @param flowchart_engine_path The path of the flowchart engine file.\n
   /// The extension of the flowchart engine file should be '.nrfe'.
   /// example. "C:/path/flowchart_engine_path.nrfe"
@@ -3353,9 +3918,9 @@ class NRT Flowchart {
 
   /// @brief Save flowchart engine file which is optimized for the device.\n
   /// Only the flowchart using the gpu device can be saved and loaded.\n
-  /// The flowchart engine file will have optimized model, device and batch_size
-  /// information.\n Please load the same device that were saved when creating
-  /// the flowchart engine.
+  /// The flowchart engine file will have optimized model, device and
+  /// batch_size information.\n Please load the same device that were saved
+  /// when creating the flowchart engine.
   /// @param flowchart_engine_path The path of the flowchart engine file.\n
   /// The extension of the flowchart engine file should be '.nrfe'.
   /// example. "C:/path/flowchart_engine_path.nrfe"
@@ -3370,14 +3935,14 @@ class NRT Flowchart {
 
   Status get_status();
 
- private:
+private:
   class FlowchartImpl;
   FlowchartImpl *pimpl;
 };
 
 /// @brief Perform prediction through executor.\n
-/// If the recent NRT API call fails and returns an error status, the string for
-/// the cause of the error is returned.
+/// If the recent NRT API call fails and returns an error status, the string
+/// for the cause of the error is returned.
 NRT std::string get_last_error_msg();
 NRT std::string get_version_str();
 
@@ -3385,14 +3950,14 @@ NRT int initialize_nrt(int initialize_param);
 NRT void cleanup();
 
 NRT enum PhotometricStereoFlag {
-  ALBEDO = 1 << 0,              // 1 (0b0001)
-  NORMAL = 1 << 1,              // 2 (0b0010)
-  GRADIENT_X = 1 << 2,          // 4 (0b0100)
-  GRADIENT_Y = 1 << 3,          // 8 (0b1000)
-  GRADIENT_Z = 1 << 4,          // 16 (0b0001 0000)
-  MEAN_CURVATURE = 1 << 5,      // 32 (0b0010 0000)
-  ABSOLUTE_CURVATURE = 1 << 6,  // 64 (0b0100 0000)
-  DEPTH = 1 << 7                // 128 (0b1000 0000)
+  ALBEDO = 1 << 0,             // 1 (0b0001)
+  NORMAL = 1 << 1,             // 2 (0b0010)
+  GRADIENT_X = 1 << 2,         // 4 (0b0100)
+  GRADIENT_Y = 1 << 3,         // 8 (0b1000)
+  GRADIENT_Z = 1 << 4,         // 16 (0b0001 0000)
+  MEAN_CURVATURE = 1 << 5,     // 32 (0b0010 0000)
+  ABSOLUTE_CURVATURE = 1 << 6, // 64 (0b0100 0000)
+  DEPTH = 1 << 7               // 128 (0b1000 0000)
 };
 struct PhotometricStereoOutputParam {
   bool need_create = false;
@@ -3468,4 +4033,4 @@ NRT Status contour_list_threshold_by_gray(ContourList &contours,
                                           int num_classes);
 NRT Status get_pred_map_from_contour_list(const ContourList &contours,
                                           NDBuffer &pred_map);
-}  // namespace nrt
+} // namespace nrt

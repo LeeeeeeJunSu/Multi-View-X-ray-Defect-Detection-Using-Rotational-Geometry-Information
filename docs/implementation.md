@@ -4,7 +4,7 @@
 
 `volume_generation`이 재질 RAW·볼륨 정보·3D 결함 목록을 만들고 `data_generation`이 RigelSim GGEMS GPU Monte Carlo 촬영을 수행한다. `preprocessing`은 완료된 촬영에 Rigel AIE를 적용한다. 메소드 1·2는 완료된 전처리 결과로 학습 데이터를 준비하고 Neuro-T REST 엔진에서 학습한 모델을 NeuroR로 추론한다. Rigel은 영상 입출력·전처리·기하·3D 통합·재투영을 담당한다. 상세 생성 계약은 [볼륨 생성](volume_generation.md)과 [데이터 생성](data_generation.md)을 참고한다.
 
-Windows x64, MSVC, C++17, CMake와 Ninja를 사용한다. [SDK 경로와 버전](third_party.md)을 확인한 뒤 학습 엔진을 별도로 실행한다. Neuro-T Engine 5.0.3으로 만든 모델을 읽을 때는 호환되는 NeuroR 설치본을 `NEUROR_ROOT`로 지정한다. 이 문서에서 설명하는 각도별 SEG와 [최종 비교에 사용한 공유 U-Net](../Implement/segmentation/README.md)은 서로 다른 구현이다.
+Windows x64, MSVC, C++17, CMake와 Ninja를 사용한다. [SDK 경로와 버전](third_party.md)을 확인한 뒤 학습 엔진을 별도로 실행한다. 기본 빌드는 저장소의 NeuroR 5.0.3을 사용한다. 다른 호환 SDK로 빌드할 때만 `NEUROR_ROOT`를 지정한다. 이 문서에서 설명하는 각도별 SEG와 [최종 비교에 사용한 공유 U-Net](../Implement/segmentation/README.md)은 서로 다른 구현이다.
 
 | 구현 위치 | 역할 |
 | --- | --- |

@@ -1,0 +1,78 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+  <title id="title">FlowchartV2 prediction and Visitor traversal</title>
+  <desc id="desc">InputV2 goes through predict to produce FlowchartResult. result.run(viewer) traverses results and dispatches classification, detection, or other callbacks, which print result values. FlowchartViewer inherits FlowchartResult::Visitor. Callback order is not shown.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#444444" stroke-width="1.5"/>
+    </marker>
+    <g id="chevron" fill="none" stroke="#444444" stroke-width="1.5">
+      <path d="M0 0 L9 16 L0 32 M10 0 L19 16 L10 32"/>
+    </g>
+  </defs>
+  <rect width="1200" height="590" fill="#fafafa"/>
+  <!-- Flat panels and double chevrons match the companion process diagrams. -->
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#000000">
+    <g font-size="32" font-weight="300">
+      <text x="175" y="58">Input</text>
+      <text x="563" y="58">Processing</text>
+      <text x="990" y="58" fill="#3898d3">Output</text>
+    </g>
+    <use href="#chevron" x="345" y="30"/>
+    <use href="#chevron" x="772" y="30"/>
+    <rect x="30" y="100" width="290" height="130" fill="none" stroke="#999999" stroke-width="1.5"/>
+    <rect x="44" y="114" width="262" height="102" fill="#d9d9d9"/>
+    <text x="175" y="174" font-size="25">InputV2</text>
+    <rect x="390" y="100" width="346" height="130" fill="none" stroke="#d9d9d9" stroke-width="1.5"/>
+    <rect x="447" y="111" width="232" height="37" rx="11" fill="#ffffff" stroke="#f0f0f0" stroke-width="3"/>
+    <text x="563" y="137" font-size="22" font-weight="600">FlowchartV2</text>
+    <rect x="404" y="160" width="318" height="56" fill="#d9d9d9"/>
+    <text x="563" y="196" font-size="23">flowchart.predict(input)</text>
+    <rect x="820" y="100" width="340" height="130" fill="#eaf3f9" stroke="#3898d3" stroke-width="1.5"/>
+    <circle cx="1136" cy="101" r="45" fill="#45b3e2" fill-opacity="0.20"/>
+    <circle cx="1136" cy="101" r="32" fill="#45b3e2" fill-opacity="0.45"/>
+    <rect x="884" y="111" width="212" height="37" rx="11" fill="#ffffff" stroke="#3898d3" stroke-width="3"/>
+    <text x="990" y="137" font-size="22" font-weight="600">Result</text>
+    <rect x="834" y="160" width="312" height="56" fill="#3898d3"/>
+    <text x="990" y="196" font-size="23" fill="#ffffff">FlowchartResult result</text>
+    <use href="#chevron" x="345" y="151"/>
+    <use href="#chevron" x="772" y="151"/>
+    <!-- The viewer supplies callbacks; run traverses the stored result. -->
+    <rect x="180" y="280" width="510" height="92" fill="none" stroke="#d9d9d9" stroke-width="1.5"/>
+    <rect x="194" y="294" width="482" height="64" fill="#d9d9d9"/>
+    <text x="435" y="320" font-size="21">FlowchartViewer inherits</text>
+    <text x="435" y="345" font-size="21">FlowchartResult::Visitor</text>
+    <rect x="820" y="280" width="340" height="92" fill="#eaf3f9" stroke="#3898d3" stroke-width="1.5"/>
+    <rect x="842" y="291" width="296" height="37" rx="11" fill="#ffffff" stroke="#3898d3" stroke-width="3"/>
+    <text x="990" y="317" font-size="22" font-weight="600">result.run(viewer)</text>
+    <text x="990" y="353" font-size="18" fill="#444444">Traverse and dispatch callbacks</text>
+    <g fill="#eaf3f9" stroke="#3898d3" stroke-width="1.5">
+      <rect x="30" y="440" width="350" height="101"/>
+      <rect x="420" y="440" width="350" height="101"/>
+      <rect x="810" y="440" width="350" height="101"/>
+    </g>
+    <g fill="#3898d3">
+      <rect x="42" y="452" width="326" height="41"/>
+      <rect x="432" y="452" width="326" height="41"/>
+      <rect x="822" y="452" width="326" height="41"/>
+    </g>
+    <g font-size="22" fill="#ffffff">
+      <text x="205" y="480">classification(...)</text>
+      <text x="595" y="480">detection(...)</text>
+      <text x="985" y="480">Other callbacks</text>
+    </g>
+    <g font-size="18" fill="#444444">
+      <text x="205" y="521">Print class and probability</text>
+      <text x="595" y="521">Print box and probability</text>
+      <text x="985" y="521">Print type-specific values</text>
+    </g>
+    <text x="600" y="574" font-size="16" fill="#666666">Callbacks run according to the stored results; their order is not shown here.</text>
+  </g>
+  <g fill="none" stroke="#444444" stroke-width="1.5">
+    <path d="M990 230 V276" marker-end="url(#arrow)"/>
+    <path d="M690 326 H816" marker-end="url(#arrow)"/>
+    <path d="M990 372 V406 H205"/>
+    <path d="M205 406 V436" marker-end="url(#arrow)"/>
+    <path d="M595 406 V436" marker-end="url(#arrow)"/>
+    <path d="M985 406 V436" marker-end="url(#arrow)"/>
+  </g>
+</svg>
